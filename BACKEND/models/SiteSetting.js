@@ -22,12 +22,12 @@ const siteSettingSchema = new mongoose.Schema({
       'project-exhibition': true,
       'robo-race': true,
       'technical-poster': true,
+      'dance-competition': true,
       'cultural-events': true,
       'rangoli-competition': true,
       'food-without-fire': true,
-      'dance-competition': true,
-      'rock-band': true,
       'short-film-maker': true,
+      'nukkad-natak': true,
       'treasure-hunt': true
     }
   },
@@ -109,6 +109,16 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
       if (settings.broadcastBanner?.text === 'Welcome to CROSSROADS 2026! Check out the schedule and register for events.') {
         settings.broadcastBanner.text = 'Welcome to CROSSROADS 2027! Check out the schedule and register for events.';
         dirty = true;
+      }
+      if (settings.eventStatus) {
+        if (settings.eventStatus.has('rock-band')) {
+          settings.eventStatus.delete('rock-band');
+          dirty = true;
+        }
+        if (!settings.eventStatus.has('nukkad-natak')) {
+          settings.eventStatus.set('nukkad-natak', true);
+          dirty = true;
+        }
       }
       if (dirty) {
         await settings.save();

@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
 import SeoHead from './common/SeoHead.jsx';
 import FailedRegistrationsPanel from './admin/FailedRegistrationsPanel.jsx';
+import CoordinatorsAdminPanel from './admin/CoordinatorsAdminPanel.jsx';
 import { SITE_URL } from '../config/siteConfig.js';
 import {
   Users, User, Mail, Phone, Trophy, Download, Upload, LogOut, Search, Home,
@@ -28,15 +29,15 @@ const getStatusMeta = (st) => STATUS_BADGE_MAP[st || 'pending'] || STATUS_BADGE_
 
 const EVENT_DISPLAY_NAMES = {
   'code-puzzle': 'Code Puzzle',
-  'project-exhibition': 'Project Exhibition / Evolution',
+  'project-exhibition': 'Project Exhibition',
   'robo-race': 'Robo Race',
   'technical-poster': 'Technical Poster Presentation',
+  'dance-competition': 'Dance Competition (Solo)',
   'cultural-events': 'Cultural Events (Group Dance)',
   'rangoli-competition': 'Rangoli Competition',
   'food-without-fire': 'Food Without Fire',
-  'dance-competition': 'Dance Competition (Solo)',
-  'rock-band': 'Rock Band',
-  'short-film-maker': 'Short Film / Reel Making',
+  'short-film-maker': 'Short Film Maker',
+  'nukkad-natak': 'Nukkad Natak',
   'treasure-hunt': 'Treasure Hunt'
 };
 
@@ -1147,6 +1148,7 @@ const AdminDashboard = () => {
     { id: 'broadcast', label: 'Broadcast', icon: <Bell size={18} /> },
     { id: 'conditionalEmail', label: 'Conditional Email', icon: <Mail size={18} /> },
     { id: 'authority', label: 'Stakeholder Dossier', icon: <SendHorizontal size={18} /> },
+    { id: 'coordinators', label: 'Coordinators', icon: <Shield size={18} /> },
     { id: 'settings', label: 'Site Controls', icon: <Sliders size={18} /> },
   ];
 
@@ -3683,6 +3685,14 @@ const AdminDashboard = () => {
             onDeleteIssue={handleDeleteFailedIssue}
             actionLoading={actionLoading}
             getEventDisplay={getEventDisplay}
+          />
+        )}
+
+        {activeTab === 'coordinators' && (
+          <CoordinatorsAdminPanel
+            eventDisplayNames={EVENT_DISPLAY_NAMES}
+            getEventDisplay={getEventDisplay}
+            getAuthHeaders={getAuthHeaders}
           />
         )}
 

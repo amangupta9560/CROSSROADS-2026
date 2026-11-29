@@ -194,7 +194,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
             completions={[
               'CODE PUZZLE & ROBO RACE.',
               'PROJECT EXHIBITION.',
-              'DANCE & ROCK BAND.',
+              'DANCE & NUKKAD NATAK.',
               'CAMPUS TREASURE HUNT.',
             ]}
             className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#E8DFC8]"

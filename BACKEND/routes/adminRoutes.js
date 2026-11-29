@@ -34,7 +34,12 @@ const {
   processEmailQueueNow,
   getFailedRegistrations,
   updateFailedRegistration,
-  deleteFailedRegistration
+  deleteFailedRegistration,
+  getCoordinators,
+  createCoordinator,
+  updateCoordinator,
+  updateCoordinatorEvents,
+  resetCoordinatorPassword
 } = require('../controllers/adminController');
 
 const loginLimiter = createRateLimiter({
@@ -126,5 +131,12 @@ router.put('/settings', protect, updateSettings);
 router.post('/send-registration-report', protect, sendRegistrationReport);
 router.post('/send-authority-report', protect, sendAuthorityReport);
 router.post('/send-stakeholder-report', protect, sendStakeholderReport);
+
+// Event Coordinator Management (Create, Assign Events, Activate/Deactivate, Reset Password)
+router.get('/coordinators', protect, getCoordinators);
+router.post('/coordinators', protect, createCoordinator);
+router.put('/coordinators/:id', protect, updateCoordinator);
+router.patch('/coordinators/:id/events', protect, updateCoordinatorEvents);
+router.post('/coordinators/:id/reset-password', protect, resetCoordinatorPassword);
 
 module.exports = router;

@@ -102,9 +102,9 @@ export const eventTypes = [
     image: '/assets/lost-civilization/arena-code-puzzle.webp',
     events: [
       'Code Puzzle',
-      'Project Exhibition / Evolution',
+      'Project Exhibition',
       'Robo Race',
-      'Technical Poster Competition',
+      'Technical Poster Presentation',
     ],
   },
   {
@@ -115,7 +115,7 @@ export const eventTypes = [
     events: [
       'Dance Competition (Solo)',
       'Cultural Events (Group Dance)',
-      'Rock Band & Live Music',
+      'Nukkad Natak (5–8 Squad)',
     ],
   },
   {
@@ -124,7 +124,7 @@ export const eventTypes = [
     chamber: 'OBSERVATORY OF CRAFT',
     image: '/assets/lost-civilization/arena-project-exhibition.webp',
     events: [
-      'Short Film Making',
+      'Short Film Maker',
       'Rangoli Competition',
       'Food Without Fire',
     ],
@@ -148,7 +148,7 @@ export const participantCategories = [
   'Hardware & robotics teams',
   'UI/UX & poster designers',
   'Campus filmmakers',
-  'Dancers & live bands',
+  'Dancers & street theatre',
   'Inter-college squads',
 ];
 

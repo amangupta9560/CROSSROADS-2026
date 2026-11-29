@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Compass, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, Compass, ShieldCheck, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import {
   AnimatePresence,
   motion as Motion,
@@ -273,6 +273,22 @@ export default function Navbar() {
               </button>
 
               <NavLink
+                to="/coordinator/login"
+                title="Event Coordinator Portal Login"
+                aria-label="Event Coordinator Portal Login"
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-full border text-[11px] font-bold uppercase tracking-[0.12em] transition-all duration-300 ${
+                    isActive
+                      ? 'bg-[#182B20] border-[#E8C574] text-[#E8C574]'
+                      : 'bg-[#101D16]/85 border-[#C69B43]/35 text-[#E8DFC8]/85 hover:text-[#E8C574] hover:border-[#E8C574]/60'
+                  }`
+                }
+              >
+                <ShieldCheck size={14} className="text-[#C69B43] shrink-0" />
+                <span className="hidden lg:inline">Coordinator</span>
+              </NavLink>
+
+              <NavLink
                 to="/register"
                 className={`lc-gold-btn lc-font-heading group relative inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full font-extrabold text-xs uppercase tracking-[0.14em] transition-all duration-300 ${
                   isRegistrationPage
@@ -426,6 +442,14 @@ export default function Navbar() {
               </div>
 
               <div className="relative z-10 pt-6 border-t border-[#C69B43]/25 space-y-3">
+                <NavLink
+                  to="/coordinator/login"
+                  onClick={() => setOpen(false)}
+                  className="lc-stone-btn lc-font-heading flex items-center justify-center gap-2 w-full py-3 px-6 rounded-sm font-bold text-xs uppercase tracking-[0.16em]"
+                >
+                  <ShieldCheck size={15} className="text-[#E8C574]" />
+                  <span>Coordinator Portal</span>
+                </NavLink>
                 <NavLink
                   to="/register"
                   onClick={() => setOpen(false)}

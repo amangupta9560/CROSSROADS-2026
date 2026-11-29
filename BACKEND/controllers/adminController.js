@@ -5,6 +5,7 @@ const EventTeam = require('../models/EventTeam');
 const EmailLog = require('../models/EmailLog');
 const FailedRegistration = require('../models/FailedRegistration');
 const Admin = require('../models/Admin');
+const Coordinator = require('../models/Coordinator');
 const Counter = require('../models/Counter');
 const SiteSetting = require('../models/SiteSetting');
 const Broadcast = require('../models/Broadcast');
@@ -871,11 +872,12 @@ const uploadExcel = async (req, res) => {
 
       const members = [];
       const leaderLocalPart = (leaderEmail || 'member').split('@')[0].replace(/[^a-zA-Z0-9._-]/g, '') || 'member';
-      for (let m = 1; m <= 6; m++) {
+      for (let m = 1; m <= 7; m++) {
         const mName = getColVal(row, [`member${m}name`, `member${m}`, `participant${m}`]);
         const mEmail = getColVal(row, [`member${m}email`]) || `${leaderLocalPart}.${rowNumber}.${m}@crossroads.internal`;
+        const mMobile = getColVal(row, [`member${m}mobile`, `member${m}phone`]);
         if (mName && mName.toLowerCase() !== leaderName?.toLowerCase()) {
-          members.push({ name: mName, email: mEmail });
+          members.push({ name: mName, email: mEmail, mobile: mMobile });
         }
       }
 
@@ -911,8 +913,20 @@ const uploadExcel = async (req, res) => {
         let eventKey = safeTargetEvent;
         if (!eventKey && r.rawEvent) {
           const cleanEv = r.rawEvent.toLowerCase().trim().replace(/\s+/g, '-');
-          const matched = Object.keys(EVENT_DISPLAY_NAMES).find((k) => cleanEv.includes(k) || k.includes(cleanEv));
-          eventKey = matched || 'project-exhibition';
+          if (cleanEv.includes('nukkad') || cleanEv.includes('nukad')) {
+            eventKey = 'nukkad-natak';
+          } else if (cleanEv.includes('group-dance') || cleanEv.includes('cultural')) {
+            eventKey = 'cultural-events';
+          } else if (cleanEv.includes('solo') || cleanEv.includes('dance')) {
+            eventKey = 'dance-competition';
+          } else if (cleanEv.includes('short-film') || cleanEv.includes('reel')) {
+            eventKey = 'short-film-maker';
+          } else {
+            const matched = Object.keys(EVENT_DISPLAY_NAMES).find(
+              (k) => cleanEv.includes(k) || k.includes(cleanEv)
+            );
+            eventKey = matched || 'project-exhibition';
+          }
         }
         if (!eventKey) eventKey = 'project-exhibition';
 
@@ -1956,6 +1970,200 @@ const deleteFailedRegistration = async (req, res) => {
   }
 };
 
+// Event Coordinator Accounts & Event Assignment Management
+const sanitizeCoordinatorEventIds = (rawEventIds) => {
+  if (rawEventIds === undefined) return { ok: true, eventIds: [] };
+  if (!Array.isArray(rawEventIds)) {
+    return { ok: false, msg: 'eventIds must be an array of event IDs' };
+  }
+  const cleanIds = [...new Set(rawEventIds.map((ev) => String(ev || '').trim()).filter(Boolean))];
+  const invalid = cleanIds.filter((ev) => !Object.prototype.hasOwnProperty.call(EVENT_DISPLAY_NAMES, ev));
+  if (invalid.length > 0) {
+    return { ok: false, msg: `Invalid event ID(s): ${invalid.join(', ')}` };
+  }
+  return { ok: true, eventIds: cleanIds };
+};
+
+const getCoordinators = async (_req, res) => {
+  try {
+    const coordinators = await Coordinator.find()
+      .select('-passwordHash')
+      .sort({ isActive: -1, name: 1 })
+      .lean();
+    res.json({ coordinators });
+  } catch (err) {
+    console.error('getCoordinators error:', err);
+    res.status(500).json({ msg: 'Failed to fetch coordinator accounts' });
+  }
+};
+
+const createCoordinator = async (req, res) => {
+  try {
+    const { name, email, password, eventIds = [] } = req.body || {};
+    const cleanName = typeof name === 'string' ? name.trim().slice(0, 120) : '';
+    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+
+    if (!cleanName) {
+      return res.status(400).json({ msg: 'Coordinator name is required' });
+    }
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ msg: 'Valid coordinator email address is required' });
+    }
+    if (typeof password !== 'string' || password.length < 6 || password.length > 128) {
+      return res.status(400).json({ msg: 'Initial password must be between 6 and 128 characters' });
+    }
+
+    const evCheck = sanitizeCoordinatorEventIds(eventIds);
+    if (!evCheck.ok) {
+      return res.status(400).json({ msg: evCheck.msg });
+    }
+
+    const existing = await Coordinator.findOne({ email: cleanEmail }).select('_id').lean();
+    if (existing) {
+      return res.status(409).json({ msg: `A coordinator account for "${cleanEmail}" already exists` });
+    }
+
+    const created = await Coordinator.create({
+      name: cleanName,
+      email: cleanEmail,
+      passwordHash: Coordinator.hashPassword(password),
+      role: 'coordinator',
+      eventIds: evCheck.eventIds,
+      isActive: true,
+      mustChangePassword: true
+    });
+
+    res.status(201).json({
+      success: true,
+      msg: `Coordinator "${created.name}" created cleanly`,
+      coordinator: created.toJSON()
+    });
+  } catch (err) {
+    console.error('createCoordinator error:', err);
+    if (err?.code === 11000) {
+      return res.status(409).json({ msg: 'A coordinator with this email already exists' });
+    }
+    res.status(500).json({ msg: 'Failed to create coordinator account' });
+  }
+};
+
+const updateCoordinator = async (req, res) => {
+  try {
+    if (!ensureValidObjectId(req.params.id, res)) return;
+    const { name, eventIds, isActive } = req.body || {};
+    const updates = {};
+
+    if (name !== undefined) {
+      const cleanName = typeof name === 'string' ? name.trim().slice(0, 120) : '';
+      if (!cleanName) return res.status(400).json({ msg: 'Coordinator name cannot be empty' });
+      updates.name = cleanName;
+    }
+
+    if (eventIds !== undefined) {
+      const evCheck = sanitizeCoordinatorEventIds(eventIds);
+      if (!evCheck.ok) return res.status(400).json({ msg: evCheck.msg });
+      updates.eventIds = evCheck.eventIds;
+    }
+
+    if (isActive !== undefined) {
+      if (typeof isActive !== 'boolean') {
+        return res.status(400).json({ msg: 'isActive must be a boolean' });
+      }
+      updates.isActive = isActive;
+      if (isActive) {
+        updates.failedLoginAttempts = 0;
+        updates.lockUntil = null;
+      }
+    }
+
+    const updated = await Coordinator.findByIdAndUpdate(
+      req.params.id,
+      { $set: updates },
+      { new: true, runValidators: true }
+    )
+      .select('-passwordHash')
+      .lean();
+
+    if (!updated) return res.status(404).json({ msg: 'Coordinator account not found' });
+
+    res.json({
+      success: true,
+      msg: `Coordinator "${updated.name}" updated successfully`,
+      coordinator: updated
+    });
+  } catch (err) {
+    console.error('updateCoordinator error:', err);
+    res.status(500).json({ msg: 'Failed to update coordinator account' });
+  }
+};
+
+const updateCoordinatorEvents = async (req, res) => {
+  try {
+    if (!ensureValidObjectId(req.params.id, res)) return;
+    const { eventIds } = req.body || {};
+    const evCheck = sanitizeCoordinatorEventIds(eventIds);
+    if (!evCheck.ok) {
+      return res.status(400).json({ msg: evCheck.msg });
+    }
+
+    const updated = await Coordinator.findByIdAndUpdate(
+      req.params.id,
+      { $set: { eventIds: evCheck.eventIds } },
+      { new: true, runValidators: true }
+    )
+      .select('-passwordHash')
+      .lean();
+
+    if (!updated) return res.status(404).json({ msg: 'Coordinator account not found' });
+
+    res.json({
+      success: true,
+      msg: `Assigned ${evCheck.eventIds.length} event(s) to ${updated.name}`,
+      coordinator: updated
+    });
+  } catch (err) {
+    console.error('updateCoordinatorEvents error:', err);
+    res.status(500).json({ msg: 'Failed to update coordinator event assignments' });
+  }
+};
+
+const resetCoordinatorPassword = async (req, res) => {
+  try {
+    if (!ensureValidObjectId(req.params.id, res)) return;
+    const { newPassword } = req.body || {};
+    if (typeof newPassword !== 'string' || newPassword.length < 6 || newPassword.length > 128) {
+      return res.status(400).json({ msg: 'Initial/reset password must be 6 to 128 characters' });
+    }
+
+    const updated = await Coordinator.findByIdAndUpdate(
+      req.params.id,
+      {
+        $set: {
+          passwordHash: Coordinator.hashPassword(newPassword),
+          mustChangePassword: true,
+          passwordChangedAt: new Date(),
+          failedLoginAttempts: 0,
+          lockUntil: null
+        }
+      },
+      { new: true }
+    )
+      .select('-passwordHash')
+      .lean();
+
+    if (!updated) return res.status(404).json({ msg: 'Coordinator account not found' });
+
+    res.json({
+      success: true,
+      msg: `Password reset for ${updated.name}. Coordinator must set a new password on next login.`,
+      coordinator: updated
+    });
+  } catch (err) {
+    console.error('resetCoordinatorPassword error:', err);
+    res.status(500).json({ msg: 'Failed to reset coordinator password' });
+  }
+};
+
 module.exports = {
   login,
   getSmtpStatus,
@@ -1986,5 +2194,10 @@ module.exports = {
   processEmailQueueNow,
   getFailedRegistrations,
   updateFailedRegistration,
-  deleteFailedRegistration
+  deleteFailedRegistration,
+  getCoordinators,
+  createCoordinator,
+  updateCoordinator,
+  updateCoordinatorEvents,
+  resetCoordinatorPassword
 };

@@ -28,11 +28,12 @@
 - [Code Puzzle](https://crossroads-hiet.netlify.app/events/code-puzzle): Solo coding sprint (20 minutes, Feb 05, 2027, Block 1 Computer Lab).
 - [Project Exhibition](https://crossroads-hiet.netlify.app/events/project-exhibition): Working engineering/software prototypes (1–4 members, Feb 05, 2027, Exhibition Ground).
 - [Robo Race](https://crossroads-hiet.netlify.app/events/robo-race): Obstacle-track robot racing, max 3 kg & 12V (1–4 members, Feb 05, 2027, Block 3 Ground).
-- [Dance Competition](https://crossroads-hiet.netlify.app/events/dance-competition): Solo stage choreography (1 member, Feb 05, 2027, Amphitheatre).
+- [Dance Competition (Solo)](https://crossroads-hiet.netlify.app/events/dance-competition): Solo stage choreography (1 member, Feb 05, 2027, Amphitheatre).
+- [Cultural Events (Group Dance)](https://crossroads-hiet.netlify.app/events/cultural-events): Electrifying group dance routines (1–4 members, Feb 06, 2027, Amphitheatre).
 - [Rangoli Competition](https://crossroads-hiet.netlify.app/events/rangoli-competition): 5x5 ft Nature-themed rangoli (1–3 members, Feb 05, 2027, Amphitheatre).
 - [Food Without Fire](https://crossroads-hiet.netlify.app/events/food-without-fire): No-cook culinary challenge (1–4 members, Feb 06, 2027, Block 3 Corridor Area).
 - [Technical Poster Competition](https://crossroads-hiet.netlify.app/events/technical-poster): Original handmade technical chart posters (1–4 members, Feb 05, 2027, Block 3 304 / Stage).
-- [Rock Band & Cultural Performances](https://crossroads-hiet.netlify.app/events/rock-band): Live music & amphitheatre showcase (1–4 members, Feb 05, 2027, Amphitheatre).
-- [Short Film Making](https://crossroads-hiet.netlify.app/events/short-film-making): 30–60 sec on-campus short film sprint (1–2 members, Feb 06, 2027, Block 1 Lab F).
+- [Nukkad Natak](https://crossroads-hiet.netlify.app/events/nukkad-natak): Campus street theatre & social-awareness drama (5–8 members, Feb 06, 2027, Amphitheatre / Open Stage).
+- [Short Film Maker](https://crossroads-hiet.netlify.app/events/short-film-making): 30–60 sec on-campus short film sprint (1–2 members, Feb 06, 2027, Block 1 Lab F).
 - [Treasure Hunt](https://crossroads-hiet.netlify.app/events/treasure-hunt): Campus-wide cryptic clue expedition (5–8 members, Feb 06, 2027, Block 3 Ground).
 - [Crossroads Award & Closing](https://crossroads-hiet.netlify.app/events/closing-ceremony): Grand closing & rolling trophy awards (Feb 06, 2027, Amphitheatre).

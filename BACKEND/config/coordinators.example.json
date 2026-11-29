@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Code Puzzle Coordinator",
+    "email": "codepuzzle.coord@example.com",
+    "password": "CHANGE_ME_INITIAL_PASSWORD",
+    "eventIds": ["code-puzzle"],
+    "role": "coordinator"
+  },
+  {
+    "name": "Project Exhibition Coordinator",
+    "email": "project.coord@example.com",
+    "password": "CHANGE_ME_INITIAL_PASSWORD",
+    "eventIds": ["project-exhibition"],
+    "role": "coordinator"
+  }
+]

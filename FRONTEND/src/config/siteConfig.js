@@ -38,6 +38,8 @@ export const ROUTE_PATHS = {
   attendance: '/attendance',
   adminLogin: '/admin/login',
   adminDashboard: '/admin/dashboard',
+  coordinatorLogin: '/coordinator/login',
+  coordinatorDashboard: '/coordinator/dashboard',
 };
 
 // Map public URL slugs <-> backend EventRegistration enum slugs
@@ -60,7 +62,7 @@ export function getCanonicalUrl(pathname = '/') {
 export function buildOrganizationJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['EducationalOrganization', 'LocalBusiness'],
+    '@type': ['EducationalOrganization'],
     '@id': `${SITE_URL}/#organization`,
     name: `${INSTITUTE_INFO.name} (${INSTITUTE_INFO.shortName})`,
     alternateName: ['HIET Ghaziabad', 'CROSSROADS HIET', 'Team Tech Fusion'],
@@ -131,7 +133,7 @@ export function buildFestivalJsonLd() {
     '@id': `${SITE_URL}/#festival`,
     name: 'CROSSROADS 2027 — THE LOST CIVILIZATION',
     description:
-      'Annual inter-college technical and cultural festival hosted by HIET Ghaziabad featuring 11 competitions across coding, robotics, engineering exhibitions, dance, rock band, culinary arts, and treasure hunt.',
+      'Annual inter-college technical and cultural festival hosted by HIET Ghaziabad featuring 11 competitions across coding, robotics, engineering exhibitions, dance, nukkad natak, culinary arts, short film, and treasure hunt.',
     startDate: '2027-02-05T08:50:00+05:30',
     endDate: '2027-02-06T20:00:00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',

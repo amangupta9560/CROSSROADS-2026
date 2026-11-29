@@ -6,7 +6,7 @@ import event4 from '../../assets/cultural.jpg';
 import event5 from '../../assets/rangoli.jpeg';
 import event6 from '../../assets/food.jpg';
 import event9 from '../../assets/poster.jpg';
-import event10 from '../../assets/rock.jpg';
+import dramaImg from '../../assets/drama.jpg';
 import event11 from '../../assets/dance.jpg';
 import event12 from '../../assets/tresure.jpeg';
 import event13 from '../../assets/film.jpeg';
@@ -60,7 +60,7 @@ export const eventsList = [
   {
     id: 2,
     imageSrc: event2,
-    name: 'Project Exhibition / Project Evolution',
+    name: 'Project Exhibition',
     category: 'Technical',
     urlSlug: 'project-exhibition',
     eventSlug: 'project-exhibition',
@@ -69,7 +69,7 @@ export const eventsList = [
     endDateIso: '2027-02-05T14:00:00+05:30',
     details: {
       description:
-        'Showcase innovative student projects, prototypes, and engineering solutions (1–4 members) to judges and visitors.',
+        'Showcase working hardware, software, and AI prototypes (1–4 members) to judges and visitors.',
       timing: 'Feb 05, 2027, 10:00 AM – 2:00 PM',
       location: 'Exhibition Ground',
       judgingCriteria: 'Originality, Technical Execution, Impact, Presentation',
@@ -99,7 +99,7 @@ export const eventsList = [
   {
     id: 4,
     imageSrc: event11,
-    name: 'Dance Competition',
+    name: 'Dance Competition (Solo)',
     category: 'Cultural',
     urlSlug: 'dance-competition',
     eventSlug: 'dance-competition',
@@ -108,11 +108,31 @@ export const eventsList = [
     endDateIso: '2027-02-05T16:00:00+05:30',
     details: {
       description:
-        'High-energy solo (3–5 min) and group (5–8 min) dance performances across classical, Bollywood, hip-hop, and fusion styles.',
+        'High-energy solo stage dance performances (1 member) across classical, Bollywood, hip-hop, contemporary, and fusion styles.',
       timing: 'Feb 05, 2027, 2:00 PM – 4:00 PM',
       location: 'Amphitheatre',
       judgingCriteria:
         'Choreography (20), Synchronization (20), Expression & Emotion (20), Costume & Props (20), Overall Impact (20)',
+      organizer: 'HIET Ghaziabad',
+    },
+  },
+  {
+    id: 7,
+    imageSrc: event4,
+    name: 'Cultural Events (Group Dance)',
+    category: 'Cultural',
+    urlSlug: 'cultural-events',
+    eventSlug: 'cultural-events',
+    dayBadge: 'Feb 06, 2027',
+    startDateIso: '2027-02-06T14:00:00+05:30',
+    endDateIso: '2027-02-06T16:00:00+05:30',
+    details: {
+      description:
+        'Electrifying group dance routines (1–4 members) across folk, Bollywood, hip-hop, and fusion choreography.',
+      timing: 'Feb 06, 2027, 2:00 PM – 4:00 PM',
+      location: 'Amphitheatre',
+      judgingCriteria:
+        'Choreography (25), Synchronization (25), Expressions & Energy (25), Costumes & Stage Presence (25)',
       organizer: 'HIET Ghaziabad',
     },
   },
@@ -180,20 +200,20 @@ export const eventsList = [
   },
   {
     id: 10,
-    imageSrc: event10,
-    name: 'Rock Band / Cultural Performances',
+    imageSrc: dramaImg,
+    name: 'Nukkad Natak',
     category: 'Cultural',
-    urlSlug: 'rock-band',
-    eventSlug: 'rock-band',
-    dayBadge: 'Feb 05, 2027',
-    startDateIso: '2027-02-05T18:00:00+05:30',
-    endDateIso: '2027-02-05T20:00:00+05:30',
+    urlSlug: 'nukkad-natak',
+    eventSlug: 'nukkad-natak',
+    dayBadge: 'Feb 06, 2027',
+    startDateIso: '2027-02-06T14:00:00+05:30',
+    endDateIso: '2027-02-06T16:00:00+05:30',
     details: {
       description:
-        'Live rock band performances and cultural acts (1–4 core registered performers) energizing the amphitheatre crowd.',
-      timing: 'Feb 05, 2027, 6:00 PM – 8:00 PM',
-      location: 'Amphitheatre',
-      judgingCriteria: 'Music Quality, Stage Presence, Originality, Coordination',
+        'Hard-hitting campus street theatre & live social-awareness drama performed by squads of 5–8 members without heavy stage props.',
+      timing: 'Feb 06, 2027, 2:00 PM – 4:00 PM',
+      location: 'Amphitheatre / Open Stage',
+      judgingCriteria: 'Script & Message, Acting & Voice Projection, Coordination, Audience Impact',
       organizer: 'HIET Ghaziabad',
     },
   },
@@ -240,7 +260,7 @@ export const eventsList = [
   },
   {
     id: 13,
-    imageSrc: event4,
+    imageSrc: w14,
     name: 'Crossroads Award & Closing',
     category: 'Ceremony',
     urlSlug: 'closing-ceremony',
@@ -299,7 +319,7 @@ export const winnersList = [
   {
     id: 7,
     imageSrc: w7,
-    name: 'Rock Band Live Finale Performers and Stage Honours',
+    name: 'Amphitheatre Cultural Stage & Finale Honours',
     edition: 'Main Stage Night',
   },
   {

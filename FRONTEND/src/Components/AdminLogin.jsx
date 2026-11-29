@@ -70,13 +70,19 @@ const AdminLogin = () => {
         transition={{ duration: 0.7 }}
         className="w-full max-w-md"
       >
-        <div className="mb-6 flex justify-center">
+        <div className="mb-6 flex justify-center gap-3">
           <Link
             to="/"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gray-300 hover:text-white transition"
           >
             <ArrowLeft size={14} />
             <span>Back to Home Page</span>
+          </Link>
+          <Link
+            to="/coordinator/login"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-xs font-semibold text-indigo-300 hover:text-white transition"
+          >
+            <span>Coordinator Portal</span>
           </Link>
         </div>
         <div className="text-center mb-10">

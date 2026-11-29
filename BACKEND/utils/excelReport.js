@@ -175,8 +175,8 @@ const populateDetailedTeamSheet = (sheet, teamList, sheetTitle) => {
         role: `Member ${mIdx + 2} (CC)`,
         name: m.name || '',
         email: m.email || '',
-        mobile: '—',
-        whatsapp: '—'
+        mobile: m.mobile || '—',
+        whatsapp: m.mobile || '—'
       }))
     ];
 

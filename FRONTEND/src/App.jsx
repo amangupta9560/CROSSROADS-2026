@@ -16,6 +16,8 @@ const Team = lazy(() => import('./Pages/Team.jsx'));
 const EventRegistration = lazy(() => import('./Components/EventRegistration.jsx'));
 const AdminLogin = lazy(() => import('./Components/AdminLogin.jsx'));
 const AdminDashboard = lazy(() => import('./Components/AdminDashboard.jsx'));
+const CoordinatorLogin = lazy(() => import('./Components/coordinator/CoordinatorLogin.jsx'));
+const CoordinatorDashboard = lazy(() => import('./Components/coordinator/CoordinatorDashboard.jsx'));
 const Attendance = lazy(() => import('./Pages/Attendence.jsx'));
 const NotFound = lazy(() => import('./Pages/NotFound.jsx'));
 
@@ -76,6 +78,10 @@ const App = () => {
               {/* Admin Pages — Dedicated workspace without public Navbar or Footer */}
               <Route path="/admin/login" element={<AdminLogin />} />
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
+
+              {/* Event Coordinator Portal — Read-only event-scoped workspace */}
+              <Route path="/coordinator/login" element={<CoordinatorLogin />} />
+              <Route path="/coordinator/dashboard" element={<CoordinatorDashboard />} />
 
               {/* Custom Lost Civilization 404 Page */}
               <Route path="*" element={<MainLayout><NotFound /></MainLayout>} />

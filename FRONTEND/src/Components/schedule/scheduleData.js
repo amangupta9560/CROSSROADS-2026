@@ -125,8 +125,8 @@ export const SCHEDULE_DATA = {
     },
     {
       time: '6:00 PM – 8:00 PM',
-      title: 'Rock Band / Cultural Event',
-      description: 'Rock band performances and other cultural acts.',
+      title: 'Amphitheatre Cultural Showcase',
+      description: 'Evening cultural performances, stage acts, and fest celebration.',
       category: 'entertainment',
       icon: Guitar,
       duration: '2 hrs',
@@ -184,12 +184,12 @@ export const SCHEDULE_DATA = {
     },
     {
       time: '2:00 PM – 4:00 PM',
-      title: 'Cultural Event',
-      description: 'Additional cultural performances and activities.',
+      title: 'Nukkad Natak & Group Dance',
+      description: 'Street theatre performances (Nukkad Natak, 5–8 members) and Cultural Group Dance.',
       category: 'cultural',
       icon: Users,
       duration: '2 hrs',
-      venue: 'Amphitheatre',
+      venue: 'Amphitheatre / Open Stage',
     },
     {
       time: '4:00 PM – 6:00 PM',

@@ -154,16 +154,30 @@ const sendMailRoundRobin = async (mailOptions, optionsMeta = {}) => {
 
 const EVENT_DISPLAY_NAMES = {
   'code-puzzle': 'Code Puzzle',
-  'project-exhibition': 'Project Exhibition / Project Evolution',
+  'project-exhibition': 'Project Exhibition',
   'robo-race': 'Robo Race',
   'technical-poster': 'Technical Poster Presentation',
+  'dance-competition': 'Dance Competition (Solo)',
   'cultural-events': 'Cultural Events (Group Dance)',
   'rangoli-competition': 'Rangoli Competition',
   'food-without-fire': 'Food Without Fire',
-  'dance-competition': 'Dance Competition (Solo Dance)',
-  'rock-band': 'Rock Band',
-  'short-film-maker': 'Short Film Maker / Reel Making',
+  'short-film-maker': 'Short Film Maker',
+  'nukkad-natak': 'Nukkad Natak',
   'treasure-hunt': 'Treasure Hunt'
+};
+
+const EVENT_SIZE_LIMITS = {
+  'code-puzzle': [1, 1],
+  'project-exhibition': [1, 4],
+  'robo-race': [1, 4],
+  'technical-poster': [1, 4],
+  'dance-competition': [1, 1],
+  'cultural-events': [1, 4],
+  'rangoli-competition': [1, 3],
+  'food-without-fire': [1, 4],
+  'short-film-maker': [1, 2],
+  'nukkad-natak': [5, 8],
+  'treasure-hunt': [5, 8]
 };
 
 const getEventDisplay = (eventKey) => {
@@ -589,6 +603,7 @@ module.exports = {
   sendTeamConfirmationWithMembersCc,
   buildUnifiedAdminDispatchHtml,
   EVENT_DISPLAY_NAMES,
+  EVENT_SIZE_LIMITS,
   getEventDisplay,
   escapeHtml,
   buildResponsiveEmailDocument,

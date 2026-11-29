@@ -7,10 +7,11 @@ import {
   Flame,
   Cpu,
   Sparkles,
-  Music,
+  Theater,
   Gamepad2,
 } from 'lucide-react';
 
+import dramaImg from '../../assets/drama.jpg';
 import chairman from '../../Teams/chairman.jpg';
 import segalsir from '../../Teams/segalsir.webp';
 import laveen from '../../Teams/laveen.webp';
@@ -47,14 +48,14 @@ export const featuredEvents = [
     category: 'Technical',
     chamber: 'Chamber III · Relic Observatory',
     icon: Cpu,
-    desc: 'Showcase working prototypes, AI systems, and hardware innovations.',
+    desc: 'Showcase working hardware, software, and AI prototypes.',
     tag: '1 - 4 Members',
     link: '/register?event=project-exhibition',
     image: '/assets/lost-civilization/arena-project-exhibition.webp',
     glyph: '03',
   },
   {
-    title: 'Dance Competition',
+    title: 'Dance Competition (Solo)',
     category: 'Cultural',
     chamber: 'Chamber IV · Fire Amphitheatre',
     icon: Sparkles,
@@ -65,14 +66,14 @@ export const featuredEvents = [
     glyph: '04',
   },
   {
-    title: 'Rock Band',
+    title: 'Nukkad Natak',
     category: 'Cultural',
-    chamber: 'Chamber V · Canyon Stage',
-    icon: Music,
-    desc: 'High-voltage live college band face-off under amphitheatre lights.',
-    tag: '1 - 4 Members',
-    link: '/register?event=rock-band',
-    image: '/assets/lost-civilization/arena-rock-band.webp',
+    chamber: 'Chamber V · Open Stage',
+    icon: Theater,
+    desc: 'High-impact street theatre and live social-awareness drama by campus squads.',
+    tag: '5 - 8 Squad',
+    link: '/register?event=nukkad-natak',
+    image: dramaImg,
     glyph: '05',
   },
   {

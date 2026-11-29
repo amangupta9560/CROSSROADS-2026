@@ -12,8 +12,8 @@ import {
 } from '../about/JungleCanopyVectors.jsx';
 
 const SCHEDULE_COMPLETIONS = [
-  'Day 01 (Feb 05): Inauguration, Robotics, Code Puzzle, Rock Band.',
-  'Day 02 (Feb 06): Treasure Hunt, Short Film, Food Without Fire, Awards.',
+  'Day 01 (Feb 05): Inauguration, Robotics, Code Puzzle, Solo Dance.',
+  'Day 02 (Feb 06): Treasure Hunt, Nukkad Natak, Short Film, Food Without Fire.',
   'Hover cards or scroll down to guide the 3D Temple Explorer.',
 ];
 

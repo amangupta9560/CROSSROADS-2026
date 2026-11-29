@@ -9,6 +9,7 @@ require('dotenv').config();
 
 const eventRoutes = require('./routes/event');
 const adminRoutes = require('./routes/adminRoutes');
+const coordinatorRoutes = require('./routes/coordinatorRoutes');
 const EmailLog = require('./models/EmailLog');
 const { createRateLimiter } = require('./middleware/rateLimit');
 const {
@@ -45,6 +46,7 @@ async function connectToDatabase() {
       console.log('MongoDB connected (pool size 50)');
       Promise.all([
         require('./models/EventTeam').createIndexes().catch(() => {}),
+        require('./models/Coordinator').createIndexes().catch(() => {}),
         EmailLog.createIndexes().catch(() => {}),
         require('./utils/seedAdmin').ensureInitialAdminExists().catch(() => {})
       ]).catch(() => {});
@@ -162,6 +164,7 @@ app.use(async (req, res, next) => {
 
 app.use('/api', eventRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/coordinator', coordinatorRoutes);
 
 app.get('/api/cron/process-email-queue', async (req, res) => {
   try {

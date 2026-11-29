@@ -4,6 +4,7 @@ const SiteSetting = require('../models/SiteSetting');
 const FailedRegistration = require('../models/FailedRegistration');
 const {
   EVENT_DISPLAY_NAMES,
+  EVENT_SIZE_LIMITS,
   getEventDisplay,
   buildTeamConfirmationEmailPayload
 } = require('../utils/mailer');
@@ -17,14 +18,6 @@ const FEST_EDITION_YEAR = '2027';
 const MAX_EVENTS_PER_PERSON = 2;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[6-9]\d{9}$/;
-
-const EVENT_SIZE_LIMITS = {
-  'code-puzzle': [1, 1],
-  'dance-competition': [1, 1],
-  'short-film-maker': [1, 2],
-  'rangoli-competition': [1, 3],
-  'treasure-hunt': [5, 8],
-};
 
 // Atomic lock keys prevent duplicate races across teamName, emails, and mobile numbers during bursts
 const inFlightLocks = new Set();

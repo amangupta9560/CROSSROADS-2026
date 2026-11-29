@@ -1,0 +1,16 @@
+# Environment & secret files
+.env
+.env.*
+!.env.example
+
+# Local-only coordinator credential seeds
+BACKEND/config/coordinators.local.json
+BACKEND/config/coordinators.local.js
+coordinators.local.json
+coordinators.local.js
+
+# Dependencies & logs
+node_modules/
+*.log
+npm-debug.log*
+.DS_Store
