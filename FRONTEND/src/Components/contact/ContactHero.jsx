@@ -245,13 +245,13 @@ export default function ContactHero() {
         {/* Quick-Access Direct Dispatch Channels */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 max-w-4xl mx-auto">
           <DispatchCard
-            href="https://wa.me/918802323375"
+            href="https://wa.me/918377916454"
             external
             icon={WhatsAppIcon}
             badge="INSTANT SIGNAL"
             title="WhatsApp"
             subtitle="Chat with us instantly"
-            value="+91 8802323375"
+            value="+91 8377916454"
             ctaLabel="Open WhatsApp"
             accentGlow="rgba(74, 222, 128, 0.14)"
           />

@@ -96,7 +96,7 @@ export default function Contact() {
     <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#C69B43] selection:text-[#080D0B]">
       <SeoHead
         title="Contact Team Tech Fusion & HIET Campus Directions | CROSSROADS 2027"
-        description="Reach the CROSSROADS 2027 organizing committee via WhatsApp (+91 8802323375), email (techfusion@hietgroup.org), or visit HIET Ghaziabad on NH-9."
+        description="Reach the CROSSROADS 2027 organizing committee via WhatsApp (+91 8377916454), email (techfusion@hietgroup.org), or visit HIET Ghaziabad on NH-9."
         path={ROUTE_PATHS.contact}
         jsonLd={jsonLd}
       />

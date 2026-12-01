@@ -65,8 +65,7 @@ const App = () => {
               {/* Public Pages */}
               <Route path="/" element={<MainLayout><Home /></MainLayout>} />
               <Route path="/about" element={<MainLayout><About /></MainLayout>} />
-              <Route path="/events" element={<MainLayout><Events /></MainLayout>} />
-              <Route path="/events/:eventSlug" element={<MainLayout><Events /></MainLayout>} />
+              <Route path="/events/:eventSlug?" element={<MainLayout><Events /></MainLayout>} />
               <Route path="/schedule" element={<MainLayout><Schedule /></MainLayout>} />
               <Route path="/team" element={<MainLayout><Team /></MainLayout>} />
               <Route path="/register" element={<MainLayout><EventRegistration /></MainLayout>} />

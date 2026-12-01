@@ -878,7 +878,7 @@ const AdminDashboard = () => {
         setEmailForm({
           subject: 'CROSSROADS 2027 – Reporting Schedule & Slot Timings',
           headline: 'Official Event Schedule & Arrival Guidelines',
-          message: `Dear Participants,\n\nPlease note the reporting time and schedule for your registered event at CROSSROADS 2027 (05 Feb & 06 Feb 2027).\n\n• Reporting Time: 09:00 AM sharp at the central registration desk\n• Document Required: College ID Card / Aadhaar Card & Team ID\n• In case of queries, reach out to techfusion@hietgroup.org or +91 8802323375.\n\nBest regards,\nTeam Tech Fusion • CROSSROADS 2027`,
+          message: `Dear Participants,\n\nPlease note the reporting time and schedule for your registered event at CROSSROADS 2027 (05 Feb & 06 Feb 2027).\n\n• Reporting Time: 09:00 AM sharp at the central registration desk\n• Document Required: College ID Card / Aadhaar Card & Team ID\n• In case of queries, reach out to techfusion@hietgroup.org or +91 8377916454.\n\nBest regards,\nTeam Tech Fusion • CROSSROADS 2027`,
           ctaText: 'View Schedule',
           ctaLink: `${SITE_URL}/schedule`,
           urgency: 'normal'

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion as Motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Calendar, ChevronRight, FileText } from 'lucide-react';
 import { CATEGORY_BADGE_MAP } from './eventsData.js';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
@@ -14,42 +14,22 @@ function EventChamberCard({ event, onClick, index }) {
   const handlePointerMove = (e) => {
     if (prefersReducedMotion || !cardRef.current || window.innerWidth < 1024) return;
     const rect = cardRef.current.getBoundingClientRect();
-    const rx = (0.5 - (e.clientY - rect.top) / rect.height) * 6;
-    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
     cardRef.current.style.setProperty('--mx', `${e.clientX - rect.left}px`);
     cardRef.current.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    cardRef.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-  };
-
-  const handlePointerLeave = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
   };
 
   return (
     <Motion.div
-      layout
-      initial={{ opacity: 0, y: 26, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.035, 0.25), ease: [0.22, 1, 0.36, 1] }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: Math.min(index * 0.025, 0.22), ease: [0.22, 1, 0.36, 1] }}
       className="h-full"
     >
       <article
         ref={cardRef}
         onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
         onClick={onClick}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onClick();
-          }
-        }}
-        className="group relative h-full rounded-lg lc-stone-surface lc-carved-border overflow-hidden flex flex-col justify-between cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C574]"
+        className="group relative h-full rounded-lg lc-stone-surface lc-carved-border overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-[#E8C574]/65"
       >
         <div
           aria-hidden="true"
@@ -117,10 +97,17 @@ function EventChamberCard({ event, onClick, index }) {
               </a>
             )}
 
-            <div className="lc-font-heading inline-flex items-center gap-0.5 text-[#E8C574] text-xs font-bold uppercase tracking-wider group-hover:translate-x-0.5 transition-transform duration-300">
-              <span>Details</span>
-              <ChevronRight className="w-4 h-4 text-[#C69B43]" />
-            </div>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClick();
+              }}
+              className="relative z-20 lc-font-heading inline-flex items-center gap-0.5 px-2.5 py-1 rounded-sm bg-[#C69B43]/12 border border-[#C69B43]/35 hover:border-[#E8C574] text-[#E8C574] text-[11px] font-bold uppercase tracking-wider group-hover:translate-x-0.5 transition-all duration-300 cursor-pointer"
+            >
+              <span>View Details</span>
+              <ChevronRight className="w-3.5 h-3.5 text-[#C69B43] pointer-events-none" />
+            </button>
           </div>
         </div>
 
@@ -226,18 +213,16 @@ export default function EventsGridSection({
           </span>
         </div>
 
-        <Motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          <AnimatePresence>
-            {filteredEvents.map((event, i) => (
-              <EventChamberCard
-                key={event.id}
-                event={event}
-                index={i}
-                onClick={() => onSelectEvent(event)}
-              />
-            ))}
-          </AnimatePresence>
-        </Motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredEvents.map((event, i) => (
+            <EventChamberCard
+              key={event.id}
+              event={event}
+              index={i}
+              onClick={() => onSelectEvent(event)}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

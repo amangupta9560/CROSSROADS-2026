@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { ArrowUpRight, Calendar, FileText, MapPin, Trophy, Users, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -10,15 +11,17 @@ export default function EventDetailModal({ selectedEvent, onClose, siteSettings 
     siteSettings?.registrationOpen &&
     siteSettings?.eventStatus?.[selectedEvent.eventSlug] !== false;
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {selectedEvent && (
         <Motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-6"
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-6"
           onClick={onClose}
         >
           <div className="absolute inset-0 bg-[#040705]/88 backdrop-blur-xl" />
@@ -179,6 +182,7 @@ export default function EventDetailModal({ selectedEvent, onClose, siteSettings 
           </Motion.div>
         </Motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

@@ -245,13 +245,13 @@ const Footer = () => {
                     <span>techfusion@hietgroup.org</span>
                   </a>
                   <a
-                    href="https://wa.me/918802323375"
+                    href="https://wa.me/918377916454"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-[#E8DFC8]/85 hover:text-[#F3DDA0] transition-colors w-fit"
                   >
                     <Phone size={14} className="text-[#C69B43] shrink-0" />
-                    <span>+91 8802323375 (WhatsApp)</span>
+                    <span>+91 8377916454 (WhatsApp)</span>
                   </a>
                 </div>
 

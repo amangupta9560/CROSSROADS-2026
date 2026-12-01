@@ -209,12 +209,12 @@ const Events = () => {
       <EventsScrollProgress />
 
       {/* Stacked Chapter 01: Events Hero & Countdown */}
-      <StackingChapter anchorId="events-hero" zIndex={10} isFirst>
+      <StackingChapter anchorId="events-hero" zIndex={10} isFirst disableSticky>
         <EventsHero timeLeft={timeLeft} selectedEvent={selectedEvent} />
       </StackingChapter>
 
       {/* Stacked Chapter 02: 16 Flagship Arenas & Filter Grid */}
-      <StackingChapter anchorId="events-arenas" zIndex={20}>
+      <StackingChapter anchorId="events-arenas" zIndex={20} disableSticky>
         <EventsGridSection
           categories={categories}
           filter={filter}
@@ -225,7 +225,7 @@ const Events = () => {
       </StackingChapter>
 
       {/* Stacked Chapter 03: Hall of Fame */}
-      <StackingChapter anchorId="events-hall" zIndex={30}>
+      <StackingChapter anchorId="events-hall" zIndex={30} disableSticky>
         <HallOfFameSection />
       </StackingChapter>
 

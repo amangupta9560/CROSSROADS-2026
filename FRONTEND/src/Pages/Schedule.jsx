@@ -141,7 +141,9 @@ export default function Schedule() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
+    const timer = window.setTimeout(onScroll, 60);
     return () => {
+      window.clearTimeout(timer);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
@@ -158,11 +160,19 @@ export default function Schedule() {
     hoveredIdxRef.current = null;
   };
 
-  const handleDayChange = (day) => {
+  const handleDayChange = (day, { scrollToTimeline = false } = {}) => {
     setActiveDay(day);
     setExpandedIndex(null);
     setActiveCardIdx(0);
     targetIndexRef.current = 0;
+    if (scrollToTimeline) {
+      window.requestAnimationFrame(() => {
+        document.getElementById('schedule-timeline')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      });
+    }
   };
 
   const showWebGLExplorer = webGLOk && !prefersReduced;
@@ -217,21 +227,23 @@ export default function Schedule() {
       )}
 
       {/* Chapter 01: Parchment Map & Expedition Horizon */}
-      <StackingChapter anchorId="schedule-hero" zIndex={10} isFirst>
+      <StackingChapter anchorId="schedule-hero" zIndex={10} isFirst disableSticky>
         <ScheduleHero
           countdown={countdown}
           scheduleData={SCHEDULE_DATA}
           activeDay={activeDay}
-          setActiveDay={handleDayChange}
+          setActiveDay={(day) => handleDayChange(day, { scrollToTimeline: true })}
           onResetExpanded={() => setExpandedIndex(null)}
           totalEvents={currentEvents.length}
         />
       </StackingChapter>
 
       {/* Chapter 02: Stone Expedition Trail & 3D Explorer Stops */}
-      <StackingChapter anchorId="schedule-timeline" zIndex={20}>
+      <StackingChapter anchorId="schedule-timeline" zIndex={20} disableSticky>
         <ScheduleTimelineSection
+          scheduleData={SCHEDULE_DATA}
           activeDay={activeDay}
+          onDayChange={(day) => handleDayChange(day)}
           currentEvents={currentEvents}
           expandedIndex={expandedIndex}
           setExpandedIndex={setExpandedIndex}

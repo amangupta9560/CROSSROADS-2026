@@ -14,6 +14,7 @@ import {
   MapPin,
   Sparkles,
   Star,
+  Zap,
 } from 'lucide-react';
 import { CATEGORY_THEME } from './scheduleData.js';
 import { CornerFiligree } from '../home/OrnamentDivider.jsx';
@@ -25,7 +26,9 @@ import FloatingParticles from '../home/FloatingParticles.jsx';
  * from card to card under both cursor hover and scroll focus.
  */
 export default function ScheduleTimelineSection({
+  scheduleData = {},
   activeDay,
+  onDayChange,
   currentEvents,
   expandedIndex,
   setExpandedIndex,
@@ -91,8 +94,37 @@ export default function ScheduleTimelineSection({
         </Motion.div>
       </div>
 
-      {/* Interactive Guide Pill */}
-      <div className="relative z-10 max-w-6xl mx-auto mb-10 sm:mb-14 text-center">
+      {/* In-Section Day Switcher Bar + Interactive Guide Pill */}
+      <div className="relative z-20 max-w-6xl mx-auto mb-10 sm:mb-14 text-center space-y-4">
+        {Object.keys(scheduleData).length > 0 && onDayChange && (
+          <div className="flex justify-center gap-3 sm:gap-4 flex-wrap">
+            {Object.keys(scheduleData).map((day) => {
+              const isSelected = activeDay === day;
+              return (
+                <button
+                  key={day}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => onDayChange(day)}
+                  className={`relative px-5 sm:px-8 py-3 rounded-sm lc-font-heading font-extrabold text-xs sm:text-sm uppercase tracking-[0.16em] transition-all cursor-pointer inline-flex items-center gap-2 ${
+                    isSelected
+                      ? 'lc-gold-btn shadow-[0_14px_34px_rgba(198,155,67,0.3)]'
+                      : 'lc-stone-btn text-[#E8DFC8]/85 hover:text-[#E8C574]'
+                  }`}
+                >
+                  <Zap className="w-4 h-4 shrink-0 pointer-events-none" />
+                  <span>
+                    {day} • {day === 'Day 1' ? 'Feb 05' : 'Feb 06'}
+                  </span>
+                  <span className="font-mono text-[11px] opacity-80">
+                    ({scheduleData[day]?.length || 0})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#101D16]/90 border border-[#C69B43]/35 text-[11px] sm:text-xs font-mono text-[#E8DFC8]/85 shadow-lg">
           <Compass className="w-3.5 h-3.5 text-[#E8C574] shrink-0 animate-spin" style={{ animationDuration: '9s' }} />
           <span>
@@ -118,39 +150,36 @@ export default function ScheduleTimelineSection({
           />
         </div>
 
-        <AnimatePresence mode="wait">
-          <Motion.div
-            key={activeDay}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.35 }}
-            className="space-y-7 sm:space-y-10"
-          >
-            {currentEvents.map((event, index) => {
-              const EventIcon = event.icon;
-              const styleTheme = CATEGORY_THEME[event.category] || CATEGORY_THEME.general;
-              const isExpanded = expandedIndex === index;
-              const isActiveStop = activeCardIdx === index;
-              const isLeftDesktop = index % 2 === 0;
+        <Motion.div
+          key={activeDay}
+          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="space-y-7 sm:space-y-10"
+        >
+          {currentEvents.map((event, index) => {
+            const EventIcon = event.icon;
+            const styleTheme = CATEGORY_THEME[event.category] || CATEGORY_THEME.general;
+            const isExpanded = expandedIndex === index;
+            const isActiveStop = activeCardIdx === index;
+            const isLeftDesktop = index % 2 === 0;
 
-              return (
-                <Motion.div
-                  key={`${activeDay}-${event.title}-${index}`}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.14 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: Math.min(index * 0.04, 0.2),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  onMouseEnter={() => onCardHover(index)}
-                  onMouseLeave={onCardLeave}
-                  className={`relative pl-16 sm:pl-20 lg:pl-0 lg:w-[calc(50%-2.5rem)] ${
-                    isLeftDesktop ? 'lg:mr-auto' : 'lg:ml-auto'
-                  }`}
-                >
+            return (
+              <Motion.div
+                key={`${activeDay}-${event.title}-${index}`}
+                initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.3,
+                  delay: Math.min(index * 0.025, 0.22),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                onMouseEnter={() => onCardHover(index)}
+                onMouseLeave={onCardLeave}
+                className={`relative pl-16 sm:pl-20 lg:pl-0 lg:w-[calc(50%-2.5rem)] ${
+                  isLeftDesktop ? 'lg:mr-auto' : 'lg:ml-auto'
+                }`}
+              >
                   {/* Stepping Stone Pedestal / Anchor Target for the 3D Explorer */}
                   <div
                     ref={(el) => {
@@ -248,27 +277,31 @@ export default function ScheduleTimelineSection({
 
                       <button
                         type="button"
-                        onClick={() => setExpandedIndex(isExpanded ? null : index)}
-                        className="lc-stone-btn lc-font-heading inline-flex items-center gap-2 px-4 py-2 rounded-sm text-[11px] font-bold uppercase tracking-[0.16em] text-[#E8C574] hover:border-[#E8C574] cursor-pointer"
+                        aria-expanded={isExpanded}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setExpandedIndex(isExpanded ? null : index);
+                        }}
+                        className="relative z-20 lc-stone-btn lc-font-heading inline-flex items-center gap-2 px-4 py-2 rounded-sm text-[11px] font-bold uppercase tracking-[0.16em] text-[#E8C574] hover:border-[#E8C574] cursor-pointer"
                       >
                         <span>{isExpanded ? 'Show Less' : 'View Details'}</span>
                         <Motion.span
                           animate={{ rotate: isExpanded ? 180 : 0 }}
                           transition={{ duration: 0.25 }}
-                          className="inline-flex"
+                          className="inline-flex pointer-events-none"
                         >
                           <ChevronDown className="w-4 h-4" />
                         </Motion.span>
                       </button>
                     </div>
 
-                    <AnimatePresence>
+                    <AnimatePresence initial={false}>
                       {isExpanded && (
                         <Motion.div
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                           className="border-t border-[#C69B43]/25 bg-[#080D0B]/75 overflow-hidden"
                         >
                           <div className="p-5 sm:p-6 grid sm:grid-cols-2 gap-4">
@@ -331,7 +364,6 @@ export default function ScheduleTimelineSection({
               );
             })}
           </Motion.div>
-        </AnimatePresence>
       </div>
     </section>
   );

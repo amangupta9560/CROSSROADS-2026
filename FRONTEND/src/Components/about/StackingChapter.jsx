@@ -12,16 +12,18 @@ export default function StackingChapter({
   zIndex = 10,
   isFirst = false,
   isLast = false,
+  disableSticky = false,
   children,
 }) {
   const prefersReducedMotion = useReducedMotion();
   const stickyRef = useRef(null);
   const coverSentinelRef = useRef(null);
   const [stickyTop, setStickyTop] = useState(0);
+  const flatMode = prefersReducedMotion || isLast || disableSticky;
 
   useEffect(() => {
     const el = stickyRef.current;
-    if (!el || prefersReducedMotion) return undefined;
+    if (!el || flatMode) return undefined;
 
     const recalc = () => {
       const vh = window.innerHeight || 800;
@@ -39,7 +41,7 @@ export default function StackingChapter({
       ro.disconnect();
       window.removeEventListener('resize', recalc);
     };
-  }, [prefersReducedMotion]);
+  }, [flatMode]);
 
   const { scrollYProgress } = useScroll({
     target: coverSentinelRef,
@@ -59,11 +61,11 @@ export default function StackingChapter({
         ref={stickyRef}
         style={{
           zIndex,
-          top: prefersReducedMotion || isLast ? undefined : `${stickyTop}px`,
+          top: flatMode ? undefined : `${stickyTop}px`,
         }}
-        className={`${prefersReducedMotion || isLast ? 'relative' : 'sticky'
-          } w-full will-change-transform ${!isFirst
-            ? 'rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-[#C69B43]/40 shadow-[0_-28px_85px_rgba(0,0,0,0.92)] overflow-hidden'
+        className={`${flatMode ? 'relative' : 'sticky'
+          } w-full ${!flatMode ? 'will-change-transform' : ''} ${!isFirst
+            ? 'rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-[#C69B43]/40 shadow-[0_-28px_85px_rgba(0,0,0,0.92)] overflow-x-clip'
             : ''
           }`}
       >
@@ -77,16 +79,16 @@ export default function StackingChapter({
 
         <Motion.div
           style={
-            prefersReducedMotion || isLast
+            flatMode
               ? undefined
               : { scale, transformOrigin: 'center bottom' }
           }
-          className="relative w-full will-change-transform"
+          className={`relative w-full ${!flatMode ? 'will-change-transform' : ''}`}
         >
           {children}
 
           {/* Depth shadow veil as the next chapter slides over this one */}
-          {!prefersReducedMotion && !isLast && (
+          {!flatMode && (
             <Motion.div
               aria-hidden="true"
               style={{ opacity: dimOpacity }}

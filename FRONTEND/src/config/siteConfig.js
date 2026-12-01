@@ -11,7 +11,7 @@ export const INSTITUTE_INFO = {
   shortName: 'HIET Ghaziabad',
   organizerName: 'Team Tech Fusion — HIET Ghaziabad',
   email: 'techfusion@hietgroup.org',
-  telephone: '+91-8802323375',
+  telephone: '+91-8377916454',
   streetAddress: 'Plot No. 766, 26th KM Milestone, NH-9',
   city: 'Ghaziabad',
   region: 'Uttar Pradesh',

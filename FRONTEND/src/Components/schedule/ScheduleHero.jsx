@@ -40,7 +40,6 @@ export default function ScheduleHero({
   const mapY = useTransform(scrollYProgress, [0, 1], [0, 62]);
   const foliageY = useTransform(scrollYProgress, [0, 1], [0, -68]);
   const discRotate = useTransform(scrollYProgress, [0, 1], [0, 58]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 42]);
 
   return (
     <section
@@ -98,8 +97,7 @@ export default function ScheduleHero({
       <FloatingParticles density="normal" />
 
       <Motion.div
-        style={!prefersReduced ? { y: contentY } : undefined}
-        className="relative z-10 max-w-5xl mx-auto text-center will-change-transform"
+        className="relative z-20 max-w-5xl mx-auto text-center"
       >
         <div className="mb-4 flex justify-center">
           <Breadcrumbs
