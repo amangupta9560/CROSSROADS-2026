@@ -6,6 +6,7 @@ import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
 import Breadcrumbs from '../common/Breadcrumbs.jsx';
 import { AncientSunDisc, JungleFoliageLeft, JungleFoliageRight } from '../about/JungleCanopyVectors.jsx';
 import GhostTypeText from '../about/GhostTypeText.jsx';
+import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 
 const EventsRelicBackdrop = lazy(() => import('./EventsRelicBackdrop.jsx'));
 
@@ -202,7 +203,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-6">
           <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 text-[#E8C574] text-xs font-semibold">
             <Calendar size={13} className="text-[#C69B43]" />
             <span>Event: 05 Feb &amp; 06 Feb 2027</span>
@@ -215,6 +216,10 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
             <Clock size={13} className="text-[#E8C574]" />
             <span>Last Date: 31 Jan 2027</span>
           </span>
+        </div>
+
+        <div className="mb-8 flex justify-center">
+          <SchedulePosterActions size="md" variant="gold" />
         </div>
 
         <Motion.div

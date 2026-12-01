@@ -41,6 +41,9 @@ export const SCHEDULE_DATA = {
       icon: Lightbulb,
       duration: '3 hrs',
       venue: 'Exhibition Ground',
+      teamSize: '1 – 4 Members',
+      eventSlug: 'project-exhibition',
+      urlSlug: 'project-exhibition',
     },
     {
       time: '11:00 AM Onwards',
@@ -51,6 +54,9 @@ export const SCHEDULE_DATA = {
       icon: Film,
       duration: 'Day I & Day II',
       venue: 'Entire Campus / Block 1 Lab F',
+      teamSize: '1 – 2 Members',
+      eventSlug: 'short-film-maker',
+      urlSlug: 'short-film-making',
     },
     {
       time: '2:00 PM – 4:00 PM',
@@ -61,6 +67,9 @@ export const SCHEDULE_DATA = {
       icon: Music,
       duration: '2 hrs',
       venue: 'Main Amphitheatre',
+      teamSize: 'Solo (1) / Group (1–4)',
+      eventSlug: 'dance-competition',
+      urlSlug: 'dance-competition',
     },
     {
       time: '4:00 PM – 5:00 PM',
@@ -81,6 +90,9 @@ export const SCHEDULE_DATA = {
       icon: Guitar,
       duration: '2 hrs',
       venue: 'Main Stage / Amphitheatre',
+      teamSize: '1 – 6 Members',
+      eventSlug: 'rock-band',
+      urlSlug: 'rock-band',
     },
   ],
   'Day 2': [
@@ -93,6 +105,9 @@ export const SCHEDULE_DATA = {
       icon: Cpu,
       duration: '3 hrs',
       venue: 'Block 3 Ground',
+      teamSize: '1 – 4 Members',
+      eventSlug: 'robo-race',
+      urlSlug: 'robo-race',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -103,6 +118,9 @@ export const SCHEDULE_DATA = {
       icon: Palette,
       duration: '3 hrs',
       venue: 'Amphitheatre Courtyard',
+      teamSize: '1 – 3 Members',
+      eventSlug: 'rangoli-competition',
+      urlSlug: 'rangoli-competition',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -113,6 +131,9 @@ export const SCHEDULE_DATA = {
       icon: Apple,
       duration: '3 hrs',
       venue: 'Block 3 Corridor Area',
+      teamSize: '1 – 4 Members',
+      eventSlug: 'food-without-fire',
+      urlSlug: 'food-without-fire',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -123,6 +144,9 @@ export const SCHEDULE_DATA = {
       icon: Landmark,
       duration: '3 hrs',
       venue: 'Seminar Hall / Auditorium',
+      teamSize: 'Individual (1 Member)',
+      eventSlug: 'youth-parliament',
+      urlSlug: 'youth-parliament',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -133,6 +157,9 @@ export const SCHEDULE_DATA = {
       icon: PenTool,
       duration: '3 hrs',
       venue: 'Block 3 304 / Stage',
+      teamSize: '1 – 4 Members',
+      eventSlug: 'technical-poster',
+      urlSlug: 'technical-poster',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -143,6 +170,9 @@ export const SCHEDULE_DATA = {
       icon: Code,
       duration: '3 hrs',
       venue: 'Block 1 Computer Lab',
+      teamSize: 'Solo (1 Member)',
+      eventSlug: 'code-puzzle',
+      urlSlug: 'code-puzzle',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -153,6 +183,9 @@ export const SCHEDULE_DATA = {
       icon: Gamepad2,
       duration: '3 hrs',
       venue: 'Block 1 Gaming Arena',
+      teamSize: '1 – 4 Members',
+      eventSlug: 'online-game',
+      urlSlug: 'online-game',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -163,6 +196,9 @@ export const SCHEDULE_DATA = {
       icon: Map,
       duration: '3 hrs',
       venue: 'Entire Campus / Block 3 Ground',
+      teamSize: '5 – 8 Members',
+      eventSlug: 'treasure-hunt',
+      urlSlug: 'treasure-hunt',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -173,6 +209,9 @@ export const SCHEDULE_DATA = {
       icon: Film,
       duration: '3 hrs',
       venue: 'Block 1 Lab F',
+      teamSize: '1 – 2 Members',
+      eventSlug: 'short-film-maker',
+      urlSlug: 'short-film-making',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -183,6 +222,9 @@ export const SCHEDULE_DATA = {
       icon: Megaphone,
       duration: '3 hrs',
       venue: 'Block 2 Stage',
+      teamSize: '1 – 5 Members',
+      eventSlug: 'ad-mad-show',
+      urlSlug: 'ad-mad-show',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -193,6 +235,9 @@ export const SCHEDULE_DATA = {
       icon: Users,
       duration: '3 hrs',
       venue: 'Amphitheatre / Open Stage',
+      teamSize: '5 – 8 Members',
+      eventSlug: 'nukkad-natak',
+      urlSlug: 'nukkad-natak',
     },
     {
       time: '10:00 AM – 1:00 PM',
@@ -203,6 +248,9 @@ export const SCHEDULE_DATA = {
       icon: Crown,
       duration: '3 hrs',
       venue: 'Main Runway / Amphitheatre',
+      teamSize: '1 – 8 Members',
+      eventSlug: 'fashion-show',
+      urlSlug: 'fashion-show',
     },
     {
       time: '1:00 PM – 3:00 PM',
@@ -213,6 +261,9 @@ export const SCHEDULE_DATA = {
       icon: Music,
       duration: '2 hrs',
       venue: 'Main Amphitheatre',
+      teamSize: 'Finalists (Solo / Group)',
+      eventSlug: 'cultural-events',
+      urlSlug: 'cultural-events',
     },
     {
       time: '4:00 PM – 5:00 PM',
@@ -223,6 +274,7 @@ export const SCHEDULE_DATA = {
       icon: Trophy,
       duration: '1 hr',
       venue: 'Main Amphitheatre',
+      urlSlug: 'closing-ceremony',
     },
     {
       time: '5:00 PM – 8:00 PM',
@@ -233,6 +285,7 @@ export const SCHEDULE_DATA = {
       icon: PartyPopper,
       duration: '3 hrs',
       venue: 'Main Ground / Amphitheatre',
+      urlSlug: 'closing-ceremony',
     },
     {
       time: '8:00 PM onwards',

@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 import CountdownPanel from './CountdownPanel.jsx';
 import FloatingParticles from './FloatingParticles.jsx';
 import { TempleDivider } from './OrnamentDivider.jsx';
+import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -349,7 +350,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full max-w-xl mx-auto mb-8"
+          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full max-w-xl mx-auto mb-4"
         >
           {registrationOpen ? (
             <Link
@@ -379,6 +380,15 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
             <Trophy size={16} className="text-[#C69B43] shrink-0" />
             <span>EXPLORE THE ARENAS</span>
           </Link>
+        </Motion.div>
+
+        <Motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center mb-7"
+        >
+          <SchedulePosterActions size="md" />
         </Motion.div>
 
         <Motion.div

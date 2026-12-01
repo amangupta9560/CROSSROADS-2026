@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Compass } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import '../Components/home/lostCivilization.css';
 import SeoHead from '../Components/common/SeoHead.jsx';
+import SchedulePosterActions from '../Components/common/SchedulePosterActions.jsx';
 import StackingChapter from '../Components/about/StackingChapter.jsx';
 import FloatingParticles from '../Components/home/FloatingParticles.jsx';
 import { TempleDivider } from '../Components/home/OrnamentDivider.jsx';
@@ -297,7 +298,7 @@ const Events = () => {
               pass free of cost.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-md mx-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-2xl mx-auto">
               {siteSettings.registrationOpen ? (
                 <Link
                   to={ROUTE_PATHS.register}
@@ -326,6 +327,8 @@ const Events = () => {
                 <span>View Schedule</span>
                 <ArrowRight size={15} className="text-[#C69B43]" />
               </Link>
+
+              <SchedulePosterActions size="lg" showDownload={false} />
             </div>
           </div>
         </section>

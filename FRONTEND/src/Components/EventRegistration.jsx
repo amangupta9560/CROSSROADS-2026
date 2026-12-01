@@ -35,6 +35,7 @@ import {
 } from 'lucide-react';
 import './home/lostCivilization.css';
 import SeoHead from './common/SeoHead.jsx';
+import SchedulePosterActions from './common/SchedulePosterActions.jsx';
 import Breadcrumbs from './common/Breadcrumbs.jsx';
 import FloatingParticles from './home/FloatingParticles.jsx';
 import { CornerFiligree } from './home/OrnamentDivider.jsx';
@@ -942,6 +943,7 @@ const EventRegistration = () => {
               <ShieldCheck size={14} />
               <span>Guidelines</span>
             </button>
+            <SchedulePosterActions size="compact" />
             <Link
               to="/events"
               className="lc-stone-btn lc-font-heading inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm font-bold text-[11px] uppercase tracking-[0.14em]"

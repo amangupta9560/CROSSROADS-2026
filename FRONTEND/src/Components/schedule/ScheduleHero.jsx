@@ -1,104 +1,58 @@
-import { useRef } from 'react';
-import { motion as Motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { Calendar, Clock, Compass, Sparkles, Zap } from 'lucide-react';
-import FloatingParticles from '../home/FloatingParticles.jsx';
+import { Calendar, Clock, Sparkles, Zap } from 'lucide-react';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
 import Breadcrumbs from '../common/Breadcrumbs.jsx';
-import GhostTypeText from '../about/GhostTypeText.jsx';
-import {
-  AncientSunDisc,
-  JungleFoliageLeft,
-  JungleFoliageRight,
-} from '../about/JungleCanopyVectors.jsx';
-
-const SCHEDULE_COMPLETIONS = [
-  'Day I (Feb 05): Inauguration, Project Exhibition, Reel Making, Dance Rd 1, Rock Band.',
-  'Day II (Feb 06): 12 Morning Competitions, Dance Rd II, Awards & Flower Holi.',
-  'Hover cards or scroll down to guide the 3D Temple Explorer.',
-];
+import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
+import { AncientSunDisc } from '../about/JungleCanopyVectors.jsx';
 
 /**
- * Lost Civilization Parchment Map & Expedition Horizon hero section for the Schedule page.
+ * Compact, immediate hero header for the recreated CROSSROADS 2027 Schedule page.
+ * Keeps Day 1 / Day 2 controls and the official schedule poster CTA cleanly above the fold.
  */
 export default function ScheduleHero({
   countdown,
   scheduleData,
   activeDay,
-  setActiveDay,
-  onResetExpanded,
-  totalEvents,
+  onSelectDay,
 }) {
-  const heroRef = useRef(null);
-  const prefersReduced = useReducedMotion();
+  const day1Count = scheduleData['Day 1']?.length || 0;
+  const day2Count = scheduleData['Day 2']?.length || 0;
+  const totalCount = day1Count + day2Count;
 
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.18]);
-  const mapY = useTransform(scrollYProgress, [0, 1], [0, 62]);
-  const foliageY = useTransform(scrollYProgress, [0, 1], [0, -68]);
-  const discRotate = useTransform(scrollYProgress, [0, 1], [0, 58]);
+  const dayTabs = [
+    { key: 'All', label: 'All Days', sub: 'Feb 05 & 06', count: totalCount },
+    { key: 'Day 1', label: 'Day 1 • Feb 05', sub: 'Friday', count: day1Count },
+    { key: 'Day 2', label: 'Day 2 • Feb 06', sub: 'Saturday', count: day2Count },
+  ];
 
   return (
     <section
-      ref={heroRef}
+      id="schedule-hero"
       aria-label="CROSSROADS 2027 Event Schedule"
-      className="relative min-h-[90dvh] pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#080D0B] flex flex-col justify-center"
+      className="relative pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#080D0B] border-b border-[#C69B43]/25"
     >
-      {/* Distinct Schedule Background: Ancient Parchment Expedition Map over Treasure Arena */}
-      <Motion.div
-        aria-hidden="true"
-        style={!prefersReduced ? { scale: bgScale, y: mapY } : undefined}
-        className="absolute inset-0 pointer-events-none will-change-transform"
-      >
+      {/* Background Atmospheric Parchment & Treasure Glow */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
         <img
           src="/assets/lost-civilization/arena-treasure-hunt.webp"
-          alt="CROSSROADS 2027 Ancient Trail Horizon"
-          className="w-full h-full object-cover opacity-34"
+          alt=""
+          className="w-full h-full object-cover opacity-28"
         />
         <img
           src="/assets/lost-civilization/parchment-map.webp"
-          alt="Ancient Lost Civilization parchment trail map overlay"
-          className="w-full h-full object-cover opacity-28 mix-blend-screen"
+          alt=""
+          className="w-full h-full object-cover opacity-22 mix-blend-screen"
         />
-        <div
-          aria-hidden="true"
-          className="lc-animate-sunbeam absolute -top-24 left-[12%] w-48 sm:w-72 h-[140%] bg-gradient-to-b from-[#F3DDA0]/20 via-[#C69B43]/8 to-transparent blur-xl origin-top"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(198,155,67,0.16)_0%,rgba(16,29,22,0.74)_52%,rgba(8,13,11,0.98)_100%)]" />
-      </Motion.div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(198,155,67,0.16)_0%,rgba(16,29,22,0.82)_55%,rgba(8,13,11,0.98)_100%)]" />
+      </div>
 
-      {/* Scroll-Rotating Carved Astrolabe */}
-      <Motion.div
+      <div
         aria-hidden="true"
-        style={!prefersReduced ? { rotate: discRotate } : undefined}
-        className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 w-[30rem] sm:w-[44rem] opacity-[0.09] z-[1] text-[#C69B43] will-change-transform"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[28rem] sm:w-[40rem] opacity-[0.06] text-[#C69B43]"
       >
-        <AncientSunDisc className="w-full h-auto" />
-      </Motion.div>
+        <AncientSunDisc className="w-full h-auto lc-animate-spin-slow" />
+      </div>
 
-      <Motion.div
-        aria-hidden="true"
-        style={!prefersReduced ? { y: foliageY } : undefined}
-        className="absolute bottom-0 left-0 w-36 sm:w-56 lg:w-72 opacity-75 pointer-events-none z-[2] will-change-transform"
-      >
-        <JungleFoliageLeft className="w-full h-auto" />
-      </Motion.div>
-      <Motion.div
-        aria-hidden="true"
-        style={!prefersReduced ? { y: foliageY } : undefined}
-        className="absolute bottom-0 right-0 w-36 sm:w-56 lg:w-72 opacity-75 pointer-events-none z-[2] will-change-transform"
-      >
-        <JungleFoliageRight className="w-full h-auto" />
-      </Motion.div>
-
-      <FloatingParticles density="normal" />
-
-      <Motion.div
-        className="relative z-20 max-w-5xl mx-auto text-center"
-      >
+      <div className="relative z-10 max-w-5xl mx-auto text-center">
         <div className="mb-4 flex justify-center">
           <Breadcrumbs
             items={[
@@ -107,115 +61,69 @@ export default function ScheduleHero({
             ]}
           />
         </div>
-        <Motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/45 text-[#E8C574] text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase mb-5 shadow-lg"
-        >
+
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/45 text-[#E8C574] text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase mb-4 shadow-lg">
           <Calendar className="w-3.5 h-3.5 text-[#C69B43]" />
-          <span>05 Feb &amp; 06 Feb 2027</span>
+          <span>05 Feb &amp; 06 Feb 2027 • Two-Day Program</span>
           <Sparkles className="w-3.5 h-3.5 text-[#C69B43]" />
-        </Motion.div>
-
-        <Motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.72, delay: 0.08 }}
-          className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-wide text-[#E8DFC8] mb-3"
-        >
-          EVENT <span className="lc-gold-text">SCHEDULE</span>
-        </Motion.h1>
-
-        <TempleDivider className="my-4" />
-
-        <div className="min-h-[1.75rem] flex items-center justify-center mb-3 px-2">
-          <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#E8C574]/90">
-            <Compass className="w-4 h-4 text-[#C69B43] shrink-0" />
-            <GhostTypeText
-              text="Expedition Log: "
-              completions={SCHEDULE_COMPLETIONS}
-              as="span"
-              className="font-mono text-xs sm:text-sm"
-            />
-          </span>
         </div>
 
-        <Motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.14 }}
-          className="text-sm sm:text-lg text-[#E8DFC8]/85 max-w-2xl mx-auto leading-relaxed mb-7"
-        >
-          Two Days of Innovation, Creativity &amp; Entertainment @ HIET
-        </Motion.p>
+        <h1 className="lc-font-display text-4xl sm:text-6xl font-black tracking-wide text-[#E8DFC8] mb-2">
+          EVENT <span className="lc-gold-text">SCHEDULE</span>
+        </h1>
 
-        {/* Carved Sandstone Countdown Monolith */}
-        <Motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.2 }}
-          className="relative inline-flex items-center gap-3.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg lc-stone-surface lc-carved-border shadow-[0_18px_45px_rgba(4,7,5,0.72)] mb-4"
-        >
-          <CornerFiligree className="top-1.5 left-1.5 opacity-60" />
-          <CornerFiligree className="bottom-1.5 right-1.5 rotate-180 opacity-60" />
-          <div className="w-10 h-10 rounded-md bg-[#101D16] border border-[#C69B43]/45 flex items-center justify-center text-[#E8C574]">
-            <Clock className="w-5 h-5" />
-          </div>
-          <div className="text-left">
-            <span className="block lc-font-heading text-[10px] tracking-[0.24em] uppercase text-[#E8DFC8]/65">
-              Starts In
-            </span>
-            <span className="lc-font-heading text-xl sm:text-2xl font-black lc-gold-text tracking-wide">
-              {countdown || 'Loading...'}
-            </span>
-          </div>
-        </Motion.div>
+        <TempleDivider className="my-3.5" />
 
-        <p className="text-xs sm:text-sm text-[#E8C574] font-mono mb-8">
-          Registrations: January 10 – January 31, 2027
+        <p className="text-sm sm:text-base text-[#E8DFC8]/85 max-w-2xl mx-auto leading-relaxed mb-6">
+          Explore the complete Day 1 (Feb 05) and Day 2 (Feb 06) timetable across all 16 arenas,
+          award ceremonies, Celebrity Night &amp; Flower Holi at HIET Ghaziabad.
         </p>
 
-        {/* Carved Stone Day Selector Tabs */}
-        <div className="flex justify-center gap-3 sm:gap-4 flex-wrap mb-6">
-          {Object.keys(scheduleData).map((day) => {
-            const isSelected = activeDay === day;
+        {/* Compact Status & Official Detailed Schedule Poster CTAs */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mb-7">
+          <div className="relative inline-flex items-center gap-3 px-5 py-2.5 rounded-lg lc-stone-surface lc-carved-border shadow-lg">
+            <CornerFiligree className="top-1 left-1 opacity-55" />
+            <CornerFiligree className="bottom-1 right-1 rotate-180 opacity-55" />
+            <div className="w-8 h-8 rounded-md bg-[#101D16] border border-[#C69B43]/40 flex items-center justify-center text-[#E8C574]">
+              <Clock className="w-4 h-4" />
+            </div>
+            <div className="text-left">
+              <span className="block lc-font-heading text-[9px] tracking-[0.22em] uppercase text-[#E8DFC8]/65">
+                Fest Countdown
+              </span>
+              <span className="lc-font-heading text-sm sm:text-base font-black lc-gold-text tracking-wide">
+                {countdown || 'Loading...'}
+              </span>
+            </div>
+          </div>
+
+          <SchedulePosterActions size="md" variant="gold" />
+        </div>
+
+        {/* Immediate Day Switcher Tabs */}
+        <div className="flex justify-center gap-2.5 sm:gap-3.5 flex-wrap">
+          {dayTabs.map((tab) => {
+            const isSelected = activeDay === tab.key;
             return (
-              <Motion.button
-                key={day}
+              <button
+                key={tab.key}
                 type="button"
-                whileHover={!prefersReduced ? { scale: 1.03, y: -2 } : undefined}
-                whileTap={!prefersReduced ? { scale: 0.97 } : undefined}
-                onClick={() => {
-                  setActiveDay(day);
-                  onResetExpanded();
-                }}
-                className={`relative px-6 sm:px-9 py-3.5 sm:py-4 rounded-sm lc-font-heading font-extrabold text-xs sm:text-sm uppercase tracking-[0.16em] transition-all cursor-pointer flex items-center gap-2 ${
+                aria-pressed={isSelected}
+                onClick={() => onSelectDay(tab.key, { scrollToTimeline: true })}
+                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-sm lc-font-heading font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all cursor-pointer inline-flex items-center gap-2 ${
                   isSelected
-                    ? 'lc-gold-btn shadow-[0_14px_34px_rgba(198,155,67,0.3)]'
+                    ? 'lc-gold-btn shadow-[0_12px_30px_rgba(198,155,67,0.3)]'
                     : 'lc-stone-btn text-[#E8DFC8]/85 hover:text-[#E8C574]'
                 }`}
               >
-                <Zap className="w-4 h-4 shrink-0" />
-                <span>
-                  {day} • {day === 'Day 1' ? 'Feb 05' : 'Feb 06'}
-                </span>
-                <span className="font-mono text-[11px] opacity-80">
-                  ({scheduleData[day].length})
-                </span>
-              </Motion.button>
+                <Zap className="w-3.5 h-3.5 shrink-0 pointer-events-none" />
+                <span>{tab.label}</span>
+                <span className="font-mono text-[11px] opacity-80">({tab.count})</span>
+              </button>
             );
           })}
         </div>
-
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#101D16]/85 border border-[#C69B43]/30 text-xs sm:text-sm text-[#E8DFC8]/85">
-          <span className="w-2 h-2 rounded-full bg-[#E8C574] animate-pulse" />
-          <span>
-            <strong className="text-[#E8C574]">{totalEvents}</strong> chambers scheduled for{' '}
-            <strong className="text-[#E8DFC8]">{activeDay}</strong>
-          </span>
-        </div>
-      </Motion.div>
+      </div>
     </section>
   );
 }
