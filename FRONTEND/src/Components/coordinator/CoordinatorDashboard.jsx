@@ -367,7 +367,7 @@ export default function CoordinatorDashboard() {
       endpointPath: '/api/coordinator/attendance-sheet',
       filename: `CROSSROADS_2027_${selectedEventId}_Attendance_Sheet_${new Date().toISOString().split('T')[0]}.pdf`,
       setBusyState: setAttendancePdfLoading,
-      successMessage: `Downloaded ${eventLabel} Attendance Sheet (Landscape PDF)!`
+      successMessage: `Downloaded ${eventLabel} Attendance Sheet (Portrait PDF)!`
     });
   };
 
