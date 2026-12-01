@@ -7,7 +7,6 @@ const SiteSetting = require('../models/SiteSetting');
 const { resolveAuthorizedEvent } = require('../middleware/coordinatorAuth');
 const { EVENT_CATALOG } = require('../utils/eventCatalog');
 const { buildFormattedRegistrationWorkbook } = require('../utils/excelReport');
-const { buildAttendanceSheetPdf } = require('../utils/attendancePdf');
 const { enqueueBatchEmails } = require('../utils/emailWorker');
 const {
   BRAND_NAME,
@@ -440,6 +439,7 @@ const exportCoordinatorAttendancePdf = async (req, res) => {
       activeFilters.push(`Search="${asString(req.query.search).slice(0, 24)}"`);
     }
 
+    const { buildAttendanceSheetPdf } = require('../utils/attendancePdf');
     const pdfBuffer = await buildAttendanceSheetPdf({
       teams,
       eventId: targetEventId,

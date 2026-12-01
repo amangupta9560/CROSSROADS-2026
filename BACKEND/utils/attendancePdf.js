@@ -1,4 +1,3 @@
-const PDFDocument = require('pdfkit');
 const { BRAND_NAME, IDENTITY, EVENT_SIZE_LIMITS, getEventDisplay } = require('./mailer');
 const { EVENT_CATALOG } = require('./eventCatalog');
 
@@ -442,6 +441,8 @@ const buildAttendanceSheetPdf = ({
 }) =>
   new Promise((resolve, reject) => {
     try {
+      // Lazy-load CommonJS pdfkit inside handler so unrelated backend routes never load PDF/font internals on cold start
+      const PDFDocument = require('pdfkit');
       const eventDisplay = cleanText(getEventDisplay(eventId), 'Festival Arena');
       const eventUpper = eventDisplay.toUpperCase();
       const eventMeta = EVENT_CATALOG[eventId] || {};
