@@ -1,5 +1,24 @@
 const mongoose = require('mongoose');
 
+const DEFAULT_EVENT_STATUS = {
+  'code-puzzle': true,
+  'project-exhibition': true,
+  'robo-race': true,
+  'technical-poster': true,
+  'online-game': true,
+  'dance-competition': true,
+  'cultural-events': true,
+  'rock-band': true,
+  'rangoli-competition': true,
+  'food-without-fire': true,
+  'short-film-maker': true,
+  'youth-parliament': true,
+  'ad-mad-show': true,
+  'nukkad-natak': true,
+  'fashion-show': true,
+  'treasure-hunt': true
+};
+
 const siteSettingSchema = new mongoose.Schema({
   key: {
     type: String,
@@ -17,19 +36,7 @@ const siteSettingSchema = new mongoose.Schema({
   eventStatus: {
     type: Map,
     of: Boolean,
-    default: {
-      'code-puzzle': true,
-      'project-exhibition': true,
-      'robo-race': true,
-      'technical-poster': true,
-      'dance-competition': true,
-      'cultural-events': true,
-      'rangoli-competition': true,
-      'food-without-fire': true,
-      'short-film-maker': true,
-      'nukkad-natak': true,
-      'treasure-hunt': true
-    }
+    default: DEFAULT_EVENT_STATUS
   },
   broadcastBanner: {
     enabled: { type: Boolean, default: false },
@@ -111,13 +118,11 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
         dirty = true;
       }
       if (settings.eventStatus) {
-        if (settings.eventStatus.has('rock-band')) {
-          settings.eventStatus.delete('rock-band');
-          dirty = true;
-        }
-        if (!settings.eventStatus.has('nukkad-natak')) {
-          settings.eventStatus.set('nukkad-natak', true);
-          dirty = true;
+        for (const [evKey, defaultVal] of Object.entries(DEFAULT_EVENT_STATUS)) {
+          if (!settings.eventStatus.has(evKey)) {
+            settings.eventStatus.set(evKey, defaultVal);
+            dirty = true;
+          }
         }
       }
       if (dirty) {

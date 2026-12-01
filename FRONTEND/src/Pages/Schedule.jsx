@@ -315,7 +315,7 @@ export default function Schedule() {
                 to="/events"
                 className="lc-stone-btn lc-font-heading px-6 py-4 rounded-sm font-bold text-xs sm:text-sm uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2"
               >
-                <span>All 11 Arenas</span>
+                <span>All 16 Arenas</span>
                 <ArrowRight size={15} className="text-[#C69B43]" />
               </Link>
             </div>

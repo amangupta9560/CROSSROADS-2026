@@ -947,7 +947,7 @@ const EventRegistration = () => {
               className="lc-stone-btn lc-font-heading inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm font-bold text-[11px] uppercase tracking-[0.14em]"
             >
               <ExternalLink size={13} className="text-[#C69B43]" />
-              <span>11 Arenas</span>
+              <span>16 Arenas</span>
             </Link>
           </div>
         </div>

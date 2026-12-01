@@ -10,7 +10,7 @@ import { ROUTE_PATHS, buildBreadcrumbJsonLd } from '../config/siteConfig.js';
 
 const QUICK_DESTINATIONS = [
   { label: 'Sanctuary Home', to: ROUTE_PATHS.home, icon: HomeIcon, desc: 'Festival overview & countdown' },
-  { label: '11 Event Arenas', to: ROUTE_PATHS.events, icon: Layers, desc: 'Technical, robotics & cultural competitions' },
+  { label: '16 Event Arenas', to: ROUTE_PATHS.events, icon: Layers, desc: 'Technical, robotics, esports & cultural competitions' },
   { label: 'Event Schedule', to: ROUTE_PATHS.schedule, icon: Calendar, desc: 'Day 01 & Day 02 campus timetable' },
   { label: 'Squad Registration', to: ROUTE_PATHS.register, icon: Compass, desc: 'Register free before Jan 31, 2027' },
   { label: 'Leadership & Team', to: ROUTE_PATHS.team, icon: Users, desc: 'HIET council & department heads' },
@@ -87,7 +87,7 @@ export default function NotFound() {
             to={ROUTE_PATHS.events}
             className="lc-stone-btn lc-font-heading px-7 py-3.5 rounded-sm font-bold text-xs sm:text-sm uppercase tracking-[0.16em] inline-flex items-center gap-2"
           >
-            <span>Browse 11 Arenas</span>
+            <span>Browse 16 Arenas</span>
             <ArrowRight size={15} className="text-[#C69B43]" />
           </Link>
         </div>

@@ -27,17 +27,30 @@ const STATUS_BADGE_MAP = {
 
 const getStatusMeta = (st) => STATUS_BADGE_MAP[st || 'pending'] || STATUS_BADGE_MAP.pending;
 
+const TECHNICAL_EVENTS = [
+  'code-puzzle',
+  'project-exhibition',
+  'robo-race',
+  'technical-poster',
+  'online-game'
+];
+
 const EVENT_DISPLAY_NAMES = {
-  'code-puzzle': 'Code Puzzle',
+  'code-puzzle': 'Coding Competition',
   'project-exhibition': 'Project Exhibition',
-  'robo-race': 'Robo Race',
-  'technical-poster': 'Technical Poster Presentation',
+  'robo-race': 'Robot Competition',
+  'technical-poster': 'Poster Making',
+  'online-game': 'Online Game Competition',
   'dance-competition': 'Dance Competition (Solo)',
-  'cultural-events': 'Cultural Events (Group Dance)',
+  'cultural-events': 'Cultural Event (Group Dance)',
+  'rock-band': 'Live Rock Musical Band',
   'rangoli-competition': 'Rangoli Competition',
   'food-without-fire': 'Food Without Fire',
-  'short-film-maker': 'Short Film Maker',
-  'nukkad-natak': 'Nukkad Natak',
+  'short-film-maker': 'Reel Making Contest',
+  'youth-parliament': 'Youth Parliament',
+  'ad-mad-show': 'Ad-Mad Show',
+  'nukkad-natak': 'Nukkad-Natak',
+  'fashion-show': 'Fashion Show',
   'treasure-hunt': 'Treasure Hunt'
 };
 
@@ -368,11 +381,10 @@ const AdminDashboard = () => {
     }
 
     if (filterTrack !== 'all') {
-      const technicalEvents = ['code-puzzle', 'project-exhibition', 'robo-race', 'technical-poster'];
       if (filterTrack === 'technical') {
-        result = result.filter(reg => technicalEvents.includes(reg.event));
+        result = result.filter(reg => TECHNICAL_EVENTS.includes(reg.event));
       } else if (filterTrack === 'cultural') {
-        result = result.filter(reg => !technicalEvents.includes(reg.event));
+        result = result.filter(reg => !TECHNICAL_EVENTS.includes(reg.event));
       }
     }
 
@@ -534,7 +546,6 @@ const AdminDashboard = () => {
 
   // Exact Extracted Advanced Breakdown Metrics over Filtered Teams
   const filteredMetrics = useMemo(() => {
-    const technicalEvents = ['code-puzzle', 'project-exhibition', 'robo-race', 'technical-poster'];
     const collegeMap = new Map();
     const eventMap = new Map();
     let totalStudents = 0;
@@ -545,7 +556,7 @@ const AdminDashboard = () => {
       const size = Number(team.teamSize) || (1 + (Array.isArray(team.members) ? team.members.length : 0));
       totalStudents += size;
 
-      const isTech = technicalEvents.includes(team.event);
+      const isTech = TECHNICAL_EVENTS.includes(team.event);
       if (isTech) technicalTeams += 1;
       else culturalTeams += 1;
 
@@ -964,14 +975,13 @@ const AdminDashboard = () => {
 
   // Filtered Teams Preview for Report Sharing Studio
   const reportFilteredSummary = useMemo(() => {
-    const technicalEvents = ['code-puzzle', 'project-exhibition', 'robo-race', 'technical-poster'];
     let subset = [...teams];
 
     if (reportForm.event !== 'all') {
       subset = subset.filter(t => t.event === reportForm.event);
     } else if (reportForm.track !== 'all') {
-      if (reportForm.track === 'technical') subset = subset.filter(t => technicalEvents.includes(t.event));
-      else if (reportForm.track === 'cultural') subset = subset.filter(t => !technicalEvents.includes(t.event));
+      if (reportForm.track === 'technical') subset = subset.filter(t => TECHNICAL_EVENTS.includes(t.event));
+      else if (reportForm.track === 'cultural') subset = subset.filter(t => !TECHNICAL_EVENTS.includes(t.event));
       else if (reportForm.track === 'robotics') subset = subset.filter(t => t.event === 'robo-race');
     }
 
@@ -1334,7 +1344,7 @@ const AdminDashboard = () => {
                   <span className="text-2xl font-bold text-pink-400">{analytics.culturalCount}</span>
                   <span className="text-xs text-gray-400">Cultural</span>
                 </div>
-                <p className="text-xs text-gray-400 mt-2">Across 11 distinct festival arenas</p>
+                <p className="text-xs text-gray-400 mt-2">Across {Object.keys(EVENT_DISPLAY_NAMES).length} distinct festival arenas</p>
               </div>
             </div>
 

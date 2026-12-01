@@ -333,7 +333,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#101D16]/80 border border-[#C69B43]/25 text-[#E8DFC8]/90">
             <Cpu size={13} className="text-[#E8C574]" />
-            <span>11 Flagship Competitions</span>
+            <span>16 Flagship Competitions</span>
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#101D16]/80 border border-[#C69B43]/25 text-[#E8DFC8]/90">
             <ShieldCheck size={13} className="text-[#C69B43]" />

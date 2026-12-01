@@ -921,6 +921,22 @@ const uploadExcel = async (req, res) => {
             eventKey = 'dance-competition';
           } else if (cleanEv.includes('short-film') || cleanEv.includes('reel')) {
             eventKey = 'short-film-maker';
+          } else if (cleanEv.includes('coding') || cleanEv.includes('code-puzzle')) {
+            eventKey = 'code-puzzle';
+          } else if (cleanEv.includes('robot') || cleanEv.includes('robo')) {
+            eventKey = 'robo-race';
+          } else if (cleanEv.includes('poster')) {
+            eventKey = 'technical-poster';
+          } else if (cleanEv.includes('online-game') || cleanEv.includes('esport') || cleanEv.includes('gaming')) {
+            eventKey = 'online-game';
+          } else if (cleanEv.includes('rock') || cleanEv.includes('band') || cleanEv.includes('musical')) {
+            eventKey = 'rock-band';
+          } else if (cleanEv.includes('youth') || cleanEv.includes('parliament')) {
+            eventKey = 'youth-parliament';
+          } else if (cleanEv.includes('ad-mad') || cleanEv.includes('admad')) {
+            eventKey = 'ad-mad-show';
+          } else if (cleanEv.includes('fashion')) {
+            eventKey = 'fashion-show';
           } else {
             const matched = Object.keys(EVENT_DISPLAY_NAMES).find(
               (k) => cleanEv.includes(k) || k.includes(cleanEv)

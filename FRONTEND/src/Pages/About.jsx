@@ -57,7 +57,7 @@ const About = () => {
     <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#C69B43] selection:text-[#080D0B]">
       <SeoHead
         title="About CROSSROADS 2027 — Story, Vision & Rules | HIET Ghaziabad"
-        description="Discover the story behind CROSSROADS 2027 at HIET Ghaziabad: eligibility guidelines, ₹1,00,000+ prize pool, 11 competition chambers, and Team Tech Fusion milestones."
+        description="Discover the story behind CROSSROADS 2027 at HIET Ghaziabad: eligibility guidelines, ₹1,00,000+ prize pool, 16 competition chambers, Celebrity Night & Flower Holi, and Team Tech Fusion milestones."
         path={ROUTE_PATHS.about}
         jsonLd={jsonLd}
       />

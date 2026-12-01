@@ -18,18 +18,23 @@ import { CornerFiligree, TempleDivider } from '../Components/home/OrnamentDivide
 
 const Footer = () => {
   const events = [
-    { label: 'Code Puzzle', slug: 'code-puzzle' },
     { label: 'Project Exhibition', slug: 'project-exhibition' },
-    { label: 'Robo Race', slug: 'robo-race' },
-    { label: 'Technical Poster', slug: 'technical-poster' },
-    { label: 'Dance Competition (Solo)', slug: 'dance-competition' },
+    { label: 'Coding Competition', slug: 'code-puzzle' },
+    { label: 'Robot Competition', slug: 'robo-race' },
+    { label: 'Poster Making', slug: 'technical-poster' },
+    { label: 'Online Game', slug: 'online-game' },
+    { label: 'Reel Making', slug: 'short-film-making' },
+    { label: 'Solo Dance', slug: 'dance-competition' },
     { label: 'Group Dance', slug: 'cultural-events' },
-    { label: 'Rangoli Competition', slug: 'rangoli-competition' },
+    { label: 'Rock Band', slug: 'rock-band' },
+    { label: 'Rangoli', slug: 'rangoli-competition' },
     { label: 'Food Without Fire', slug: 'food-without-fire' },
-    { label: 'Short Film Maker', slug: 'short-film-making' },
-    { label: 'Nukkad Natak', slug: 'nukkad-natak' },
+    { label: 'Youth Parliament', slug: 'youth-parliament' },
+    { label: 'Ad-Mad Show', slug: 'ad-mad-show' },
+    { label: 'Nukkad-Natak', slug: 'nukkad-natak' },
+    { label: 'Fashion Show', slug: 'fashion-show' },
     { label: 'Treasure Hunt', slug: 'treasure-hunt' },
-    { label: 'Closing Ceremony', slug: 'closing-ceremony' },
+    { label: 'Celebrity Night', slug: 'closing-ceremony' },
   ];
 
   const quickLinks = [

@@ -181,13 +181,13 @@ export default function EventsGridSection({
         style={!prefersReducedMotion ? { x: watermarkX } : undefined}
         className="lc-watermark-text absolute top-20 left-0 text-[10vw] whitespace-nowrap font-black uppercase leading-none will-change-transform"
       >
-        11 ANCIENT CHAMBERS • CROSSROADS 2027
+        16 ANCIENT CHAMBERS • CROSSROADS 2027
       </Motion.div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="text-center mb-10">
           <span className="inline-block px-4 py-1 rounded-sm bg-[#080D0B]/90 border border-[#C69B43]/35 text-[#E8C574] text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-semibold mb-3">
-            The 11 Temple Chambers
+            The 16 Temple Chambers
           </span>
           <h2 className="lc-font-display text-3xl sm:text-5xl font-black text-[#E8DFC8] tracking-wide">
             CHOOSE YOUR <span className="lc-gold-text">ARENA</span>

@@ -212,7 +212,7 @@ const Team = () => {
               to={ROUTE_PATHS.events}
               className="lc-stone-btn lc-font-heading px-6 py-3 rounded-sm font-bold text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2"
             >
-              <span>Explore 11 Arenas</span>
+              <span>Explore 16 Arenas</span>
               <ArrowRight size={14} className="text-[#C69B43]" />
             </Link>
             <Link

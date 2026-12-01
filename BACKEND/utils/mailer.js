@@ -153,16 +153,21 @@ const sendMailRoundRobin = async (mailOptions, optionsMeta = {}) => {
 };
 
 const EVENT_DISPLAY_NAMES = {
-  'code-puzzle': 'Code Puzzle',
+  'code-puzzle': 'Coding Competition',
   'project-exhibition': 'Project Exhibition',
-  'robo-race': 'Robo Race',
-  'technical-poster': 'Technical Poster Presentation',
+  'robo-race': 'Robot Competition',
+  'technical-poster': 'Poster Making',
+  'online-game': 'Online Game Competition',
   'dance-competition': 'Dance Competition (Solo)',
-  'cultural-events': 'Cultural Events (Group Dance)',
+  'cultural-events': 'Cultural Event (Group Dance)',
+  'rock-band': 'Live Rock Musical Band',
   'rangoli-competition': 'Rangoli Competition',
   'food-without-fire': 'Food Without Fire',
-  'short-film-maker': 'Short Film Maker',
-  'nukkad-natak': 'Nukkad Natak',
+  'short-film-maker': 'Reel Making Contest',
+  'youth-parliament': 'Youth Parliament',
+  'ad-mad-show': 'Ad-Mad Show',
+  'nukkad-natak': 'Nukkad-Natak',
+  'fashion-show': 'Fashion Show',
   'treasure-hunt': 'Treasure Hunt'
 };
 
@@ -171,12 +176,17 @@ const EVENT_SIZE_LIMITS = {
   'project-exhibition': [1, 4],
   'robo-race': [1, 4],
   'technical-poster': [1, 4],
+  'online-game': [1, 4],
   'dance-competition': [1, 1],
   'cultural-events': [1, 4],
+  'rock-band': [1, 6],
   'rangoli-competition': [1, 3],
   'food-without-fire': [1, 4],
   'short-film-maker': [1, 2],
+  'youth-parliament': [1, 1],
+  'ad-mad-show': [1, 5],
   'nukkad-natak': [5, 8],
+  'fashion-show': [1, 8],
   'treasure-hunt': [5, 8]
 };
 

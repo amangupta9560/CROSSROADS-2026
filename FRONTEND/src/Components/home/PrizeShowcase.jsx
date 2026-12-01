@@ -33,7 +33,7 @@ const VAULT_PHASES = [
       eyebrow: 'TOTAL BOUNTY',
       value: '₹1,00,000+',
       title: 'Grand Prize Pool',
-      detail: 'Cash rewards distributed across all 11 technical, robotics, and cultural arenas.',
+      detail: 'Cash rewards distributed across all 16 technical, robotics, and cultural arenas.',
     },
     rightPlaque: {
       eyebrow: 'VICTOR HONORS',
@@ -53,9 +53,9 @@ const VAULT_PHASES = [
     },
     rightPlaque: {
       eyebrow: 'CHAMPION REWARDS',
-      value: '11 ARENAS',
+      value: '16 ARENAS',
       title: 'Multi-Track Glory',
-      detail: 'Compete across coding, robotics, exhibitions, stage arts, and adventure hunts.',
+      detail: 'Compete across coding, robotics, esports, fashion runway, debate, rock band & treasure hunt.',
     },
   },
   {

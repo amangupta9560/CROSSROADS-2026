@@ -165,7 +165,7 @@ export default function Contact() {
             <TempleDivider className="my-4" />
 
             <p className="text-sm sm:text-lg text-[#E8DFC8]/85 max-w-xl mx-auto mb-8">
-              Have your dispatch sealed? Explore all 11 temple competitions or register your squad
+              Have your dispatch sealed? Explore all 16 temple competitions or register your squad
               before the gates close on January 31, 2027.
             </p>
 

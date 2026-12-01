@@ -1,4 +1,10 @@
-const TECHNICAL_EVENTS = ['code-puzzle', 'project-exhibition', 'robo-race', 'technical-poster'];
+const TECHNICAL_EVENTS = [
+  'code-puzzle',
+  'project-exhibition',
+  'robo-race',
+  'technical-poster',
+  'online-game'
+];
 const REGISTRATION_STATUSES = ['pending', 'verified', 'checked-in', 'rejected'];
 
 const escapeRegex = (str) => String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

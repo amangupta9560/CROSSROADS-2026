@@ -173,7 +173,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-wide text-[#E8DFC8] drop-shadow-[0_12px_36px_rgba(0,0,0,0.92)]"
         >
-          COMPETE ACROSS <span className="lc-gold-text">11 ARENAS</span>
+          COMPETE ACROSS <span className="lc-gold-text">16 ARENAS</span>
         </Motion.h1>
 
         <TempleDivider className="my-4" />
@@ -184,18 +184,18 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
           className="text-sm sm:text-lg text-[#E8DFC8]/90 max-w-2xl mx-auto leading-relaxed mb-3"
         >
-          Two days of high-voltage technical duels, robotics races, prototypes, and cultural
-          showdowns at HIET Ghaziabad.
+          Two days of coding, robotics, prototypes, youth parliament, fashion runway, rock bands,
+          and Celebrity Night &amp; Flower Holi at HIET Ghaziabad.
         </Motion.p>
 
         <div className="mb-6 min-h-[26px] flex items-center justify-center">
           <GhostTypeText
             text="CHOOSE YOUR CHAMBER // "
             completions={[
-              'CODE PUZZLE & ROBO RACE.',
-              'PROJECT EXHIBITION.',
-              'DANCE & NUKKAD NATAK.',
-              'CAMPUS TREASURE HUNT.',
+              'CODING & ROBOT COMPETITION.',
+              'PROJECT EXHIBITION & ESPORTS.',
+              'ROCK BAND, FASHION & DANCE.',
+              'YOUTH PARLIAMENT & TREASURE HUNT.',
             ]}
             className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#E8DFC8]"
             accentColor="#E8C574"

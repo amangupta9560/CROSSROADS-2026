@@ -308,7 +308,7 @@ export default function FeaturedArenas() {
             to="/events"
             className="lc-stone-btn lc-font-heading inline-flex items-center gap-3 px-6 py-3.5 rounded-sm text-xs sm:text-sm font-bold uppercase tracking-[0.16em] cursor-pointer"
           >
-            <span>View All 11 Competitions &amp; Rulebooks</span>
+            <span>View All 16 Competitions &amp; Rulebooks</span>
             <ArrowRight size={15} className="text-[#C69B43]" />
           </Link>
         </div>
@@ -376,7 +376,7 @@ export default function FeaturedArenas() {
               to="/events"
               className="lc-stone-btn lc-font-heading inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-[11px] font-bold uppercase tracking-[0.16em] cursor-pointer"
             >
-              <span>View All 11 Competitions &amp; Rulebooks</span>
+              <span>View All 16 Competitions &amp; Rulebooks</span>
               <ArrowRight size={14} className="text-[#C69B43]" />
             </Link>
           </div>

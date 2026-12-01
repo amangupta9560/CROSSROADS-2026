@@ -133,8 +133,8 @@ export function buildFestivalJsonLd() {
     '@id': `${SITE_URL}/#festival`,
     name: 'CROSSROADS 2027 — THE LOST CIVILIZATION',
     description:
-      'Annual inter-college technical and cultural festival hosted by HIET Ghaziabad featuring 11 competitions across coding, robotics, engineering exhibitions, dance, nukkad natak, culinary arts, short film, and treasure hunt.',
-    startDate: '2027-02-05T08:50:00+05:30',
+      'Annual inter-college technical and cultural festival hosted by HIET Ghaziabad featuring 16 competitions across coding, robotics, online gaming, project exhibitions, dance, live rock band, fashion show, youth parliament, ad-mad show, nukkad natak, culinary arts, reel making, and treasure hunt.',
+    startDate: '2027-02-05T10:00:00+05:30',
     endDate: '2027-02-06T20:00:00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',

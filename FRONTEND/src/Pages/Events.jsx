@@ -195,12 +195,12 @@ const Events = () => {
         title={
           selectedEvent
             ? `${selectedEvent.name} (${selectedEvent.dayBadge}) | CROSSROADS 2027 — HIET Ghaziabad`
-            : 'Events & 11 Competition Arenas | CROSSROADS 2027 — HIET Ghaziabad'
+            : 'Events & 16 Competition Arenas | CROSSROADS 2027 — HIET Ghaziabad'
         }
         description={
           selectedEvent
             ? `${selectedEvent.details.description} Venue: ${selectedEvent.details.location}. Free registration for students at HIET Ghaziabad.`
-            : 'Explore all 11 technical, robotics, coding, cultural, culinary, and adventure arenas at CROSSROADS 2027 on Feb 05–06, 2027 at HIET Ghaziabad.'
+            : 'Explore all 16 technical, robotics, coding, gaming, rock band, cultural, fashion, debate, culinary, and adventure arenas plus Celebrity Night & Flower Holi at CROSSROADS 2027 on Feb 05–06, 2027 at HIET Ghaziabad.'
         }
         path={selectedEvent ? `/events/${selectedEvent.urlSlug}` : ROUTE_PATHS.events}
         jsonLd={jsonLd}
@@ -213,7 +213,7 @@ const Events = () => {
         <EventsHero timeLeft={timeLeft} selectedEvent={selectedEvent} />
       </StackingChapter>
 
-      {/* Stacked Chapter 02: 11 Flagship Arenas & Filter Grid */}
+      {/* Stacked Chapter 02: 16 Flagship Arenas & Filter Grid */}
       <StackingChapter anchorId="events-arenas" zIndex={20}>
         <EventsGridSection
           categories={categories}
