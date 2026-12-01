@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AnimatePresence,
   motion as Motion,
@@ -11,10 +11,12 @@ import {
   Copy,
   ShieldCheck,
   Sparkles,
+  Volume2,
   X,
 } from 'lucide-react';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
 import WhatsAppIcon from '../common/WhatsAppIcon.jsx';
+import { useHorrorSound } from '../../context/soundStore.js';
 
 export const WHATSAPP_COMMUNITY_URL =
   'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu';
@@ -308,6 +310,18 @@ export function RegistrationSuccessModal({
   onNavigateEvents,
 }) {
   const prefersReduced = useReducedMotion();
+  const { playRegistrationVoice, stopRegistrationVoice } = useHorrorSound();
+  const [voicePlaying, setVoicePlaying] = useState(false);
+
+  const confirmationTeamId = registeredDetails?.teamId || '';
+
+  useEffect(() => {
+    if (!confirmationTeamId) return undefined;
+    playRegistrationVoice({ onStateChange: setVoicePlaying });
+    return () => {
+      stopRegistrationVoice();
+    };
+  }, [confirmationTeamId, playRegistrationVoice, stopRegistrationVoice]);
 
   // Compute safe pixel delta from button center to viewport center
   const originDelta = (() => {
@@ -434,10 +448,39 @@ export function RegistrationSuccessModal({
                 <span className="lc-gold-text">Successfully Completed!</span>
               </h2>
               <TempleDivider className="my-2.5" />
-              <p className="text-xs sm:text-sm text-[#E8DFC8]/80 mb-4 max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#E8DFC8]/80 mb-3 max-w-sm mx-auto leading-relaxed">
                 Your registration has been successfully completed for CROSSROADS 2027. A
                 confirmation email has been dispatched to your team leader with all members in CC.
               </p>
+
+              {/* Haunted Whisper Confirmation Strip + Replay Control */}
+              <div className="mb-4 p-3 rounded-lg bg-[#1A0D0E]/85 border border-rose-900/60 shadow-[inset_0_0_24px_rgba(127,29,29,0.28)] text-left">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-rose-300">
+                    <Volume2
+                      size={13}
+                      className={voicePlaying ? 'animate-pulse text-amber-300' : 'text-rose-300'}
+                    />
+                    <span>{voicePlaying ? 'Temple Voice Speaking...' : 'Creepy Confirmation Voice'}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      playRegistrationVoice({
+                        force: true,
+                        onStateChange: setVoicePlaying,
+                      })
+                    }
+                    className="px-2.5 py-1 rounded bg-rose-950/80 hover:bg-rose-900/90 border border-rose-500/45 text-[10px] font-mono font-bold uppercase tracking-wider text-rose-100 transition-colors cursor-pointer shrink-0"
+                  >
+                    {voicePlaying ? 'Replay' : 'Play Voice'}
+                  </button>
+                </div>
+                <p className="text-[11px] sm:text-xs italic text-[#F5E6D3]/90 leading-relaxed">
+                  &ldquo;Aapka registration successful hua... Ab CROSSROADS 2027 ke rahasyamayi
+                  andheron mein aapka swagat hai...&rdquo;
+                </p>
+              </div>
 
               <div className="space-y-3 text-left mb-5">
                 <div className="space-y-1">

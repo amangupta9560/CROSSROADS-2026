@@ -1,8 +1,15 @@
 /**
- * Self-contained Web Audio API procedural horror soundscape & spatial SFX synthesizer.
- * Zero external audio files needed — creates dark temple drones, hollow jungle winds,
- * tritone cavern bells, ghostly whispers, stone clicks, and portal transitions.
+ * Horror Audio Engine managing looped `/website.mp3` ambience, tactile Web Audio SFX
+ * (clicks, hovers, portal transitions, scroll creaks), and the `/registration-horror.mp3`
+ * creepy confirmation voice track with automatic background ducking.
  */
+const BG_TRACK_URL = '/website.mp3';
+const VOICE_TRACK_URL = '/registration-horror.mp3';
+const BG_VOLUME_SCALE = 0.65;
+const VOICE_DUCK_FACTOR = 0.18;
+
+const clamp01 = (val) => Math.max(0, Math.min(1, Number.isFinite(val) ? val : 0.68));
+
 class HorrorAudioEngine {
   constructor() {
     this.ctx = null;
@@ -11,12 +18,13 @@ class HorrorAudioEngine {
     this.delayIn = null;
     this.noiseBuffer = null;
 
-    this.ambienceGain = null;
-    this.droneNodes = [];
-    this.lfoNodes = [];
-    this.windSource = null;
+    this.bgAudio = null;
+    this.bgFadeTimer = null;
+    this.bgStartPromise = null;
+    this.voiceAudio = null;
+    this.voiceCallbacks = null;
+    this.isVoicePlaying = false;
 
-    this.ambientTimer = null;
     this.isEnabled = true;
     this.isPlayingAmbience = false;
     this.volume = 0.68;
@@ -50,21 +58,21 @@ class HorrorAudioEngine {
       this.masterGain.connect(this.compressor);
       this.compressor.connect(this.ctx.destination);
 
-      // Dark ancient-cavern stereo feedback delay bus
+      // Dark ancient-cavern stereo feedback delay bus for UI SFX
       this.delayIn = this.ctx.createGain();
-      this.delayIn.gain.setValueAtTime(0.45, this.ctx.currentTime);
+      this.delayIn.gain.setValueAtTime(0.42, this.ctx.currentTime);
 
       const delayL = this.ctx.createDelay(1.0);
-      delayL.delayTime.setValueAtTime(0.29, this.ctx.currentTime);
+      delayL.delayTime.setValueAtTime(0.28, this.ctx.currentTime);
       const delayR = this.ctx.createDelay(1.0);
-      delayR.delayTime.setValueAtTime(0.43, this.ctx.currentTime);
+      delayR.delayTime.setValueAtTime(0.41, this.ctx.currentTime);
 
       const dampFilter = this.ctx.createBiquadFilter();
       dampFilter.type = 'lowpass';
       dampFilter.frequency.setValueAtTime(1150, this.ctx.currentTime);
 
       const feedback = this.ctx.createGain();
-      feedback.gain.setValueAtTime(0.36, this.ctx.currentTime);
+      feedback.gain.setValueAtTime(0.32, this.ctx.currentTime);
 
       this.delayIn.connect(delayL);
       delayL.connect(dampFilter);
@@ -75,10 +83,91 @@ class HorrorAudioEngine {
       dampFilter.connect(this.masterGain);
       delayR.connect(this.masterGain);
 
-      this.noiseBuffer = this.buildBrownPinkNoiseBuffer(this.ctx, 4.0);
+      this.noiseBuffer = this.buildBrownPinkNoiseBuffer(this.ctx, 3.0);
     }
 
     return this.ctx;
+  }
+
+  ensureBgAudio() {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return null;
+    if (!this.bgAudio) {
+      const audio = new Audio(BG_TRACK_URL);
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0;
+      audio.addEventListener('play', () => {
+        this.isPlayingAmbience = true;
+      });
+      audio.addEventListener('pause', () => {
+        this.isPlayingAmbience = false;
+      });
+      this.bgAudio = audio;
+    }
+    return this.bgAudio;
+  }
+
+  ensureVoiceAudio() {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return null;
+    if (!this.voiceAudio) {
+      const audio = new Audio(VOICE_TRACK_URL);
+      audio.loop = false;
+      audio.preload = 'auto';
+      audio.volume = clamp01(Math.max(0.55, this.volume));
+      const handleFinish = () => {
+        if (!this.isVoicePlaying) return;
+        this.isVoicePlaying = false;
+        this.fadeBgVolume(this.getTargetBgVolume(false), 380);
+        this.voiceCallbacks?.(false);
+      };
+      audio.addEventListener('ended', handleFinish);
+      audio.addEventListener('error', handleFinish);
+      this.voiceAudio = audio;
+    }
+    return this.voiceAudio;
+  }
+
+  getTargetBgVolume(ducked = this.isVoicePlaying) {
+    if (!this.isEnabled) return 0;
+    const base = clamp01(this.volume) * BG_VOLUME_SCALE;
+    return clamp01(ducked ? base * VOICE_DUCK_FACTOR : base);
+  }
+
+  fadeBgVolume(targetVol, durationMs = 260, { pauseOnZero = false } = {}) {
+    const audio = this.bgAudio;
+    if (!audio) return;
+
+    if (this.bgFadeTimer) {
+      clearInterval(this.bgFadeTimer);
+      this.bgFadeTimer = null;
+    }
+
+    const startVol = audio.volume;
+    const cleanTarget = clamp01(targetVol);
+    if (durationMs <= 0 || Math.abs(startVol - cleanTarget) < 0.005) {
+      audio.volume = cleanTarget;
+      if (pauseOnZero && cleanTarget === 0) {
+        audio.pause();
+        this.isPlayingAmbience = false;
+      }
+      return;
+    }
+
+    const steps = Math.max(4, Math.round(durationMs / 25));
+    let step = 0;
+    this.bgFadeTimer = setInterval(() => {
+      step += 1;
+      const progress = Math.min(1, step / steps);
+      audio.volume = clamp01(startVol + (cleanTarget - startVol) * progress);
+      if (progress >= 1) {
+        clearInterval(this.bgFadeTimer);
+        this.bgFadeTimer = null;
+        if (pauseOnZero && cleanTarget === 0) {
+          audio.pause();
+          this.isPlayingAmbience = false;
+        }
+      }
+    }, 25);
   }
 
   buildBrownPinkNoiseBuffer(ctx, durationSec) {
@@ -95,47 +184,57 @@ class HorrorAudioEngine {
   }
 
   getState() {
+    const ctxRunning = this.ctx?.state === 'running';
+    const bgActive = Boolean(this.bgAudio && !this.bgAudio.paused);
+    if (ctxRunning || bgActive) return 'running';
     return this.ctx ? this.ctx.state : 'uninitialized';
   }
 
   async unlockAndStart() {
     const ctx = this.ensureContext();
-    if (!ctx) return false;
-    try {
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
+    let ctxOk = false;
+    if (ctx) {
+      try {
+        if (ctx.state === 'suspended') {
+          await ctx.resume();
+        }
+        ctxOk = ctx.state === 'running';
+      } catch {
+        ctxOk = false;
       }
-      if (this.isEnabled && !this.isPlayingAmbience) {
-        this.startAmbience();
-      }
-      return ctx.state === 'running';
-    } catch {
-      return false;
     }
+
+    let bgOk = false;
+    if (this.isEnabled) {
+      bgOk = await this.startAmbience();
+    }
+
+    return ctxOk || bgOk;
   }
 
   setEnabled(nextEnabled) {
-    this.isEnabled = nextEnabled;
+    this.isEnabled = Boolean(nextEnabled);
     const ctx = this.ctx;
     if (ctx && this.masterGain) {
       const now = ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setTargetAtTime(
-        nextEnabled ? this.volume : 0,
+        this.isEnabled ? this.volume : 0,
         now,
-        0.18
+        0.16
       );
     }
 
-    if (nextEnabled) {
+    if (this.isEnabled) {
       this.unlockAndStart();
     } else {
       this.stopAmbience();
+      this.stopRegistrationVoice();
     }
   }
 
   setVolume(nextVol) {
-    this.volume = Math.max(0, Math.min(1, nextVol));
+    this.volume = clamp01(nextVol);
     if (this.ctx && this.masterGain && this.isEnabled) {
       this.masterGain.gain.setTargetAtTime(
         this.volume,
@@ -143,154 +242,125 @@ class HorrorAudioEngine {
         0.08
       );
     }
+    if (this.bgAudio && this.isEnabled) {
+      this.fadeBgVolume(this.getTargetBgVolume(), 90);
+    }
+    if (this.voiceAudio) {
+      this.voiceAudio.volume = clamp01(Math.max(0.55, this.volume));
+    }
   }
 
-  startAmbience() {
-    const ctx = this.ctx;
-    if (!ctx || this.isPlayingAmbience || !this.isEnabled) return;
-    if (ctx.state !== 'running') return;
+  async startAmbience() {
+    if (!this.isEnabled) return false;
+    const audio = this.ensureBgAudio();
+    if (!audio) return false;
 
-    this.isPlayingAmbience = true;
-    const now = ctx.currentTime;
-
-    this.ambienceGain = ctx.createGain();
-    this.ambienceGain.gain.setValueAtTime(0.0001, now);
-    this.ambienceGain.gain.exponentialRampToValueAtTime(0.32, now + 1.8);
-    this.ambienceGain.connect(this.masterGain);
-
-    // 1. Abyssal subterranean drone (detuned low fifth + sub)
-    const freqs = [41.2, 55.0, 55.65, 82.4];
-    const types = ['sine', 'triangle', 'sine', 'sine'];
-    const gains = [0.22, 0.14, 0.14, 0.06];
-
-    const droneFilter = ctx.createBiquadFilter();
-    droneFilter.type = 'lowpass';
-    droneFilter.frequency.setValueAtTime(190, now);
-    droneFilter.Q.setValueAtTime(2.5, now);
-    droneFilter.connect(this.ambienceGain);
-
-    const droneLfo = ctx.createOscillator();
-    droneLfo.type = 'sine';
-    droneLfo.frequency.setValueAtTime(0.08, now);
-    const droneLfoGain = ctx.createGain();
-    droneLfoGain.gain.setValueAtTime(70, now);
-    droneLfo.connect(droneLfoGain);
-    droneLfoGain.connect(droneFilter.frequency);
-    droneLfo.start(now);
-    this.lfoNodes.push(droneLfo);
-
-    freqs.forEach((f, idx) => {
-      const osc = ctx.createOscillator();
-      osc.type = types[idx];
-      osc.frequency.setValueAtTime(f, now);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(gains[idx], now);
-      osc.connect(g);
-      g.connect(droneFilter);
-      osc.start(now);
-      this.droneNodes.push(osc);
-    });
-
-    // 2. Hollow jungle ruin wind loop
-    if (this.noiseBuffer) {
-      const wind = ctx.createBufferSource();
-      wind.buffer = this.noiseBuffer;
-      wind.loop = true;
-
-      const windFilter = ctx.createBiquadFilter();
-      windFilter.type = 'bandpass';
-      windFilter.frequency.setValueAtTime(240, now);
-      windFilter.Q.setValueAtTime(3.2, now);
-
-      const windLfo = ctx.createOscillator();
-      windLfo.type = 'sine';
-      windLfo.frequency.setValueAtTime(0.09, now);
-      const windLfoDepth = ctx.createGain();
-      windLfoDepth.gain.setValueAtTime(140, now);
-      windLfo.connect(windLfoDepth);
-      windLfoDepth.connect(windFilter.frequency);
-      windLfo.start(now);
-
-      const windGain = ctx.createGain();
-      windGain.gain.setValueAtTime(0.28, now);
-
-      wind.connect(windFilter);
-      windFilter.connect(windGain);
-      windGain.connect(this.ambienceGain);
-      windGain.connect(this.delayIn);
-
-      wind.start(now);
-      this.windSource = wind;
-      this.lfoNodes.push(windLfo);
+    if (!audio.paused) {
+      this.isPlayingAmbience = true;
+      this.fadeBgVolume(this.getTargetBgVolume(), 220);
+      return true;
     }
 
-    this.scheduleNextSpookyEvent(2600);
+    if (this.bgStartPromise) {
+      return this.bgStartPromise;
+    }
+
+    this.bgStartPromise = (async () => {
+      try {
+        audio.volume = 0;
+        await audio.play();
+        this.isPlayingAmbience = true;
+        this.fadeBgVolume(this.getTargetBgVolume(), 650);
+        return true;
+      } catch {
+        this.isPlayingAmbience = false;
+        return false;
+      } finally {
+        this.bgStartPromise = null;
+      }
+    })();
+
+    return this.bgStartPromise;
   }
 
   stopAmbience() {
-    this.isPlayingAmbience = false;
-    if (this.ambientTimer) {
-      clearTimeout(this.ambientTimer);
-      this.ambientTimer = null;
-    }
-
-    const ctx = this.ctx;
-    if (!ctx) return;
-    const stopAt = ctx.currentTime + 0.35;
-
-    if (this.ambienceGain) {
-      this.ambienceGain.gain.cancelScheduledValues(ctx.currentTime);
-      this.ambienceGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
-    }
-
-    const drones = this.droneNodes;
-    const lfos = this.lfoNodes;
-    const wind = this.windSource;
-    this.droneNodes = [];
-    this.lfoNodes = [];
-    this.windSource = null;
-
-    setTimeout(() => {
-      drones.forEach((n) => {
-        try {
-          n.stop();
-          n.disconnect();
-        } catch {
-          // ignore already stopped
-        }
-      });
-      lfos.forEach((n) => {
-        try {
-          n.stop();
-          n.disconnect();
-        } catch {
-          // ignore
-        }
-      });
-      if (wind) {
-        try {
-          wind.stop(stopAt);
-          wind.disconnect();
-        } catch {
-          // ignore
-        }
-      }
-    }, 380);
+    if (!this.bgAudio) return;
+    this.fadeBgVolume(0, 260, { pauseOnZero: true });
   }
 
-  scheduleNextSpookyEvent(initialDelayMs) {
-    if (!this.isPlayingAmbience || !this.isEnabled) return;
-    const delayMs = initialDelayMs ?? 5500 + Math.random() * 7500;
-    this.ambientTimer = setTimeout(() => {
-      if (this.isPlayingAmbience && this.isEnabled && this.ctx?.state === 'running') {
-        const pick = Math.random();
-        if (pick < 0.34) this.triggerEerieTempleChime();
-        else if (pick < 0.65) this.triggerGhostWhisper();
-        else if (pick < 0.85) this.triggerDistantThunder();
-        else this.triggerHauntedNightCry();
+  /**
+   * Synchronously primes the confirmation voice `<audio>` inside the Submit button click
+   * gesture so mobile & desktop browsers allow playback right after the API responds.
+   */
+  primeRegistrationVoice() {
+    const audio = this.ensureVoiceAudio();
+    if (!audio) return;
+    try {
+      audio.load();
+      audio.muted = true;
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (!this.isVoicePlaying) {
+            audio.pause();
+            audio.currentTime = 0;
+          }
+          audio.muted = false;
+        }).catch(() => {
+          audio.muted = false;
+        });
+      } else {
+        audio.muted = false;
       }
-      this.scheduleNextSpookyEvent();
-    }, delayMs);
+    } catch {
+      audio.muted = false;
+    }
+  }
+
+  async playRegistrationSuccessVoice({ force = false, onStateChange = null } = {}) {
+    if (!this.isEnabled && !force) {
+      onStateChange?.(false);
+      return false;
+    }
+
+    const audio = this.ensureVoiceAudio();
+    if (!audio) {
+      onStateChange?.(false);
+      return false;
+    }
+
+    this.voiceCallbacks = onStateChange;
+
+    try {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.muted = false;
+      audio.volume = clamp01(Math.max(0.55, this.volume));
+
+      this.isVoicePlaying = true;
+      this.fadeBgVolume(this.getTargetBgVolume(true), 200);
+      await audio.play();
+      onStateChange?.(true);
+      return true;
+    } catch {
+      this.isVoicePlaying = false;
+      this.fadeBgVolume(this.getTargetBgVolume(false), 260);
+      onStateChange?.(false);
+      return false;
+    }
+  }
+
+  stopRegistrationVoice() {
+    if (!this.voiceAudio) return;
+    try {
+      this.voiceAudio.pause();
+      this.voiceAudio.currentTime = 0;
+    } catch {
+      // ignore audio stop errors
+    }
+    this.isVoicePlaying = false;
+    this.fadeBgVolume(this.getTargetBgVolume(false), 300);
+    this.voiceCallbacks?.(false);
   }
 
   triggerEerieTempleChime() {
@@ -298,101 +368,25 @@ class HorrorAudioEngine {
     if (!ctx || !this.isEnabled || ctx.state !== 'running') return;
     const now = ctx.currentTime;
 
-    // Tritone + minor second temple bell partials
     const partials = [293.66, 415.3, 622.25, 880.0];
     partials.forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
       osc.frequency.setValueAtTime(freq + (Math.random() - 0.5) * 3, now);
-      osc.frequency.exponentialRampToValueAtTime(freq * 0.985, now + 3.4);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.985, now + 3.0);
 
       const g = ctx.createGain();
-      const peak = 0.055 / (idx + 1);
+      const peak = 0.05 / (idx + 1);
       g.gain.setValueAtTime(0.0001, now);
       g.gain.exponentialRampToValueAtTime(peak, now + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2 - idx * 0.4);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8 - idx * 0.35);
 
       osc.connect(g);
       g.connect(this.masterGain);
       g.connect(this.delayIn);
       osc.start(now);
-      osc.stop(now + 3.5);
+      osc.stop(now + 3.1);
     });
-  }
-
-  triggerGhostWhisper() {
-    const ctx = this.ctx;
-    if (!ctx || !this.noiseBuffer || !this.isEnabled || ctx.state !== 'running') return;
-    const now = ctx.currentTime;
-
-    const src = ctx.createBufferSource();
-    src.buffer = this.noiseBuffer;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.Q.setValueAtTime(6.5, now);
-    filter.frequency.setValueAtTime(980, now);
-    filter.frequency.exponentialRampToValueAtTime(340, now + 1.8);
-
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.11, now + 0.45);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-
-    src.connect(filter);
-    filter.connect(g);
-    g.connect(this.delayIn);
-    g.connect(this.masterGain);
-    src.start(now);
-    src.stop(now + 2.2);
-  }
-
-  triggerDistantThunder() {
-    const ctx = this.ctx;
-    if (!ctx || !this.noiseBuffer || !this.isEnabled || ctx.state !== 'running') return;
-    const now = ctx.currentTime;
-
-    const src = ctx.createBufferSource();
-    src.buffer = this.noiseBuffer;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(140, now);
-    filter.frequency.exponentialRampToValueAtTime(42, now + 2.5);
-
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.24, now + 0.18);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
-
-    src.connect(filter);
-    filter.connect(g);
-    g.connect(this.masterGain);
-    g.connect(this.delayIn);
-    src.start(now);
-    src.stop(now + 2.7);
-  }
-
-  triggerHauntedNightCry() {
-    const ctx = this.ctx;
-    if (!ctx || !this.isEnabled || ctx.state !== 'running') return;
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(740, now);
-    osc.frequency.exponentialRampToValueAtTime(493.88, now + 0.9);
-    osc.frequency.exponentialRampToValueAtTime(523.25, now + 1.35);
-
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.042, now + 0.25);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
-
-    osc.connect(g);
-    g.connect(this.delayIn);
-    osc.start(now);
-    osc.stop(now + 1.6);
   }
 
   playHover() {
@@ -405,7 +399,6 @@ class HorrorAudioEngine {
     if (!ctx || ctx.state !== 'running') return;
     const now = ctx.currentTime;
 
-    // Subtle ghostly obsidian tick + airy breath
     const osc = ctx.createOscillator();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(220, now);
@@ -432,7 +425,6 @@ class HorrorAudioEngine {
     if (!ctx || ctx.state !== 'running') return;
     const now = ctx.currentTime;
 
-    // Stone slab thud + hollow bronze chime
     const thud = ctx.createOscillator();
     thud.type = 'triangle';
     thud.frequency.setValueAtTime(118, now);
@@ -481,15 +473,15 @@ class HorrorAudioEngine {
 
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.16, now + 0.18);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.92);
+      g.gain.linearRampToValueAtTime(0.14, now + 0.18);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
 
       src.connect(bp);
       bp.connect(g);
       g.connect(this.masterGain);
       g.connect(this.delayIn);
       src.start(now);
-      src.stop(now + 0.95);
+      src.stop(now + 0.92);
     }
 
     const portalSub = ctx.createOscillator();
@@ -497,7 +489,7 @@ class HorrorAudioEngine {
     portalSub.frequency.setValueAtTime(73.4, now);
     portalSub.frequency.exponentialRampToValueAtTime(36.7, now + 0.7);
     const subG = ctx.createGain();
-    subG.gain.setValueAtTime(0.12, now);
+    subG.gain.setValueAtTime(0.11, now);
     subG.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
 
     portalSub.connect(subG);
@@ -516,7 +508,6 @@ class HorrorAudioEngine {
     if (!ctx || ctx.state !== 'running') return;
     const now = ctx.currentTime;
 
-    // Eerie temple stone shift rumble
     const sub = ctx.createOscillator();
     sub.type = 'sawtooth';
     sub.frequency.setValueAtTime(64, now);
@@ -528,7 +519,7 @@ class HorrorAudioEngine {
 
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.08, now + 0.12);
+    g.gain.linearRampToValueAtTime(0.075, now + 0.12);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
 
     sub.connect(lp);

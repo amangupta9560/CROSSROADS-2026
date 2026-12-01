@@ -7,6 +7,9 @@ export const SoundContext = createContext({
   toggleSound: () => {},
   setVolume: () => {},
   triggerChime: () => {},
+  primeRegistrationVoice: () => {},
+  playRegistrationVoice: async () => false,
+  stopRegistrationVoice: () => {},
 });
 
 export function useHorrorSound() {

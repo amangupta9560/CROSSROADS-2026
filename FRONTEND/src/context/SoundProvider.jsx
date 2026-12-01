@@ -111,7 +111,7 @@ export default function SoundProvider({ children }) {
     const onClick = async (e) => {
       const target = e.target?.closest?.(interactiveSelector);
       if (!target) return;
-      if (horrorAudio.getState() !== 'running') {
+      if (!horrorAudio.isPlayingAmbience || horrorAudio.getState() !== 'running') {
         const ok = await horrorAudio.unlockAndStart();
         if (ok) setUnlocked(true);
       }
@@ -199,6 +199,18 @@ export default function SoundProvider({ children }) {
     }
   }, [enabled]);
 
+  const primeRegistrationVoice = useCallback(() => {
+    horrorAudio.primeRegistrationVoice();
+  }, []);
+
+  const playRegistrationVoice = useCallback((opts) => {
+    return horrorAudio.playRegistrationSuccessVoice(opts);
+  }, []);
+
+  const stopRegistrationVoice = useCallback(() => {
+    horrorAudio.stopRegistrationVoice();
+  }, []);
+
   const contextValue = useMemo(
     () => ({
       enabled,
@@ -207,8 +219,21 @@ export default function SoundProvider({ children }) {
       toggleSound,
       setVolume,
       triggerChime,
+      primeRegistrationVoice,
+      playRegistrationVoice,
+      stopRegistrationVoice,
     }),
-    [enabled, unlocked, volume, toggleSound, setVolume, triggerChime]
+    [
+      enabled,
+      unlocked,
+      volume,
+      toggleSound,
+      setVolume,
+      triggerChime,
+      primeRegistrationVoice,
+      playRegistrationVoice,
+      stopRegistrationVoice,
+    ]
   );
 
   const isPlayingLive = enabled && unlocked;

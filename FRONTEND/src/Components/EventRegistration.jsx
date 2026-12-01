@@ -62,6 +62,7 @@ import {
   RegistrationSuccessModal,
   RulesModal,
 } from './registration/RegistrationModals.jsx';
+import { useHorrorSound } from '../context/soundStore.js';
 
 const RegistrationVaultBackdrop = lazy(() =>
   import('./registration/RegistrationVaultBackdrop.jsx')
@@ -194,6 +195,7 @@ const EventRegistration = () => {
   const urlEvent = searchParams.get('event');
   const navigate = useNavigate();
   const prefersReduced = useReducedMotion();
+  const { primeRegistrationVoice } = useHorrorSound();
 
   const submitBtnRef = useRef(null);
   const submittingRef = useRef(false);
@@ -707,6 +709,8 @@ const EventRegistration = () => {
   const submitForm = async () => {
     if (submittingRef.current) return;
     submittingRef.current = true;
+    // Prime horror confirmation audio synchronously inside user click gesture
+    primeRegistrationVoice();
     setLoading(true);
     setError(null);
 
