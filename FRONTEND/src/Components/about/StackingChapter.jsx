@@ -54,7 +54,7 @@ export default function StackingChapter({
   return (
     <>
       {anchorId && (
-        <span id={anchorId} aria-hidden="true" className="block h-0 w-0 pointer-events-none" />
+        <span id={anchorId} aria-hidden="true" className="block h-0 w-0 scroll-mt-24 pointer-events-none" />
       )}
 
       <div

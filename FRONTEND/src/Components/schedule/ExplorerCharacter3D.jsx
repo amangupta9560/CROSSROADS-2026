@@ -386,7 +386,8 @@ export default function ExplorerCharacter3D({
     <div
       ref={localCanvasRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[25] pointer-events-none"
+      style={{ pointerEvents: 'none' }}
+      className="fixed inset-0 z-[25] !pointer-events-none"
     >
       <Canvas
         dpr={[1, 1.5]}
@@ -395,7 +396,8 @@ export default function ExplorerCharacter3D({
         onCreated={({ gl }) => {
           if (!gl.getContext()) onWebGLError?.();
         }}
-        className="w-full h-full pointer-events-none"
+        style={{ pointerEvents: 'none' }}
+        className="w-full h-full !pointer-events-none"
       >
         <ambientLight intensity={0.65} color="#8fb599" />
         <directionalLight position={[5, 8, 8]} intensity={1.85} color="#ffe3a8" />

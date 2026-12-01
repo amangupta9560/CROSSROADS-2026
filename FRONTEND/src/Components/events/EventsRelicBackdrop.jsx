@@ -129,7 +129,8 @@ export default function EventsRelicBackdrop({ reducedMotion, onWebGLError }) {
       onCreated={({ gl }) => {
         if (!gl.getContext()) onWebGLError?.();
       }}
-      className="w-full h-full pointer-events-none"
+      style={{ pointerEvents: 'none' }}
+      className="w-full h-full !pointer-events-none"
     >
       <Suspense fallback={null}>
         <EventsRelicWorld pointerRef={pointerRef} reducedMotion={reducedMotion} />

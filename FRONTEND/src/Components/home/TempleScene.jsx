@@ -264,7 +264,8 @@ export default function TempleScene({ reducedMotion, isMobile, onWebGLError }) {
           onWebGLError?.();
         }
       }}
-      className="w-full h-full pointer-events-none"
+      style={{ pointerEvents: 'none' }}
+      className="w-full h-full !pointer-events-none"
     >
       <Suspense fallback={null}>
         <TempleWorld
