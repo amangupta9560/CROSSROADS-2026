@@ -9,6 +9,7 @@ import {
   Calendar,
   Download,
   Eye,
+  FileText,
   Filter,
   Home,
   KeyRound,
@@ -45,6 +46,7 @@ export default function CoordinatorDashboard() {
   const [loading, setLoading] = useState(true);
   const [tableLoading, setTableLoading] = useState(false);
   const [exportLoading, setExportLoading] = useState(false);
+  const [attendancePdfLoading, setAttendancePdfLoading] = useState(false);
 
   const [coordinator, setCoordinator] = useState(null);
   const [assignedEvents, setAssignedEvents] = useState([]);
@@ -313,13 +315,13 @@ export default function CoordinatorDashboard() {
     setDateTo('');
   };
 
-  const handleExportExcel = async () => {
+  const downloadScopedFile = async ({ endpointPath, filename, setBusyState, successMessage }) => {
     const cfg = getHeaders();
     if (!cfg || !selectedEventId) return;
     try {
-      setExportLoading(true);
+      setBusyState(true);
       const params = buildFilterQueryParams(selectedEventId);
-      const res = await axios.get(`${backendUrl}/api/coordinator/export?${params.toString()}`, {
+      const res = await axios.get(`${backendUrl}${endpointPath}?${params.toString()}`, {
         ...cfg,
         responseType: 'blob'
       });
@@ -327,29 +329,46 @@ export default function CoordinatorDashboard() {
       const blobUrl = window.URL.createObjectURL(new Blob([res.data]));
       const link = document.createElement('a');
       link.href = blobUrl;
-      link.setAttribute(
-        'download',
-        `CROSSROADS_2027_${selectedEventId}_${new Date().toISOString().split('T')[0]}.xlsx`
-      );
+      link.setAttribute('download', filename);
       document.body.appendChild(link);
       link.click();
       link.remove();
       window.URL.revokeObjectURL(blobUrl);
-      toast.success(`Exported ${activeEventMeta?.name || selectedEventId} registrations!`);
+      toast.success(successMessage);
     } catch (err) {
       if (err.response?.data instanceof Blob) {
         const txt = await err.response.data.text();
         try {
-          toast.error(JSON.parse(txt).msg || 'Export failed');
+          toast.error(JSON.parse(txt).msg || 'Download failed');
         } catch {
           toast.error('No records available to export');
         }
       } else {
-        toast.error(err.response?.data?.msg || 'Export failed');
+        toast.error(err.response?.data?.msg || 'Download failed');
       }
     } finally {
-      setExportLoading(false);
+      setBusyState(false);
     }
+  };
+
+  const handleExportExcel = () => {
+    const eventLabel = activeEventMeta?.name || selectedEventId;
+    return downloadScopedFile({
+      endpointPath: '/api/coordinator/export',
+      filename: `CROSSROADS_2027_${selectedEventId}_${new Date().toISOString().split('T')[0]}.xlsx`,
+      setBusyState: setExportLoading,
+      successMessage: `Exported ${eventLabel} registrations!`
+    });
+  };
+
+  const handleDownloadAttendanceSheet = () => {
+    const eventLabel = activeEventMeta?.name || selectedEventId;
+    return downloadScopedFile({
+      endpointPath: '/api/coordinator/attendance-sheet',
+      filename: `CROSSROADS_2027_${selectedEventId}_Attendance_Sheet_${new Date().toISOString().split('T')[0]}.pdf`,
+      setBusyState: setAttendancePdfLoading,
+      successMessage: `Downloaded ${eventLabel} Attendance Sheet (Landscape PDF)!`
+    });
   };
 
   const handlePreviewEmail = async () => {
@@ -763,15 +782,26 @@ export default function CoordinatorDashboard() {
               </div>
 
               {activeTab === 'registrations' && (
-                <button
-                  type="button"
-                  disabled={exportLoading || totalMatched === 0}
-                  onClick={handleExportExcel}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer disabled:opacity-50"
-                >
-                  {exportLoading ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
-                  <span>Export Filtered Excel ({totalMatched})</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    disabled={attendancePdfLoading || totalMatched === 0}
+                    onClick={handleDownloadAttendanceSheet}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer disabled:opacity-50"
+                  >
+                    {attendancePdfLoading ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />}
+                    <span>Download Attendance Sheet ({totalMatched})</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={exportLoading || totalMatched === 0}
+                    onClick={handleExportExcel}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer disabled:opacity-50"
+                  >
+                    {exportLoading ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
+                    <span>Export Filtered Excel ({totalMatched})</span>
+                  </button>
+                </div>
               )}
             </div>
 

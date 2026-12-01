@@ -7,6 +7,7 @@ const SiteSetting = require('../models/SiteSetting');
 const { resolveAuthorizedEvent } = require('../middleware/coordinatorAuth');
 const { EVENT_CATALOG } = require('../utils/eventCatalog');
 const { buildFormattedRegistrationWorkbook } = require('../utils/excelReport');
+const { buildAttendanceSheetPdf } = require('../utils/attendancePdf');
 const { enqueueBatchEmails } = require('../utils/emailWorker');
 const {
   BRAND_NAME,
@@ -408,6 +409,56 @@ const exportCoordinatorExcel = async (req, res) => {
   }
 };
 
+// GET /api/coordinator/attendance-sheet
+const exportCoordinatorAttendancePdf = async (req, res) => {
+  try {
+    const requestedEvent = req.query?.eventId ?? req.query?.event;
+    const targetEventId = resolveAuthorizedEvent(req, res, requestedEvent);
+    if (!targetEventId) return;
+
+    const query = buildCoordinatorScopedQuery(req.query, targetEventId);
+    const teams = await EventTeam.find(query)
+      .sort({ teamId: 1, appliedAt: 1 })
+      .select('teamId teamName leader college branch year event teamSize members status appliedAt')
+      .lean();
+
+    if (teams.length === 0) {
+      return res.status(404).json({ msg: 'No registrations match the current filters for attendance sheet' });
+    }
+
+    const activeFilters = [];
+    if (asString(req.query?.collegeType) && asString(req.query?.collegeType) !== 'all') {
+      activeFilters.push(`College=${asString(req.query.collegeType).toUpperCase()}`);
+    }
+    if (asString(req.query?.specificCollege) && asString(req.query?.specificCollege) !== 'all') {
+      activeFilters.push(asString(req.query.specificCollege));
+    }
+    if (asString(req.query?.status) && asString(req.query?.status) !== 'all') {
+      activeFilters.push(`Status=${asString(req.query.status)}`);
+    }
+    if (asString(req.query?.search)) {
+      activeFilters.push(`Search="${asString(req.query.search).slice(0, 24)}"`);
+    }
+
+    const pdfBuffer = await buildAttendanceSheetPdf({
+      teams,
+      eventId: targetEventId,
+      coordinatorName: req.coordinator?.name || '',
+      filterSummary: activeFilters.join(', ')
+    });
+
+    const safeSlug = targetEventId.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const filename = `CROSSROADS_2027_${safeSlug}_Attendance_Sheet_${new Date().toISOString().split('T')[0]}.pdf`;
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    return res.send(pdfBuffer);
+  } catch (err) {
+    console.error('Coordinator attendance PDF error:', err);
+    return res.status(500).json({ msg: 'Failed to generate attendance sheet PDF' });
+  }
+};
+
 // GET /api/coordinator/email-logs
 const getCoordinatorEmailLogs = async (req, res) => {
   try {
@@ -585,6 +636,7 @@ module.exports = {
   getCoordinatorRegistrations,
   getCoordinatorRegistrationById,
   exportCoordinatorExcel,
+  exportCoordinatorAttendancePdf,
   getCoordinatorEmailLogs,
   previewCoordinatorEventEmail,
   sendCoordinatorEventEmail

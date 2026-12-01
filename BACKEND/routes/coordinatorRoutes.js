@@ -13,6 +13,7 @@ const {
   getCoordinatorRegistrations,
   getCoordinatorRegistrationById,
   exportCoordinatorExcel,
+  exportCoordinatorAttendancePdf,
   getCoordinatorEmailLogs,
   previewCoordinatorEventEmail,
   sendCoordinatorEventEmail
@@ -34,6 +35,7 @@ router.get('/dashboard', protectCoordinator, requireCoordinatorPasswordChanged, 
 router.get('/registrations', protectCoordinator, requireCoordinatorPasswordChanged, getCoordinatorRegistrations);
 router.get('/registrations/:id', protectCoordinator, requireCoordinatorPasswordChanged, getCoordinatorRegistrationById);
 router.get('/export', protectCoordinator, requireCoordinatorPasswordChanged, exportCoordinatorExcel);
+router.get('/attendance-sheet', protectCoordinator, requireCoordinatorPasswordChanged, exportCoordinatorAttendancePdf);
 
 // Event-Scoped Email Audit Logs & Participant Notice Dispatch
 router.get('/email-logs', protectCoordinator, requireCoordinatorPasswordChanged, getCoordinatorEmailLogs);
