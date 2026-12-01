@@ -1,7 +1,7 @@
-import { Calendar, Download, ExternalLink } from 'lucide-react';
+import { Download, ExternalLink, FileText } from 'lucide-react';
 
 /**
- * Reusable CTA buttons to open or download the official CROSSROADS 2027 schedule image (/schedule.png).
+ * Reusable CTA buttons to open or download the official CROSSROADS 2027 schedule PDF (/SCHEDULE.pdf).
  */
 export default function SchedulePosterActions({
   size = 'md',
@@ -23,22 +23,22 @@ export default function SchedulePosterActions({
   return (
     <div className={`inline-flex flex-wrap items-center justify-center gap-2.5 ${className}`}>
       <a
-        href="/schedule.png"
+        href="/SCHEDULE.pdf"
         target="_blank"
         rel="noopener noreferrer"
         className={`${primaryClass} lc-font-heading inline-flex items-center justify-center gap-2 rounded-sm font-bold uppercase ${paddingClass} cursor-pointer`}
       >
-        <Calendar size={size === 'compact' ? 13 : 15} className={`${iconAccent} shrink-0`} />
+        <FileText size={size === 'compact' ? 13 : 15} className={`${iconAccent} shrink-0`} />
         <span>View Detailed Schedule</span>
         <ExternalLink size={size === 'compact' ? 12 : 14} className="opacity-80 shrink-0" />
       </a>
 
       {showDownload && (
         <a
-          href="/schedule.png"
-          download="CROSSROADS-2027-Schedule.png"
-          title="Download Official Schedule Image (PNG)"
-          aria-label="Download Official Schedule Image (PNG)"
+          href="/SCHEDULE.pdf"
+          download="CROSSROADS-2027-Schedule.pdf"
+          title="Download Official Schedule (PDF)"
+          aria-label="Download Official Schedule (PDF)"
           className={`lc-stone-btn lc-font-heading inline-flex items-center justify-center gap-1.5 rounded-sm font-bold uppercase ${
             size === 'compact'
               ? 'px-3 py-1.5 text-[11px] tracking-[0.12em]'
@@ -48,7 +48,7 @@ export default function SchedulePosterActions({
           } cursor-pointer`}
         >
           <Download size={size === 'compact' ? 13 : 15} className="text-[#E8C574] shrink-0" />
-          <span>Download</span>
+          <span>Download PDF</span>
         </a>
       )}
     </div>

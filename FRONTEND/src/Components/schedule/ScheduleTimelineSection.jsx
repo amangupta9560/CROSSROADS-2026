@@ -6,7 +6,7 @@ import {
   Calendar,
   ChevronDown,
   Clock,
-  Image as ImageIcon,
+  FileText,
   MapPin,
   Search,
   Sparkles,
@@ -227,7 +227,6 @@ export default function ScheduleTimelineSection({
 }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [showPosterPreview, setShowPosterPreview] = useState(false);
 
   const daysToRender = useMemo(() => {
     if (activeDay === 'Day 1' || activeDay === 'Day 2') {
@@ -344,36 +343,13 @@ export default function ScheduleTimelineSection({
               })}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <span className="text-xs font-mono text-[#E8C574]">
                 Showing <strong>{totalVisible}</strong> {totalVisible === 1 ? 'session' : 'sessions'}
               </span>
-              <button
-                type="button"
-                onClick={() => setShowPosterPreview((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#101D16] border border-[#C69B43]/40 hover:border-[#E8C574] text-[11px] font-bold uppercase tracking-wider text-[#E8C574] cursor-pointer transition-colors"
-              >
-                <ImageIcon className="w-3.5 h-3.5" />
-                <span>{showPosterPreview ? 'Hide Poster' : 'Preview Poster'}</span>
-              </button>
+              <SchedulePosterActions size="compact" />
             </div>
           </div>
-
-          {/* Optional Quick Inline Schedule Poster Preview */}
-          {showPosterPreview && (
-            <div className="pt-3 border-t border-[#C69B43]/20 space-y-3">
-              <div className="rounded-lg overflow-hidden border border-[#C69B43]/40 bg-[#080D0B]">
-                <img
-                  src="/schedule.png"
-                  alt="CROSSROADS 2027 Official Program Schedule Poster"
-                  className="w-full h-auto object-contain max-h-[75vh] mx-auto"
-                />
-              </div>
-              <div className="flex justify-center">
-                <SchedulePosterActions size="compact" variant="gold" />
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Day-Wise Schedule Sections */}
@@ -454,30 +430,28 @@ export default function ScheduleTimelineSection({
           </div>
         )}
 
-        {/* Prominent Official Schedule Poster Banner Card */}
+        {/* Prominent Official Schedule PDF Banner Card */}
         <div className="rounded-xl lc-stone-surface lc-carved-border p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5">
           <div className="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
             <a
-              href="/schedule.png"
+              href="/SCHEDULE.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-28 h-20 rounded-md overflow-hidden border border-[#C69B43]/45 shrink-0 hover:border-[#E8C574] transition-colors"
+              aria-label="Open Official Schedule PDF"
+              className="w-16 h-16 rounded-lg bg-[#101D16] border border-[#C69B43]/50 hover:border-[#E8C574] flex flex-col items-center justify-center shrink-0 transition-colors group"
             >
-              <img
-                src="/schedule.png"
-                alt="Official CROSSROADS 2027 Schedule Poster thumbnail"
-                className="w-full h-full object-cover"
-              />
+              <FileText className="w-6 h-6 text-[#E8C574] group-hover:scale-110 transition-transform" />
+              <span className="text-[9px] font-mono font-bold text-[#C69B43] mt-0.5">PDF</span>
             </a>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C69B43] font-bold block">
-                Official Timetable Image
+                Official Timetable PDF
               </span>
               <h3 className="lc-font-heading text-lg sm:text-xl font-bold text-[#E8DFC8]">
-                Want to Save the Full Schedule Poster?
+                Need the Official Schedule PDF?
               </h3>
               <p className="text-xs sm:text-sm text-[#E8DFC8]/75 mt-0.5">
-                Open the high-resolution Day 1 &amp; Day 2 poster or download it directly to your phone.
+                Open the full Day 1 &amp; Day 2 schedule PDF or download it directly to your device.
               </p>
             </div>
           </div>
