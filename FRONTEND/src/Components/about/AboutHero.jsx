@@ -105,7 +105,7 @@ export default function AboutHero() {
   };
 
   return (
-    <>
+    <div className="contents">
       <AnimatePresence>
         {introOpen && (
           <Motion.div
@@ -341,6 +341,6 @@ export default function AboutHero() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -23,7 +23,7 @@ import imgReelMaking from '../../assets/ai-events/reel-making.jpg';
 import imgRangoli from '../../assets/ai-events/rangoli-competition.jpg';
 import imgRockBand from '../../assets/ai-events/rock-band.png';
 import imgDance from '../../assets/ai-events/solo-dance.jpg';
-import imgCelebrity from '../../assets/ai-events/celebrity-flower-holi.jpg';
+import imgCelebrity from '../../assets/ai-events/celebrity-night.png';
 import imgProject from '../../assets/ai-events/project-exhibition.jpg';
 
 export const featuredEvents = [
@@ -61,24 +61,24 @@ export const featuredEvents = [
     glyph: '03',
   },
   {
-    title: 'Dance Competition',
+    title: 'Dance Competition (Solo)',
     category: 'Cultural · 2 Rounds',
     chamber: 'Fest Highlight 04 · Main Amphitheatre',
     icon: Sparkles,
-    desc: 'Two-round Solo & Group Dance championship across classical, hip-hop, folk, and fusion styles.',
-    tag: 'Solo & Group',
+    desc: 'Two-round solo choreography showcase across classical, Bollywood, hip-hop, and freestyle styles.',
+    tag: 'Solo (1 Member)',
     link: '/register?event=dance-competition',
     image: imgDance,
     glyph: '04',
   },
   {
-    title: 'Celebrity Night & Flower Holi',
+    title: 'Awards & Celebrity Night',
     category: 'Grand Finale · Day II Evening',
     chamber: 'Fest Highlight 05 · Main Ground',
     icon: Gamepad2,
-    desc: 'Unforgettable closing night with live star performances, grand awards, and joyful campus Flower Holi.',
+    desc: 'Unforgettable closing night with live star performances, grand awards ceremony, and celebratory dinner.',
     tag: 'Open Celebration',
-    link: '/schedule',
+    link: '/events/closing-ceremony',
     image: imgCelebrity,
     glyph: '05',
   },
@@ -222,12 +222,12 @@ export const faqs = [
   {
     question: 'What is CROSSROADS 2k27?',
     answer:
-      'CROSSROADS 2k27 is the flagship Annual Fest hosted by Hi-Tech Institute of Engineering & Technology (HIET), Ghaziabad in collaboration with Educational Partner Sunstone. It brings together over 1,500 students across North India for 17 vibrant cultural, creative, stage, innovation, and celebration events including Celebrity Night & Flower Holi.',
+      'CROSSROADS 2k27 is the flagship Annual Fest hosted by Hi-Tech Institute of Engineering & Technology (HIET), Ghaziabad in collaboration with Educational Partner Sunstone. It brings together over 1,500 students across North India for 17 vibrant cultural, creative, stage, innovation, and celebration events including Grand Celebrity Night.',
   },
   {
     question: 'When and where will CROSSROADS 2k27 take place?',
     answer:
-      'CROSSROADS 2k27 will be held on 05 Feb & 06 Feb 2027 (February 5–6, 2027) at the HIET Ghaziabad campus (NH-9). Day I begins at 10:00 AM with Inauguration followed immediately by the Reel Making Contest & Rangoli Competition, Project Exhibition, Dance Round 1, Academic Awards & Live Rock Band; Day II packs 11 morning events, Dance Finals, Award Ceremony & Celebrity Night with Flower Holi.',
+      'CROSSROADS 2k27 will be held on 05 Feb & 06 Feb 2027 (February 5–6, 2027) at the HIET Ghaziabad campus (NH-9). Day I begins at 10:00 AM with Inauguration followed immediately by the Reel Making Contest & Rangoli Competition, Project Exhibition, Dance Round 1, Academic Awards & Live Rock Band; Day II packs 11 morning events, Dance Finals, Award Ceremony & Grand Celebrity Night.',
   },
   {
     question: 'When do registrations start and what is the last date?',

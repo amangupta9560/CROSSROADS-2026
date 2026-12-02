@@ -202,7 +202,7 @@ app.get('/api/health', async (_req, res) => {
 app.get('/', (req, res) => {
   res.status(200).json({
     status: 'ok',
-    message: 'CROSSROADS 2027 Registration API is running',
+    message: 'CROSSROADS 2k27 Annual Fest Registration API is running',
     timestamp: new Date().toISOString()
   });
 });

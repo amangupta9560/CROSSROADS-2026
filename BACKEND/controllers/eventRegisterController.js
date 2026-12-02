@@ -447,7 +447,7 @@ const registerEventTeam = async (req, res) => {
     if (!settings.registrationOpen) {
       const msg =
         settings.closedMessage ||
-        'Online registrations for CROSSROADS 2027 are currently closed.';
+        'Online registrations for CROSSROADS 2k27 are currently closed.';
       await recordFailedRegistration(req, {
         errorType: 'closed_gate',
         httpStatus: 403,

@@ -135,7 +135,7 @@ export function buildFestivalJsonLd() {
     '@id': `${SITE_URL}/#festival`,
     name: 'CROSSROADS 2k27 — HIET Ghaziabad Annual Fest',
     description:
-      'Annual inter-college cultural and campus festival hosted by HIET Ghaziabad featuring 17 flagship events across dance, live rock band, fashion show, rangoli, reel making, youth parliament, ad-mad show, nukkad natak, culinary arts, innovation showcase, esports, treasure hunt, and Celebrity Night with Flower Holi.',
+      'Annual inter-college cultural and campus festival hosted by HIET Ghaziabad featuring 17 flagship events across dance, live rock band, fashion show, rangoli, reel making, youth parliament, ad-mad show, nukkad natak, culinary arts, innovation showcase, esports, treasure hunt, and Grand Celebrity Night.',
     startDate: '2027-02-05T10:00:00+05:30',
     endDate: '2027-02-06T20:00:00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',

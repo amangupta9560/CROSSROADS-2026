@@ -395,7 +395,7 @@ const exportCoordinatorExcel = async (req, res) => {
     // Read-only export: does NOT update `exported` flags in MongoDB
     const workbook = await buildFormattedRegistrationWorkbook(teams, `${eventLabel} (Coordinator Export)`);
     const safeSlug = targetEventId.replace(/[^a-zA-Z0-9_-]/g, '_');
-    const filename = `CROSSROADS_2027_${safeSlug}_${new Date().toISOString().split('T')[0]}.xlsx`;
+    const filename = `CROSSROADS_2k27_${safeSlug}_${new Date().toISOString().split('T')[0]}.xlsx`;
 
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
@@ -448,7 +448,7 @@ const exportCoordinatorAttendancePdf = async (req, res) => {
     });
 
     const safeSlug = targetEventId.replace(/[^a-zA-Z0-9_-]/g, '_');
-    const filename = `CROSSROADS_2027_${safeSlug}_Attendance_Sheet_${new Date().toISOString().split('T')[0]}.pdf`;
+    const filename = `CROSSROADS_2k27_${safeSlug}_Attendance_Sheet_${new Date().toISOString().split('T')[0]}.pdf`;
 
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
@@ -573,7 +573,7 @@ const dispatchCoordinatorEventEmail = async (req, res, forcePreviewOnly = false)
       return res.status(400).json({ msg: 'No participants in your assigned event match these filters' });
     }
 
-    let accentColor = '#C69B43';
+    let accentColor = '#c88c32';
     let badgeText = `${getEventDisplay(targetEventId).toUpperCase()} UPDATE`;
     if (urgency === 'urgent') {
       accentColor = '#DC2626';

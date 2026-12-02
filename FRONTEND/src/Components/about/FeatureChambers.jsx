@@ -154,11 +154,11 @@ export default function FeatureChambers() {
 
   if (!isDesktop || prefersReducedMotion) {
     return (
-      <section
-        aria-label="What Makes CROSSROADS Different"
-        style={{ zIndex: 50 }}
-        className="relative py-18 sm:py-24 ss-navy-section text-white rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-white/20 shadow-[0_-24px_65px_rgba(10,16,32,0.4)] overflow-hidden"
-      >
+      <div key="features-mobile" className="relative w-full" style={{ zIndex: 50 }}>
+        <section
+          aria-label="What Makes CROSSROADS Different"
+          className="relative py-18 sm:py-24 ss-navy-section text-white rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-white/20 shadow-[0_-24px_65px_rgba(10,16,32,0.4)] overflow-hidden"
+        >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-8">
           <Motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -187,16 +187,17 @@ export default function FeatureChambers() {
           ))}
         </div>
       </section>
+      </div>
     );
   }
 
   return (
-    <section
-      ref={sectionRef}
-      aria-label="What Makes CROSSROADS Different"
-      style={{ zIndex: 50 }}
-      className="relative min-h-[100dvh] w-full flex flex-col justify-center py-20 ss-navy-section text-white rounded-t-[2.25rem] border-t border-white/25 shadow-[0_-28px_80px_rgba(10,16,32,0.5)] overflow-hidden"
-    >
+    <div key="features-desktop" className="relative w-full" style={{ zIndex: 50 }}>
+      <section
+        ref={sectionRef}
+        aria-label="What Makes CROSSROADS Different"
+        className="relative min-h-[100dvh] w-full flex flex-col justify-center py-20 ss-navy-section text-white rounded-t-[2.25rem] border-t border-white/25 shadow-[0_-28px_80px_rgba(10,16,32,0.5)] overflow-hidden"
+      >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 inset-x-0 h-[3px] z-30 bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be]"
@@ -267,5 +268,6 @@ export default function FeatureChambers() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

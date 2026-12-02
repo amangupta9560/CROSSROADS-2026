@@ -113,12 +113,12 @@ export default function ScrollJourney() {
 
   if (!isDesktop || prefersReducedMotion) {
     return (
-      <section
-        ref={mobileWrapRef}
-        aria-label="What is CROSSROADS"
-        style={{ zIndex: 20 }}
-        className="relative py-16 sm:py-24 px-4 sm:px-6 bg-white rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-[#223668]/15 shadow-[0_-24px_65px_rgba(21,31,56,0.22)] overflow-hidden"
-      >
+      <div key="journey-mobile" className="relative w-full" style={{ zIndex: 20 }}>
+        <section
+          ref={mobileWrapRef}
+          aria-label="What is CROSSROADS"
+          className="relative py-16 sm:py-24 px-4 sm:px-6 bg-white rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-[#223668]/15 shadow-[0_-24px_65px_rgba(21,31,56,0.22)] overflow-hidden"
+        >
         <div className="max-w-6xl mx-auto">
           <Motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -170,7 +170,7 @@ export default function ScrollJourney() {
                 </p>
                 <p className="text-sm sm:text-base text-[#6e6e6e] leading-relaxed mb-4">
                   CROSSROADS is built to celebrate student culture, performing arts, creative
-                  storytelling, friendly competition, and unforgettable Flower Holi energy.
+                  storytelling, friendly competition, and unforgettable stage energy.
                 </p>
                 <p className="text-xs sm:text-sm text-[#6e6e6e] leading-relaxed mb-6">
                   From Day 1 Inauguration, Reel Making, and Rangoli artistry to rock bands, fashion
@@ -192,16 +192,17 @@ export default function ScrollJourney() {
           </Motion.div>
         </div>
       </section>
+      </div>
     );
   }
 
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Scroll-Controlled Annual Fest Journey & Origin"
-      style={{ zIndex: 20 }}
-      className="relative min-h-[100dvh] w-full overflow-hidden flex items-center ss-navy-section text-white rounded-t-[2.25rem] border-t border-white/25 shadow-[0_-28px_80px_rgba(10,16,32,0.55)]"
-    >
+    <div key="journey-desktop" className="relative w-full" style={{ zIndex: 20 }}>
+      <section
+        ref={sectionRef}
+        aria-label="Scroll-Controlled Annual Fest Journey & Origin"
+        className="relative min-h-[100dvh] w-full overflow-hidden flex items-center ss-navy-section text-white rounded-t-[2.25rem] border-t border-white/25 shadow-[0_-28px_80px_rgba(10,16,32,0.55)]"
+      >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 inset-x-0 h-[3px] z-30 bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be]"
@@ -314,7 +315,7 @@ export default function ScrollJourney() {
                     }`}
                 >
                   Starting right after Inauguration with Reel Making and Rangoli and cresting at
-                  Celebrity Night with Flower Holi, every stage welcomes your best moment.
+                  Celebrity Night, every stage welcomes your best moment.
                 </p>
               </div>
             </div>
@@ -364,5 +365,6 @@ export default function ScrollJourney() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

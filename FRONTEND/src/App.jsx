@@ -1,7 +1,6 @@
-import { Suspense, lazy } from 'react';
+import { Component, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import SoundProvider from './context/SoundProvider.jsx';
 import Navbar from './Pages/Navbar.jsx';
 import Footer from './Pages/Footer.jsx';
 import BroadcastBanner from './Components/BroadcastBanner.jsx';
@@ -34,6 +33,40 @@ const RouteLoader = () => (
   </div>
 );
 
+class AppErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[85dvh] ss-navy-hero text-white flex flex-col items-center justify-center px-6 text-center">
+          <h1 className="lc-font-display text-2xl sm:text-3xl font-extrabold mb-3">
+            CROSSROADS <span className="text-[#dec8a0]">2k27</span>
+          </h1>
+          <p className="text-sm text-white/80 max-w-md mb-6">
+            A display refresh is needed to continue smoothly.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-6 py-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white font-bold text-xs uppercase tracking-wider cursor-pointer"
+          >
+            Reload Page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const LegacyRegisterRedirect = () => {
   const location = useLocation();
   return <Navigate to={`/register${location.search || ''}`} replace />;
@@ -42,7 +75,7 @@ const LegacyRegisterRedirect = () => {
 // Reusable layout with coordinated top Broadcast Banner + Navbar stack and Footer
 const MainLayout = ({ children }) => {
   return (
-    <>
+    <div className="contents">
       <div className="fixed top-0 left-0 right-0 z-[100] pointer-events-none">
         <div className="pointer-events-auto">
           <BroadcastBanner />
@@ -51,7 +84,7 @@ const MainLayout = ({ children }) => {
       </div>
       {children}
       <Footer />
-    </>
+    </div>
   );
 };
 
@@ -59,7 +92,7 @@ const App = () => {
   return (
     <MotionConfig reducedMotion="user">
       <Router>
-        <SoundProvider>
+        <AppErrorBoundary>
           <Suspense fallback={<RouteLoader />}>
             <Routes>
               {/* Public Pages */}
@@ -82,11 +115,11 @@ const App = () => {
               <Route path="/coordinator/login" element={<CoordinatorLogin />} />
               <Route path="/coordinator/dashboard" element={<CoordinatorDashboard />} />
 
-              {/* Custom Lost Civilization 404 Page */}
+              {/* Custom 404 Page */}
               <Route path="*" element={<MainLayout><NotFound /></MainLayout>} />
             </Routes>
           </Suspense>
-        </SoundProvider>
+        </AppErrorBoundary>
       </Router>
     </MotionConfig>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Compass, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, Compass, Sparkles } from 'lucide-react';
 import {
   AnimatePresence,
   motion as Motion,
@@ -10,7 +10,6 @@ import {
   useSpring,
 } from 'framer-motion';
 import '../Components/home/lostCivilization.css';
-import { useHorrorSound } from '../context/soundStore.js';
 
 const navItems = [
   { name: 'Home', path: '/' },
@@ -153,7 +152,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const prefersReduced = useReducedMotion();
-  const { enabled: soundEnabled, unlocked: soundUnlocked, toggleSound } = useHorrorSound();
 
   const { scrollYProgress } = useScroll();
   const scrollScaleX = useSpring(scrollYProgress, {
@@ -201,7 +199,7 @@ export default function Navbar() {
   };
 
   return (
-    <>
+    <div className="contents">
       <Motion.header
         initial={prefersReduced ? false : { y: -28, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -237,34 +235,6 @@ export default function Navbar() {
                 ))}
               </ul>
 
-              <button
-                type="button"
-                onClick={toggleSound}
-                aria-label={soundEnabled ? 'Mute fest audio' : 'Enable fest audio'}
-                title={
-                  !soundEnabled
-                    ? 'Enable Fest Audio'
-                    : soundUnlocked
-                    ? 'Mute Fest Audio'
-                    : 'Play Fest Audio'
-                }
-                className={`relative w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 cursor-pointer ${
-                  soundEnabled && soundUnlocked
-                    ? 'bg-[#223668] border-[#223668] text-[#dec8a0] shadow-[0_4px_14px_rgba(34,54,104,0.28)]'
-                    : 'bg-[#f5f6fa] border-[#0d0d0d]/15 text-[#22366a] hover:text-[#c88c32] hover:border-[#c88c32]/50'
-                }`}
-              >
-                {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-                {soundEnabled && (
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full ${
-                      soundUnlocked ? 'bg-emerald-500 animate-pulse' : 'bg-[#c88c32] animate-ping'
-                    }`}
-                  />
-                )}
-              </button>
-
               <NavLink
                 to="/register"
                 className={`lc-gold-btn lc-font-heading group relative inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded font-bold text-xs uppercase tracking-[0.12em] transition-all duration-300 ${
@@ -281,21 +251,8 @@ export default function Navbar() {
               </NavLink>
             </div>
 
-            {/* Mobile Sound + Hamburger Controls */}
+            {/* Mobile Hamburger Control */}
             <div className="md:hidden flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleSound}
-                aria-label={soundEnabled ? 'Mute fest audio' : 'Enable fest audio'}
-                className={`relative w-10 h-10 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
-                  soundEnabled && soundUnlocked
-                    ? 'bg-[#223668] border-[#223668] text-[#dec8a0]'
-                    : 'bg-[#f5f6fa] border-[#0d0d0d]/15 text-[#22366a]'
-                }`}
-              >
-                {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-              </button>
-
               <button
                 type="button"
                 onClick={() => setOpen((prev) => !prev)}
@@ -435,6 +392,6 @@ export default function Navbar() {
           </>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

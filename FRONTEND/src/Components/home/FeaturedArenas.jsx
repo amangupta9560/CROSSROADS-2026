@@ -229,11 +229,12 @@ export default function FeaturedArenas() {
   // Mobile & Tablet Responsive Touch-Swipe Interactive Deck
   if (!isDesktop || prefersReducedMotion) {
     return (
-      <section
-        id="arenas"
-        aria-label="Explore Featured Annual Fest Events"
-        className="relative z-10 py-16 sm:py-24 bg-[#f5f6fa] border-t border-[#0d0d0d]/10 overflow-hidden"
-      >
+      <div key="featured-mobile" className="relative w-full">
+        <section
+          id="arenas"
+          aria-label="Explore Featured Annual Fest Events"
+          className="relative z-10 py-16 sm:py-24 bg-[#f5f6fa] border-t border-[#0d0d0d]/10 overflow-hidden"
+        >
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <Motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -313,17 +314,19 @@ export default function FeaturedArenas() {
           </Link>
         </div>
       </section>
+      </div>
     );
   }
 
   return (
-    <section
-      id="arenas"
-      ref={sectionRef}
-      aria-label="Explore Featured Annual Fest Events"
-      className="relative z-10 min-h-[100dvh] w-full flex flex-col justify-center py-20 px-6 lg:px-10 bg-[#f5f6fa] border-t border-[#0d0d0d]/10 overflow-hidden"
-      style={{ perspective: '1200px' }}
-    >
+    <div key="featured-desktop" className="relative w-full">
+      <section
+        id="arenas"
+        ref={sectionRef}
+        aria-label="Explore Featured Annual Fest Events"
+        className="relative z-10 min-h-[100dvh] w-full flex flex-col justify-center py-20 px-6 lg:px-10 bg-[#f5f6fa] border-t border-[#0d0d0d]/10 overflow-hidden"
+        style={{ perspective: '1200px' }}
+      >
       {/* Massive Scrubbed Background Watermark */}
       <div
         ref={watermarkRef}
@@ -510,5 +513,6 @@ export default function FeaturedArenas() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

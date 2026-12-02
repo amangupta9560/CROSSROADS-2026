@@ -57,7 +57,7 @@ const About = () => {
     <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
         title="About CROSSROADS 2k27 — Story, Vision & Guidelines | HIET Ghaziabad × Sunstone"
-        description="Discover CROSSROADS 2k27, HIET Ghaziabad's flagship Annual Fest powered by Sunstone: eligibility guidelines, ₹1,00,000+ prize pool, 17 annual events, Celebrity Night & Flower Holi."
+        description="Discover CROSSROADS 2k27, HIET Ghaziabad's flagship Annual Fest powered by Sunstone: eligibility guidelines, ₹1,00,000+ prize pool, 17 annual events & Grand Celebrity Night."
         path={ROUTE_PATHS.about}
         jsonLd={jsonLd}
       />

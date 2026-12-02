@@ -149,7 +149,7 @@ export default function FinalGateway({ registrationOpen }) {
 
         <p className="text-sm sm:text-xl text-white/88 max-w-2xl mx-auto leading-relaxed mb-9 sm:mb-10">
           Two unforgettable days of campus celebration, live stage spotlights, competitions, and
-          Flower Holi await you. Reserve your free pass before slots fill up.
+          Celebrity Night await you. Reserve your free pass before slots fill up.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 max-w-xl mx-auto">

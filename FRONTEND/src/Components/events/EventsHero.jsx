@@ -186,7 +186,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           className="text-sm sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed mb-3"
         >
           Two days of reel making, rangoli artistry, dance battles, fashion runway, rock bands,
-          innovation showcases, esports, and Celebrity Night &amp; Flower Holi at HIET Ghaziabad.
+          innovation showcases, esports, and Grand Celebrity Night at HIET Ghaziabad.
         </Motion.p>
 
         <div className="mb-6 min-h-[26px] flex items-center justify-center">
@@ -196,7 +196,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
               'REEL MAKING & RANGOLI CONTEST.',
               'DANCE, ROCK BAND & NUKKAD-NATAK.',
               'FASHION SHOW & YOUTH PARLIAMENT.',
-              'ESPORTS, TREASURE HUNT & FLOWER HOLI.',
+              'ESPORTS, TREASURE HUNT & CELEBRITY NIGHT.',
             ]}
             className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.18em] font-bold text-white"
             accentColor="#dec8a0"

@@ -94,8 +94,8 @@ export const uniqueFeatures = [
   {
     icon: Sparkles,
     rune: 'PILLAR 06',
-    title: 'Celebrity Night & Flower Holi',
-    desc: 'Two unforgettable days culminating in Awards, Celebrity Night performances, Flower Holi, and closing dinner.',
+    title: 'Awards & Celebrity Night',
+    desc: 'Two unforgettable days culminating in Grand Awards, Celebrity Night performances, and closing dinner.',
   },
 ];
 
@@ -108,7 +108,7 @@ export const eventTypes = [
     events: [
       'Dance Competition (Solo) & Group Dance (2 Rounds)',
       'Live Rock Musical Band & Fashion Show',
-      'Celebrity Night & Flower Holi (Day II Evening)',
+      'Awards & Celebrity Night (Day II Evening)',
     ],
   },
   {
@@ -185,7 +185,7 @@ export const whyJoin = [
     icon: Rocket,
     glyph: '05',
     title: 'Two Days of Celebration',
-    desc: 'Uninterrupted festival energy from morning Inauguration, Reel & Rangoli to Live Rock Band & Flower Holi.',
+    desc: 'Uninterrupted festival energy from morning Inauguration, Reel & Rangoli to Live Rock Band & Celebrity Night.',
   },
   {
     icon: Zap,

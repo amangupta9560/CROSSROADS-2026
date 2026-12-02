@@ -59,7 +59,7 @@ export default function ScrollHudRail() {
   const activeChapter = CHAPTERS[activeIdx] || CHAPTERS[0];
 
   return (
-    <>
+    <div className="contents">
       {/* Bottom Edge Progress Bar (All Viewports including Mobile) */}
       <div
         aria-hidden="true"
@@ -146,6 +146,6 @@ export default function ScrollHudRail() {
           </button>
         </div>
       )}
-    </>
+    </div>
   );
 }

@@ -26,7 +26,7 @@ const DAY_META = {
   },
   'Day 2': {
     heading: 'DAY 2 • 06 FEBRUARY 2027 (SATURDAY)',
-    subtitle: '11 Parallel Morning Events (10 AM – 1 PM), Dance Finals, Grand Award Ceremony, Celebrity Night & Flower Holi',
+    subtitle: '11 Parallel Morning Events (10 AM – 1 PM), Dance Finals, Grand Award Ceremony & Celebrity Night',
     span: '10:00 AM – 8:00 PM+',
   },
 };

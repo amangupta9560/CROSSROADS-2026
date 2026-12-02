@@ -278,9 +278,9 @@ export const SCHEDULE_DATA = {
     },
     {
       time: '5:00 PM – 8:00 PM',
-      title: 'Celebrity Night & Flower Holi',
+      title: 'Celebrity Night',
       description:
-        'Grand evening celebration featuring live star performances and an exuberant campus Flower Holi.',
+        'Grand evening celebration featuring live star performances and memorable campus festivities.',
       category: 'entertainment',
       icon: PartyPopper,
       duration: '3 hrs',

@@ -38,7 +38,8 @@ export default function PreloaderCurtain() {
   };
 
   return (
-    <AnimatePresence>
+    <div className="contents">
+      <AnimatePresence>
       {visible && (
         <Motion.div
           initial={{ opacity: 1 }}
@@ -80,6 +81,7 @@ export default function PreloaderCurtain() {
           </div>
         </Motion.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </div>
   );
 }

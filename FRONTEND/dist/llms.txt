@@ -18,7 +18,7 @@
 - [Home](https://crossroads-hiet.netlify.app/): Annual Fest overview, live countdown to Feb 05, 2027, featured events, prizes, leadership council, and FAQs.
 - [About CROSSROADS 2k27](https://crossroads-hiet.netlify.app/about): Origins, vision and mission, eligibility rules, milestones, and HIET × Sunstone annual fest heritage.
 - [Events & Competitions](https://crossroads-hiet.netlify.app/events): Full catalog of 17 cultural, music, dance, fine arts, drama, culinary, gaming, innovation, and adventure fest events with rulebook PDFs.
-- [Event Schedule](https://crossroads-hiet.netlify.app/schedule): Complete Day 1 (Feb 05, 2027 — starting with Inauguration followed by Reel Making & Rangoli Competition) and Day 2 (Feb 06, 2027) timetable including Celebrity Night & Flower Holi.
+- [Event Schedule](https://crossroads-hiet.netlify.app/schedule): Complete Day 1 (Feb 05, 2027 — starting with Inauguration followed by Reel Making & Rangoli Competition) and Day 2 (Feb 06, 2027) timetable including Grand Celebrity Night.
 - [Leadership & Team](https://crossroads-hiet.netlify.app/team): HIET Ghaziabad leadership council, advisory board, and faculty heads of department.
 - [Squad Registration](https://crossroads-hiet.netlify.app/register): Zero-fee online registration portal supporting team autosave, unique ID assignment, and instant email confirmation passes.
 - [Contact Us](https://crossroads-hiet.netlify.app/contact): Organizing committee inquiry form, WhatsApp/email channels, and campus directions.
@@ -41,4 +41,4 @@
 - [Ad-Mad Show](https://crossroads-hiet.netlify.app/events/ad-mad-show): Comedy brand pitch stage showdown (1–5 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Block 2 Stage).
 - [Nukkad-Natak](https://crossroads-hiet.netlify.app/events/nukkad-natak): Campus street theatre & social-awareness drama (5–8 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Amphitheatre / Open Stage).
 - [Fashion Show](https://crossroads-hiet.netlify.app/events/fashion-show): Couture theme runway showcase (1–8 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Main Runway).
-- [Awards, Celebrity Night & Flower Holi](https://crossroads-hiet.netlify.app/events/closing-ceremony): Award Ceremony (4:00 PM), Celebrity Night & Flower Holi (5:00–8:00 PM), and Dinner (Feb 06, Main Ground / Amphitheatre).
+- [Awards & Celebrity Night](https://crossroads-hiet.netlify.app/events/closing-ceremony): Award Ceremony (4:00 PM), Celebrity Night (5:00–8:00 PM), and Dinner (Feb 06, Main Ground / Amphitheatre).

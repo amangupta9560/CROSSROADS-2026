@@ -71,7 +71,7 @@ export default function ScheduleHero({
 
         <p className="text-sm sm:text-base text-white/85 max-w-2xl mx-auto leading-relaxed mb-6">
           Day 1 kicks off with the Opening Inauguration followed immediately by the Reel Making Contest
-          and Rangoli Competition, leading through two days of events up to Celebrity Night &amp; Flower Holi.
+          and Rangoli Competition, leading through two days of events up to our Grand Celebrity Night.
         </p>
 
         {/* Compact Status & Official Detailed Schedule Poster CTAs */}

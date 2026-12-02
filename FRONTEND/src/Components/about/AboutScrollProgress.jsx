@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 const ABOUT_CHAPTERS = [
   { id: 'about-beginning', code: '01', label: 'STORY' },
@@ -16,8 +15,6 @@ const ABOUT_CHAPTERS = [
 export default function AboutScrollProgress() {
   const [progress, setProgress] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [soundEnabled, setSoundEnabled] = useState(false);
-  const audioRef = useRef(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -54,62 +51,6 @@ export default function AboutScrollProgress() {
     };
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (audioRef.current) {
-        try {
-          audioRef.current.ctx.close();
-        } catch {
-          // ignore
-        }
-        audioRef.current = null;
-      }
-    };
-  }, []);
-
-  const toggleSound = () => {
-    if (!soundEnabled) {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const master = ctx.createGain();
-        master.gain.value = 0.04;
-        master.connect(ctx.destination);
-
-        const osc1 = ctx.createOscillator();
-        osc1.type = 'sine';
-        osc1.frequency.value = 55;
-        const osc2 = ctx.createOscillator();
-        osc2.type = 'triangle';
-        osc2.frequency.value = 82.41;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 170;
-
-        osc1.connect(filter);
-        osc2.connect(filter);
-        filter.connect(master);
-
-        osc1.start();
-        osc2.start();
-        audioRef.current = { ctx, osc1, osc2 };
-        setSoundEnabled(true);
-      } catch {
-        setSoundEnabled(false);
-      }
-    } else if (audioRef.current) {
-      try {
-        audioRef.current.ctx.close();
-      } catch {
-        // ignore
-      }
-      audioRef.current = null;
-      setSoundEnabled(false);
-    }
-  };
-
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -118,7 +59,7 @@ export default function AboutScrollProgress() {
   const currentChapter = ABOUT_CHAPTERS[activeIdx] || ABOUT_CHAPTERS[0];
 
   return (
-    <>
+    <div className="contents">
       {/* Mobile / Tablet Bottom Hairline Progress */}
       <div
         aria-hidden="true"
@@ -186,8 +127,8 @@ export default function AboutScrollProgress() {
         </span>
       </aside>
 
-      {/* Bottom Floating Chapter Pill + Ambient Audio Toggle */}
-      <div className="fixed bottom-3.5 left-3.5 sm:left-5 xl:left-auto right-3.5 sm:right-5 z-[98] flex items-center justify-between xl:justify-end gap-2 pointer-events-none">
+      {/* Bottom Floating Chapter Pill */}
+      <div className="fixed bottom-3.5 left-3.5 sm:left-5 z-[98] flex items-center pointer-events-none">
         <button
           type="button"
           onClick={() => {
@@ -202,21 +143,7 @@ export default function AboutScrollProgress() {
             {currentChapter.code} / 0{ABOUT_CHAPTERS.length} · {currentChapter.label}
           </span>
         </button>
-
-        <button
-          type="button"
-          onClick={toggleSound}
-          aria-label={soundEnabled ? 'Mute ambient fest tone' : 'Enable ambient fest tone'}
-          className="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 rounded bg-white/95 backdrop-blur-md border border-[#223668]/20 hover:border-[#c88c32] text-[#223668] text-[10px] font-bold tracking-[0.14em] uppercase shadow-lg transition-colors cursor-pointer"
-        >
-          {soundEnabled ? (
-            <Volume2 size={13} className="text-[#c88c32]" />
-          ) : (
-            <VolumeX size={13} className="text-[#6e6e6e]" />
-          )}
-          <span className="hidden sm:inline">{soundEnabled ? 'AMBIENT ON' : 'TONE'}</span>
-        </button>
       </div>
-    </>
+    </div>
   );
 }

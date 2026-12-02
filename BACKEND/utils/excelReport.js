@@ -116,7 +116,7 @@ const populateDetailedTeamSheet = (sheet, teamList, sheetTitle) => {
   const groupRow = sheet.addRow(new Array(17).fill(''));
   groupRow.height = 24;
   const superGroups = [
-    { range: 'A4:E4', label: 'TEAM & ARENA DETAILS', bg: 'FF1E3A8A' },
+    { range: 'A4:E4', label: 'TEAM & EVENT DETAILS', bg: 'FF223668' },
     { range: 'F4:I4', label: 'INSTITUTION & ACADEMICS', bg: 'FF0F766E' },
     { range: 'J4:N4', label: 'PARTICIPANT ROSTER (LEADER + TEAMMATES)', bg: 'FF4338CA' },
     { range: 'O4:Q4', label: 'VERIFICATION & TRACKING', bg: 'FF0F172A' }

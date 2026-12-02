@@ -189,11 +189,12 @@ export default function PrizeShowcase() {
   // Mobile / Tablet Responsive Vault with Smooth Interactive Phase Switcher
   if (!isDesktop || prefersReducedMotion) {
     return (
-      <section
-        id="vault"
-        aria-label="Grand Prize Pool Showcase"
-        className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 ss-ocean-section ss-ocean border-t border-white/15 overflow-hidden"
-      >
+      <div key="prize-mobile" className="relative w-full">
+        <section
+          id="vault"
+          aria-label="Grand Prize Pool Showcase"
+          className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 ss-ocean-section ss-ocean border-t border-white/15 overflow-hidden"
+        >
         <FloatingParticles density="sparse" />
         <div className="relative max-w-4xl mx-auto">
           <Motion.div
@@ -315,17 +316,19 @@ export default function PrizeShowcase() {
           </Motion.div>
         </div>
       </section>
+      </div>
     );
   }
 
   return (
-    <section
-      id="vault"
-      ref={sectionRef}
-      aria-label="Grand Prize Pool Showcase"
-      className="relative z-10 min-h-[100dvh] w-full flex flex-col justify-center py-20 px-6 lg:px-10 ss-ocean-section ss-ocean border-t border-white/15 overflow-hidden"
-      style={{ perspective: '1200px' }}
-    >
+    <div key="prize-desktop" className="relative w-full">
+      <section
+        id="vault"
+        ref={sectionRef}
+        aria-label="Grand Prize Pool Showcase"
+        className="relative z-10 min-h-[100dvh] w-full flex flex-col justify-center py-20 px-6 lg:px-10 ss-ocean-section ss-ocean border-t border-white/15 overflow-hidden"
+        style={{ perspective: '1200px' }}
+      >
       <FloatingParticles density="sparse" />
 
       <div
@@ -490,5 +493,6 @@ export default function PrizeShowcase() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

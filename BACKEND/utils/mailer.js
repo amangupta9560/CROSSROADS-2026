@@ -206,7 +206,7 @@ const escapeHtml = (str) => {
 };
 
 /**
- * Full-bleed edge-to-edge Lost Civilization email document (0 outer margin & 0 outer padding)
+ * Full-bleed edge-to-edge Sunstone-aligned email document (0 outer margin & 0 outer padding)
  * displaying top global `email banner.png`, salutation/tagline zone, modular body, activated WhatsApp
  * community block, social links, and support contact (`techfusion@hietgroup.org`).
  */
@@ -280,11 +280,11 @@ const buildResponsiveEmailDocument = ({
             </td>
           </tr>
 
-          <!-- Subtle Navy & Gold Seal Strip -->
+          <!-- Sunstone Educational Partner & Deep Navy Seal Strip -->
           <tr>
-            <td style="margin:0; padding:9px 14px; background-color:#151f38; border-top:3px solid ${accentColor}; text-align:center;">
+            <td style="margin:0; padding:10px 14px; background-color:#151f38; border-top:3px solid ${accentColor}; text-align:center;">
               <span style="font-size:10px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:#dec8a0;">
-                ${escapeHtml(badgeText)} &bull; ${IDENTITY.festDates}
+                ${escapeHtml(badgeText)} &bull; ${IDENTITY.festDates} &bull; SUNSTONE PARTNER
               </span>
             </td>
           </tr>

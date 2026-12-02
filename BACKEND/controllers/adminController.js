@@ -761,7 +761,7 @@ const exportExcel = async (req, res) => {
 
     const slug = (event && event !== 'all' ? event : track && track !== 'all' ? track : 'All')
       .replace(/[^a-zA-Z0-9_-]/g, '_');
-    const filename = `CROSSROADS_2027_${slug}_${new Date().toISOString().split('T')[0]}.xlsx`;
+    const filename = `CROSSROADS_2k27_${slug}_${new Date().toISOString().split('T')[0]}.xlsx`;
 
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
@@ -1070,7 +1070,7 @@ const sendConditionalEmail = async (req, res) => {
       return res.status(400).json({ msg: 'Subject and message are required' });
     }
 
-    let accentColor = '#C69B43';
+    let accentColor = '#c88c32';
     let badgeText = 'OFFICIAL COMMUNICATION';
     if (urgency === 'urgent') {
       accentColor = '#DC2626';
@@ -1163,7 +1163,7 @@ const sendBroadcast = async (req, res) => {
       recipientsCount = uniqueEmails.size;
 
       if (validTeams.length > 0) {
-        let accentColor = '#C69B43';
+        let accentColor = '#c88c32';
         let badgeText = 'OFFICIAL FEST BROADCAST';
         if (urgency === 'urgent') {
           accentColor = '#DC2626';
@@ -1502,54 +1502,54 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
     const showCollegeTable = reportType === 'college_digest' || reportType === 'executive_summary' || reportType === 'authority_digest';
 
     const bodyHtml = `
-      <p style="font-size:15px; margin:0 0 8px; color:#E8DFC8; font-weight:700;">
+      <p style="font-size:15px; margin:0 0 8px; color:#223668; font-weight:700;">
         ${escapeHtml(salutation || meta.defaultSalutation)}
       </p>
-      <div style="margin:0 0 14px; padding:10px 12px; background-color:#0B140F; border-left:3px solid #C69B43;">
-        <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#E8C574; text-transform:uppercase;">
-          ${BRAND_NAME} &bull; THE LOST CIVILIZATION
+      <div style="margin:0 0 14px; padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #c88c32;">
+        <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#223668; text-transform:uppercase;">
+          ${BRAND_NAME} &bull; HIET GHAZIABAD ANNUAL FEST
         </div>
-        <div style="font-size:12px; font-weight:700; color:#C7BFA9; margin-top:2px;">
-          "${THEME_TAGLINE}"
+        <div style="font-size:12px; font-weight:600; color:#444444; margin-top:2px;">
+          ${THEME_TAGLINE}
         </div>
       </div>
-      <p style="font-size:14px; line-height:1.65; color:#C7BFA9; margin:0 0 16px;">
-        Here is the official registration dossier for <strong style="color:#E8C574;">${BRAND_NAME}</strong> covering
-        <strong style="color:#6EE7B7;">${escapeHtml(scopeLabel)}</strong> as of
+      <p style="font-size:14px; line-height:1.65; color:#222222; margin:0 0 16px;">
+        Here is the official registration dossier for <strong style="color:#223668;">${BRAND_NAME}</strong> covering
+        <strong style="color:#006064;">${escapeHtml(scopeLabel)}</strong> as of
         <strong>${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })} IST</strong>.
       </p>
 
       ${remarks ? `
-        <div style="margin:0 0 18px; padding:12px 14px; background:#0B140F; border-left:3px solid #C69B43; border-radius:4px;">
-          <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#E8C574;">Coordinator Note</div>
-          <p style="margin:5px 0 0; font-size:13.5px; color:#E8DFC8; line-height:1.6; white-space:pre-wrap;">${escapeHtml(remarks)}</p>
+        <div style="margin:0 0 18px; padding:12px 14px; background:#f2e8d9; border-left:3px solid #c88c32; border-radius:6px;">
+          <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#223668;">Coordinator Note</div>
+          <p style="margin:5px 0 0; font-size:13.5px; color:#222222; line-height:1.6; white-space:pre-wrap;">${escapeHtml(remarks)}</p>
         </div>
       ` : ''}
 
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; margin:0 0 18px;">
         <tr>
           <td class="kpi-col" width="25%" style="padding:0 4px 0 0; vertical-align:top;">
-            <div style="background:#0B140F; border:1px solid #3A4D3E; border-radius:6px; padding:10px 6px; text-align:center;">
-              <div style="font-size:10px; color:#E8C574; font-weight:700; text-transform:uppercase;">Total Teams</div>
-              <div style="font-size:22px; font-weight:800; color:#E8DFC8; margin-top:3px;">${stats.totalTeams}</div>
+            <div style="background:#f5f6fa; border:1px solid #d9dee9; border-radius:6px; padding:10px 6px; text-align:center;">
+              <div style="font-size:10px; color:#6e6e6e; font-weight:700; text-transform:uppercase;">Total Teams</div>
+              <div style="font-size:22px; font-weight:800; color:#223668; margin-top:3px;">${stats.totalTeams}</div>
             </div>
           </td>
           <td class="kpi-col" width="25%" style="padding:0 4px; vertical-align:top;">
-            <div style="background:#0B140F; border:1px solid #2E6F4E; border-radius:6px; padding:10px 6px; text-align:center;">
-              <div style="font-size:10px; color:#6EE7B7; font-weight:700; text-transform:uppercase;">Total Students</div>
-              <div style="font-size:22px; font-weight:800; color:#6EE7B7; margin-top:3px;">${stats.totalStudents}</div>
+            <div style="background:#f5f6fa; border:1px solid #a6e3d8; border-radius:6px; padding:10px 6px; text-align:center;">
+              <div style="font-size:10px; color:#006064; font-weight:700; text-transform:uppercase;">Total Students</div>
+              <div style="font-size:22px; font-weight:800; color:#006064; margin-top:3px;">${stats.totalStudents}</div>
             </div>
           </td>
           <td class="kpi-col" width="25%" style="padding:0 4px; vertical-align:top;">
-            <div style="background:#0B140F; border:1px solid #594622; border-radius:6px; padding:10px 6px; text-align:center;">
-              <div style="font-size:10px; color:#E8C574; font-weight:700; text-transform:uppercase;">Total Colleges</div>
-              <div style="font-size:22px; font-weight:800; color:#E8C574; margin-top:3px;">${stats.totalColleges}</div>
+            <div style="background:#f2e8d9; border:1px solid #dec8a0; border-radius:6px; padding:10px 6px; text-align:center;">
+              <div style="font-size:10px; color:#8c5a12; font-weight:700; text-transform:uppercase;">Total Colleges</div>
+              <div style="font-size:22px; font-weight:800; color:#c88c32; margin-top:3px;">${stats.totalColleges}</div>
             </div>
           </td>
           <td class="kpi-col" width="25%" style="padding:0 0 0 4px; vertical-align:top;">
-            <div style="background:#0B140F; border:1px solid #6E3613; border-radius:6px; padding:10px 6px; text-align:center;">
-              <div style="font-size:10px; color:#F2B57E; font-weight:700; text-transform:uppercase;">Today (IST)</div>
-              <div style="font-size:22px; font-weight:800; color:#F2B57E; margin-top:3px;">${stats.today}</div>
+            <div style="background:#f5f6fa; border:1px solid #d9dee9; border-radius:6px; padding:10px 6px; text-align:center;">
+              <div style="font-size:10px; color:#176b9b; font-weight:700; text-transform:uppercase;">Today (IST)</div>
+              <div style="font-size:22px; font-weight:800; color:#176b9b; margin-top:3px;">${stats.today}</div>
             </div>
           </td>
         </tr>
@@ -1557,14 +1557,14 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
 
       ${showEventWiseTable ? `
         <div style="margin:0 0 20px;">
-          <h3 style="margin:0 0 8px; font-size:14px; color:#E8C574; border-bottom:1px solid #3A4D3E; padding-bottom:5px; text-transform:uppercase;">
+          <h3 style="margin:0 0 8px; font-size:14px; color:#223668; border-bottom:2px solid #223668; padding-bottom:5px; text-transform:uppercase;">
             Event-Wise Registration Breakdown
           </h3>
           <div style="width:100%; overflow-x:auto;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #2D3F32; background:#ffffff;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #d9dee9; background:#ffffff;">
               <thead>
-                <tr style="background:#0B140F; color:#E8C574; text-align:left;">
-                  <th style="padding:9px 10px; font-size:11.5px;">Event Arena</th>
+                <tr style="background:#223668; color:#ffffff; text-align:left;">
+                  <th style="padding:9px 10px; font-size:11.5px;">Event Name</th>
                   <th style="padding:9px 8px; font-size:11.5px; text-align:center;">Track</th>
                   <th style="padding:9px 8px; font-size:11.5px; text-align:center;">Teams</th>
                   <th style="padding:9px 8px; font-size:11.5px; text-align:center;">Students</th>
@@ -1575,13 +1575,13 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
               <tbody>
                 ${eventRowsHtml || '<tr><td colspan="6" style="padding:14px; text-align:center; color:#64748b; font-size:13px;">No registrations match this scope.</td></tr>'}
                 ${stats.eventWise.length > 0 ? `
-                  <tr style="background:#f8fafc; font-weight:700;">
-                    <td style="padding:9px 10px; color:#0f172a; font-size:12.5px;">GRAND TOTAL</td>
+                  <tr style="background:#f5f6fa; font-weight:700;">
+                    <td style="padding:9px 10px; color:#223668; font-size:12.5px;">GRAND TOTAL</td>
                     <td style="padding:9px 8px; text-align:center; color:#475569; font-size:12px;">All</td>
-                    <td style="padding:9px 8px; text-align:center; color:#1d4ed8; font-size:13px;">${stats.totalTeams}</td>
-                    <td style="padding:9px 8px; text-align:center; color:#047857; font-size:13px;">${stats.totalStudents}</td>
-                    <td style="padding:9px 8px; text-align:center; color:#6d28d9; font-size:13px;">${stats.totalColleges}</td>
-                    <td style="padding:9px 8px; text-align:center; color:#0f172a; font-size:12px;">100%</td>
+                    <td style="padding:9px 8px; text-align:center; color:#223668; font-size:13px;">${stats.totalTeams}</td>
+                    <td style="padding:9px 8px; text-align:center; color:#006064; font-size:13px;">${stats.totalStudents}</td>
+                    <td style="padding:9px 8px; text-align:center; color:#c88c32; font-size:13px;">${stats.totalColleges}</td>
+                    <td style="padding:9px 8px; text-align:center; color:#223668; font-size:12px;">100%</td>
                   </tr>
                 ` : ''}
               </tbody>
@@ -1592,13 +1592,13 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
 
       ${showCollegeTable ? `
         <div style="margin:0 0 20px;">
-          <h3 style="margin:0 0 8px; font-size:14px; color:#E8C574; border-bottom:1px solid #3A4D3E; padding-bottom:5px; text-transform:uppercase;">
+          <h3 style="margin:0 0 8px; font-size:14px; color:#223668; border-bottom:2px solid #223668; padding-bottom:5px; text-transform:uppercase;">
             College-Wise Participation &amp; Student Count ${stats.allColleges.length > 25 ? `(Top 25 of ${stats.allColleges.length})` : ''}
           </h3>
           <div style="width:100%; overflow-x:auto;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #2D3F32; background:#ffffff;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #d9dee9; background:#ffffff;">
               <thead>
-                <tr style="background:#182B20; color:#E8C574; text-align:left;">
+                <tr style="background:#223668; color:#ffffff; text-align:left;">
                   <th style="padding:8px; font-size:11.5px; text-align:center;">#</th>
                   <th style="padding:8px 10px; font-size:11.5px;">College / Institution</th>
                   <th style="padding:8px; font-size:11.5px; text-align:center;">Teams</th>
@@ -1616,13 +1616,13 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
 
       ${shouldRenderRoster ? `
         <div style="margin:0 0 18px;">
-          <h3 style="margin:0 0 8px; font-size:14px; color:#E8C574; border-bottom:1px solid #3A4D3E; padding-bottom:5px; text-transform:uppercase;">
+          <h3 style="margin:0 0 8px; font-size:14px; color:#223668; border-bottom:2px solid #223668; padding-bottom:5px; text-transform:uppercase;">
             Registered Teams &amp; Participant Roster (${escapeHtml(scopeLabel)})
           </h3>
           <div style="width:100%; overflow-x:auto;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #2D3F32; background:#ffffff;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #d9dee9; background:#ffffff;">
               <thead>
-                <tr style="background:#0B140F; color:#E8C574; text-align:left;">
+                <tr style="background:#223668; color:#ffffff; text-align:left;">
                   <th style="padding:8px; font-size:11.5px;">Team ID</th>
                   <th style="padding:8px; font-size:11.5px;">Team &amp; Event</th>
                   <th style="padding:8px; font-size:11.5px;">Team Leader</th>
@@ -1636,7 +1636,7 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
             </table>
           </div>
           ${rosterTruncated > 0 ? `
-            <p style="margin:8px 0 0; font-size:12px; color:#C7BFA9; font-style:italic;">
+            <p style="margin:8px 0 0; font-size:12px; color:#6e6e6e; font-style:italic;">
               Showing ${rosterSlice.length} of ${teams.length} teams in email body. See the attached Excel workbook for all ${teams.length} teams.
             </p>
           ` : ''}
@@ -1644,7 +1644,7 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
       ` : ''}
 
       ${attachExcel && teams.length > 0 ? `
-        <div style="margin:0; padding:12px 14px; background:#0B140F; border:1px solid #2E6F4E; border-radius:6px; font-size:12.5px; color:#A7F3D0;">
+        <div style="margin:0; padding:12px 14px; background:#e6f6f3; border:1px solid #a6e3d8; border-radius:6px; font-size:12.5px; color:#006064;">
           <strong>Attached Master Excel Workbook (.xlsx):</strong> Includes Executive Summary, Overall All-Teams sheet, and Event-Wise tabs.
         </div>
       ` : ''}
@@ -1653,13 +1653,13 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
     const reportHtml = buildResponsiveEmailDocument({
       badgeText: meta.badge,
       title: BRAND_NAME,
-      accentColor: '#C69B43',
+      accentColor: '#c88c32',
       bodyHtml
     });
 
     const slug = (event && event !== 'all' ? event : track && track !== 'all' ? track : 'All')
       .replace(/[^a-zA-Z0-9_-]/g, '_');
-    const attachmentFilename = `CROSSROADS_2027_${slug}_Dossier_${new Date().toISOString().split('T')[0]}.xlsx`;
+    const attachmentFilename = `CROSSROADS_2k27_${slug}_Dossier_${new Date().toISOString().split('T')[0]}.xlsx`;
     const resolvedSubject =
       subject?.trim() ||
       `${BRAND_NAME} – ${meta.badge} [${scopeLabel}]`;

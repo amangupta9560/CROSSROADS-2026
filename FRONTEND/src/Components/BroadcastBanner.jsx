@@ -91,7 +91,8 @@ const BroadcastBanner = () => {
   const isVisible = Boolean(banner && banner.enabled && !dismissed);
 
   return (
-    <AnimatePresence>
+    <div className="contents">
+      <AnimatePresence>
       {isVisible && (
         <Motion.div
           initial={{ y: -48, opacity: 0 }}
@@ -130,7 +131,8 @@ const BroadcastBanner = () => {
           </button>
         </Motion.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </div>
   );
 };
 

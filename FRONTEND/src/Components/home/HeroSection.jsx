@@ -127,7 +127,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
     };
   }, [prefersReducedMotion, isDesktop]);
 
-  // Desktop Pinned Two-Beat Scroll Choreography (Hero Command -> Lost Civilization Invocation)
+  // Desktop Pinned Two-Beat Scroll Choreography (Hero Command -> Annual Fest Spotlight)
   useEffect(() => {
     if (prefersReducedMotion || !isDesktop || !pinSectionRef.current) return undefined;
 
@@ -185,12 +185,13 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
   const show3D = webGLOk && !isPhone;
 
   return (
-    <section
-      id="hero"
-      ref={pinSectionRef}
-      aria-label="CROSSROADS 2k27 Annual Fest Hero"
-      className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between ss-navy-hero text-white"
-    >
+    <div className="relative w-full">
+      <section
+        id="hero"
+        ref={pinSectionRef}
+        aria-label="CROSSROADS 2k27 Annual Fest Hero"
+        className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between ss-navy-hero text-white"
+      >
       {/* LAYER 0: Sunstone-styled Evening Campus Amphitheatre Environment */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {isDesktop || prefersReducedMotion ? (
@@ -318,7 +319,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
 
           <p className="text-sm sm:text-base lg:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
             Celebrate talent, rhythm, creativity, esports, and campus culture across two unforgettable
-            days culminating in Celebrity Night with Flower Holi.
+            days culminating in our Grand Awards &amp; Celebrity Night.
           </p>
         </Motion.div>
 
@@ -458,5 +459,6 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         </button>
       </div>
     </section>
+    </div>
   );
 }

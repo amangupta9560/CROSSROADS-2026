@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import {
   AnimatePresence,
   motion as Motion,
@@ -11,12 +11,10 @@ import {
   Copy,
   ShieldCheck,
   Sparkles,
-  Volume2,
   X,
 } from 'lucide-react';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
 import WhatsAppIcon from '../common/WhatsAppIcon.jsx';
-import { useHorrorSound } from '../../context/soundStore.js';
 
 export const WHATSAPP_COMMUNITY_URL =
   'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu';
@@ -310,18 +308,6 @@ export function RegistrationSuccessModal({
   onNavigateEvents,
 }) {
   const prefersReduced = useReducedMotion();
-  const { playRegistrationVoice, stopRegistrationVoice } = useHorrorSound();
-  const [voicePlaying, setVoicePlaying] = useState(false);
-
-  const confirmationTeamId = registeredDetails?.teamId || '';
-
-  useEffect(() => {
-    if (!confirmationTeamId) return undefined;
-    playRegistrationVoice({ onStateChange: setVoicePlaying });
-    return () => {
-      stopRegistrationVoice();
-    };
-  }, [confirmationTeamId, playRegistrationVoice, stopRegistrationVoice]);
 
   // Compute safe pixel delta from button center to viewport center
   const originDelta = (() => {
@@ -453,28 +439,11 @@ export function RegistrationSuccessModal({
                 confirmation email has been dispatched to your team leader with all members in CC.
               </p>
 
-              {/* Official Pass Confirmation Greeting Strip + Replay Control */}
+              {/* Official Pass Confirmation Greeting Banner */}
               <div className="mb-4 p-3 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 text-left">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#223668]">
-                    <Volume2
-                      size={13}
-                      className={voicePlaying ? 'animate-pulse text-[#c88c32]' : 'text-[#176b9b]'}
-                    />
-                    <span>{voicePlaying ? 'Fest Greeting Playing...' : 'Official Pass Confirmation'}</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      playRegistrationVoice({
-                        force: true,
-                        onStateChange: setVoicePlaying,
-                      })
-                    }
-                    className="px-2.5 py-1 rounded-md bg-[#223668] hover:bg-[#16203a] text-[10px] font-mono font-bold uppercase tracking-wider text-white transition-colors cursor-pointer shrink-0"
-                  >
-                    {voicePlaying ? 'Replay' : 'Play Greeting'}
-                  </button>
+                <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#223668] mb-1">
+                  <Sparkles size={13} className="text-[#c88c32]" />
+                  <span>Official Pass Confirmation</span>
                 </div>
                 <p className="text-[11px] sm:text-xs italic text-[#3b465e] leading-relaxed">
                   &ldquo;Aapka registration successfully complete ho gaya hai! CROSSROADS 2k27

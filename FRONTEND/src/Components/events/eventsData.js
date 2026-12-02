@@ -15,7 +15,7 @@ import onlineGameImg from '../../assets/ai-events/online-game.jpg';
 import parliamentImg from '../../assets/ai-events/youth-parliament.png';
 import adMadImg from '../../assets/ai-events/ad-mad-show.jpg';
 import fashionImg from '../../assets/ai-events/fashion-show.jpg';
-import celebrityImg from '../../assets/ai-events/celebrity-flower-holi.jpg';
+import celebrityImg from '../../assets/ai-events/celebrity-night.png';
 
 // Hall of Fame Archive Images
 import w1 from '../../assets/w1.jpg';
@@ -362,7 +362,7 @@ export const eventsList = [
   {
     id: 13,
     imageSrc: celebrityImg,
-    name: 'Awards, Celebrity Night & Flower Holi',
+    name: 'Awards & Celebrity Night',
     category: 'Ceremony',
     urlSlug: 'closing-ceremony',
     eventSlug: null,
@@ -371,8 +371,8 @@ export const eventsList = [
     endDateIso: '2027-02-06T20:00:00+05:30',
     details: {
       description:
-        'Grand finale featuring the CROSSROADS 2k27 Award Ceremony (4:00–5:00 PM), Celebrity Night & Flower Holi (5:00–8:00 PM), followed by festive Dinner.',
-      timing: 'Feb 06, 2027 · Awards 4:00 PM · Celebrity Night & Flower Holi 5:00–8:00 PM · Dinner 8:00 PM',
+        'Grand finale featuring the CROSSROADS 2k27 Award Ceremony (4:00–5:00 PM) and Celebrity Night (5:00–8:00 PM), followed by festive Dinner.',
+      timing: 'Feb 06, 2027 · Awards 4:00 PM · Celebrity Night 5:00–8:00 PM · Dinner 8:00 PM',
       location: 'Main Ground / Amphitheatre',
       judgingCriteria: 'Based on cumulative podium finishes across official festival events',
       organizer: 'HIET Ghaziabad',

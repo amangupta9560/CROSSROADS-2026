@@ -201,7 +201,7 @@ const Events = () => {
         description={
           selectedEvent
             ? `${selectedEvent.details.description} Venue: ${selectedEvent.details.location}. Free registration for students at HIET Ghaziabad.`
-            : 'Explore all 17 Annual Fest events — dance, rock band, rangoli, reels, nukkad-natak, fashion show, youth parliament, coding, robotics, esports, treasure hunt, and Celebrity Night & Flower Holi at CROSSROADS 2k27 (Feb 05–06, 2027) at HIET Ghaziabad.'
+            : 'Explore all 17 Annual Fest events — dance, rock band, rangoli, reels, nukkad-natak, fashion show, youth parliament, coding, robotics, esports, treasure hunt, and Celebrity Night at CROSSROADS 2k27 (Feb 05–06, 2027) at HIET Ghaziabad.'
         }
         path={selectedEvent ? `/events/${selectedEvent.urlSlug}` : ROUTE_PATHS.events}
         jsonLd={jsonLd}
