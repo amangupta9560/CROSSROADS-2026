@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
 const EVENT_CHAPTERS = [
-  { id: 'events-hero', code: '01', label: 'ARENAS' },
-  { id: 'events-arenas', code: '02', label: 'CHAMBERS' },
-  { id: 'events-hall', code: '03', label: 'LEGENDS' },
+  { id: 'events-hero', code: '01', label: 'OVERVIEW' },
+  { id: 'events-arenas', code: '02', label: 'EVENTS' },
+  { id: 'events-hall', code: '03', label: 'HONORS' },
   { id: 'events-gateway', code: '04', label: 'REGISTER' },
 ];
 
@@ -51,10 +51,10 @@ export default function EventsScrollProgress() {
     <>
       <div
         aria-hidden="true"
-        className="fixed bottom-0 inset-x-0 h-[2px] bg-[#080D0B]/70 z-[98] pointer-events-none xl:hidden"
+        className="fixed bottom-0 inset-x-0 h-[2px] bg-[#223668]/20 z-[98] pointer-events-none xl:hidden"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#B86B35] via-[#E8C574] to-[#C69B43] transition-[width] duration-100 ease-out"
+          className="h-full bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be] transition-[width] duration-100 ease-out"
           style={{ width: `${Math.round(progress * 100)}%` }}
         />
       </div>
@@ -64,9 +64,9 @@ export default function EventsScrollProgress() {
         className="fixed left-4 top-1/2 -translate-y-1/2 z-[98] hidden xl:flex flex-col items-center gap-3 pointer-events-auto"
       >
         <div className="relative h-44 w-7 flex items-center justify-center">
-          <div className="w-[1px] h-full bg-[#C69B43]/25 relative">
+          <div className="w-[2px] h-full bg-[#223668]/20 relative rounded-full">
             <div
-              className="absolute top-0 left-0 w-full bg-gradient-to-b from-[#E8C574] to-[#B86B35]"
+              className="absolute top-0 left-0 w-full bg-gradient-to-b from-[#223668] to-[#c88c32] rounded-full"
               style={{ height: `${Math.round(progress * 100)}%` }}
             />
           </div>
@@ -76,9 +76,9 @@ export default function EventsScrollProgress() {
             className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-1 transition-[top] duration-100"
             style={{ top: `${progress * 100}%` }}
           >
-            <span className="w-[2px] h-3.5 bg-[#E8C574]" />
-            <span className="w-2.5 h-[2px] bg-[#C69B43]" />
-            <span className="w-[2px] h-3.5 bg-[#E8C574]" />
+            <span className="w-[2px] h-3.5 bg-[#223668]" />
+            <span className="w-2.5 h-[2px] bg-[#c88c32]" />
+            <span className="w-[2px] h-3.5 bg-[#223668]" />
           </div>
 
           <div className="absolute inset-0 flex flex-col justify-between items-center py-0.5">
@@ -92,13 +92,13 @@ export default function EventsScrollProgress() {
                 className="group relative flex items-center justify-center w-5 h-5 cursor-pointer"
               >
                 <span
-                  className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
                     idx === activeIdx
-                      ? 'bg-[#E8C574] scale-125 shadow-[0_0_8px_rgba(232,197,116,0.9)]'
-                      : 'bg-[#C69B43]/35 group-hover:bg-[#E8C574]/80'
+                      ? 'bg-[#c88c32] scale-125 shadow-[0_0_8px_rgba(200,140,50,0.75)]'
+                      : 'bg-[#223668]/35 group-hover:bg-[#223668]'
                   }`}
                 />
-                <span className="pointer-events-none absolute left-6 whitespace-nowrap px-2 py-0.5 rounded-sm bg-[#080D0B]/95 border border-[#C69B43]/40 text-[10px] font-semibold tracking-[0.18em] text-[#E8C574] opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="pointer-events-none absolute left-6 whitespace-nowrap px-2 py-0.5 rounded bg-[#223668] border border-[#dec8a0]/40 text-[10px] font-semibold tracking-[0.14em] text-white opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
                   {chap.code} · {chap.label}
                 </span>
               </button>

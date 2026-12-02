@@ -72,36 +72,36 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
   return (
     <section
       ref={heroRef}
-      aria-label="CROSSROADS 2027 Official Arenas Header"
-      className="relative min-h-[94dvh] w-full overflow-hidden flex flex-col justify-center bg-[#080D0B] pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"
+      aria-label="CROSSROADS 2k27 Official Annual Fest Events Header"
+      className="relative min-h-[94dvh] w-full overflow-hidden flex flex-col justify-center ss-navy-hero text-white pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"
     >
-      {/* Parallax Lost Civilization Backdrop */}
+      {/* Parallax Sunstone-Styled Campus Backdrop */}
       <Motion.div
         style={!prefersReducedMotion ? { scale: bgScale } : undefined}
         className="absolute inset-0 pointer-events-none overflow-hidden"
       >
         <img
-          src="/assets/lost-civilization/hero-temple.webp"
-          alt="CROSSROADS 2027 Temple Arenas Backdrop"
-          className="w-full h-full object-cover object-center opacity-50 will-change-transform select-none"
+          src="/assets/sunstone-fest/hero-campus.jpg"
+          alt="CROSSROADS 2k27 Campus Fest Stage Backdrop"
+          className="w-full h-full object-cover object-center opacity-45 will-change-transform select-none"
           fetchPriority="high"
         />
         <div
           aria-hidden="true"
-          className="lc-animate-sunbeam absolute -top-24 right-[10%] w-48 sm:w-72 h-[140%] bg-gradient-to-b from-[#F3DDA0]/22 via-[#C69B43]/9 to-transparent blur-xl origin-top"
+          className="lc-animate-sunbeam absolute -top-24 right-[10%] w-48 sm:w-72 h-[140%] bg-gradient-to-b from-[#dec8a0]/20 via-[#70cbff]/8 to-transparent blur-xl origin-top"
         />
       </Motion.div>
 
-      {/* Scroll-Rotating Carved Sun Disc */}
+      {/* Scroll-Rotating Geometric Halo */}
       <Motion.div
         aria-hidden="true"
         style={!prefersReducedMotion ? { rotate: discRotate } : undefined}
-        className="pointer-events-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[30rem] sm:w-[44rem] opacity-[0.07] z-[1]"
+        className="pointer-events-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[30rem] sm:w-[44rem] opacity-[0.06] z-[1]"
       >
         <AncientSunDisc className="w-full h-auto" />
       </Motion.div>
 
-      {/* Interactive 3D Floating Astrolabe Relics & Stone Pillars (Tablet + Desktop) */}
+      {/* Interactive 3D Floating Relics (Tablet + Desktop) */}
       {show3D && (
         <div className="absolute inset-0 z-[1] pointer-events-none">
           <WebGLErrorBoundary onError={() => setWebGLOk(false)}>
@@ -118,21 +118,21 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
       <Motion.div
         style={!prefersReducedMotion ? { y: foliageY } : undefined}
         aria-hidden="true"
-        className="absolute bottom-0 left-0 w-36 sm:w-56 lg:w-72 opacity-80 pointer-events-none z-[2]"
+        className="absolute bottom-0 left-0 w-36 sm:w-56 lg:w-72 opacity-20 pointer-events-none z-[2]"
       >
         <JungleFoliageLeft className="w-full h-auto" />
       </Motion.div>
       <Motion.div
         style={!prefersReducedMotion ? { y: foliageY } : undefined}
         aria-hidden="true"
-        className="absolute bottom-0 right-0 w-36 sm:w-56 lg:w-72 opacity-80 pointer-events-none z-[2]"
+        className="absolute bottom-0 right-0 w-36 sm:w-56 lg:w-72 opacity-20 pointer-events-none z-[2]"
       >
         <JungleFoliageRight className="w-full h-auto" />
       </Motion.div>
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[3] pointer-events-none bg-[radial-gradient(ellipse_at_50%_38%,rgba(8,13,11,0.34)_0%,rgba(8,13,11,0.82)_68%,rgba(8,13,11,0.97)_100%)]"
+        className="absolute inset-0 z-[3] pointer-events-none bg-[radial-gradient(214.2%_217.67%_at_14.44%_13.61%,rgba(34,54,104,0.78)_0%,rgba(22,32,58,0.88)_65%,rgba(21,31,56,0.96)_100%)]"
       />
       <div className="absolute inset-0 z-[4] pointer-events-none">
         <FloatingParticles density={isPhone ? 'sparse' : 'normal'} />
@@ -162,19 +162,19 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 text-[#E8C574] text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] mb-5 shadow-lg"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] mb-5 shadow-sm"
         >
-          <Compass size={13} className="text-[#C69B43]" />
-          <span>CROSSROADS 2027 • OFFICIAL ARENAS</span>
+          <Compass size={13} className="text-[#c88c32]" />
+          <span>CROSSROADS 2k27 • OFFICIAL ANNUAL FEST LINEUP</span>
         </Motion.div>
 
         <Motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-wide text-[#E8DFC8] drop-shadow-[0_12px_36px_rgba(0,0,0,0.92)]"
+          className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(10,16,32,0.55)]"
         >
-          COMPETE ACROSS <span className="lc-gold-text">16 ARENAS</span>
+          EXPERIENCE <span className="text-[#dec8a0]">17 ANNUAL EVENTS</span>
         </Motion.h1>
 
         <TempleDivider className="my-4" />
@@ -183,37 +183,37 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="text-sm sm:text-lg text-[#E8DFC8]/90 max-w-2xl mx-auto leading-relaxed mb-3"
+          className="text-sm sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed mb-3"
         >
-          Two days of coding, robotics, prototypes, youth parliament, fashion runway, rock bands,
-          and Celebrity Night &amp; Flower Holi at HIET Ghaziabad.
+          Two days of reel making, rangoli artistry, dance battles, fashion runway, rock bands,
+          innovation showcases, esports, and Celebrity Night &amp; Flower Holi at HIET Ghaziabad.
         </Motion.p>
 
         <div className="mb-6 min-h-[26px] flex items-center justify-center">
           <GhostTypeText
-            text="CHOOSE YOUR CHAMBER // "
+            text="EXPLORE FEST TRACKS // "
             completions={[
-              'CODING & ROBOT COMPETITION.',
-              'PROJECT EXHIBITION & ESPORTS.',
-              'ROCK BAND, FASHION & DANCE.',
-              'YOUTH PARLIAMENT & TREASURE HUNT.',
+              'REEL MAKING & RANGOLI CONTEST.',
+              'DANCE, ROCK BAND & NUKKAD-NATAK.',
+              'FASHION SHOW & YOUTH PARLIAMENT.',
+              'ESPORTS, TREASURE HUNT & FLOWER HOLI.',
             ]}
-            className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#E8DFC8]"
-            accentColor="#E8C574"
+            className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.18em] font-bold text-white"
+            accentColor="#dec8a0"
           />
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-6">
-          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 text-[#E8C574] text-xs font-semibold">
-            <Calendar size={13} className="text-[#C69B43]" />
+          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-white/10 border border-white/18 text-white text-xs font-semibold">
+            <Calendar size={13} className="text-[#dec8a0]" />
             <span>Event: 05 Feb &amp; 06 Feb 2027</span>
           </span>
-          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/30 text-[#E8DFC8] text-xs font-semibold">
-            <Sparkles size={13} className="text-[#C69B43]" />
+          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-white/10 border border-white/18 text-white text-xs font-semibold">
+            <Sparkles size={13} className="text-[#c88c32]" />
             <span>Reg Starts: 10 Jan 2027</span>
           </span>
-          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#182B20]/90 border border-[#B86B35]/55 text-[#F3DDA0] text-xs font-semibold">
-            <Clock size={13} className="text-[#E8C574]" />
+          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-[#a6e3d8]/18 border border-[#a6e3d8]/35 text-[#a6e3d8] text-xs font-semibold">
+            <Clock size={13} className="text-[#a6e3d8]" />
             <span>Last Date: 31 Jan 2027</span>
           </span>
         </div>
@@ -228,23 +228,23 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           transition={{ duration: 0.75, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl mx-auto"
         >
-          <div className="relative rounded-xl lc-stone-surface lc-carved-border p-5 sm:p-8 overflow-hidden">
-            <AncientSunDisc className="lc-animate-spin-slow absolute -right-14 -bottom-14 w-44 h-44 opacity-[0.07]" />
-            <CornerFiligree className="absolute top-2 left-2 opacity-80" />
-            <CornerFiligree className="absolute top-2 right-2 rotate-90 opacity-80" />
-            <CornerFiligree className="absolute bottom-2 left-2 -rotate-90 opacity-80" />
-            <CornerFiligree className="absolute bottom-2 right-2 rotate-180 opacity-80" />
+          <div className="relative rounded-xl bg-white border border-white/60 shadow-[0_24px_60px_rgba(10,18,38,0.34)] p-5 sm:p-8 overflow-hidden">
+            <AncientSunDisc className="lc-animate-spin-slow absolute -right-14 -bottom-14 w-44 h-44 opacity-[0.06] text-[#223668]" />
+            <CornerFiligree className="absolute top-2 left-2 opacity-75" />
+            <CornerFiligree className="absolute top-2 right-2 rotate-90 opacity-75" />
+            <CornerFiligree className="absolute bottom-2 left-2 -rotate-90 opacity-75" />
+            <CornerFiligree className="absolute bottom-2 right-2 rotate-180 opacity-75" />
 
             <div className="relative z-10">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-[#C69B43]/20">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-[#0d0d0d]/10">
                 <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#E8C574] animate-pulse" />
-                  <span className="lc-font-heading text-xs uppercase tracking-[0.2em] text-[#E8C574] font-bold">
-                    {timeLeft.expired ? 'CROSSROADS Has Begun!' : 'Countdown to Feb 05, 2027'}
+                  <span className="w-2 h-2 rounded-full bg-[#c88c32] animate-pulse" />
+                  <span className="lc-font-heading text-xs uppercase tracking-[0.18em] text-[#223668] font-bold">
+                    {timeLeft.expired ? 'CROSSROADS 2k27 Has Begun!' : 'Countdown to Feb 05, 2027'}
                   </span>
                 </div>
-                <span className="text-[11px] uppercase tracking-[0.16em] text-[#E8DFC8]/70 font-medium">
-                  HIET • 09:00 AM IST
+                <span className="text-[11px] uppercase tracking-[0.14em] text-[#6e6e6e] font-semibold">
+                  HIET CAMPUS • 09:00 AM IST
                 </span>
               </div>
 
@@ -255,9 +255,9 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
                     return (
                       <div
                         key={item.label}
-                        className="p-3.5 sm:p-5 rounded-lg bg-[#080D0B]/88 border border-[#C69B43]/30 text-center shadow-[inset_0_2px_10px_rgba(0,0,0,0.85)]"
+                        className="p-3.5 sm:p-5 rounded-lg bg-[#f5f6fa] border border-[#223668]/12 text-center shadow-[4px_4px_12px_rgba(13,13,13,0.04)]"
                       >
-                        <span className="block text-[9px] tracking-[0.26em] text-[#B8B2A1] uppercase mb-1">
+                        <span className="block text-[9px] tracking-[0.22em] text-[#c88c32] font-bold uppercase mb-1">
                           {item.glyph}
                         </span>
                         <div className="h-9 sm:h-11 flex items-center justify-center overflow-hidden">
@@ -268,13 +268,13 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
                               animate={{ y: 0, opacity: 1 }}
                               exit={{ y: -10, opacity: 0 }}
                               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                              className="lc-font-heading lc-gold-text text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums leading-none"
+                              className="lc-font-heading text-[#223668] text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums leading-none"
                             >
                               {formatted}
                             </Motion.span>
                           </AnimatePresence>
                         </div>
-                        <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#E8DFC8]/75 mt-1.5 font-semibold">
+                        <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#6e6e6e] mt-1.5 font-bold">
                           {item.label}
                         </div>
                       </div>
@@ -282,8 +282,8 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
                   })}
                 </div>
               ) : (
-                <div className="py-5 text-center lc-font-display lc-gold-text text-2xl sm:text-4xl font-black">
-                  FEST IS OFFICIALLY LIVE!
+                <div className="py-5 text-center lc-font-display text-[#223668] text-2xl sm:text-4xl font-black">
+                  CROSSROADS 2k27 IS LIVE!
                 </div>
               )}
             </div>

@@ -39,50 +39,50 @@ function GuardianCard({ member, idx }) {
         ref={cardRef}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="group relative h-full rounded-lg overflow-hidden bg-[#0D1711] lc-carved-border hover:border-[#C69B43]/75 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col will-change-transform"
+        className="group relative h-full rounded-lg overflow-hidden bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] hover:border-[#223668]/35 hover:shadow-[0_14px_32px_rgba(34,54,104,0.12)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col will-change-transform"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"
           style={{
             background:
-              'radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 155, 67, 0.18), transparent 65%)',
+              'radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 140, 50, 0.14), transparent 65%)',
           }}
         />
 
         <CornerFiligree className="absolute top-2 left-2 z-20 opacity-60 group-hover:opacity-100 transition-opacity" />
 
         {member.featured && (
-          <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-sm bg-gradient-to-r from-[#DFB961] to-[#C69B43] shadow-md">
-            <span className="text-[10px] font-extrabold text-[#080D0B] flex items-center gap-1 uppercase tracking-[0.14em]">
+          <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-[#223668] shadow-md">
+            <span className="text-[10px] font-bold text-[#dec8a0] flex items-center gap-1 uppercase tracking-[0.12em]">
               <Sparkles size={11} />
               Leadership
             </span>
           </div>
         )}
 
-        <div className="relative h-64 sm:h-72 overflow-hidden bg-[#080D0B]">
+        <div className="relative h-64 sm:h-72 overflow-hidden bg-[#f5f6fa]">
           <img
             src={member.image}
             alt={member.name}
             loading="lazy"
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D1711] via-[#0D1711]/25 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-50" />
         </div>
 
-        <div className="relative -mt-6 bg-[#0D1711] border-t border-[#C69B43]/30 p-5 text-center flex-1 flex flex-col justify-between">
+        <div className="relative -mt-4 bg-white border-t border-[#223668]/12 p-5 text-center flex-1 flex flex-col justify-between">
           <div>
-            <h3 className="lc-font-heading text-base sm:text-lg font-bold text-[#E8DFC8] group-hover:text-[#F3DDA0] transition-colors leading-snug">
+            <h3 className="lc-font-heading text-base sm:text-lg font-bold text-[#223668] group-hover:text-[#c88c32] transition-colors leading-snug">
               {member.name}
             </h3>
-            <div className="inline-block px-3 py-1 rounded-sm bg-[#182B20] border border-[#C69B43]/40 my-2.5">
-              <span className="text-[#E8C574] font-semibold text-xs tracking-[0.1em] uppercase">
+            <div className="inline-block px-3 py-1 rounded-full bg-[#f5f6fa] border border-[#223668]/15 my-2.5">
+              <span className="text-[#c88c32] font-bold text-xs tracking-[0.08em] uppercase">
                 {member.role}
               </span>
             </div>
           </div>
-          <p className="text-[#E8DFC8]/70 text-xs mt-1">{member.dept}</p>
+          <p className="text-[#6e6e6e] text-xs mt-1">{member.dept}</p>
         </div>
       </div>
     </Motion.article>
@@ -99,7 +99,7 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
   return (
     <section
       id="guardians"
-      className="relative z-10 py-18 sm:py-28 px-4 sm:px-6 lg:px-8 lc-stone-surface border-t border-[#C69B43]/20"
+      className="relative z-10 py-18 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f6fa] border-t border-[#0d0d0d]/10"
     >
       <div className="max-w-7xl mx-auto">
         <Motion.div
@@ -109,18 +109,18 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12 sm:mb-14"
         >
-          <span className="inline-block px-4 py-1.5 rounded-sm bg-[#080D0B]/90 border border-[#C69B43]/35 text-[#E8C574] text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-semibold mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-white border border-[#223668]/15 text-[#223668] text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-bold mb-4 shadow-xs">
             Council &amp; Patronage
           </span>
-          <h2 className="lc-font-display text-3xl sm:text-5xl font-black tracking-wide text-[#E8DFC8]">
-            THE <span className="lc-gold-text">GUARDIANS</span> OF CROSSROADS
+          <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
+            FEST <span className="text-[#c88c32]">LEADERSHIP</span> &amp; PATRONS
           </h2>
           <TempleDivider className="my-4" />
-          <p className="text-[#E8DFC8]/80 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Meet the visionaries and academic leaders guiding this expedition.
+          <p className="text-[#6e6e6e] text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Meet the academic patrons, faculty mentors, and organizing leadership guiding CROSSROADS 2k27.
           </p>
 
-          {/* Preserved Institutional, Academic & Technical Society Logos */}
+          {/* Preserved Educational Partner, Host Institution & Student Team Logos */}
           <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-5 mt-8">
             {institutionalPartners.map((partner) => (
               <a
@@ -128,9 +128,9 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
                 href={partner.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#080D0B]/88 border border-[#C69B43]/30 hover:border-[#E8C574]/75 transition-all duration-300 shadow-lg hover:-translate-y-0.5"
+                className="group flex items-center gap-3 px-4 py-2.5 rounded-lg bg-white border border-[#0d0d0d]/10 hover:border-[#223668]/35 transition-all duration-300 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] hover:-translate-y-0.5"
               >
-                <div className="bg-[#F6F1E4] p-1.5 rounded-md flex items-center justify-center shadow-sm">
+                <div className="bg-[#f5f6fa] border border-[#0d0d0d]/5 p-1.5 rounded-md flex items-center justify-center">
                   <img
                     src={partner.logo}
                     alt={partner.alt}
@@ -139,10 +139,10 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#C69B43] font-bold block">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#c88c32] font-bold block">
                     {partner.eyebrow}
                   </span>
-                  <span className="text-xs sm:text-sm font-bold text-[#E8DFC8] group-hover:text-[#F3DDA0] transition-colors block">
+                  <span className="text-xs sm:text-sm font-bold text-[#223668] group-hover:text-[#c88c32] transition-colors block">
                     {partner.title}
                   </span>
                 </div>
@@ -150,7 +150,7 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
             ))}
           </div>
 
-          {/* Preserved Category Filter Pills with Sliding Gold Highlight */}
+          {/* Preserved Category Filter Pills with Sliding Navy Highlight */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-8">
             {categories.map((cat) => {
               const active = teamCategory === cat;
@@ -159,17 +159,17 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
                   key={cat}
                   type="button"
                   onClick={() => setTeamCategory(cat)}
-                  className={`relative lc-font-heading px-4 sm:px-5 py-2.5 rounded-sm text-xs sm:text-sm font-bold tracking-[0.12em] uppercase transition-colors duration-300 cursor-pointer border ${
+                  className={`relative lc-font-heading px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-[0.08em] uppercase transition-colors duration-300 cursor-pointer border ${
                     active
-                      ? 'text-[#080D0B] border-transparent'
-                      : 'bg-[#080D0B]/85 text-[#E8DFC8]/75 hover:text-[#E8DFC8] border-[#C69B43]/30 hover:border-[#C69B43]/60'
+                      ? 'text-white border-transparent'
+                      : 'bg-white text-[#22366a] hover:text-[#223668] border-[#0d0d0d]/12 hover:border-[#223668]/40'
                   }`}
                 >
                   {active && (
                     <Motion.span
                       layoutId="guardianFilterPill"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-sm bg-gradient-to-r from-[#DFB961] via-[#C69B43] to-[#9E6327] shadow-lg"
+                      className="absolute inset-0 rounded-full bg-[#223668] shadow-md"
                     />
                   )}
                   <span className="relative z-10">
@@ -192,10 +192,10 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
         <div className="mt-10 text-center">
           <Link
             to="/team"
-            className="lc-stone-btn lc-font-heading inline-flex items-center gap-2 px-6 py-3 rounded-sm font-bold text-xs uppercase tracking-[0.16em]"
+            className="lc-stone-btn lc-font-heading inline-flex items-center gap-2 px-6 py-3 rounded font-bold text-xs uppercase tracking-[0.14em]"
           >
             <span>View Full Leadership Council Page</span>
-            <ArrowRight size={14} className="text-[#C69B43]" />
+            <ArrowRight size={14} className="text-[#c88c32]" />
           </Link>
         </div>
       </div>

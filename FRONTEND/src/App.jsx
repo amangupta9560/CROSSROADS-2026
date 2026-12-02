@@ -25,11 +25,11 @@ const RouteLoader = () => (
   <div
     role="status"
     aria-label="Loading page"
-    className="min-h-[85dvh] bg-[#080D0B] text-[#E8C574] flex flex-col items-center justify-center px-4 pt-28"
+    className="min-h-[85dvh] bg-[#f5f6fa] text-[#223668] flex flex-col items-center justify-center px-4 pt-28"
   >
-    <div className="w-10 h-10 rounded-full border-2 border-[#C69B43]/25 border-t-[#E8C574] animate-spin mb-3" />
-    <span className="lc-font-heading text-xs uppercase tracking-[0.24em] text-[#E8C574]/85">
-      Entering Chamber...
+    <div className="w-10 h-10 rounded-full border-2 border-[#223668]/20 border-t-[#c88c32] animate-spin mb-3" />
+    <span className="lc-font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#223668]/85">
+      Loading CROSSROADS 2k27...
     </span>
   </div>
 );

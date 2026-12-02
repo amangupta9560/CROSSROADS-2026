@@ -3,12 +3,12 @@ import {
   Briefcase,
   Trophy,
   Star,
-  Code2,
-  Flame,
-  Cpu,
+  Palette,
+  Film,
   Guitar,
   Sparkles,
   Gamepad2,
+  Cpu,
 } from 'lucide-react';
 
 import chairman from '../../Teams/chairman.jpg';
@@ -19,71 +19,78 @@ import hodcs from '../../Teams/hodcs.png';
 import hodmca from '../../Teams/hodmca.png';
 import hodee from '../../Teams/hodee.png';
 
+import imgReelMaking from '../../assets/ai-events/reel-making.jpg';
+import imgRangoli from '../../assets/ai-events/rangoli-competition.jpg';
+import imgRockBand from '../../assets/ai-events/rock-band.png';
+import imgDance from '../../assets/ai-events/solo-dance.jpg';
+import imgCelebrity from '../../assets/ai-events/celebrity-flower-holi.jpg';
+import imgProject from '../../assets/ai-events/project-exhibition.jpg';
+
 export const featuredEvents = [
   {
-    title: 'Project Exhibition',
-    category: 'Technical · Day I',
-    chamber: 'Chamber I · Relic Observatory',
-    icon: Cpu,
-    desc: 'Showcase working hardware, software, IoT, and AI prototypes.',
-    tag: '1 - 4 Members',
-    link: '/register?event=project-exhibition',
-    image: '/assets/lost-civilization/arena-project-exhibition.webp',
+    title: 'Reel Making Contest',
+    category: 'Media · Day I (Post-Inaugural)',
+    chamber: 'Fest Highlight 01 · Campus Creators',
+    icon: Film,
+    desc: 'Kicking off right after Inauguration — capture, shoot, and edit high-energy reels live across the campus.',
+    tag: '1 - 2 Members',
+    link: '/register?event=short-film-maker',
+    image: imgReelMaking,
     glyph: '01',
   },
   {
-    title: 'Coding Competition',
-    category: 'Technical · Day II',
-    chamber: 'Chamber II · Cipher Vault',
-    icon: Code2,
-    desc: 'Solo algorithmic problem-solving and debugging challenge across Python, Java, and C++.',
-    tag: 'Solo Only',
-    link: '/register?event=code-puzzle',
-    image: '/assets/lost-civilization/arena-code-puzzle.webp',
+    title: 'Rangoli Competition',
+    category: 'Fine Arts · Day I (Post-Inaugural)',
+    chamber: 'Fest Highlight 02 · Amphitheatre Courtyard',
+    icon: Palette,
+    desc: 'Held right after Inauguration — design breathtaking 5x5 ft themed floor art in vibrant colors and marigold.',
+    tag: '1 - 3 Members',
+    link: '/register?event=rangoli-competition',
+    image: imgRangoli,
     glyph: '02',
-  },
-  {
-    title: 'Robot Competition',
-    category: 'Robotics · Day II',
-    chamber: 'Chamber III · Gauntlet Bridge',
-    icon: Flame,
-    desc: 'High-speed wired/wireless bots navigating obstacle ramps, seesaws, and pit traps.',
-    tag: '1 - 4 Members',
-    link: '/register?event=robo-race',
-    image: '/assets/lost-civilization/arena-robo-race.webp',
-    glyph: '03',
   },
   {
     title: 'Live Rock Musical Band',
     category: 'Music · Day I Evening',
-    chamber: 'Chamber IV · Sonic Amphitheatre',
+    chamber: 'Fest Highlight 03 · Main Stage',
     icon: Guitar,
-    desc: 'Inter-college live band battle on Day I evening before Day II’s Celebrity Night & Flower Holi.',
+    desc: 'Inter-college live band showcase on Day I evening with electrifying vocals, guitars, keys, and percussion.',
     tag: '1 - 6 Members',
     link: '/register?event=rock-band',
-    image: '/assets/lost-civilization/arena-rock-band.webp',
-    glyph: '04',
+    image: imgRockBand,
+    glyph: '03',
   },
   {
     title: 'Dance Competition',
     category: 'Cultural · 2 Rounds',
-    chamber: 'Chamber V · Fire Amphitheatre',
+    chamber: 'Fest Highlight 04 · Main Amphitheatre',
     icon: Sparkles,
-    desc: 'Two-round Solo & Group Dance championship across classical, hip-hop, folk, and fusion.',
+    desc: 'Two-round Solo & Group Dance championship across classical, hip-hop, folk, and fusion styles.',
     tag: 'Solo & Group',
     link: '/register?event=dance-competition',
-    image: '/assets/lost-civilization/arena-dance-competition.webp',
+    image: imgDance,
+    glyph: '04',
+  },
+  {
+    title: 'Celebrity Night & Flower Holi',
+    category: 'Grand Finale · Day II Evening',
+    chamber: 'Fest Highlight 05 · Main Ground',
+    icon: Gamepad2,
+    desc: 'Unforgettable closing night with live star performances, grand awards, and joyful campus Flower Holi.',
+    tag: 'Open Celebration',
+    link: '/schedule',
+    image: imgCelebrity,
     glyph: '05',
   },
   {
-    title: 'Treasure Hunt',
-    category: 'Adventure · Day II',
-    chamber: 'Chamber VI · Compass Crossroads',
-    icon: Gamepad2,
-    desc: 'Campus-wide cryptic clues and checkpoint missions against the clock.',
-    tag: '5 - 8 Squad',
-    link: '/register?event=treasure-hunt',
-    image: '/assets/lost-civilization/arena-treasure-hunt.webp',
+    title: 'Project Exhibition',
+    category: 'Innovation · Day I',
+    chamber: 'Fest Highlight 06 · Exhibition Ground',
+    icon: Cpu,
+    desc: 'Present creative hardware, software, and AI student builds alongside 15 cultural and campus events.',
+    tag: '1 - 4 Members',
+    link: '/register?event=project-exhibition',
+    image: imgProject,
     glyph: '06',
   },
 ];
@@ -95,8 +102,8 @@ export const expeditionStats = [
     numericTarget: 1500,
     suffix: '+',
     formatComma: true,
-    label: 'Innovators Expected',
-    rune: 'EXPEDITION FORCE',
+    label: 'Students Expected',
+    rune: 'CAMPUS FOOTFALL',
   },
   {
     icon: Briefcase,
@@ -104,17 +111,17 @@ export const expeditionStats = [
     numericTarget: 50,
     suffix: '+',
     formatComma: false,
-    label: 'Colleges & Universities',
-    rune: 'ALLIED REALMS',
+    label: 'Partner & Guest Colleges',
+    rune: 'INTER-COLLEGE',
   },
   {
     icon: Trophy,
-    value: '16',
-    numericTarget: 16,
+    value: '17',
+    numericTarget: 17,
     suffix: '',
     formatComma: false,
-    label: 'Flagship Arenas',
-    rune: 'ANCIENT CHAMBERS',
+    label: 'Annual Fest Events',
+    rune: 'CELEBRATIONS',
   },
   {
     icon: Star,
@@ -124,7 +131,7 @@ export const expeditionStats = [
     suffix: 'L+',
     formatComma: false,
     label: 'Total Prize Pool',
-    rune: 'TREASURE VAULT',
+    rune: 'AWARDS & HONORS',
   },
 ];
 
@@ -199,28 +206,28 @@ export const institutionalPartners = [
     href: 'https://sunstone.in/',
     logo: '/sunstone.jpg',
     alt: 'Sunstone',
-    eyebrow: 'Academic Partner',
+    eyebrow: 'Educational Partner',
     title: 'Sunstone',
   },
   {
     href: 'https://linkedin.com/company/hiet-techfusion',
     logo: '/techfusion.png',
     alt: 'Team Tech Fusion',
-    eyebrow: 'Technical Club',
+    eyebrow: 'Organizing Committee',
     title: 'Team Tech Fusion',
   },
 ];
 
 export const faqs = [
   {
-    question: 'What is CROSSROADS 2027?',
+    question: 'What is CROSSROADS 2k27?',
     answer:
-      'CROSSROADS 2027 is the annual inter-college technical and cultural festival hosted by Hi-Tech Institute of Engineering & Technology (HIET), Ghaziabad. It brings together over 1,500 students across North India to compete in 16 flagship arenas plus Celebrity Night & Flower Holi.',
+      'CROSSROADS 2k27 is the flagship Annual Fest hosted by Hi-Tech Institute of Engineering & Technology (HIET), Ghaziabad in collaboration with Educational Partner Sunstone. It brings together over 1,500 students across North India for 17 vibrant cultural, creative, stage, innovation, and celebration events including Celebrity Night & Flower Holi.',
   },
   {
-    question: 'When and where will CROSSROADS 2027 take place?',
+    question: 'When and where will CROSSROADS 2k27 take place?',
     answer:
-      'CROSSROADS 2027 will be held on 05 Feb & 06 Feb 2027 (February 5–6, 2027) at the HIET Ghaziabad campus (NH-9). Day I begins at 10:00 AM with Inauguration, Project Exhibition, Reel Making, Dance Round 1, Academic Awards & Live Rock Band; Day II packs 12 competitions, Dance Round II, Award Ceremony & Celebrity Night with Flower Holi.',
+      'CROSSROADS 2k27 will be held on 05 Feb & 06 Feb 2027 (February 5–6, 2027) at the HIET Ghaziabad campus (NH-9). Day I begins at 10:00 AM with Inauguration followed immediately by the Reel Making Contest & Rangoli Competition, Project Exhibition, Dance Round 1, Academic Awards & Live Rock Band; Day II packs 11 morning events, Dance Finals, Award Ceremony & Celebrity Night with Flower Holi.',
   },
   {
     question: 'When do registrations start and what is the last date?',
@@ -230,21 +237,21 @@ export const faqs = [
   {
     question: 'Is there any registration fee?',
     answer:
-      'No! Registration for CROSSROADS 2027 is completely free of cost for all student participants. Simply choose your event, submit your squad details, and your official Team Pass will be emailed instantly.',
+      'No! Registration for CROSSROADS 2k27 is completely free of cost for all student participants. Simply choose your event, submit your squad details, and your official Team Pass will be emailed instantly.',
   },
   {
     question: 'Can I participate in multiple events?',
     answer:
-      'Yes! Participants are welcome to register for multiple competitions as long as their schedule slots do not clash. Please review the official schedule before signing up for overlapping tracks.',
+      'Yes! Participants are welcome to register for up to 2 events as long as their schedule slots do not clash. Please review the official Day 1 & Day 2 schedule before signing up for overlapping tracks.',
   },
   {
     question: 'Will participants receive certificates and prizes?',
     answer:
-      'Yes! All registered participants who attend receive an official Certificate of Participation. Winners in each event receive cash prizes, commemorative trophies, merit certificates, and exclusive sponsor gifts from our ₹1,00,000+ prize pool.',
+      'Yes! All registered participants who attend receive an official Certificate of Participation. Winners in each event receive cash prizes, commemorative trophies, merit certificates, and exclusive gifts from our ₹1,00,000+ prize pool.',
   },
   {
     question: 'What documents should we bring to the fest?',
     answer:
-      'Every participant must carry their valid College Identity Card and a copy of the official confirmation email containing their Team ID (e.g., HIET/CR/2027/001). Laptops, robot kits, or project setups should be brought by the respective teams.',
+      'Every participant must carry their valid College Identity Card and a copy of the official confirmation email containing their Team ID. Props, musical instruments, art kits, or project setups should be brought by the respective teams.',
   },
 ];

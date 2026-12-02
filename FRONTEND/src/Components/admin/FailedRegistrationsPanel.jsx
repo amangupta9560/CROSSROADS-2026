@@ -264,7 +264,7 @@ export default function FailedRegistrationsPanel({
                     <div className="flex flex-wrap gap-2 pt-1.5">
                       {log.leader?.email && (
                         <a
-                          href={`mailto:${log.leader.email}?subject=CROSSROADS%202027%20Registration%20Help`}
+                          href={`mailto:${log.leader.email}?subject=CROSSROADS%202k27%20Registration%20Help`}
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/35 text-blue-300 hover:bg-blue-500/25 text-[11px] font-semibold"
                         >
                           <Mail size={12} /> Email
@@ -273,7 +273,7 @@ export default function FailedRegistrationsPanel({
                       {waClean && (
                         <a
                           href={`https://wa.me/91${waClean.slice(-10)}?text=${encodeURIComponent(
-                            `Hi ${log.leader?.name || 'Participant'}, we noticed a problem during your CROSSROADS 2027 registration for "${log.teamName || getEventDisplay(log.event)}". How can Team Tech Fusion assist you?`
+                            `Hi ${log.leader?.name || 'Participant'}, we noticed a problem during your CROSSROADS 2k27 registration for "${log.teamName || getEventDisplay(log.event)}". How can Team Tech Fusion assist you?`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"

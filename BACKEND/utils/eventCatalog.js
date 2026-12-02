@@ -105,9 +105,9 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 3 Members',
     minSize: 1,
     maxSize: 3,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
+    timing: 'Feb 05, 2027 (Day I, Post-Inaugural) · 11:00 AM – 2:00 PM',
     venue: 'Amphitheatre Courtyard',
-    description: '5x5 ft vibrant floor art crafted within the timed 10:00 AM – 1:00 PM slot.'
+    description: '5x5 ft vibrant floor art crafted right after Inauguration (11:00 AM – 2:00 PM).'
   },
   'food-without-fire': {
     id: 'food-without-fire',

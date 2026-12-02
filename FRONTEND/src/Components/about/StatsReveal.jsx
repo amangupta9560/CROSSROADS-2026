@@ -66,7 +66,7 @@ export default function StatsReveal() {
     <section
       ref={sectionRef}
       aria-label="By The Numbers"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 lc-moss-surface overflow-hidden"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-[#fcfaf5] to-[#f2e8d9] border-t border-[#0d0d0d]/10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <Motion.div
@@ -77,27 +77,27 @@ export default function StatsReveal() {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10"
         >
           <div>
-            <span className="inline-block px-3.5 py-1 rounded-sm bg-[#080D0B]/90 border border-[#C69B43]/35 text-[#E8C574] text-[10px] sm:text-[11px] uppercase tracking-[0.24em] font-semibold mb-3">
-              Scale &amp; Telemetry
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#f5f6fa] border border-[#223668]/15 text-[#223668] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-3">
+              Scale &amp; Highlights
             </span>
-            <h2 className="lc-font-display text-3xl sm:text-5xl font-black text-[#E8DFC8] tracking-wide mb-2">
-              BY THE <span className="lc-gold-text">NUMBERS</span>
+            <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-[#0d0d0d] tracking-tight mb-2">
+              BY THE <span className="text-[#c88c32]">NUMBERS</span>
             </h2>
             <GhostTypeText
-              text="EXPEDITION METRICS // "
+              text="ANNUAL FEST METRICS // "
               completions={[
-                '1,500+ INNOVATORS EXPECTED',
-                '11 FLAGSHIP ARENAS',
+                '1,500+ PARTICIPANTS EXPECTED',
+                '17 FLAGSHIP FEST EVENTS',
                 '₹1L+ TOTAL PRIZE POOL',
-                '50+ COLLEGES COMPETING',
+                '50+ COLLEGES JOINING',
               ]}
-              className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E8DFC8]/80"
-              accentColor="#E8C574"
+              className="text-[11px] uppercase tracking-[0.16em] font-bold text-[#223668]"
+              accentColor="#c88c32"
             />
           </div>
 
-          <p className="text-[#E8DFC8]/80 text-sm sm:text-base max-w-md leading-relaxed">
-            Measured across 11 competitive arenas hosted at HIET Ghaziabad on 05 &amp; 06 Feb 2027.
+          <p className="text-[#6e6e6e] text-sm sm:text-base max-w-md leading-relaxed">
+            Celebrated across 17 flagship events hosted at HIET Ghaziabad powered by Sunstone on 05 &amp; 06 Feb 2027.
           </p>
         </Motion.div>
 
@@ -114,21 +114,21 @@ export default function StatsReveal() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative rounded-lg lc-stone-surface lc-carved-border p-5 sm:p-7 overflow-hidden hover:border-[#C69B43]/70 hover:-translate-y-1 transition-all duration-300 will-change-transform"
+                className="group relative rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] p-5 sm:p-7 overflow-hidden hover:border-[#223668]/35 hover:-translate-y-1 transition-all duration-300 will-change-transform"
               >
                 <CornerFiligree className="absolute top-1.5 left-1.5 opacity-55 group-hover:opacity-95 transition-opacity" />
                 <CornerFiligree className="absolute bottom-1.5 right-1.5 rotate-180 opacity-55 group-hover:opacity-95 transition-opacity" />
 
                 <div className="flex items-center justify-between gap-2 mb-5">
-                  <div className="w-11 h-11 rounded-md bg-[#080D0B]/90 border border-[#C69B43]/40 flex items-center justify-center text-[#E8C574] group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-md bg-[#223668] flex items-center justify-center text-[#dec8a0] group-hover:scale-105 transition-transform">
                     <Icon size={20} />
                   </div>
-                  <span className="text-[10px] tracking-[0.22em] font-bold text-[#C69B43] uppercase">
+                  <span className="text-[10px] tracking-[0.18em] font-bold text-[#c88c32] uppercase">
                     {stat.tag}
                   </span>
                 </div>
 
-                <div className="lc-font-display lc-gold-text text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-none mb-2">
+                <div className="lc-font-display text-[#223668] text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-none mb-2">
                   <StatCounter
                     target={stat.numericTarget}
                     prefix={stat.prefix}
@@ -138,7 +138,7 @@ export default function StatsReveal() {
                   />
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#E8DFC8]/85 font-medium">{stat.label}</p>
+                <p className="text-xs sm:text-sm text-[#6e6e6e] font-semibold">{stat.label}</p>
               </Motion.div>
             );
           })}

@@ -82,29 +82,29 @@ function StatMonolith({ stat, idx }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative rounded-lg lc-stone-surface lc-carved-border p-4 sm:p-7 text-center overflow-hidden hover:border-[#C69B43]/65 hover:-translate-y-1 transition-all duration-300"
+      className="group relative rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] p-4 sm:p-7 text-center overflow-hidden hover:border-[#223668]/35 hover:shadow-[0_14px_30px_rgba(34,54,104,0.1)] hover:-translate-y-1 transition-all duration-300"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
           background:
-            'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 155, 67, 0.2), transparent 65%)',
+            'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 140, 50, 0.14), transparent 65%)',
         }}
       />
 
-      <CornerFiligree className="absolute top-1.5 left-1.5 opacity-45 group-hover:opacity-95 transition-opacity" />
-      <CornerFiligree className="absolute bottom-1.5 right-1.5 rotate-180 opacity-45 group-hover:opacity-95 transition-opacity" />
+      <CornerFiligree className="absolute top-1.5 left-1.5 opacity-55 group-hover:opacity-100 transition-opacity" />
+      <CornerFiligree className="absolute bottom-1.5 right-1.5 rotate-180 opacity-55 group-hover:opacity-100 transition-opacity" />
 
-      <div className="relative w-12 h-12 rounded-md bg-[#080D0B]/88 border border-[#C69B43]/40 flex items-center justify-center mx-auto mb-3.5 text-[#C69B43] group-hover:scale-105 group-hover:border-[#E8C574] transition-all duration-300">
+      <div className="relative w-12 h-12 rounded-md bg-[#f5f6fa] border border-[#223668]/15 flex items-center justify-center mx-auto mb-3.5 text-[#c88c32] group-hover:scale-105 group-hover:bg-[#223668] group-hover:text-white transition-all duration-300">
         <Icon size={22} />
       </div>
 
-      <span className="relative block text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#C69B43]/90 font-semibold mb-1.5">
+      <span className="relative block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#c88c32] font-bold mb-1.5">
         {stat.rune}
       </span>
 
-      <div className="relative lc-font-heading lc-gold-text text-2xl sm:text-5xl font-black tracking-tight leading-none mb-2">
+      <div className="relative lc-font-heading text-[#223668] text-2xl sm:text-5xl font-black tracking-tight leading-none mb-2">
         <AnimatedCounter
           target={stat.numericTarget}
           prefix={stat.prefix || ''}
@@ -114,7 +114,7 @@ function StatMonolith({ stat, idx }) {
         />
       </div>
 
-      <p className="relative text-[11px] sm:text-sm text-[#E8DFC8]/85 font-medium">{stat.label}</p>
+      <p className="relative text-[11px] sm:text-sm text-[#6e6e6e] font-semibold">{stat.label}</p>
     </Motion.div>
   );
 }
@@ -123,22 +123,9 @@ export default function StatsSection() {
   return (
     <section
       id="scale"
-      aria-label="Expedition Statistics"
-      className="relative z-10 py-18 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#080D0B] border-t border-[#C69B43]/20 overflow-hidden"
+      aria-label="Annual Fest Statistics"
+      className="relative z-10 py-18 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-[#fcfaf5] to-[#f2e8d9] border-t border-[#0d0d0d]/10 overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage: "url('/assets/lost-civilization/stone-texture.webp')",
-          backgroundSize: '360px 360px',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#080D0B] via-transparent to-[#080D0B] pointer-events-none"
-      />
-
       <div className="relative max-w-6xl mx-auto">
         <Motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -147,13 +134,13 @@ export default function StatsSection() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-10 sm:mb-14"
         >
-          <p className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[#C69B43]/90 font-semibold mb-3">
-            <MapPin size={12} className="text-[#C69B43] shrink-0" />
-            <span>28.6692° N • 77.4538° E // HIET GHAZIABAD EXPEDITION</span>
+          <p className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#223668] font-bold mb-3 bg-[#f5f6fa] border border-[#223668]/15 px-3.5 py-1 rounded-full">
+            <MapPin size={12} className="text-[#c88c32] shrink-0" />
+            <span>HIET GHAZIABAD · EDUCATIONAL PARTNER: SUNSTONE</span>
           </p>
 
-          <h2 className="lc-font-display text-3xl sm:text-5xl font-black tracking-wide text-[#E8DFC8]">
-            THE SCALE OF THE <span className="lc-gold-text">EXPEDITION</span>
+          <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
+            THE SCALE OF <span className="text-[#c88c32]">CROSSROADS 2k27</span>
           </h2>
           <TempleDivider className="mt-4 mb-6" />
 
@@ -163,16 +150,16 @@ export default function StatsSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-lg bg-[#101D16]/85 border border-[#C69B43]/28 p-5 sm:p-6 hover:border-[#C69B43]/55 transition-colors"
+              className="rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] p-5 sm:p-6 hover:border-[#223668]/30 transition-colors"
             >
-              <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#E8C574] font-bold mb-2">
-                <Compass size={13} className="text-[#C69B43]" />
-                <span>THE AWAKENED CIVILIZATION</span>
+              <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#223668] font-bold mb-2">
+                <Compass size={13} className="text-[#c88c32]" />
+                <span>FLAGSHIP ANNUAL FEST EXPERIENCE</span>
               </div>
-              <p className="text-xs sm:text-sm text-[#E8DFC8]/80 leading-relaxed">
-                A mysterious ancient civilization has awakened deep inside an unexplored jungle.
-                Enter the forgotten chambers, conquer the technical and cultural trials, and claim
-                your place in history.
+              <p className="text-xs sm:text-sm text-[#222222]/85 leading-relaxed">
+                CROSSROADS 2k27 brings together students from across Delhi-NCR for two high-energy
+                days of cultural showcases, live music, stage drama, fine arts, esports, and student
+                innovation.
               </p>
             </Motion.div>
             <Motion.div
@@ -180,15 +167,16 @@ export default function StatsSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-lg bg-[#101D16]/85 border border-[#C69B43]/28 p-5 sm:p-6 hover:border-[#C69B43]/55 transition-colors"
+              className="rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] p-5 sm:p-6 hover:border-[#223668]/30 transition-colors"
             >
-              <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#E8C574] font-bold mb-2">
-                <Compass size={13} className="text-[#B86B35]" />
-                <span>EXPEDITION PROTOCOL</span>
+              <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#223668] font-bold mb-2">
+                <Compass size={13} className="text-[#c88c32]" />
+                <span>POWERED WITH SUNSTONE EXCELLENCE</span>
               </div>
-              <p className="text-xs sm:text-sm text-[#E8DFC8]/80 leading-relaxed">
-                One destination. Infinite possibilities. An adventure beyond imagination uniting
-                coders, roboticists, builders, and performers across North India at HIET Ghaziabad.
+              <p className="text-xs sm:text-sm text-[#222222]/85 leading-relaxed">
+                Hosted by HI-TECH Institute of Engineering and Technology alongside Educational
+                Partner Sunstone — offering free inter-college entry, verified certificates, and
+                ₹1,00,000+ in prizes.
               </p>
             </Motion.div>
           </div>

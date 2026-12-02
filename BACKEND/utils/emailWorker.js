@@ -35,7 +35,7 @@ const buildAttachmentsForLog = async (logDoc) => {
   const buffer = await workbook.xlsx.writeBuffer();
   return [
     {
-      filename: logDoc.attachmentFilename || 'CROSSROADS_2027_Report.xlsx',
+      filename: logDoc.attachmentFilename || 'CROSSROADS_2k27_Report.xlsx',
       content: buffer,
       contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     }

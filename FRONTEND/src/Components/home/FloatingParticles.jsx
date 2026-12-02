@@ -83,13 +83,13 @@ export default function FloatingParticles({ density = 'normal', className = '' }
         ctx.beginPath();
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.4);
         if (p.amber) {
-          grad.addColorStop(0, `rgba(243, 212, 130, ${finalAlpha})`);
-          grad.addColorStop(0.4, `rgba(198, 155, 67, ${finalAlpha * 0.55})`);
-          grad.addColorStop(1, 'rgba(198, 155, 67, 0)');
+          grad.addColorStop(0, `rgba(222, 200, 160, ${finalAlpha})`);
+          grad.addColorStop(0.4, `rgba(200, 140, 50, ${finalAlpha * 0.55})`);
+          grad.addColorStop(1, 'rgba(200, 140, 50, 0)');
         } else {
-          grad.addColorStop(0, `rgba(216, 128, 62, ${finalAlpha})`);
-          grad.addColorStop(0.45, `rgba(184, 107, 53, ${finalAlpha * 0.45})`);
-          grad.addColorStop(1, 'rgba(184, 107, 53, 0)');
+          grad.addColorStop(0, `rgba(112, 203, 255, ${finalAlpha})`);
+          grad.addColorStop(0.45, `rgba(34, 54, 104, ${finalAlpha * 0.4})`);
+          grad.addColorStop(1, 'rgba(34, 54, 104, 0)');
         }
         ctx.fillStyle = grad;
         ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);

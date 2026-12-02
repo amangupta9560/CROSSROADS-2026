@@ -1,21 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&display=swap');
 
+/* Sunstone-Aligned Theme System (preserves all animation/layout hooks across routes) */
 .lc-root {
-  --lc-jungle-black: #101D16;
-  --lc-deep-forest: #182B20;
-  --lc-forest-green: #243D2C;
-  --lc-ancient-gold: #C69B43;
-  --lc-gold-bright: #E8C574;
-  --lc-temple-amber: #B86B35;
-  --lc-stone-grey: #777568;
-  --lc-parchment: #E8DFC8;
-  --lc-night-black: #080D0B;
-  --lc-font-display: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
-  --lc-font-heading: 'Cinzel', Georgia, serif;
-  --lc-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --ss-navy: #223668;
+  --ss-navy-link: #22366a;
+  --ss-navy-dark: #16254b;
+  --ss-navy-deepest: #151f38;
+  --ss-hero-end: #16203a;
+  --ss-navy-mid: #405791;
+  --ss-muted-slate: #929cb5;
+  --ss-slate-light: #f5f6fa;
+  --ss-gold: #c88c32;
+  --ss-champagne: #dec8a0;
+  --ss-cream: #f2e8d9;
+  --ss-cerulean: #0077be;
+  --ss-sky: #70cbff;
+  --ss-mint-bg: rgba(167, 227, 216, 0.7);
+  --ss-mint-text: #006064;
+  --ss-white: #ffffff;
+  --ss-text-dark: #0d0d0d;
+  --ss-text-body: #222222;
+  --ss-text-muted: #6e6e6e;
+  --ss-border-light: rgba(13, 13, 13, 0.1);
 
-  background-color: var(--lc-night-black);
-  color: var(--lc-parchment);
+  --lc-font-display: 'Public Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --lc-font-heading: 'Public Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --lc-font-body: 'Public Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  background-color: var(--ss-white);
+  color: var(--ss-text-body);
   font-family: var(--lc-font-body);
 }
 
@@ -31,65 +44,84 @@
   font-family: var(--lc-font-body);
 }
 
+/* Dual-tone Sunstone Heading Split Accent */
 .lc-gold-text {
-  background: linear-gradient(
-    135deg,
-    #F3DDA0 0%,
-    #C69B43 32%,
-    #FFF0BF 52%,
-    #B86B35 78%,
-    #E6BE6A 100%
-  );
+  color: #c88c32;
+}
+
+.ss-dark .lc-gold-text {
+  color: #dec8a0;
+}
+
+.ss-ocean .lc-gold-text {
+  color: #70cbff;
+}
+
+.ss-gradient-heading {
+  background: linear-gradient(90deg, #8c6115, #976d23 14.29%, #b58e48 28.57%, #cfa457 54.69%, #996f25);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Sunstone Clean Alternating Surfaces */
 .lc-stone-surface {
-  background-color: #101D16;
-  background-image:
-    linear-gradient(180deg, rgba(24, 43, 32, 0.72) 0%, rgba(8, 13, 11, 0.94) 100%),
-    url('/assets/lost-civilization/stone-texture.webp');
-  background-size: auto, 420px 420px;
-  background-repeat: repeat;
+  background-color: #ffffff;
+  color: #222222;
 }
 
 .lc-moss-surface {
-  background-color: #0D1711;
-  background-image:
-    linear-gradient(180deg, rgba(8, 13, 11, 0.85) 0%, rgba(16, 29, 22, 0.82) 50%, rgba(8, 13, 11, 0.94) 100%),
-    url('/assets/lost-civilization/moss-stone-texture.webp');
-  background-size: auto, 440px 440px;
-  background-repeat: repeat;
+  background-color: #f5f6fa;
+  color: #222222;
 }
 
 .lc-parchment-surface {
-  background-color: #121712;
-  background-image:
-    linear-gradient(180deg, rgba(8, 13, 11, 0.84) 0%, rgba(16, 23, 18, 0.78) 50%, rgba(8, 13, 11, 0.92) 100%),
-    url('/assets/lost-civilization/parchment-map.webp');
-  background-size: cover;
-  background-position: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f2e8d9 100%);
+  color: #222222;
+}
+
+.ss-navy-hero {
+  background: radial-gradient(214.2% 217.67% at 14.44% 13.61%, #223668 0px, #16203a 100%);
+  color: #ffffff;
+}
+
+.ss-navy-section {
+  background: linear-gradient(180deg, #223668 0%, #151f38 100%);
+  color: #ffffff;
+}
+
+.ss-ocean-section {
+  background: linear-gradient(360deg, #176b9b 0%, #104e73 46.18%, #06293e 100%);
+  color: #ffffff;
 }
 
 .lc-carved-border {
-  border: 1px solid rgba(198, 155, 67, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(232, 223, 200, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
-    0 24px 60px -20px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(13, 13, 13, 0.1);
+  box-shadow: 4px 4px 12px rgba(13, 13, 13, 0.05);
 }
 
-/* Primary Molten Gold CTA with diagonal kinetic sheen sweep */
+.ss-navy-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+/* Primary Sunstone CTA (4px radius, crisp ochre gold or navy) */
 .lc-gold-btn {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #DFB961 0%, #C69B43 48%, #9E6327 100%);
-  color: #080D0B;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 244, 210, 0.55),
-    0 12px 32px -8px rgba(198, 155, 67, 0.45);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  background: #223668;
+  color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px -4px rgba(34, 54, 104, 0.32);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ss-dark .lc-gold-btn,
+.ss-ocean .lc-gold-btn {
+  background: #c88c32;
+  color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(200, 140, 50, 0.45);
 }
 
 .lc-gold-btn::after {
@@ -99,18 +131,22 @@
   left: -60%;
   width: 45%;
   height: 200%;
-  background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
   transform: skewX(-22deg) translateX(0);
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 .lc-gold-btn:hover {
   transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 224, 0.75),
-    0 18px 42px -6px rgba(198, 155, 67, 0.65);
+  background: #16254b;
+  box-shadow: 0 12px 26px -6px rgba(34, 54, 104, 0.42);
+}
+
+.ss-dark .lc-gold-btn:hover,
+.ss-ocean .lc-gold-btn:hover {
+  background: #b57c28;
+  box-shadow: 0 12px 26px -6px rgba(200, 140, 50, 0.52);
 }
 
 .lc-gold-btn:hover::after {
@@ -118,39 +154,52 @@
 }
 
 .lc-gold-btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.985);
 }
 
-/* Secondary Carved Obsidian Stone CTA */
+/* Secondary Sunstone Outlined / Light Button */
 .lc-stone-btn {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(24, 43, 32, 0.88) 0%, rgba(10, 17, 13, 0.94) 100%);
-  border: 1px solid rgba(198, 155, 67, 0.4);
-  color: #E8DFC8;
-  box-shadow:
-    inset 0 1px 0 rgba(232, 223, 200, 0.12),
-    0 12px 28px -10px rgba(0, 0, 0, 0.7);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+  background: #ffffff;
+  border: 1px solid rgba(34, 54, 104, 0.28);
+  color: #22366a;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(13, 13, 13, 0.05);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.ss-dark .lc-stone-btn,
+.ss-ocean .lc-stone-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  box-shadow: none;
 }
 
 .lc-stone-btn::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(198, 155, 67, 0.18), transparent 70%);
+  background: radial-gradient(circle at center, rgba(200, 140, 50, 0.1), transparent 70%);
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
   pointer-events: none;
 }
 
 .lc-stone-btn:hover {
   transform: translateY(-2px);
-  border-color: rgba(232, 197, 116, 0.85);
-  color: #FFF4D6;
-  box-shadow:
-    inset 0 1px 0 rgba(232, 223, 200, 0.2),
-    0 14px 34px -8px rgba(198, 155, 67, 0.28);
+  border-color: #223668;
+  background: #f5f6fa;
+  color: #16254b;
+  box-shadow: 0 8px 20px -8px rgba(34, 54, 104, 0.22);
+}
+
+.ss-dark .lc-stone-btn:hover,
+.ss-ocean .lc-stone-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #dec8a0;
+  color: #ffffff;
 }
 
 .lc-stone-btn:hover::after {
@@ -161,13 +210,20 @@
   transform: translateY(0) scale(0.985);
 }
 
+/* Subtle Architectural Watermark */
 .lc-watermark-text {
   font-family: var(--lc-font-display);
-  color: rgba(198, 155, 67, 0.055);
-  -webkit-text-stroke: 1px rgba(198, 155, 67, 0.14);
-  letter-spacing: 0.08em;
+  color: rgba(34, 54, 104, 0.045);
+  -webkit-text-stroke: 1px rgba(34, 54, 104, 0.08);
+  letter-spacing: 0.06em;
   user-select: none;
   pointer-events: none;
+}
+
+.ss-dark .lc-watermark-text,
+.ss-ocean .lc-watermark-text {
+  color: rgba(255, 255, 255, 0.04);
+  -webkit-text-stroke: 1px rgba(222, 200, 160, 0.12);
 }
 
 /* Hide horizontal scrollbar cleanly on mobile swipe tracks */
@@ -181,22 +237,22 @@
 
 @keyframes lc-pulse-amber {
   0%, 100% {
-    opacity: 0.42;
+    opacity: 0.35;
     transform: scale(1);
   }
   50% {
-    opacity: 0.88;
-    transform: scale(1.08);
+    opacity: 0.72;
+    transform: scale(1.06);
   }
 }
 
 @keyframes lc-sunbeam-sway {
   0%, 100% {
-    opacity: 0.32;
+    opacity: 0.22;
     transform: rotate(-14deg) translate3d(0, 0, 0);
   }
   50% {
-    opacity: 0.56;
+    opacity: 0.44;
     transform: rotate(-11deg) translate3d(18px, 0, 0);
   }
 }

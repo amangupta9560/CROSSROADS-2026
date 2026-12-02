@@ -5,7 +5,7 @@ import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 import { AncientSunDisc } from '../about/JungleCanopyVectors.jsx';
 
 /**
- * Compact, immediate hero header for the recreated CROSSROADS 2027 Schedule page.
+ * Compact, immediate hero header for the CROSSROADS 2k27 Schedule page.
  * Keeps Day 1 / Day 2 controls and the official schedule poster CTA cleanly above the fold.
  */
 export default function ScheduleHero({
@@ -27,27 +27,22 @@ export default function ScheduleHero({
   return (
     <section
       id="schedule-hero"
-      aria-label="CROSSROADS 2027 Event Schedule"
-      className="relative pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#080D0B] border-b border-[#C69B43]/25"
+      aria-label="CROSSROADS 2k27 Event Schedule"
+      className="relative pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden ss-navy-hero text-white border-b border-white/15"
     >
-      {/* Background Atmospheric Parchment & Treasure Glow */}
+      {/* Background Atmospheric Campus Backdrop */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
         <img
-          src="/assets/lost-civilization/arena-treasure-hunt.webp"
+          src="/assets/sunstone-fest/hero-campus.jpg"
           alt=""
-          className="w-full h-full object-cover opacity-28"
+          className="w-full h-full object-cover opacity-35"
         />
-        <img
-          src="/assets/lost-civilization/parchment-map.webp"
-          alt=""
-          className="w-full h-full object-cover opacity-22 mix-blend-screen"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(198,155,67,0.16)_0%,rgba(16,29,22,0.82)_55%,rgba(8,13,11,0.98)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(214.2%_217.67%_at_14.44%_13.61%,rgba(34,54,104,0.82)_0%,rgba(22,32,58,0.92)_65%,rgba(21,31,56,0.97)_100%)]" />
       </div>
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[28rem] sm:w-[40rem] opacity-[0.06] text-[#C69B43]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[28rem] sm:w-[40rem] opacity-[0.06] text-[#dec8a0]"
       >
         <AncientSunDisc className="w-full h-auto lc-animate-spin-slow" />
       </div>
@@ -62,36 +57,36 @@ export default function ScheduleHero({
           />
         </div>
 
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/45 text-[#E8C574] text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase mb-4 shadow-lg">
-          <Calendar className="w-3.5 h-3.5 text-[#C69B43]" />
-          <span>05 Feb &amp; 06 Feb 2027 • Two-Day Program</span>
-          <Sparkles className="w-3.5 h-3.5 text-[#C69B43]" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-4 shadow-sm">
+          <Calendar className="w-3.5 h-3.5 text-[#c88c32]" />
+          <span>05 Feb &amp; 06 Feb 2027 • Two-Day Annual Fest Schedule</span>
+          <Sparkles className="w-3.5 h-3.5 text-[#dec8a0]" />
         </div>
 
-        <h1 className="lc-font-display text-4xl sm:text-6xl font-black tracking-wide text-[#E8DFC8] mb-2">
-          EVENT <span className="lc-gold-text">SCHEDULE</span>
+        <h1 className="lc-font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-2">
+          FEST <span className="text-[#dec8a0]">SCHEDULE</span>
         </h1>
 
         <TempleDivider className="my-3.5" />
 
-        <p className="text-sm sm:text-base text-[#E8DFC8]/85 max-w-2xl mx-auto leading-relaxed mb-6">
-          Explore the complete Day 1 (Feb 05) and Day 2 (Feb 06) timetable across all 16 arenas,
-          award ceremonies, Celebrity Night &amp; Flower Holi at HIET Ghaziabad.
+        <p className="text-sm sm:text-base text-white/85 max-w-2xl mx-auto leading-relaxed mb-6">
+          Day 1 kicks off with the Opening Inauguration followed immediately by the Reel Making Contest
+          and Rangoli Competition, leading through two days of events up to Celebrity Night &amp; Flower Holi.
         </p>
 
         {/* Compact Status & Official Detailed Schedule Poster CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mb-7">
-          <div className="relative inline-flex items-center gap-3 px-5 py-2.5 rounded-lg lc-stone-surface lc-carved-border shadow-lg">
-            <CornerFiligree className="top-1 left-1 opacity-55" />
-            <CornerFiligree className="bottom-1 right-1 rotate-180 opacity-55" />
-            <div className="w-8 h-8 rounded-md bg-[#101D16] border border-[#C69B43]/40 flex items-center justify-center text-[#E8C574]">
+          <div className="relative inline-flex items-center gap-3 px-5 py-2.5 rounded-lg bg-white border border-white/60 shadow-lg">
+            <CornerFiligree className="top-1 left-1 opacity-60" />
+            <CornerFiligree className="bottom-1 right-1 rotate-180 opacity-60" />
+            <div className="w-8 h-8 rounded-md bg-[#223668] flex items-center justify-center text-[#dec8a0]">
               <Clock className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="block lc-font-heading text-[9px] tracking-[0.22em] uppercase text-[#E8DFC8]/65">
+              <span className="block lc-font-heading text-[9px] tracking-[0.18em] uppercase text-[#6e6e6e] font-bold">
                 Fest Countdown
               </span>
-              <span className="lc-font-heading text-sm sm:text-base font-black lc-gold-text tracking-wide">
+              <span className="lc-font-heading text-sm sm:text-base font-black text-[#223668] tracking-wide">
                 {countdown || 'Loading...'}
               </span>
             </div>
@@ -110,15 +105,15 @@ export default function ScheduleHero({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => onSelectDay(tab.key, { scrollToTimeline: true })}
-                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-sm lc-font-heading font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all cursor-pointer inline-flex items-center gap-2 ${
+                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.12em] transition-all cursor-pointer inline-flex items-center gap-2 ${
                   isSelected
-                    ? 'lc-gold-btn shadow-[0_12px_30px_rgba(198,155,67,0.3)]'
-                    : 'lc-stone-btn text-[#E8DFC8]/85 hover:text-[#E8C574]'
+                    ? 'bg-[#c88c32] text-white shadow-lg border border-[#c88c32]'
+                    : 'bg-white text-[#223668] hover:bg-[#f2e8d9] border border-white/80'
                 }`}
               >
-                <Zap className="w-3.5 h-3.5 shrink-0 pointer-events-none" />
+                <Zap className={`w-3.5 h-3.5 shrink-0 pointer-events-none ${isSelected ? 'text-[#f2e8d9]' : 'text-[#c88c32]'}`} />
                 <span>{tab.label}</span>
-                <span className="font-mono text-[11px] opacity-80">({tab.count})</span>
+                <span className="font-mono text-[11px] opacity-85">({tab.count})</span>
               </button>
             );
           })}

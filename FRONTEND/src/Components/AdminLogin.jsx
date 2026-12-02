@@ -54,13 +54,13 @@ const AdminLogin = () => {
     }
   };
 
-  const inputClasses = "w-full bg-white/5 border-2 border-orange-500/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300 backdrop-blur-sm hover:border-orange-500/40";
+  const inputClasses = "w-full bg-white border border-[#9e9e9e] rounded-xl px-4 py-3 text-[#223668] placeholder-[#94a3b8] focus:outline-none focus:border-[#223668] focus:ring-2 focus:ring-[#223668]/15 transition-all duration-300 hover:border-[#223668]/60";
 
   return (
-    <main className="min-h-screen bg-linear-to-br from-slate-950 via-blue-950 to-slate-900 overflow-hidden pt-8 pb-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+    <main className="min-h-screen ss-navy-hero overflow-hidden pt-8 pb-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
       <SeoHead
-        title="Admin Login | CROSSROADS 2027 Portal"
-        description="Restricted administrator login for CROSSROADS 2027 management dashboard."
+        title="Admin Login | CROSSROADS 2k27 Portal"
+        description="Restricted administrator login for CROSSROADS 2k27 Annual Fest management dashboard."
         path="/admin/login"
         robots="noindex, nofollow"
       />
@@ -73,26 +73,26 @@ const AdminLogin = () => {
         <div className="mb-6 flex justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gray-300 hover:text-white transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition"
           >
             <ArrowLeft size={14} />
             <span>Back to Home Page</span>
           </Link>
           <Link
             to="/coordinator/login"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-xs font-semibold text-indigo-300 hover:text-white transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#dec8a0]/15 hover:bg-[#dec8a0]/25 border border-[#dec8a0]/35 text-xs font-semibold text-[#dec8a0] transition"
           >
             <span>Coordinator Portal</span>
           </Link>
         </div>
-        <div className="text-center mb-10">
-          <h1 className="text-4xl font-bold bg-linear-to-r from-orange-400 to-purple-400 bg-clip-text text-transparent">Admin Login</h1>
-          <p className="text-gray-400 mt-2">Access CROSSROADS 2027 Dashboard</p>
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-extrabold text-white tracking-tight">Admin Login</h1>
+          <p className="text-white/75 mt-2 text-sm">Access CROSSROADS 2k27 Annual Fest Dashboard</p>
         </div>
-        <form onSubmit={handleSubmit} className="bg-linear-to-br from-slate-900/40 to-slate-900/40 backdrop-blur-2xl border border-orange-500/20 rounded-3xl p-8 shadow-2xl">
+        <form onSubmit={handleSubmit} className="bg-white border border-[#223668]/15 rounded-2xl p-8 shadow-2xl">
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-semibold text-gray-300 mb-2">Admin Email</label>
+              <label className="block text-sm font-bold text-[#223668] mb-2">Admin Email</label>
               <div className="relative">
                 <User className="absolute left-3 top-3.5 text-gray-500" size={20} />
                 <input
@@ -107,7 +107,7 @@ const AdminLogin = () => {
               </div>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-300 mb-2">Password</label>
+              <label className="block text-sm font-bold text-[#223668] mb-2">Password</label>
               <div className="relative">
                 <Lock className="absolute left-3 top-3.5 text-gray-500" size={20} />
                 <input
@@ -132,7 +132,7 @@ const AdminLogin = () => {
               disabled={loading}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-3 bg-linear-to-r from-orange-500 to-purple-600 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-[#223668] hover:bg-[#16203a] text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? <Loader2 className="animate-spin" size={20} /> : null}
               {loading ? 'Logging in...' : 'Login'}

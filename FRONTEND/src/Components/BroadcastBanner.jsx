@@ -69,10 +69,10 @@ const BroadcastBanner = () => {
   }, [banner, dismissed, paused]);
 
   const levelStyles = {
-    urgent: 'bg-gradient-to-r from-red-700 via-rose-700 to-red-800 text-white border-red-400/50',
-    warning: 'bg-gradient-to-r from-amber-700 via-orange-700 to-amber-800 text-white border-amber-400/50',
-    success: 'bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 text-white border-emerald-400/50',
-    info: 'bg-gradient-to-r from-[#182B20] via-[#101D16] to-[#182B20] text-[#E8DFC8] border-[#C69B43]/50',
+    urgent: 'bg-gradient-to-r from-[#b91c1c] via-[#dc2626] to-[#991b1b] text-white border-[#fca5a5]/40',
+    warning: 'bg-gradient-to-r from-[#b45309] via-[#c88c32] to-[#92400e] text-white border-[#dec8a0]/40',
+    success: 'bg-gradient-to-r from-[#006064] via-[#0d7377] to-[#004d40] text-white border-[#a6e3d8]/40',
+    info: 'bg-gradient-to-r from-[#223668] via-[#1c2d58] to-[#151f38] text-white border-[#dec8a0]/35',
   };
 
   const getIcon = () => {
@@ -84,7 +84,7 @@ const BroadcastBanner = () => {
       case 'success':
         return <CheckCircle size={16} className="shrink-0" />;
       default:
-        return <Info size={16} className="shrink-0 text-[#E8C574]" />;
+        return <Info size={16} className="shrink-0 text-[#dec8a0]" />;
     }
   };
 

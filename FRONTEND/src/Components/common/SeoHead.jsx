@@ -51,11 +51,11 @@ export default function SeoHead({
   robots = 'index, follow',
   ogType = 'website',
   ogImage = OG_IMAGE_URL,
-  ogImageAlt = `${SITE_NAME} — THE LOST CIVILIZATION Official Fest Banner`,
+  ogImageAlt = `${SITE_NAME} — HIET Ghaziabad Annual Fest Official Banner`,
   jsonLd = null,
 }) {
   const canonicalUrl = getCanonicalUrl(path);
-  const fullTitle = title || `${SITE_NAME} — THE LOST CIVILIZATION | HIET Tech Fest`;
+  const fullTitle = title || `${SITE_NAME} — HIET Ghaziabad Annual Fest | Powered by Sunstone`;
 
   useEffect(() => {
     document.title = fullTitle;

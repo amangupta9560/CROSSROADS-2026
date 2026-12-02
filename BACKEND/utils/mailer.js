@@ -1,7 +1,7 @@
 const nodemailer = require('nodemailer');
 
-const BRAND_NAME = 'CROSSROADS 2027';
-const THEME_TAGLINE = 'BEYOND THE KNOWN. INTO THE UNKNOWN.';
+const BRAND_NAME = 'CROSSROADS 2k27';
+const THEME_TAGLINE = 'HIET GHAZIABAD ANNUAL FEST • EDUCATIONAL PARTNER: SUNSTONE';
 const FRONTEND_URL = (process.env.FRONTEND_PUBLIC_URL || 'https://crossroads-hiet.netlify.app').replace(/\/+$/, '');
 const EMAIL_BANNER_URL = process.env.EMAIL_BANNER_URL || `${FRONTEND_URL}/email%20banner.png`;
 const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu';
@@ -211,9 +211,9 @@ const escapeHtml = (str) => {
  * community block, social links, and support contact (`techfusion@hietgroup.org`).
  */
 const buildResponsiveEmailDocument = ({
-  badgeText = 'THE LOST CIVILIZATION',
+  badgeText = 'ANNUAL FEST 2k27',
   title = BRAND_NAME,
-  accentColor = '#C69B43',
+  accentColor = '#c88c32',
   bodyHtml = ''
 }) => {
   return `<!DOCTYPE html>
@@ -229,8 +229,8 @@ const buildResponsiveEmailDocument = ({
       padding: 0 !important;
       width: 100% !important;
       min-width: 100% !important;
-      background-color: #080D0B !important;
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f5f6fa !important;
+      font-family: 'Public Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       -webkit-text-size-adjust: 100%;
       -ms-text-size-adjust: 100%;
     }
@@ -263,14 +263,14 @@ const buildResponsiveEmailDocument = ({
     }
   </style>
 </head>
-<body style="margin:0; padding:0; width:100%; background-color:#080D0B; color:#E8DFC8;">
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; margin:0; padding:0; background-color:#080D0B;">
+<body style="margin:0; padding:0; width:100%; background-color:#f5f6fa; color:#222222;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; margin:0; padding:0; background-color:#f5f6fa;">
     <tr>
       <td align="center" style="margin:0; padding:0;">
-        <table role="presentation" class="email-container" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; max-width:680px; margin:0; padding:0; background-color:#101D16; color:#E8DFC8;">
+        <table role="presentation" class="email-container" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; max-width:680px; margin:0; padding:0; background-color:#ffffff; color:#222222; border:1px solid #e2e5ef;">
           <!-- 1. Global Edge-to-Edge Banner -->
           <tr>
-            <td style="margin:0; padding:0; background-color:#080D0B;">
+            <td style="margin:0; padding:0; background-color:#223668;">
               <img
                 src="${EMAIL_BANNER_URL}"
                 alt="${BRAND_NAME} — ${THEME_TAGLINE}"
@@ -280,10 +280,10 @@ const buildResponsiveEmailDocument = ({
             </td>
           </tr>
 
-          <!-- Subtle Gold Seal Strip -->
+          <!-- Subtle Navy & Gold Seal Strip -->
           <tr>
-            <td style="margin:0; padding:8px 14px; background-color:#0B1510; border-top:2px solid ${accentColor}; border-bottom:1px solid #3E331A; text-align:center;">
-              <span style="font-size:10px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:#E8C574;">
+            <td style="margin:0; padding:9px 14px; background-color:#151f38; border-top:3px solid ${accentColor}; text-align:center;">
+              <span style="font-size:10px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:#dec8a0;">
                 ${escapeHtml(badgeText)} &bull; ${IDENTITY.festDates}
               </span>
             </td>
@@ -291,23 +291,23 @@ const buildResponsiveEmailDocument = ({
 
           <!-- Main Content Area -->
           <tr>
-            <td class="inner-pad" style="margin:0; padding:20px 18px; background-color:#101D16; color:#E8DFC8;">
+            <td class="inner-pad" style="margin:0; padding:22px 20px; background-color:#ffffff; color:#222222;">
               ${bodyHtml}
 
               <!-- Activated Official WhatsApp Group CTA -->
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; margin:18px 0 0; background-color:#14281E; border:1px solid #2E6F4E; border-radius:8px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; margin:18px 0 0; background-color:#f5f6fa; border:1px solid #d9dee9; border-radius:8px;">
                 <tr>
                   <td style="padding:16px 14px; text-align:center;">
-                    <div style="font-size:13px; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:#A7F3D0; margin-bottom:6px;">
-                      Official CROSSROADS 2027 WhatsApp Community
+                    <div style="font-size:13px; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+                      Official CROSSROADS 2k27 WhatsApp Community
                     </div>
-                    <p style="margin:0 0 12px; font-size:12.5px; line-height:1.5; color:#D1FAE5;">
-                      Join immediately for event briefings, reporting counters, and live arena updates.
+                    <p style="margin:0 0 12px; font-size:12.5px; line-height:1.5; color:#444444;">
+                      Join immediately for event briefings, reporting counters, and live fest updates.
                     </p>
                     <a
                       href="${WHATSAPP_GROUP_URL}"
                       target="_blank"
-                      style="display:inline-block; padding:10px 24px; background-color:#10B981; color:#052E16; text-decoration:none; border-radius:4px; font-weight:800; font-size:13px; letter-spacing:0.5px;"
+                      style="display:inline-block; padding:10px 24px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:4px; font-weight:800; font-size:13px; letter-spacing:0.4px;"
                     >
                       Join WhatsApp Group &rarr;
                     </a>
@@ -319,36 +319,36 @@ const buildResponsiveEmailDocument = ({
 
           <!-- Social Links & Support Footer -->
           <tr>
-            <td class="inner-pad" style="margin:0; padding:20px 16px; background-color:#080D0B; color:#E8DFC8; text-align:center; border-top:2px solid ${accentColor};">
-              <div style="font-size:14px; font-weight:800; color:#E8C574; letter-spacing:0.8px;">
-                ${BRAND_NAME} &bull; ${IDENTITY.club}
+            <td class="inner-pad" style="margin:0; padding:20px 16px; background-color:#151f38; color:#ffffff; text-align:center; border-top:3px solid ${accentColor};">
+              <div style="font-size:14px; font-weight:800; color:#dec8a0; letter-spacing:0.6px;">
+                ${BRAND_NAME} &bull; HIET Ghaziabad Annual Fest
               </div>
-              <div style="font-size:11.5px; color:#A89F88; margin-top:4px;">
-                ${IDENTITY.institute}
+              <div style="font-size:11.5px; color:#cbd2e1; margin-top:4px;">
+                ${IDENTITY.institute} &bull; Educational Partner: Sunstone
               </div>
 
               <div style="margin:14px 0 12px;">
-                <a class="social-pill" href="${IDENTITY.websiteUrl}/" style="display:inline-block; margin:4px 4px; padding:6px 12px; background:#101D16; border:1px solid #594622; border-radius:4px; color:#E8C574; text-decoration:none; font-size:11.5px; font-weight:700;">
+                <a class="social-pill" href="${IDENTITY.websiteUrl}/" style="display:inline-block; margin:4px 4px; padding:6px 12px; background:#223668; border:1px solid rgba(222,200,160,0.45); border-radius:4px; color:#dec8a0; text-decoration:none; font-size:11.5px; font-weight:700;">
                   Website Portal
                 </a>
-                <a class="social-pill" href="${IDENTITY.instagramUrl}" style="display:inline-block; margin:4px 4px; padding:6px 12px; background:#101D16; border:1px solid #594622; border-radius:4px; color:#E8DFC8; text-decoration:none; font-size:11.5px; font-weight:700;">
+                <a class="social-pill" href="${IDENTITY.instagramUrl}" style="display:inline-block; margin:4px 4px; padding:6px 12px; background:#223668; border:1px solid rgba(255,255,255,0.22); border-radius:4px; color:#ffffff; text-decoration:none; font-size:11.5px; font-weight:700;">
                   Instagram: ${IDENTITY.instagramHandle}
                 </a>
-                <a class="social-pill" href="${IDENTITY.linkedinUrl}" style="display:inline-block; margin:4px 4px; padding:6px 12px; background:#101D16; border:1px solid #594622; border-radius:4px; color:#E8DFC8; text-decoration:none; font-size:11.5px; font-weight:700;">
+                <a class="social-pill" href="${IDENTITY.linkedinUrl}" style="display:inline-block; margin:4px 4px; padding:6px 12px; background:#223668; border:1px solid rgba(255,255,255,0.22); border-radius:4px; color:#ffffff; text-decoration:none; font-size:11.5px; font-weight:700;">
                   LinkedIn
                 </a>
-                <a class="social-pill" href="${WHATSAPP_GROUP_URL}" style="display:inline-block; margin:4px 4px; padding:6px 12px; background:#101D16; border:1px solid #2E6F4E; border-radius:4px; color:#6EE7B7; text-decoration:none; font-size:11.5px; font-weight:700;">
+                <a class="social-pill" href="${WHATSAPP_GROUP_URL}" style="display:inline-block; margin:4px 4px; padding:6px 12px; background:#c88c32; border-radius:4px; color:#ffffff; text-decoration:none; font-size:11.5px; font-weight:700;">
                   WhatsApp Group
                 </a>
               </div>
 
-              <div style="font-size:12px; color:#C2B8A1; line-height:1.7;">
-                Support Email: <a href="mailto:${IDENTITY.email}" style="color:#E8C574; font-weight:700; text-decoration:none;">${IDENTITY.email}</a>
+              <div style="font-size:12px; color:#d4dae8; line-height:1.7;">
+                Support Email: <a href="mailto:${IDENTITY.email}" style="color:#dec8a0; font-weight:700; text-decoration:none;">${IDENTITY.email}</a>
                 &nbsp;|&nbsp;
-                Helpline: <a href="${IDENTITY.whatsappUrl}" style="color:#6EE7B7; text-decoration:none;">${IDENTITY.whatsappDisplay}</a>
+                Helpline: <a href="${IDENTITY.whatsappUrl}" style="color:#70cbff; text-decoration:none;">${IDENTITY.whatsappDisplay}</a>
               </div>
-              <div style="font-size:10.5px; color:#777568; margin-top:6px;">
-                ${BRAND_NAME} • ${THEME_TAGLINE}
+              <div style="font-size:10.5px; color:#929cb5; margin-top:6px;">
+                ${BRAND_NAME} &bull; ${THEME_TAGLINE}
               </div>
             </td>
           </tr>
@@ -391,15 +391,15 @@ const buildUnifiedTeamTablesHtml = (team) => {
           .map(
             (m) => `
           <tr>
-            <td style="padding:9px 10px; border:1px solid #2D3F32; color:#E8DFC8; font-size:12.5px; font-weight:600;">${escapeHtml(m.name)}</td>
-            <td style="padding:9px 10px; border:1px solid #2D3F32; color:#C7BFA9; font-size:12px; word-break:break-all;">${escapeHtml(m.email)}</td>
+            <td style="padding:9px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12.5px; font-weight:600;">${escapeHtml(m.name)}</td>
+            <td style="padding:9px 10px; border:1px solid #d9dee9; color:#444444; font-size:12px; word-break:break-all;">${escapeHtml(m.email)}</td>
           </tr>
         `
           )
           .join('')
       : `
           <tr>
-            <td colspan="2" style="padding:10px; border:1px solid #2D3F32; text-align:center; color:#A89F88; font-size:12px;">
+            <td colspan="2" style="padding:10px; border:1px solid #d9dee9; text-align:center; color:#6e6e6e; font-size:12px;">
               Solo Participant (Leader Only — No Additional Members)
             </td>
           </tr>
@@ -408,47 +408,47 @@ const buildUnifiedTeamTablesHtml = (team) => {
   return `
     <!-- Team Details Table -->
     <div style="margin:0 0 16px;">
-      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#E8C574; margin-bottom:6px;">
-        Expedition Registration Details
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Registration Summary
       </div>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#0B140F;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#ffffff;">
         <tr>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#A89F88; font-size:12px; font-weight:700; width:42%;">Team ID</td>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#E8C574; font-size:13px; font-weight:800; font-family:monospace;">${escapeHtml(team.teamId)}</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; width:42%; background-color:#f5f6fa;">Team ID</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#223668; font-size:13px; font-weight:800; font-family:monospace;">${escapeHtml(team.teamId)}</td>
         </tr>
         <tr>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#A89F88; font-size:12px; font-weight:700;">Team Name</td>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#E8DFC8; font-size:12.5px; font-weight:700;">${escapeHtml(team.teamName)}</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Team Name</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12.5px; font-weight:700;">${escapeHtml(team.teamName)}</td>
         </tr>
         <tr>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#A89F88; font-size:12px; font-weight:700;">Leader Name</td>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#E8DFC8; font-size:12.5px;">${escapeHtml(team.leader?.name)}</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Leader Name</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12.5px;">${escapeHtml(team.leader?.name)}</td>
         </tr>
         <tr>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#A89F88; font-size:12px; font-weight:700;">Leader Email</td>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#E8C574; font-size:12px; word-break:break-all;">${escapeHtml(team.leader?.email)}</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Leader Email</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#223668; font-size:12px; word-break:break-all;">${escapeHtml(team.leader?.email)}</td>
         </tr>
         <tr>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#A89F88; font-size:12px; font-weight:700;">Team Size (Including Leader)</td>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#E8DFC8; font-size:12.5px; font-weight:700;">${escapeHtml(team.teamSize)} Member(s)</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Team Size (Including Leader)</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12.5px; font-weight:700;">${escapeHtml(team.teamSize)} Member(s)</td>
         </tr>
         <tr>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#A89F88; font-size:12px; font-weight:700;">Event Name</td>
-          <td style="padding:9px 10px; border:1px solid #2D3F32; color:#6EE7B7; font-size:12.5px; font-weight:700;">${eventName}</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Event Name</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#c88c32; font-size:12.5px; font-weight:800;">${eventName}</td>
         </tr>
       </table>
     </div>
 
     <!-- Additional Members Roster Table -->
     <div style="margin:0;">
-      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#E8C574; margin-bottom:6px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
         Team Members Roster (Kept in CC)
       </div>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#0B140F;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#ffffff;">
         <thead>
-          <tr style="background-color:#182B20;">
-            <th style="padding:9px 10px; border:1px solid #3A4D3E; text-align:left; color:#E8C574; font-size:11.5px; text-transform:uppercase;">Member Name</th>
-            <th style="padding:9px 10px; border:1px solid #3A4D3E; text-align:left; color:#E8C574; font-size:11.5px; text-transform:uppercase;">Email</th>
+          <tr style="background-color:#223668;">
+            <th style="padding:9px 10px; border:1px solid #223668; text-align:left; color:#ffffff; font-size:11.5px; text-transform:uppercase;">Member Name</th>
+            <th style="padding:9px 10px; border:1px solid #223668; text-align:left; color:#ffffff; font-size:11.5px; text-transform:uppercase;">Email</th>
           </tr>
         </thead>
         <tbody>
@@ -459,36 +459,31 @@ const buildUnifiedTeamTablesHtml = (team) => {
   `;
 };
 
-/**
- * Build Lost Civilization registration confirmation HTML following exact section order:
- * Banner -> Salutation -> Tagline -> Congratulations + 2-line description -> Details Table ->
- * Members Table -> Activated WhatsApp Link -> Important Social & Support Contact Footer.
- */
 const generateRegistrationConfirmationHtml = (team) => {
   const eventName = escapeHtml(getEventDisplay(team.event));
 
   const bodyHtml = `
     <!-- 2. Salutation -->
-    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#E8DFC8;">
-      Dear <strong style="color:#E8C574;">${escapeHtml(team.leader?.name)}</strong> &amp; Team <strong style="color:#E8C574;">${escapeHtml(team.teamName)}</strong>,
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${escapeHtml(team.leader?.name)}</strong> &amp; Team <strong style="color:#c88c32;">${escapeHtml(team.teamName)}</strong>,
     </p>
 
     <!-- 3. Event Tagline -->
-    <div style="margin:0 0 14px; padding:10px 12px; background-color:#0B140F; border-left:3px solid #C69B43;">
-      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#E8C574; text-transform:uppercase;">
-        ${BRAND_NAME} &bull; THE LOST CIVILIZATION
+    <div style="margin:0 0 14px; padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #c88c32;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#223668; text-transform:uppercase;">
+        ${BRAND_NAME} &bull; HIET GHAZIABAD ANNUAL FEST
       </div>
-      <div style="font-size:12.5px; font-weight:700; letter-spacing:0.6px; color:#C7BFA9; margin-top:2px;">
-        "${THEME_TAGLINE}"
+      <div style="font-size:12.5px; font-weight:600; color:#444444; margin-top:2px;">
+        ${THEME_TAGLINE}
       </div>
     </div>
 
     <!-- 4. Congratulations + Team Name + 2-Line Description -->
-    <div style="margin:0 0 16px; padding:12px 14px; background-color:#15251C; border:1px solid #3A4D3E; border-radius:6px;">
-      <h2 style="margin:0 0 6px; font-size:16px; color:#E8C574; font-weight:800;">
+    <div style="margin:0 0 16px; padding:14px; background-color:#f2e8d9; border:1px solid #dec8a0; border-radius:6px;">
+      <h2 style="margin:0 0 6px; font-size:16px; color:#223668; font-weight:800;">
         Congratulations, Team ${escapeHtml(team.teamName)}!
       </h2>
-      <p style="margin:0; font-size:13px; line-height:1.6; color:#E8DFC8;">
+      <p style="margin:0; font-size:13px; line-height:1.6; color:#222222;">
         Your squad is officially registered for <strong>${eventName}</strong> at ${BRAND_NAME}, HIET Ghaziabad (${IDENTITY.festDates}).<br/>
         Save your Team Registration ID below and ensure your full squad reports together with valid college ID cards.
       </p>
@@ -500,44 +495,39 @@ const generateRegistrationConfirmationHtml = (team) => {
   return buildResponsiveEmailDocument({
     badgeText: 'REGISTRATION CONFIRMED',
     title: `${BRAND_NAME} — ${team.teamName}`,
-    accentColor: '#C69B43',
+    accentColor: '#c88c32',
     bodyHtml
   });
 };
 
-/**
- * Build unified HTML for Admin Conditional / Broadcast emails so every email sent from
- * the Admin Panel strictly follows the exact same Lost Civilization banner, salutation, tagline,
- * team details table, members table, activated WhatsApp group, and social/support footer.
- */
-const buildUnifiedAdminDispatchHtml = (team, { headline, message, badgeText = 'OFFICIAL UPDATE', accentColor = '#C69B43', ctaText = '', ctaLink = '' }) => {
+const buildUnifiedAdminDispatchHtml = (team, { headline, message, badgeText = 'OFFICIAL UPDATE', accentColor = '#c88c32', ctaText = '', ctaLink = '' }) => {
   const safeCtaLink = ctaLink && /^https?:\/\//i.test(ctaLink.trim()) ? ctaLink.trim() : '';
 
   const bodyHtml = `
     <!-- Salutation -->
-    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#E8DFC8;">
-      Dear <strong style="color:#E8C574;">${escapeHtml(team.leader?.name)}</strong> &amp; Team <strong style="color:#E8C574;">${escapeHtml(team.teamName)}</strong>,
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${escapeHtml(team.leader?.name)}</strong> &amp; Team <strong style="color:#c88c32;">${escapeHtml(team.teamName)}</strong>,
     </p>
 
     <!-- Event Tagline -->
-    <div style="margin:0 0 14px; padding:10px 12px; background-color:#0B140F; border-left:3px solid ${accentColor};">
-      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#E8C574; text-transform:uppercase;">
-        ${BRAND_NAME} &bull; THE LOST CIVILIZATION
+    <div style="margin:0 0 14px; padding:10px 12px; background-color:#f5f6fa; border-left:3px solid ${accentColor};">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#223668; text-transform:uppercase;">
+        ${BRAND_NAME} &bull; HIET GHAZIABAD ANNUAL FEST
       </div>
-      <div style="font-size:12.5px; font-weight:700; letter-spacing:0.6px; color:#C7BFA9; margin-top:2px;">
-        "${THEME_TAGLINE}"
+      <div style="font-size:12.5px; font-weight:600; color:#444444; margin-top:2px;">
+        ${THEME_TAGLINE}
       </div>
     </div>
 
     <!-- Congratulations / Notice & Description -->
-    <div style="margin:0 0 16px; padding:14px; background-color:#15251C; border:1px solid #3A4D3E; border-radius:6px;">
-      <h2 style="margin:0 0 8px; font-size:16px; color:#E8C574; font-weight:800;">
-        ${escapeHtml(headline || `Congratulations & Official Notice for ${team.teamName}`)}
+    <div style="margin:0 0 16px; padding:14px; background-color:#f5f6fa; border:1px solid #d9dee9; border-radius:6px;">
+      <h2 style="margin:0 0 8px; font-size:16px; color:#223668; font-weight:800;">
+        ${escapeHtml(headline || `Official Update for ${team.teamName}`)}
       </h2>
-      <div style="font-size:13.5px; line-height:1.7; color:#E8DFC8; white-space:pre-wrap;">${escapeHtml(message)}</div>
+      <div style="font-size:13.5px; line-height:1.7; color:#222222; white-space:pre-wrap;">${escapeHtml(message)}</div>
       ${ctaText && safeCtaLink ? `
         <div style="margin-top:14px;">
-          <a href="${escapeHtml(safeCtaLink)}" target="_blank" style="display:inline-block; padding:10px 22px; background-color:#C69B43; color:#080D0B; font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:0.8px; text-decoration:none; border-radius:4px;">
+          <a href="${escapeHtml(safeCtaLink)}" target="_blank" style="display:inline-block; padding:10px 22px; background-color:#223668; color:#ffffff; font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:0.6px; text-decoration:none; border-radius:4px;">
             ${escapeHtml(ctaText)} &rarr;
           </a>
         </div>

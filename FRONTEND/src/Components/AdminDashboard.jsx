@@ -158,7 +158,7 @@ const AdminDashboard = () => {
   });
   const [emailForm, setEmailForm] = useState({
     subject: '',
-    headline: 'CROSSROADS 2027 - Important Update',
+    headline: 'CROSSROADS 2k27 - Important Update',
     message: '',
     ctaText: '',
     ctaLink: '',
@@ -183,7 +183,7 @@ const AdminDashboard = () => {
     dateTo: '',
     subject: '',
     salutation: '',
-    remarks: 'Please find the live registration status, event-wise metrics, college participation summary, and formatted Excel workbook for CROSSROADS 2027.',
+    remarks: 'Please find the live registration status, event-wise metrics, college participation summary, and formatted Excel workbook for CROSSROADS 2k27.',
     attachExcel: true,
     includeRosterTable: true,
     preferredSmtpUser: 'auto',
@@ -517,7 +517,7 @@ const AdminDashboard = () => {
   const handleSendQuickHodDossier = async () => {
     const hodEmail = siteSettings?.authorityContacts?.hodCseEmail || 'ag902065@gmail.com';
     const directorEmail = siteSettings?.authorityContacts?.directorEmail || 'ag0567688@gmail.com';
-    if (!window.confirm(`Send Official CROSSROADS 2027 Dossier (Summary + Master Excel Sheet) immediately?\n\n• TO (HOD): ${hodEmail}\n• CC (Director & Coordinator): ${directorEmail}, techfusion@hietgroup.org`)) {
+    if (!window.confirm(`Send Official CROSSROADS 2k27 Dossier (Summary + Master Excel Sheet) immediately?\n\n• TO (HOD): ${hodEmail}\n• CC (Director & Coordinator): ${directorEmail}, techfusion@hietgroup.org`)) {
       return;
     }
 
@@ -722,13 +722,13 @@ const AdminDashboard = () => {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `CROSSROADS_2027_Registrations_${new Date().toISOString().split('T')[0]}.xlsx`);
+      link.setAttribute('download', `CROSSROADS_2k27_Registrations_${new Date().toISOString().split('T')[0]}.xlsx`);
       document.body.appendChild(link);
       link.click();
       link.parentNode.removeChild(link);
       window.URL.revokeObjectURL(url);
 
-      toast.success('Formatted CROSSROADS 2027 Excel workbook downloaded');
+      toast.success('Formatted CROSSROADS 2k27 Excel workbook downloaded');
       fetchAllData();
     } catch (err) {
       toast.error(err.message || 'Failed to export Excel file');
@@ -856,7 +856,7 @@ const AdminDashboard = () => {
       toast.success(res.data.msg);
       setEmailForm({
         subject: '',
-        headline: 'CROSSROADS 2027 - Important Update',
+        headline: 'CROSSROADS 2k27 - Important Update',
         message: '',
         ctaText: '',
         ctaLink: '',
@@ -876,9 +876,9 @@ const AdminDashboard = () => {
     switch (templateType) {
       case 'schedule':
         setEmailForm({
-          subject: 'CROSSROADS 2027 – Reporting Schedule & Slot Timings',
+          subject: 'CROSSROADS 2k27 – Reporting Schedule & Slot Timings',
           headline: 'Official Event Schedule & Arrival Guidelines',
-          message: `Dear Participants,\n\nPlease note the reporting time and schedule for your registered event at CROSSROADS 2027 (05 Feb & 06 Feb 2027).\n\n• Reporting Time: 09:00 AM sharp at the central registration desk\n• Document Required: College ID Card / Aadhaar Card & Team ID\n• In case of queries, reach out to techfusion@hietgroup.org or +91 8377916454.\n\nBest regards,\nTeam Tech Fusion • CROSSROADS 2027`,
+          message: `Dear Participants,\n\nPlease note the reporting time and schedule for your registered event at CROSSROADS 2k27 (05 Feb & 06 Feb 2027).\n\n• Reporting Time: 09:00 AM sharp at the central registration desk\n• Document Required: College ID Card / Aadhaar Card & Team ID\n• In case of queries, reach out to techfusion@hietgroup.org or +91 8377916454.\n\nBest regards,\nTeam Tech Fusion • CROSSROADS 2k27`,
           ctaText: 'View Schedule',
           ctaLink: `${SITE_URL}/schedule`,
           urgency: 'normal'
@@ -886,7 +886,7 @@ const AdminDashboard = () => {
         break;
       case 'rules':
         setEmailForm({
-          subject: 'CROSSROADS 2027 – Important Rules & Guidelines Update',
+          subject: 'CROSSROADS 2k27 – Important Rules & Guidelines Update',
           headline: 'Competition Guidelines & Judging Criteria',
           message: `Dear Team Leader & Members,\n\nPlease ensure your entire team reviews the official rulebook and guidelines before the competition.\n\n1. All team members must report together for physical verification.\n2. Disqualification criteria: Any plagiarism or violation of event time limits.\n3. The decisions of the judging panel will be final and binding.\n\nFollow @hiet.techfusion on Instagram and check the portal for real-time announcements.`,
           ctaText: 'View Event Rules',
@@ -896,9 +896,9 @@ const AdminDashboard = () => {
         break;
       case 'venue':
         setEmailForm({
-          subject: 'CROSSROADS 2027 – Campus Venue & Parking Directions',
+          subject: 'CROSSROADS 2k27 – Campus Venue & Parking Directions',
           headline: 'Campus Navigation & Venue Directions',
-          message: `Dear Participants,\n\nWe look forward to welcoming you to Hi-Tech Institute of Engineering & Technology, Ghaziabad for CROSSROADS 2027!\n\n• Campus Address: 766, 26th KM Milestone, NH-24, Delhi-Hapur Bypass, Ghaziabad\n• Helpdesk: Ground Floor, Block 1 Main Lobby\n• Free parking is available for registered participant vehicles near the College Ground.\n\nSafe travels!`,
+          message: `Dear Participants,\n\nWe look forward to welcoming you to Hi-Tech Institute of Engineering & Technology, Ghaziabad for CROSSROADS 2k27!\n\n• Campus Address: 766, 26th KM Milestone, NH-24, Delhi-Hapur Bypass, Ghaziabad\n• Helpdesk: Ground Floor, Block 1 Main Lobby\n• Free parking is available for registered participant vehicles near the College Ground.\n\nSafe travels!`,
           ctaText: 'Open Google Maps',
           ctaLink: 'https://maps.google.com/?q=Hi-Tech+Institute+of+Engineering+and+Technology+Ghaziabad',
           urgency: 'normal'
@@ -1063,7 +1063,7 @@ const AdminDashboard = () => {
       return toast.error('Please enter at least one valid Recipient (TO) email address');
     }
 
-    const summaryConfirm = `Dispatch CROSSROADS 2027 Report (${payload.reportType.replace(/_/g, ' ')})?\n\n• TO: ${payload.toEmails.join(', ')}\n• CC: ${payload.ccEmails.length ? payload.ccEmails.join(', ') : 'None'}\n• Scope: ${reportForm.event !== 'all' ? getEventDisplay(reportForm.event) : 'All Events (Event-Wise Table)'}\n• Excel Attachment: ${payload.attachExcel ? 'Yes (.xlsx with RowSpan & ColSpan)' : 'No'}`;
+    const summaryConfirm = `Dispatch CROSSROADS 2k27 Report (${payload.reportType.replace(/_/g, ' ')})?\n\n• TO: ${payload.toEmails.join(', ')}\n• CC: ${payload.ccEmails.length ? payload.ccEmails.join(', ') : 'None'}\n• Scope: ${reportForm.event !== 'all' ? getEventDisplay(reportForm.event) : 'All Events (Event-Wise Table)'}\n• Excel Attachment: ${payload.attachExcel ? 'Yes (.xlsx with RowSpan & ColSpan)' : 'No'}`;
     if (!window.confirm(summaryConfirm)) {
       return;
     }
@@ -1165,8 +1165,8 @@ const AdminDashboard = () => {
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/40 text-gray-100 pt-6 sm:pt-8 pb-20 px-3 sm:px-6 lg:px-8">
       <SeoHead
-        title="Admin Control Portal | CROSSROADS 2027"
-        description="Restricted admin management dashboard for CROSSROADS 2027 registrations and email dispatches."
+        title="Admin Control Portal | CROSSROADS 2k27"
+        description="Restricted admin management dashboard for CROSSROADS 2k27 Annual Fest registrations and email dispatches."
         path="/admin/dashboard"
         robots="noindex, nofollow"
       />
@@ -1193,7 +1193,7 @@ const AdminDashboard = () => {
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-orange-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent mt-2">
-              CROSSROADS 2027 Admin Portal
+              CROSSROADS 2k27 Admin Portal
             </h1>
           </div>
 
@@ -1220,7 +1220,7 @@ const AdminDashboard = () => {
             <button
               onClick={() => handleExportExcel({ markExported: false })}
               className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 hover:border-indigo-500/50 rounded-xl font-medium text-sm transition shadow-sm cursor-pointer"
-              title="Download Formatted Multi-Sheet CROSSROADS 2027 Workbook"
+              title="Download Formatted Multi-Sheet CROSSROADS 2k27 Workbook"
             >
               <Download size={16} className="text-indigo-400" />
               <span>Export Excel</span>
@@ -1344,7 +1344,7 @@ const AdminDashboard = () => {
                   <span className="text-2xl font-bold text-pink-400">{analytics.culturalCount}</span>
                   <span className="text-xs text-gray-400">Cultural</span>
                 </div>
-                <p className="text-xs text-gray-400 mt-2">Across {Object.keys(EVENT_DISPLAY_NAMES).length} distinct festival arenas</p>
+                <p className="text-xs text-gray-400 mt-2">Across {Object.keys(EVENT_DISPLAY_NAMES).length} distinct annual fest events</p>
               </div>
             </div>
 
@@ -2314,7 +2314,7 @@ const AdminDashboard = () => {
                   className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Download size={18} />
-                  <span>Download Formatted CROSSROADS 2027 Workbook</span>
+                  <span>Download Formatted CROSSROADS 2k27 Workbook</span>
                 </button>
               </div>
             </div>
@@ -2837,7 +2837,7 @@ const AdminDashboard = () => {
                   <input
                     type="text"
                     required
-                    placeholder="e.g., CROSSROADS 2027 – Reporting Time & Venue Information"
+                    placeholder="e.g., CROSSROADS 2k27 – Reporting Time & Venue Information"
                     value={emailForm.subject}
                     onChange={(e) => setEmailForm({ ...emailForm, subject: e.target.value })}
                     className="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
@@ -3403,7 +3403,7 @@ const AdminDashboard = () => {
 
               <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-4 text-xs text-gray-300">
                 <div className="text-center pb-3 border-b border-slate-800">
-                  <div className="font-extrabold text-sm text-indigo-400">CROSSROADS 2027 • HIET</div>
+                  <div className="font-extrabold text-sm text-indigo-400">CROSSROADS 2k27 • HIET</div>
                   <div className="text-gray-400 font-medium uppercase mt-0.5">{reportForm.reportType.replace(/_/g, ' ')}</div>
                   <div className="text-[11px] text-cyan-400 mt-1">
                     Scope: {reportForm.specificCollege !== 'all' ? reportForm.specificCollege : reportForm.event !== 'all' ? getEventDisplay(reportForm.event) : 'All Events (Event-Wise Table)'}
@@ -3430,7 +3430,7 @@ const AdminDashboard = () => {
                   <div>• <strong>TO:</strong> {resolveReportPayload().toEmails.join(', ') || 'Enter email(s)'}</div>
                   <div>• <strong>CC:</strong> {resolveReportPayload().ccEmails.join(', ') || 'None'}</div>
                   <div>• <strong>Sender SMTP:</strong> {reportForm.preferredSmtpUser === 'auto' ? `Round Robin (${smtpPool.length} pools)` : reportForm.preferredSmtpUser}</div>
-                  <div>• <strong>Excel Attachment:</strong> {reportForm.attachExcel ? `CROSSROADS_2027_Report.xlsx (${reportForm.event === 'all' ? 'Summary + All Event Sheets' : getEventDisplay(reportForm.event)})` : 'Disabled'}</div>
+                  <div>• <strong>Excel Attachment:</strong> {reportForm.attachExcel ? `CROSSROADS_2k27_Report.xlsx (${reportForm.event === 'all' ? 'Summary + All Event Sheets' : getEventDisplay(reportForm.event)})` : 'Disabled'}</div>
                 </div>
 
                 <div className="p-3 bg-indigo-950/40 border border-indigo-700/40 rounded-lg text-indigo-200 text-[11px] leading-relaxed space-y-1">
@@ -3456,7 +3456,7 @@ const AdminDashboard = () => {
                     <span>Master Registration Switch</span>
                   </h3>
                   <p className="text-xs text-gray-400 mt-1">
-                    Control online registrations across the entire CROSSROADS 2027 website
+                    Control online registrations across the entire CROSSROADS 2k27 website
                   </p>
                 </div>
 
@@ -3942,7 +3942,7 @@ const AdminDashboard = () => {
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider">Live Responsive Email Preview</div>
                     <div className="text-sm font-semibold text-white truncate max-w-xl mt-0.5">
-                      {reportPreview.subject || 'CROSSROADS 2027 Registration Report'}
+                      {reportPreview.subject || 'CROSSROADS 2k27 Registration Report'}
                     </div>
                   </div>
 
@@ -4001,7 +4001,7 @@ const AdminDashboard = () => {
                   <span>
                     Zero outer margin/padding (`0px`) &bull; Attachment:{' '}
                     <strong className="text-gray-200">
-                      {reportForm.attachExcel ? (reportPreview.attachmentFilename || 'CROSSROADS_2027_Report.xlsx') : 'None'}
+                      {reportForm.attachExcel ? (reportPreview.attachmentFilename || 'CROSSROADS_2k27_Report.xlsx') : 'None'}
                     </strong>
                   </span>
                   <button

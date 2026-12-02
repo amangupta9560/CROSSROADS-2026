@@ -119,7 +119,7 @@ const Events = () => {
         {
           '@context': 'https://schema.org',
           '@type': 'Event',
-          name: `${selectedEvent.name} — CROSSROADS 2027`,
+          name: `${selectedEvent.name} — CROSSROADS 2k27`,
           description: selectedEvent.details.description,
           startDate: selectedEvent.startDateIso || '2027-02-05T10:00:00+05:30',
           endDate: selectedEvent.endDateIso || '2027-02-05T14:00:00+05:30',
@@ -162,7 +162,7 @@ const Events = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'CROSSROADS 2027 Official Competition Arenas',
+        name: 'CROSSROADS 2k27 Official Annual Fest Events',
         numberOfItems: eventsList.length,
         itemListElement: eventsList.map((ev, index) => ({
           '@type': 'ListItem',
@@ -178,7 +178,7 @@ const Events = () => {
     return <NotFound />;
   }
 
-  const categories = ['All', 'Technical', 'Cultural', 'Adventure', 'Ceremony'];
+  const categories = ['All', 'Cultural', 'Innovation', 'Adventure', 'Ceremony'];
   const filteredEvents =
     filter === 'All' ? eventsList : eventsList.filter((e) => e.category === filter);
 
@@ -191,17 +191,17 @@ const Events = () => {
   };
 
   return (
-    <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#C69B43] selection:text-[#080D0B]">
+    <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
         title={
           selectedEvent
-            ? `${selectedEvent.name} (${selectedEvent.dayBadge}) | CROSSROADS 2027 — HIET Ghaziabad`
-            : 'Events & 16 Competition Arenas | CROSSROADS 2027 — HIET Ghaziabad'
+            ? `${selectedEvent.name} (${selectedEvent.dayBadge}) | CROSSROADS 2k27 — HIET Ghaziabad`
+            : 'Events & 17 Annual Fest Lineup | CROSSROADS 2k27 — HIET Ghaziabad × Sunstone'
         }
         description={
           selectedEvent
             ? `${selectedEvent.details.description} Venue: ${selectedEvent.details.location}. Free registration for students at HIET Ghaziabad.`
-            : 'Explore all 16 technical, robotics, coding, gaming, rock band, cultural, fashion, debate, culinary, and adventure arenas plus Celebrity Night & Flower Holi at CROSSROADS 2027 on Feb 05–06, 2027 at HIET Ghaziabad.'
+            : 'Explore all 17 Annual Fest events — dance, rock band, rangoli, reels, nukkad-natak, fashion show, youth parliament, coding, robotics, esports, treasure hunt, and Celebrity Night & Flower Holi at CROSSROADS 2k27 (Feb 05–06, 2027) at HIET Ghaziabad.'
         }
         path={selectedEvent ? `/events/${selectedEvent.urlSlug}` : ROUTE_PATHS.events}
         jsonLd={jsonLd}
@@ -214,7 +214,7 @@ const Events = () => {
         <EventsHero timeLeft={timeLeft} selectedEvent={selectedEvent} />
       </StackingChapter>
 
-      {/* Stacked Chapter 02: 16 Flagship Arenas & Filter Grid */}
+      {/* Stacked Chapter 02: 17 Flagship Events & Filter Grid */}
       <StackingChapter anchorId="events-arenas" zIndex={20} disableSticky>
         <EventsGridSection
           categories={categories}
@@ -235,7 +235,7 @@ const Events = () => {
         <section
           ref={gatewayRef}
           aria-label="Events Registration Gateway"
-          className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 text-center overflow-hidden bg-[#080D0B]"
+          className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 text-center overflow-hidden ss-navy-section ss-dark"
         >
           <Motion.div
             aria-hidden="true"
@@ -243,38 +243,38 @@ const Events = () => {
             className="absolute inset-0 pointer-events-none will-change-transform"
           >
             <img
-              src="/assets/lost-civilization/temple-gateway.webp"
-              alt="Ancient Temple Gateway"
+              src="/assets/sunstone-fest/gateway-celebration.jpg"
+              alt="CROSSROADS 2k27 Annual Fest Celebration"
               loading="lazy"
-              className="w-full h-full object-cover opacity-55"
+              className="w-full h-full object-cover opacity-45"
             />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,13,11,0.32)_0%,rgba(8,13,11,0.84)_70%,rgba(8,13,11,0.98)_100%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,54,104,0.52)_0%,rgba(22,37,75,0.88)_70%,rgba(21,31,56,0.97)_100%)]" />
           </Motion.div>
 
-          {/* Scroll-parting stone shadow curtains */}
+          {/* Scroll-parting navy curtain overlays */}
           {!prefersReducedMotion && (
             <>
               <Motion.div
                 aria-hidden="true"
                 style={{ x: leftGateX }}
-                className="hidden md:block absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-[#080D0B]/95 to-transparent pointer-events-none z-[1] will-change-transform"
+                className="hidden md:block absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-[#151f38]/95 to-transparent pointer-events-none z-[1] will-change-transform"
               />
               <Motion.div
                 aria-hidden="true"
                 style={{ x: rightGateX }}
-                className="hidden md:block absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-[#080D0B]/95 to-transparent pointer-events-none z-[1] will-change-transform"
+                className="hidden md:block absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-[#151f38]/95 to-transparent pointer-events-none z-[1] will-change-transform"
               />
             </>
           )}
 
-          {/* Rotating Astrolabe Halo behind CTA */}
+          {/* Rotating Sunburst Halo behind CTA */}
           <div
             aria-hidden="true"
             className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"
           >
             <Motion.div
               style={!prefersReducedMotion ? { rotate: discRotate } : undefined}
-              className="w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] opacity-[0.14] text-[#C69B43] will-change-transform"
+              className="w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] opacity-[0.12] text-[#dec8a0] will-change-transform"
             >
               <AncientSunDisc className="w-full h-full" />
             </Motion.div>
@@ -282,27 +282,27 @@ const Events = () => {
           <FloatingParticles density="sparse" />
 
           <div className="relative z-10 max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 text-[#E8C574] text-[10px] sm:text-[11px] uppercase tracking-[0.24em] font-semibold mb-4">
-              <Compass size={13} className="text-[#C69B43]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-4">
+              <Compass size={13} className="text-[#c88c32]" />
               <span>Registrations Open • Jan 10 – Jan 31, 2027</span>
             </span>
 
-            <h2 className="lc-font-display text-3xl sm:text-5xl font-black text-[#E8DFC8] tracking-wide mb-3">
-              READY TO ENTER THE <span className="lc-gold-text">ARENA?</span>
+            <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+              READY TO JOIN <span className="text-[#dec8a0]">CROSSROADS 2k27?</span>
             </h2>
 
             <TempleDivider className="my-4" />
 
-            <p className="text-sm sm:text-lg text-[#E8DFC8]/85 max-w-xl mx-auto mb-8">
-              Select your competition chamber, download the official rulebook, and claim your squad
-              pass free of cost.
+            <p className="text-sm sm:text-lg text-white/85 max-w-xl mx-auto mb-8">
+              Choose your favorite Annual Fest events, check official guidelines, and register your
+              squad free of cost.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-2xl mx-auto">
               {siteSettings.registrationOpen ? (
                 <Link
                   to={ROUTE_PATHS.register}
-                  className="lc-gold-btn lc-font-heading flex-1 px-7 py-4 rounded-sm font-extrabold text-xs sm:text-sm uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 group"
+                  className="flex-1 px-7 py-4 rounded bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all group"
                 >
                   <span>Register Your Squad</span>
                   <ArrowUpRight
@@ -314,7 +314,7 @@ const Events = () => {
                 <button
                   type="button"
                   disabled
-                  className="flex-1 px-7 py-4 rounded-sm bg-[#101D16] border border-[#C69B43]/25 text-[#777568] font-bold text-xs uppercase tracking-[0.14em] cursor-not-allowed"
+                  className="flex-1 px-7 py-4 rounded bg-white/15 border border-white/25 text-white/60 font-bold text-xs uppercase tracking-[0.14em] cursor-not-allowed"
                 >
                   Registrations Paused
                 </button>
@@ -322,10 +322,10 @@ const Events = () => {
 
               <Link
                 to={ROUTE_PATHS.schedule}
-                className="lc-stone-btn lc-font-heading px-6 py-4 rounded-sm font-bold text-xs sm:text-sm uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2"
+                className="px-6 py-4 rounded bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all"
               >
                 <span>View Schedule</span>
-                <ArrowRight size={15} className="text-[#C69B43]" />
+                <ArrowRight size={15} className="text-[#c88c32]" />
               </Link>
 
               <SchedulePosterActions size="lg" showDownload={false} />

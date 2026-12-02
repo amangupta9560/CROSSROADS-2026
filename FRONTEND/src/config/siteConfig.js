@@ -2,14 +2,15 @@ export const SITE_URL = (
   import.meta.env.VITE_SITE_URL || 'https://crossroads-hiet.netlify.app'
 ).replace(/\/+$/, '');
 
-export const SITE_NAME = 'CROSSROADS 2027';
-export const SITE_TAGLINE = 'THE LOST CIVILIZATION | BEYOND THE KNOWN. INTO THE UNKNOWN.';
+export const SITE_NAME = 'CROSSROADS 2k27';
+export const SITE_TAGLINE = 'HIET GHAZIABAD ANNUAL FEST | POWERED BY SUNSTONE';
 export const OG_IMAGE_URL = `${SITE_URL}/og-banner.jpg`;
 
 export const INSTITUTE_INFO = {
   name: 'Hi-Tech Institute of Engineering and Technology',
   shortName: 'HIET Ghaziabad',
-  organizerName: 'Team Tech Fusion — HIET Ghaziabad',
+  partnerName: 'Sunstone',
+  organizerName: 'HIET Ghaziabad Annual Fest Committee',
   email: 'techfusion@hietgroup.org',
   telephone: '+91-8377916454',
   streetAddress: 'Plot No. 766, 26th KM Milestone, NH-9',
@@ -21,6 +22,7 @@ export const INSTITUTE_INFO = {
   longitude: 77.5037,
   sameAs: [
     'https://hiet.org/',
+    'https://sunstone.in/',
     'https://linkedin.com/company/hiet-techfusion',
     'https://www.instagram.com/hiet.techfusion',
     'https://www.youtube.com/@hietgroup',
@@ -65,9 +67,9 @@ export function buildOrganizationJsonLd() {
     '@type': ['EducationalOrganization'],
     '@id': `${SITE_URL}/#organization`,
     name: `${INSTITUTE_INFO.name} (${INSTITUTE_INFO.shortName})`,
-    alternateName: ['HIET Ghaziabad', 'CROSSROADS HIET', 'Team Tech Fusion'],
+    alternateName: ['HIET Ghaziabad', 'CROSSROADS HIET', 'HIET Powered by Sunstone'],
     description:
-      'Hi-Tech Institute of Engineering and Technology (HIET), Ghaziabad — host institution of CROSSROADS 2027, an annual inter-college technical and cultural festival organized by Team Tech Fusion.',
+      'Hi-Tech Institute of Engineering and Technology (HIET), Ghaziabad — host institution of CROSSROADS 2k27, the flagship inter-college Annual Fest organized in collaboration with Educational Partner Sunstone.',
     url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
@@ -102,7 +104,7 @@ export function buildOrganizationJsonLd() {
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      contactType: 'Event Registration & Student Support',
+      contactType: 'Annual Fest Registration & Student Support',
       telephone: INSTITUTE_INFO.telephone,
       email: INSTITUTE_INFO.email,
       areaServed: 'IN',
@@ -117,8 +119,8 @@ export function buildWebsiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
-    name: `${SITE_NAME} — ${INSTITUTE_INFO.shortName}`,
-    alternateName: 'CROSSROADS HIET Ghaziabad',
+    name: `${SITE_NAME} — ${INSTITUTE_INFO.shortName} Annual Fest`,
+    alternateName: 'CROSSROADS 2k27 HIET Ghaziabad',
     url: `${SITE_URL}/`,
     publisher: {
       '@id': `${SITE_URL}/#organization`,
@@ -131,9 +133,9 @@ export function buildFestivalJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Festival',
     '@id': `${SITE_URL}/#festival`,
-    name: 'CROSSROADS 2027 — THE LOST CIVILIZATION',
+    name: 'CROSSROADS 2k27 — HIET Ghaziabad Annual Fest',
     description:
-      'Annual inter-college technical and cultural festival hosted by HIET Ghaziabad featuring 16 competitions across coding, robotics, online gaming, project exhibitions, dance, live rock band, fashion show, youth parliament, ad-mad show, nukkad natak, culinary arts, reel making, and treasure hunt.',
+      'Annual inter-college cultural and campus festival hosted by HIET Ghaziabad featuring 17 flagship events across dance, live rock band, fashion show, rangoli, reel making, youth parliament, ad-mad show, nukkad natak, culinary arts, innovation showcase, esports, treasure hunt, and Celebrity Night with Flower Holi.',
     startDate: '2027-02-05T10:00:00+05:30',
     endDate: '2027-02-06T20:00:00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',

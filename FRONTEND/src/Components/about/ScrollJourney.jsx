@@ -117,7 +117,7 @@ export default function ScrollJourney() {
         ref={mobileWrapRef}
         aria-label="What is CROSSROADS"
         style={{ zIndex: 20 }}
-        className="relative py-16 sm:py-24 px-4 sm:px-6 lc-moss-surface rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-[#C69B43]/40 shadow-[0_-28px_85px_rgba(0,0,0,0.92)] overflow-hidden"
+        className="relative py-16 sm:py-24 px-4 sm:px-6 bg-white rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-[#223668]/15 shadow-[0_-24px_65px_rgba(21,31,56,0.22)] overflow-hidden"
       >
         <div className="max-w-6xl mx-auto">
           <Motion.div
@@ -125,24 +125,24 @@ export default function ScrollJourney() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-xl lc-stone-surface lc-carved-border overflow-hidden p-5 sm:p-10"
+            className="relative rounded-xl bg-[#f5f6fa] border border-[#223668]/15 overflow-hidden p-5 sm:p-10"
           >
             <CornerFiligree className="absolute top-2.5 left-2.5 opacity-80" />
             <CornerFiligree className="absolute top-2.5 right-2.5 rotate-90 opacity-80" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
               <div className="lg:col-span-6">
-                <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-[#C69B43]/35 bg-[#080D0B]">
+                <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-[#223668]/20 bg-[#151f38]">
                   <Motion.img
                     style={!prefersReducedMotion ? { scale: mobileBgScale } : undefined}
-                    src="/assets/lost-civilization/arena-treasure-hunt.webp"
-                    alt="Ancient Stone Temple Pathway"
+                    src="/assets/sunstone-fest/gateway-celebration.jpg"
+                    alt="CROSSROADS 2k27 Annual Fest Celebration at HIET"
                     loading="lazy"
                     className="w-full h-full object-cover will-change-transform"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/80 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-sm bg-[#080D0B]/88 border border-[#C69B43]/40 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E8C574]">
-                    SANCTUM ORIGIN // HIET
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#151f38]/75 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 border border-[#223668]/15 text-[10px] font-bold tracking-[0.14em] uppercase text-[#223668]">
+                    ANNUAL FEST // HIET × SUNSTONE
                   </span>
                 </div>
               </div>
@@ -150,44 +150,41 @@ export default function ScrollJourney() {
               <div className="lg:col-span-6">
                 <div className="mb-2">
                   <GhostTypeText
-                    text="ORIGIN // "
+                    text="STORY // "
                     completions={[
                       '20+ YEARS OF HIET LEGACY',
-                      '11 COMPETITIVE ARENAS',
-                      'TEAM TECH FUSION • HIET',
+                      '17 ANNUAL FEST EVENTS',
+                      'SUNSTONE × HIET GHAZIABAD',
                     ]}
-                    className="text-[10px] uppercase tracking-[0.22em] text-[#C69B43] font-bold"
-                    accentColor="#E8C574"
+                    className="text-[10px] uppercase tracking-[0.18em] text-[#c88c32] font-bold"
+                    accentColor="#223668"
                   />
                 </div>
-                <h2 className="lc-font-display text-2xl sm:text-4xl font-black text-[#E8DFC8] mb-4">
-                  What is <span className="lc-gold-text">CROSSROADS?</span>
+                <h2 className="lc-font-display text-2xl sm:text-4xl font-extrabold text-[#0d0d0d] mb-4">
+                  What is <span className="text-[#c88c32]">CROSSROADS 2k27?</span>
                 </h2>
-                <p className="text-sm sm:text-base text-[#E8DFC8]/90 leading-relaxed mb-4">
-                  CROSSROADS 2027 is the flagship annual inter-college technical and cultural
-                  festival hosted by Hi-Tech Institute of Engineering &amp; Technology (HIET) in
-                  collaboration with Team Tech Fusion. Over 20+ years of institutional legacy meet
-                  11 high-energy competitive arenas.
+                <p className="text-sm sm:text-base text-[#222222] leading-relaxed mb-4">
+                  CROSSROADS 2k27 is the flagship Annual Fest hosted by Hi-Tech Institute of
+                  Engineering &amp; Technology (HIET) alongside Educational Partner Sunstone. Over
+                  20+ years of institutional legacy come alive across 17 vibrant campus events.
                 </p>
-                <p className="text-sm sm:text-base text-[#E8DFC8]/80 leading-relaxed mb-4">
-                  CROSSROADS is HIET&apos;s flagship festival built to ignite technical creativity,
-                  encourage multidisciplinary collaboration, and celebrate student excellence across
-                  engineering, design, and live performance.
+                <p className="text-sm sm:text-base text-[#6e6e6e] leading-relaxed mb-4">
+                  CROSSROADS is built to celebrate student culture, performing arts, creative
+                  storytelling, friendly competition, and unforgettable Flower Holi energy.
                 </p>
-                <p className="text-xs sm:text-sm text-[#E8DFC8]/75 leading-relaxed mb-6">
-                  Whether you write clean algorithms under a 20-minute timer, build an all-terrain
-                  robot, present working hardware prototypes, or command the amphitheatre stage,
-                  CROSSROADS gives every builder a real arena to perform.
+                <p className="text-xs sm:text-sm text-[#6e6e6e] leading-relaxed mb-6">
+                  From Day 1 Inauguration, Reel Making, and Rangoli artistry to rock bands, fashion
+                  runway, esports, treasure hunt, and Celebrity Night, every student finds a spotlight.
                 </p>
 
-                <blockquote className="p-5 rounded-lg bg-[#080D0B]/88 border border-[#C69B43]/40">
-                  <Quote size={18} className="text-[#C69B43] mb-2" />
-                  <p className="lc-font-heading text-base font-semibold text-[#F3DDA0] leading-snug">
-                    &ldquo;CROSSROADS isn&apos;t just about winning trophies—it&apos;s about
-                    shipping ideas and discovering what your squad can build.&rdquo;
+                <blockquote className="p-5 rounded-lg bg-white border border-[#223668]/15 shadow-xs">
+                  <Quote size={18} className="text-[#c88c32] mb-2" />
+                  <p className="lc-font-heading text-base font-bold text-[#223668] leading-snug">
+                    &ldquo;CROSSROADS 2k27 is where talent takes center stage, friendships form across
+                    campuses, and every moment becomes a memory.&rdquo;
                   </p>
-                  <footer className="mt-2.5 text-[11px] uppercase tracking-[0.2em] text-[#C69B43] font-bold">
-                    Team Tech Fusion • HIET
+                  <footer className="mt-2.5 text-[11px] uppercase tracking-[0.16em] text-[#c88c32] font-bold">
+                    HIET Ghaziabad × Sunstone
                   </footer>
                 </blockquote>
               </div>
@@ -201,23 +198,23 @@ export default function ScrollJourney() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Scroll-Controlled Expedition Journey & Origin"
+      aria-label="Scroll-Controlled Annual Fest Journey & Origin"
       style={{ zIndex: 20 }}
-      className="relative min-h-[100dvh] w-full overflow-hidden flex items-center bg-[#080D0B] rounded-t-[2.25rem] border-t border-[#C69B43]/45 shadow-[0_-32px_90px_rgba(0,0,0,0.95)]"
+      className="relative min-h-[100dvh] w-full overflow-hidden flex items-center ss-navy-section text-white rounded-t-[2.25rem] border-t border-white/25 shadow-[0_-28px_80px_rgba(10,16,32,0.55)]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[2px] z-30 bg-gradient-to-r from-transparent via-[#E8C574]/85 to-transparent"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[3px] z-30 bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be]"
       />
 
-      {/* Distant Atmospheric Backdrop */}
+      {/* Distant Atmospheric Campus Backdrop */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
           ref={bgImgRef}
-          src="/assets/lost-civilization/arena-treasure-hunt.webp"
-          alt="Ancient Lost Civilization Stone Temple Corridor"
+          src="/assets/sunstone-fest/gateway-celebration.jpg"
+          alt="CROSSROADS 2k27 Annual Fest Atmosphere"
           loading="lazy"
-          className="w-full h-full object-cover object-center opacity-35 will-change-transform"
+          className="w-full h-full object-cover object-center opacity-32 will-change-transform"
         />
       </div>
 
@@ -236,25 +233,25 @@ export default function ScrollJourney() {
         </div>
       )}
 
-      {/* Parting Foreground Jungle Foliage */}
+      {/* Subtle Parting Silhouette Depth */}
       <div
         ref={leftLeafRef}
         aria-hidden="true"
-        className="absolute bottom-0 left-0 w-72 xl:w-96 z-[2] pointer-events-none will-change-transform"
+        className="absolute bottom-0 left-0 w-72 xl:w-96 z-[2] opacity-18 pointer-events-none will-change-transform"
       >
         <JungleFoliageLeft className="w-full h-auto" />
       </div>
       <div
         ref={rightLeafRef}
         aria-hidden="true"
-        className="absolute bottom-0 right-0 w-72 xl:w-96 z-[2] pointer-events-none will-change-transform"
+        className="absolute bottom-0 right-0 w-72 xl:w-96 z-[2] opacity-18 pointer-events-none will-change-transform"
       >
         <JungleFoliageRight className="w-full h-auto" />
       </div>
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[3] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(8,13,11,0.38)_0%,rgba(8,13,11,0.82)_72%,rgba(8,13,11,0.96)_100%)]"
+        className="absolute inset-0 z-[3] pointer-events-none bg-[radial-gradient(214.2%_217.67%_at_14.44%_13.61%,rgba(34,54,104,0.8)_0%,rgba(22,32,58,0.9)_72%,rgba(21,31,56,0.97)_100%)]"
       />
       <div className="absolute inset-0 z-[3] pointer-events-none">
         <FloatingParticles density="normal" />
@@ -264,63 +261,60 @@ export default function ScrollJourney() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 py-16">
         <div className="grid grid-cols-12 gap-8 items-center">
           <div className="col-span-7">
-            <div className="rounded-xl bg-[#080D0B]/78 backdrop-blur-md lc-carved-border p-8 lg:p-10 relative overflow-hidden">
+            <div className="rounded-xl bg-white border border-white/60 shadow-[0_24px_60px_rgba(10,18,38,0.34)] p-8 lg:p-10 relative overflow-hidden">
               <CornerFiligree className="absolute top-2.5 left-2.5 opacity-80" />
               <CornerFiligree className="absolute top-2.5 right-2.5 rotate-90 opacity-80" />
 
               <div className="flex items-center justify-between gap-4 mb-3">
-                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#E8C574] font-semibold">
-                  <Compass size={13} className="text-[#C69B43]" />
-                  <span>THE ORIGIN // CHAPTER 0{phase + 1} OF 03</span>
+                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-[#223668] font-bold">
+                  <Compass size={13} className="text-[#c88c32]" />
+                  <span>THE STORY // CHAPTER 0{phase + 1} OF 03</span>
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#C69B43]/85 font-bold">
-                  {phase === 0 ? 'JUNGLE PATHWAY' : phase === 1 ? 'TEMPLE COURTYARD' : 'INNER SANCTUM'}
+                <span className="text-[10px] uppercase tracking-[0.16em] text-[#c88c32] font-bold">
+                  {phase === 0 ? 'CAMPUS HERITAGE' : phase === 1 ? 'SUNSTONE × HIET' : 'TWO-DAY CELEBRATION'}
                 </span>
               </div>
 
               <div className="mb-3">
                 <GhostTypeText
-                  text="EXPEDITION LOG // "
+                  text="FEST CHRONICLE // "
                   completions={[
                     '20+ YEARS OF HIET LEGACY',
-                    '11 COMPETITIVE ARENAS',
-                    'CODE, ROBOTICS & CULTURE',
-                    'TEAM TECH FUSION • HIET',
+                    '17 FLAGSHIP ANNUAL EVENTS',
+                    'CULTURE, ARTS & INNOVATION',
+                    'HIET GHAZIABAD × SUNSTONE',
                   ]}
-                  className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E8DFC8]/85"
-                  accentColor="#E8C574"
+                  className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#223668]"
+                  accentColor="#c88c32"
                 />
               </div>
 
-              <h2 className="lc-font-display text-3xl lg:text-5xl font-black text-[#E8DFC8] leading-tight mb-4">
-                What is <span className="lc-gold-text">CROSSROADS?</span>
+              <h2 className="lc-font-display text-3xl lg:text-5xl font-extrabold text-[#0d0d0d] leading-tight mb-4">
+                What is <span className="text-[#c88c32]">CROSSROADS 2k27?</span>
               </h2>
               <TempleDivider className="justify-start my-3" />
 
-              <div className="space-y-4 text-sm lg:text-base text-[#E8DFC8]/90 leading-relaxed">
+              <div className="space-y-4 text-sm lg:text-base text-[#222222]/85 leading-relaxed">
                 <p className={`transition-opacity duration-500 ${phase >= 0 ? 'opacity-100' : 'opacity-45'}`}>
-                  CROSSROADS 2027 is the flagship annual inter-college technical and cultural
-                  festival hosted by Hi-Tech Institute of Engineering &amp; Technology (HIET) in
-                  collaboration with Team Tech Fusion. Over 20+ years of institutional legacy meet
-                  11 high-energy competitive arenas.
+                  CROSSROADS 2k27 is the flagship Annual Fest hosted by Hi-Tech Institute of
+                  Engineering &amp; Technology (HIET) in collaboration with Educational Partner
+                  Sunstone — celebrating 20+ years of vibrant campus heritage across 17 events.
                 </p>
 
                 <p
                   className={`transition-all duration-500 ${phase >= 1 ? 'opacity-100 translate-y-0' : 'opacity-40 translate-y-1'
                     }`}
                 >
-                  CROSSROADS is HIET&apos;s flagship festival built to ignite technical creativity,
-                  encourage multidisciplinary collaboration, and celebrate student excellence across
-                  engineering, design, and live performance.
+                  Built to champion student expression, artistic flair, teamwork, and joyful energy,
+                  CROSSROADS unites performers, creators, strategists, and innovators across Delhi-NCR.
                 </p>
 
                 <p
-                  className={`transition-all duration-500 text-[#E8DFC8]/80 ${phase >= 2 ? 'opacity-100 translate-y-0' : 'opacity-35 translate-y-1'
+                  className={`transition-all duration-500 text-[#6e6e6e] ${phase >= 2 ? 'opacity-100 translate-y-0' : 'opacity-35 translate-y-1'
                     }`}
                 >
-                  Whether you write clean algorithms under a 20-minute timer, build an all-terrain
-                  robot, present working hardware prototypes, or command the amphitheatre stage,
-                  CROSSROADS gives every builder a real arena to perform.
+                  Starting right after Inauguration with Reel Making and Rangoli and cresting at
+                  Celebrity Night with Flower Holi, every stage welcomes your best moment.
                 </p>
               </div>
             </div>
@@ -328,39 +322,39 @@ export default function ScrollJourney() {
 
           <div className="col-span-5 space-y-5">
             <div
-              className={`rounded-xl lc-stone-surface lc-carved-border p-7 lg:p-8 relative transition-all duration-500 ${phase >= 1 ? 'opacity-100 scale-100' : 'opacity-70 scale-[0.98]'
+              className={`rounded-xl bg-white border border-white/60 shadow-2xl p-7 lg:p-8 relative transition-all duration-500 ${phase >= 1 ? 'opacity-100 scale-100' : 'opacity-80 scale-[0.98]'
                 }`}
             >
               <CornerFiligree className="absolute bottom-2 right-2 rotate-180 opacity-80" />
-              <Quote size={24} className="text-[#C69B43] mb-3" />
-              <p className="lc-font-heading text-lg lg:text-xl font-bold text-[#F3DDA0] leading-snug mb-4">
-                &ldquo;CROSSROADS isn&apos;t just about winning trophies—it&apos;s about shipping
-                ideas and discovering what your squad can build.&rdquo;
+              <Quote size={24} className="text-[#c88c32] mb-3" />
+              <p className="lc-font-heading text-lg lg:text-xl font-bold text-[#223668] leading-snug mb-4">
+                &ldquo;CROSSROADS 2k27 is where talent takes center stage, friendships form across
+                campuses, and every moment becomes a memory.&rdquo;
               </p>
-              <div className="h-[1px] w-16 bg-[#C69B43]/50 mb-3" />
-              <span className="text-xs uppercase tracking-[0.22em] text-[#C69B43] font-bold block">
-                Team Tech Fusion • HIET
+              <div className="h-[2px] w-16 bg-[#c88c32] mb-3" />
+              <span className="text-xs uppercase tracking-[0.16em] text-[#c88c32] font-bold block">
+                HIET Ghaziabad × Sunstone
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-4 px-5 py-3.5 rounded-lg bg-[#080D0B]/85 border border-[#C69B43]/30">
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 rounded-lg bg-white/12 border border-white/25 backdrop-blur-md">
               <div className="flex items-center gap-2">
                 {[0, 1, 2].map((step) => (
                   <span
                     key={step}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${phase >= step ? 'w-7 bg-[#E8C574]' : 'w-3 bg-[#C69B43]/30'
+                    className={`h-1.5 rounded-full transition-all duration-300 ${phase >= step ? 'w-7 bg-[#dec8a0]' : 'w-3 bg-white/30'
                       }`}
                   />
                 ))}
-                <span className="ml-2 text-[10px] uppercase tracking-[0.2em] text-[#E8DFC8]/75 font-semibold">
-                  SCROLL TO WALK THE TEMPLE PATH
+                <span className="ml-2 text-[10px] uppercase tracking-[0.16em] text-white/85 font-semibold">
+                  SCROLL THROUGH THE STORY
                 </span>
               </div>
 
               <button
                 type="button"
                 onClick={jumpPastJourney}
-                className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#E8C574] hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#dec8a0] hover:text-white cursor-pointer"
               >
                 <span>Skip</span>
                 <ArrowDown size={12} />

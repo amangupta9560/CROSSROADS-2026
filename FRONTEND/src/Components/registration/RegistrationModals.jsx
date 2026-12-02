@@ -37,7 +37,7 @@ function ExplorerMascotSVG({ reducedMotion }) {
             : { scale: [0.95, 1.12, 0.95], opacity: [0.45, 0.85, 0.45] }
         }
         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -inset-3 rounded-full bg-radial from-[#E8C574]/35 via-[#C69B43]/10 to-transparent blur-md"
+        className="absolute -inset-3 rounded-full bg-radial from-[#dec8a0]/45 via-[#c88c32]/15 to-transparent blur-md"
       />
 
       <svg
@@ -47,17 +47,17 @@ function ExplorerMascotSVG({ reducedMotion }) {
       >
         <defs>
           <linearGradient id="expHatGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#7C5230" />
-            <stop offset="100%" stopColor="#3B2312" />
+            <stop offset="0%" stopColor="#223668" />
+            <stop offset="100%" stopColor="#151f38" />
           </linearGradient>
           <linearGradient id="expGoldGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFF0B8" />
-            <stop offset="50%" stopColor="#E8C574" />
-            <stop offset="100%" stopColor="#9E6327" />
+            <stop offset="0%" stopColor="#f2e8d9" />
+            <stop offset="50%" stopColor="#dec8a0" />
+            <stop offset="100%" stopColor="#c88c32" />
           </linearGradient>
           <linearGradient id="expCapeGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#C8753B" />
-            <stop offset="100%" stopColor="#6D3411" />
+            <stop offset="0%" stopColor="#c88c32" />
+            <stop offset="100%" stopColor="#94621a" />
           </linearGradient>
         </defs>
 
@@ -85,7 +85,7 @@ function ExplorerMascotSVG({ reducedMotion }) {
           cy="138"
           rx="36"
           ry="7"
-          fill="#101D16"
+          fill="#223668"
           stroke="url(#expGoldGrad)"
           strokeWidth="2.5"
         />
@@ -93,8 +93,8 @@ function ExplorerMascotSVG({ reducedMotion }) {
         {/* Tunic & Gold Buckle */}
         <path
           d="M46 72 L94 72 L100 118 L40 118 Z"
-          fill="#182B20"
-          stroke="#C69B43"
+          fill="#176b9b"
+          stroke="#c88c32"
           strokeWidth="1.5"
         />
         <rect x="42" y="96" width="56" height="8" rx="3" fill="url(#expGoldGrad)" />
@@ -157,7 +157,7 @@ function ExplorerMascotSVG({ reducedMotion }) {
         </Motion.g>
 
         {/* Head + Glowing Visor + Fedora Hat */}
-        <circle cx="70" cy="54" r="18" fill="#18261E" stroke="#C69B43" strokeWidth="1.5" />
+        <circle cx="70" cy="54" r="18" fill="#223668" stroke="#c88c32" strokeWidth="1.5" />
         <rect x="57" y="49" width="26" height="8" rx="4" fill="url(#expGoldGrad)" />
         <path d="M36 42 Q70 49 104 42 Q70 35 36 42 Z" fill="url(#expHatGrad)" stroke="#C69B43" strokeWidth="1.5" />
         <path d="M51 40 L56 22 Q70 18 84 22 L89 40 Z" fill="url(#expHatGrad)" />
@@ -223,32 +223,32 @@ export function RulesModal({ isOpen, onClose }) {
         >
           <div
             onClick={onClose}
-            className="absolute inset-0 bg-[#040705]/88 backdrop-blur-md"
+            className="absolute inset-0 bg-[#151f38]/75 backdrop-blur-md"
           />
           <Motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="CROSSROADS 2027 Guidelines"
+            aria-label="CROSSROADS 2k27 Guidelines"
             initial={{ opacity: 0, scale: 0.92, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-            className="relative lc-stone-surface lc-carved-border rounded-xl shadow-[0_32px_90px_rgba(0,0,0,0.92)] w-full max-w-3xl max-h-[90dvh] flex flex-col overflow-hidden my-auto z-10"
+            className="relative bg-white border border-[#223668]/15 rounded-2xl shadow-[0_28px_72px_rgba(21,31,56,0.3)] w-full max-w-3xl max-h-[90dvh] flex flex-col overflow-hidden my-auto z-10"
           >
-            <CornerFiligree className="top-2.5 left-2.5 opacity-70" />
-            <CornerFiligree className="bottom-2.5 right-2.5 rotate-180 opacity-70" />
+            <CornerFiligree className="top-2.5 left-2.5 opacity-35" />
+            <CornerFiligree className="bottom-2.5 right-2.5 rotate-180 opacity-35" />
 
-            <div className="sticky top-0 bg-[#0D1611]/95 backdrop-blur-md border-b border-[#C69B43]/30 px-5 py-4 sm:px-8 sm:py-5 flex justify-between items-center z-10 shrink-0">
+            <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-[#223668]/12 px-5 py-4 sm:px-8 sm:py-5 flex justify-between items-center z-10 shrink-0">
               <div className="flex items-center gap-3.5">
-                <div className="p-2.5 bg-[#182B20] border border-[#C69B43]/45 rounded-lg text-[#E8C574]">
+                <div className="p-2.5 bg-[#223668] rounded-lg text-[#dec8a0] shadow-xs">
                   <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div className="text-left">
-                  <h3 className="lc-font-display text-base sm:text-xl font-black text-[#E8DFC8] uppercase tracking-wider">
-                    CROSSROADS 2027 Guidelines
+                  <h3 className="text-base sm:text-xl font-extrabold text-[#223668] tracking-tight">
+                    CROSSROADS 2k27 Guidelines
                   </h3>
-                  <span className="lc-font-heading text-[10px] text-[#C69B43] tracking-[0.22em] block mt-0.5">
-                    FESTIVAL PROTOCOLS
+                  <span className="text-[11px] font-semibold text-[#176b9b] uppercase tracking-wider block mt-0.5">
+                    ANNUAL FEST PROTOCOLS
                   </span>
                 </div>
               </div>
@@ -256,7 +256,7 @@ export function RulesModal({ isOpen, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close guidelines modal"
-                className="p-2 rounded-lg bg-[#101D16] border border-[#C69B43]/30 text-[#E8DFC8]/75 hover:text-[#E8C574] hover:border-[#E8C574] transition-colors cursor-pointer"
+                className="p-2 rounded-lg bg-[#f5f6fa] border border-[#223668]/15 text-[#223668]/70 hover:text-[#223668] hover:border-[#223668]/40 transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -265,17 +265,17 @@ export function RulesModal({ isOpen, onClose }) {
             <div className="px-5 py-6 sm:px-8 sm:py-8 flex-1 overflow-y-auto space-y-6 text-left">
               {guidelines.map((section) => (
                 <div key={section.num} className="relative pl-5">
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#E8C574] to-[#B86B35] rounded-full" />
-                  <h4 className="lc-font-heading text-[#E8C574] font-bold mb-2.5 flex items-center gap-2.5 uppercase text-xs sm:text-sm tracking-[0.14em]">
-                    <span className="bg-[#C69B43]/20 border border-[#C69B43]/40 px-2 py-0.5 rounded text-[#E8C574] font-mono text-[11px]">
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#223668] to-[#c88c32] rounded-full" />
+                  <h4 className="text-[#223668] font-bold mb-2.5 flex items-center gap-2.5 uppercase text-xs sm:text-sm tracking-wide">
+                    <span className="bg-[#a6e3d8]/40 border border-[#006064]/20 px-2 py-0.5 rounded text-[#006064] font-mono text-[11px] font-bold">
                       {section.num}
                     </span>
                     <span>{section.title}</span>
                   </h4>
-                  <ul className="space-y-2 text-[#E8DFC8]/80 text-xs sm:text-sm">
+                  <ul className="space-y-2 text-[#3b465e] text-xs sm:text-sm">
                     {section.items.map((item, i) => (
                       <li key={i} className="flex gap-2.5 items-start">
-                        <span className="w-1.5 h-1.5 rotate-45 bg-[#C69B43] mt-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 rotate-45 bg-[#c88c32] mt-1.5 shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -342,7 +342,7 @@ export function RegistrationSuccessModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[220] bg-[#040705]/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          className="fixed inset-0 z-[220] bg-[#151f38]/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
         >
           <div className="relative w-full max-w-lg my-auto flex flex-col items-center">
             {/* Character leaping OUT of Submit Button & landing proudly atop Confirmation Card */}
@@ -391,7 +391,7 @@ export function RegistrationSuccessModal({
                         delay: 0.14 + i * 0.03,
                         ease: 'easeOut',
                       }}
-                      className="absolute left-1/2 top-1/2 w-2.5 h-2.5 rotate-45 bg-[#E8C574] shadow-[0_0_12px_#E8C574]"
+                      className="absolute left-1/2 top-1/2 w-2.5 h-2.5 rotate-45 bg-[#c88c32] shadow-[0_0_12px_#dec8a0]"
                     />
                   ))}
                 </div>
@@ -403,7 +403,7 @@ export function RegistrationSuccessModal({
                 initial={prefersReduced ? false : { scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.28, type: 'spring', stiffness: 280 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#C69B43] to-[#B86B35] text-[#080D0B] font-mono text-[10px] font-black uppercase tracking-[0.16em] shadow-[0_8px_20px_rgba(0,0,0,0.65)] border border-[#FFF2B2]/70"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#223668] to-[#176b9b] text-white font-mono text-[10px] font-bold uppercase tracking-[0.14em] shadow-md border border-[#dec8a0]/70"
               >
                 <Sparkles size={11} />
                 <span>Pass Unlocked!</span>
@@ -433,35 +433,35 @@ export function RegistrationSuccessModal({
                 damping: 22,
                 delay: prefersReduced ? 0 : 0.16,
               }}
-              className="relative z-10 w-full max-h-[82dvh] overflow-y-auto lc-stone-surface lc-carved-border px-5 pb-5 pt-9 sm:px-7 sm:pb-7 sm:pt-10 rounded-2xl shadow-[0_32px_90px_rgba(0,0,0,0.94)] text-center"
+              className="relative z-10 w-full max-h-[82dvh] overflow-y-auto bg-white border border-[#223668]/15 px-5 pb-5 pt-9 sm:px-7 sm:pb-7 sm:pt-10 rounded-2xl shadow-[0_32px_90px_rgba(21,31,56,0.35)] text-center"
             >
-              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#B86B35] via-[#E8C574] to-[#C69B43]" />
-              <CornerFiligree className="top-3 left-3 opacity-75" />
-              <CornerFiligree className="top-3 right-3 rotate-90 opacity-75" />
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#176b9b]" />
+              <CornerFiligree className="top-3 left-3 opacity-35" />
+              <CornerFiligree className="top-3 right-3 rotate-90 opacity-35" />
 
-              <div className="mx-auto w-11 h-11 rounded-full bg-emerald-950/80 border-2 border-emerald-400/55 flex items-center justify-center mb-3 text-emerald-300 shadow-[0_0_24px_rgba(16,185,129,0.28)]">
+              <div className="mx-auto w-11 h-11 rounded-full bg-[#a6e3d8]/40 border-2 border-[#006064]/35 flex items-center justify-center mb-3 text-[#006064] shadow-xs">
                 <CheckCircle2 size={24} />
               </div>
 
-              <h2 className="lc-font-display text-lg sm:text-2xl font-black text-[#E8DFC8] mb-1 uppercase tracking-wide">
+              <h2 className="text-lg sm:text-2xl font-extrabold text-[#223668] mb-1 tracking-tight">
                 Registration{' '}
-                <span className="lc-gold-text">Successfully Completed!</span>
+                <span className="text-[#c88c32]">Successfully Completed!</span>
               </h2>
               <TempleDivider className="my-2.5" />
-              <p className="text-xs sm:text-sm text-[#E8DFC8]/80 mb-3 max-w-sm mx-auto leading-relaxed">
-                Your registration has been successfully completed for CROSSROADS 2027. A
+              <p className="text-xs sm:text-sm text-[#4a5568] mb-3 max-w-sm mx-auto leading-relaxed">
+                Your registration has been successfully completed for CROSSROADS 2k27. A
                 confirmation email has been dispatched to your team leader with all members in CC.
               </p>
 
-              {/* Haunted Whisper Confirmation Strip + Replay Control */}
-              <div className="mb-4 p-3 rounded-lg bg-[#1A0D0E]/85 border border-rose-900/60 shadow-[inset_0_0_24px_rgba(127,29,29,0.28)] text-left">
+              {/* Official Pass Confirmation Greeting Strip + Replay Control */}
+              <div className="mb-4 p-3 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 text-left">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-rose-300">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#223668]">
                     <Volume2
                       size={13}
-                      className={voicePlaying ? 'animate-pulse text-amber-300' : 'text-rose-300'}
+                      className={voicePlaying ? 'animate-pulse text-[#c88c32]' : 'text-[#176b9b]'}
                     />
-                    <span>{voicePlaying ? 'Temple Voice Speaking...' : 'Creepy Confirmation Voice'}</span>
+                    <span>{voicePlaying ? 'Fest Greeting Playing...' : 'Official Pass Confirmation'}</span>
                   </span>
                   <button
                     type="button"
@@ -471,30 +471,30 @@ export function RegistrationSuccessModal({
                         onStateChange: setVoicePlaying,
                       })
                     }
-                    className="px-2.5 py-1 rounded bg-rose-950/80 hover:bg-rose-900/90 border border-rose-500/45 text-[10px] font-mono font-bold uppercase tracking-wider text-rose-100 transition-colors cursor-pointer shrink-0"
+                    className="px-2.5 py-1 rounded-md bg-[#223668] hover:bg-[#16203a] text-[10px] font-mono font-bold uppercase tracking-wider text-white transition-colors cursor-pointer shrink-0"
                   >
-                    {voicePlaying ? 'Replay' : 'Play Voice'}
+                    {voicePlaying ? 'Replay' : 'Play Greeting'}
                   </button>
                 </div>
-                <p className="text-[11px] sm:text-xs italic text-[#F5E6D3]/90 leading-relaxed">
-                  &ldquo;Aapka registration successful hua... Ab CROSSROADS 2027 ke rahasyamayi
-                  andheron mein aapka swagat hai...&rdquo;
+                <p className="text-[11px] sm:text-xs italic text-[#3b465e] leading-relaxed">
+                  &ldquo;Aapka registration successfully complete ho gaya hai! CROSSROADS 2k27
+                  Annual Fest mein aapka hardik swagat hai.&rdquo;
                 </p>
               </div>
 
               <div className="space-y-3 text-left mb-5">
                 <div className="space-y-1">
-                  <label className="lc-font-heading text-[10px] font-black uppercase tracking-[0.18em] text-[#E8C574] block">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#223668] block">
                     Official Team Registration ID
                   </label>
-                  <div className="flex gap-2 items-center bg-[#080D0B]/92 border border-[#C69B43]/45 px-3.5 py-2.5 rounded-lg font-mono text-xs sm:text-sm text-[#E8C574]">
+                  <div className="flex gap-2 items-center bg-[#f5f6fa] border border-[#223668]/20 px-3.5 py-2.5 rounded-lg font-mono text-xs sm:text-sm text-[#223668]">
                     <span className="flex-1 select-all font-bold tracking-wide truncate">
                       {registeredDetails.teamId}
                     </span>
                     <button
                       type="button"
                       onClick={() => onCopy(registeredDetails.teamId, 'teamId')}
-                      className="px-2.5 py-1 rounded bg-[#182B20] border border-[#C69B43]/45 text-[#E8C574] hover:bg-[#C69B43] hover:text-[#080D0B] transition-all text-xs flex items-center gap-1 font-sans shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 rounded bg-[#223668] text-white hover:bg-[#c88c32] transition-all text-xs flex items-center gap-1 font-sans shrink-0 cursor-pointer"
                     >
                       {copiedField === 'teamId' ? (
                         <>
@@ -511,28 +511,28 @@ export function RegistrationSuccessModal({
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-[#080D0B]/75 border border-[#C69B43]/25 space-y-2 text-xs">
+                <div className="p-3.5 rounded-xl bg-[#f5f6fa] border border-[#223668]/12 space-y-2 text-xs">
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#E8DFC8]/65">Team Name:</span>
-                    <span className="text-[#E8DFC8] font-bold truncate">
+                    <span className="text-[#64748b]">Team Name:</span>
+                    <span className="text-[#223668] font-bold truncate">
                       {registeredDetails.teamName}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#E8DFC8]/65">Competition Arena:</span>
-                    <span className="text-[#E8C574] font-bold truncate">
+                    <span className="text-[#64748b]">Annual Fest Event:</span>
+                    <span className="text-[#176b9b] font-bold truncate">
                       {registeredDetails.eventLabel}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#E8DFC8]/65">Team Size (Inc. Leader):</span>
-                    <span className="text-[#E8DFC8] font-bold">
+                    <span className="text-[#64748b]">Team Size (Inc. Leader):</span>
+                    <span className="text-[#223668] font-bold">
                       {registeredDetails.teamSize} Member(s)
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#E8DFC8]/65">Confirmation To:</span>
-                    <span className="text-emerald-300 font-mono truncate">
+                    <span className="text-[#64748b]">Confirmation To:</span>
+                    <span className="text-[#006064] font-mono font-semibold truncate">
                       {registeredDetails.leaderEmail}
                     </span>
                   </div>
@@ -543,7 +543,7 @@ export function RegistrationSuccessModal({
                 href={WHATSAPP_COMMUNITY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-sm bg-gradient-to-r from-emerald-700 to-green-700 hover:from-emerald-600 hover:to-green-600 border border-emerald-400/70 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all font-mono mb-2.5 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-[#006064] hover:bg-[#004c4f] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md transition-all mb-2.5 cursor-pointer"
               >
                 <WhatsAppIcon className="w-[17px] h-[17px]" />
                 <span>Join Official WhatsApp Community</span>
@@ -552,7 +552,7 @@ export function RegistrationSuccessModal({
               <button
                 type="button"
                 onClick={onNavigateEvents}
-                className="lc-stone-btn lc-font-heading w-full flex items-center justify-center gap-2 py-2.5 rounded-sm font-bold text-xs uppercase tracking-[0.16em] cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#223668] hover:bg-[#16203a] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
                 <span>Back to Events</span>
                 <ChevronRight size={15} />

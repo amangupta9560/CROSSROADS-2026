@@ -124,10 +124,10 @@ const Home = () => {
   };
 
   return (
-    <main className="lc-root min-h-screen overflow-x-clip relative selection:bg-[#C69B43] selection:text-[#080D0B]">
+    <main className="lc-root min-h-screen overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="CROSSROADS 2027 — THE LOST CIVILIZATION | HIET Ghaziabad Tech Fest"
-        description="BEYOND THE KNOWN. INTO THE UNKNOWN. Join CROSSROADS 2027, the annual inter-college technical and cultural festival at HIET Ghaziabad on February 5–6, 2027. Free registrations open Jan 10 – Jan 31, 2027."
+        title="CROSSROADS 2k27 — Annual Fest | HIET Ghaziabad × Sunstone"
+        description="Join CROSSROADS 2k27, the flagship Annual Fest at HIET Ghaziabad powered by Sunstone on February 5–6, 2027. Culture, music, dance, fine arts, drama, gaming, innovation & Celebrity Night. Free registrations open Jan 10 – Jan 31, 2027."
         path={ROUTE_PATHS.home}
         jsonLd={jsonLd}
       />

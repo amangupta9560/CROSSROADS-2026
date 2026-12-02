@@ -13,7 +13,7 @@ const HERO_WORDS = [
   { text: 'STORY', gold: true },
   { text: 'BEHIND', gold: false },
   { text: 'THE', gold: false },
-  { text: 'EXPEDITION', gold: true },
+  { text: 'ANNUAL FEST', gold: true },
 ];
 
 export default function AboutHero() {
@@ -112,23 +112,23 @@ export default function AboutHero() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
             onClick={dismissIntro}
-            className="fixed inset-0 z-[120] bg-[#080D0B] flex flex-col items-center justify-center px-6 text-center cursor-pointer select-none"
+            className="fixed inset-0 z-[120] ss-navy-hero flex flex-col items-center justify-center px-6 text-center cursor-pointer select-none"
           >
-            <AncientSunDisc className="lc-animate-spin-slow w-36 h-36 opacity-35 mb-4" />
-            <p className="lc-font-heading text-[11px] uppercase tracking-[0.28em] text-[#C69B43] mb-2">
-              HIET GHAZIABAD × TEAM TECH FUSION
+            <AncientSunDisc className="lc-animate-spin-slow w-36 h-36 opacity-25 mb-4 text-[#dec8a0]" />
+            <p className="lc-font-heading text-[11px] uppercase tracking-[0.24em] text-[#dec8a0] font-bold mb-2">
+              HIET GHAZIABAD × SUNSTONE EDUCATIONAL PARTNER
             </p>
-            <h2 className="lc-font-display text-2xl sm:text-4xl font-black lc-gold-text mb-6">
-              EXPEDITION CHRONICLES
+            <h2 className="lc-font-display text-2xl sm:text-4xl font-extrabold text-white mb-6">
+              CROSSROADS <span className="text-[#dec8a0]">2k27</span> STORY
             </h2>
             <div className="w-64 max-w-full">
-              <div className="flex justify-between text-[10px] tracking-[0.24em] text-[#E8C574] uppercase mb-2">
-                <span>UNSEALING ARCHIVES</span>
+              <div className="flex justify-between text-[10px] tracking-[0.22em] text-[#dec8a0] font-bold uppercase mb-2">
+                <span>LOADING OVERVIEW</span>
                 <span className="tabular-nums">{percent}%</span>
               </div>
-              <div className="h-[2px] w-full bg-[#182B20]">
+              <div className="h-[3px] w-full bg-white/15 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#B86B35] via-[#E8C574] to-[#C69B43]"
+                  className="h-full bg-gradient-to-r from-[#c88c32] via-[#dec8a0] to-[#70cbff]"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -139,41 +139,41 @@ export default function AboutHero() {
 
       <section
         ref={heroRef}
-        aria-label="About CROSSROADS 2027 Opening Sequence"
-        className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#080D0B]"
+        aria-label="About CROSSROADS 2k27 Opening Sequence"
+        className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between ss-navy-hero text-white"
       >
-        {/* Layer 0: Distant Jungle Temple & Mist Landscape */}
+        {/* Layer 0: Evening Campus Amphitheatre Environment */}
         <Motion.div
           style={!prefersReducedMotion ? { scale: scrollScale } : undefined}
           className="absolute inset-0 pointer-events-none overflow-hidden"
         >
           <img
             ref={bgRef}
-            src="/assets/lost-civilization/hero-temple.webp"
-            alt="Ancient Temple Deep Inside Tropical Jungle"
-            className="w-full h-full object-cover object-center will-change-transform select-none"
+            src="/assets/sunstone-fest/hero-campus.jpg"
+            alt="HIET Campus Evening Amphitheatre"
+            className="w-full h-full object-cover object-center opacity-45 will-change-transform select-none"
             fetchPriority="high"
           />
           <div
             aria-hidden="true"
-            className="lc-animate-sunbeam absolute -top-24 left-[12%] w-48 sm:w-80 h-[140%] bg-gradient-to-b from-[#F3DDA0]/22 via-[#C69B43]/9 to-transparent blur-xl origin-top"
+            className="lc-animate-sunbeam absolute -top-24 left-[12%] w-48 sm:w-80 h-[140%] bg-gradient-to-b from-[#dec8a0]/20 via-[#70cbff]/8 to-transparent blur-xl origin-top"
           />
         </Motion.div>
 
-        {/* Scroll-Rotating Carved Sun Disc Backdrop */}
+        {/* Scroll-Rotating Geometric Halo */}
         <Motion.div
           aria-hidden="true"
           style={!prefersReducedMotion ? { rotate: discRotate } : undefined}
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] sm:w-[44rem] opacity-[0.07] z-[1]"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] sm:w-[44rem] opacity-[0.06] text-[#dec8a0] z-[1]"
         >
           <AncientSunDisc className="w-full h-auto" />
         </Motion.div>
 
-        {/* Layer 1: Foreground Tropical Foliage Silhouettes (Multi-speed scroll + pointer parallax) */}
+        {/* Layer 1: Subtle Silhouette Depth (Multi-speed scroll + pointer parallax) */}
         <Motion.div
           style={!prefersReducedMotion ? { y: foliageScrollY } : undefined}
           aria-hidden="true"
-          className="absolute bottom-0 left-0 w-40 sm:w-64 lg:w-80 opacity-85 pointer-events-none z-[2]"
+          className="absolute bottom-0 left-0 w-40 sm:w-64 lg:w-80 opacity-18 pointer-events-none z-[2]"
         >
           <div ref={foliageLeftRef} className="will-change-transform">
             <JungleFoliageLeft className="w-full h-auto" />
@@ -182,21 +182,21 @@ export default function AboutHero() {
         <Motion.div
           style={!prefersReducedMotion ? { y: foliageScrollY } : undefined}
           aria-hidden="true"
-          className="absolute bottom-0 right-0 w-40 sm:w-64 lg:w-80 opacity-85 pointer-events-none z-[2]"
+          className="absolute bottom-0 right-0 w-40 sm:w-64 lg:w-80 opacity-18 pointer-events-none z-[2]"
         >
           <div ref={foliageRightRef} className="will-change-transform">
             <JungleFoliageRight className="w-full h-auto" />
           </div>
         </Motion.div>
 
-        {/* Layer 2: Cinematic Vignette & Contrast Scrim */}
+        {/* Layer 2: Sunstone Navy Scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[3] pointer-events-none bg-[radial-gradient(ellipse_at_50%_40%,rgba(8,13,11,0.36)_0%,rgba(8,13,11,0.78)_66%,rgba(8,13,11,0.96)_100%)]"
+          className="absolute inset-0 z-[3] pointer-events-none bg-[radial-gradient(214.2%_217.67%_at_14.44%_13.61%,rgba(34,54,104,0.8)_0%,rgba(22,32,58,0.9)_65%,rgba(21,31,56,0.97)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[3] pointer-events-none bg-gradient-to-b from-[#080D0B]/92 via-[#101D16]/25 to-[#080D0B]"
+          className="absolute inset-0 z-[3] pointer-events-none bg-gradient-to-b from-[#16203a]/80 via-transparent to-[#151f38]"
         />
 
         {/* Layer 3: Fireflies & Golden Dust */}
@@ -221,13 +221,13 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 text-[#E8C574] text-[10px] sm:text-xs font-semibold tracking-[0.24em] uppercase mb-5 shadow-lg"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-5 shadow-sm"
           >
-            <Compass size={13} className="text-[#C69B43]" />
-            <span>HIET GHAZIABAD × TEAM TECH FUSION</span>
+            <Compass size={13} className="text-[#c88c32]" />
+            <span>HIET GHAZIABAD × SUNSTONE EDUCATIONAL PARTNER</span>
           </Motion.div>
 
-          <h1 className="lc-font-display text-3xl sm:text-5xl md:text-6xl lg:text-[4.4rem] font-black tracking-[0.05em] leading-[1.08] drop-shadow-[0_12px_36px_rgba(0,0,0,0.92)] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1 mb-4">
+          <h1 className="lc-font-display text-3xl sm:text-5xl md:text-6xl lg:text-[4.4rem] font-extrabold tracking-tight leading-[1.08] drop-shadow-[0_12px_36px_rgba(0,0,0,0.55)] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1 mb-4">
             {HERO_WORDS.map((word, idx) => (
               <Motion.span
                 key={`${word.text}-${idx}`}
@@ -238,7 +238,7 @@ export default function AboutHero() {
                   delay: 0.08 + idx * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={word.gold ? 'lc-gold-text' : 'text-[#E8DFC8]'}
+                className={word.gold ? 'text-[#dec8a0]' : 'text-white'}
               >
                 {word.text}
               </Motion.span>
@@ -251,23 +251,24 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="text-base sm:text-xl text-[#E8DFC8]/92 max-w-2xl mx-auto leading-relaxed mb-3 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed mb-3"
           >
-            Every great discovery begins with a journey. Welcome to CROSSROADS 2027.
+            Two unforgettable days of campus culture, artistry, and celebration. Welcome to
+            CROSSROADS 2k27.
           </Motion.p>
 
-          {/* GhostType Predictive Inscription */}
+          {/* GhostType Predictive Subtitle */}
           <div className="mb-7 min-h-[28px] flex items-center justify-center">
             <GhostTypeText
-              text="EXPLORE "
+              text="CELEBRATE "
               completions={[
-                'THE LOST CIVILIZATION.',
-                '11 COMPETITIVE ARENAS.',
-                'WHERE CODE MEETS CULTURE.',
+                'CULTURE & CAMPUS PRIDE.',
+                '17 FLAGSHIP ANNUAL EVENTS.',
+                'WHERE TALENT TAKES STAGE.',
                 'HIET GHAZIABAD • FEB 05–06.',
               ]}
-              className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.22em] font-bold text-[#E8DFC8]"
-              accentColor="#E8C574"
+              className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.18em] font-bold text-white"
+              accentColor="#dec8a0"
               ghostOpacity={0.38}
             />
           </div>
@@ -288,9 +289,9 @@ export default function AboutHero() {
               return (
                 <div
                   key={chip.text}
-                  className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-sm bg-[#101D16]/85 border border-[#C69B43]/30 text-[#E8DFC8]"
+                  className="flex items-center justify-center gap-2 px-3 py-2.5 rounded bg-white/10 border border-white/18 text-white font-medium"
                 >
-                  <Icon size={13} className="text-[#C69B43] shrink-0" />
+                  <Icon size={13} className="text-[#dec8a0] shrink-0" />
                   <span className="truncate font-medium">{chip.text}</span>
                 </div>
               );
@@ -301,41 +302,41 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full max-w-lg mx-auto"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full max-w-xl mx-auto"
           >
             <Link
               to="/register"
-              className="lc-gold-btn lc-font-heading flex-1 px-7 py-4 rounded-sm font-extrabold text-xs sm:text-sm tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2.5 group cursor-pointer"
+              className="flex-1 px-7 py-4 rounded bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm tracking-[0.14em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-2.5 shadow-lg transition-all group cursor-pointer"
             >
               <span>Register Your Team</span>
               <ArrowUpRight
                 size={16}
-                className="text-[#080D0B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                className="text-white shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
               />
             </Link>
 
             <Link
               to="/events"
-              className="lc-stone-btn lc-font-heading px-7 py-4 rounded-sm font-bold text-xs sm:text-sm tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="px-7 py-4 rounded bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm tracking-[0.14em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
             >
-              <span>Explore 16 Arenas</span>
-              <ArrowRight size={15} className="text-[#C69B43]" />
+              <span>Explore 17 Events</span>
+              <ArrowRight size={15} className="text-[#c88c32]" />
             </Link>
           </Motion.div>
         </Motion.div>
 
         <div className="relative z-10 pb-10 sm:pb-6 flex flex-col items-center justify-center text-center">
-          <span className="lc-font-heading text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#E8C574]/90 font-semibold mb-2">
-            SCROLL TO BEGIN THE EXPEDITION
+          <span className="lc-font-heading text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#dec8a0] font-semibold mb-2">
+            SCROLL TO READ THE STORY
           </span>
           <div
             aria-hidden="true"
-            className="w-5 h-8 rounded-full border border-[#C69B43]/55 flex items-start justify-center p-1"
+            className="w-5 h-8 rounded-full border border-[#dec8a0]/55 flex items-start justify-center p-1"
           >
             <Motion.span
               animate={prefersReducedMotion ? undefined : { y: [0, 11, 0], opacity: [1, 0.35, 1] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-1 h-2 rounded-full bg-[#E8C574]"
+              className="w-1 h-2 rounded-full bg-[#dec8a0]"
             />
           </div>
         </div>

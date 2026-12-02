@@ -131,13 +131,13 @@ export default function CoordinatorLogin() {
   };
 
   const inputClass =
-    'w-full bg-slate-900/70 border border-emerald-500/25 rounded-xl px-4 py-3 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/15 transition';
+    'w-full bg-white border border-[#9e9e9e] rounded-xl px-4 py-3 text-[#223668] placeholder-[#94a3b8] text-sm focus:outline-none focus:border-[#223668] focus:ring-2 focus:ring-[#223668]/15 transition';
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#060D09] via-[#0B1912] to-[#08100C] text-gray-100 py-10 px-4 sm:px-6 flex items-center justify-center">
+    <main className="min-h-screen ss-navy-hero text-white py-10 px-4 sm:px-6 flex items-center justify-center">
       <SeoHead
-        title="Event Coordinator Login | CROSSROADS 2027"
-        description="Restricted event coordinator portal for CROSSROADS 2027 at HIET Ghaziabad."
+        title="Event Coordinator Login | CROSSROADS 2k27"
+        description="Restricted event coordinator portal for CROSSROADS 2k27 Annual Fest at HIET Ghaziabad."
         path="/coordinator/login"
         robots="noindex, nofollow"
       />
@@ -151,41 +151,41 @@ export default function CoordinatorLogin() {
         <div className="mb-6 flex items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gray-300 hover:text-white transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition"
           >
             <ArrowLeft size={14} />
             <span>Back to Home</span>
           </Link>
           <Link
             to="/admin/login"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-xs font-semibold text-amber-300 transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#dec8a0]/15 hover:bg-[#dec8a0]/25 border border-[#dec8a0]/35 text-xs font-semibold text-[#dec8a0] transition"
           >
             <span>Admin Login</span>
           </Link>
         </div>
 
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#a6e3d8]/20 border border-[#a6e3d8]/40 text-[#a6e3d8] text-[11px] font-bold uppercase tracking-widest mb-3">
             <ShieldCheck size={14} />
             <span>Read-Only Event Portal</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-300 bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {requirePasswordUpdate ? 'Set New Password' : 'Coordinator Login'}
           </h1>
-          <p className="text-sm text-gray-400 mt-2">
+          <p className="text-sm text-white/75 mt-2">
             {requirePasswordUpdate
               ? `Signed in as ${coordinatorMeta?.name || email}. Update your temporary password to unlock your assigned event.`
-              : 'Access registrations & exports strictly for your assigned CROSSROADS 2027 arena(s)'}
+              : 'Access registrations & exports strictly for your assigned CROSSROADS 2k27 event(s)'}
           </p>
         </div>
 
         {!requirePasswordUpdate ? (
           <form
             onSubmit={handleLoginSubmit}
-            className="bg-slate-900/70 backdrop-blur-xl border border-emerald-500/25 rounded-3xl p-7 sm:p-8 shadow-2xl space-y-5"
+            className="bg-white border border-[#223668]/15 rounded-2xl p-7 sm:p-8 shadow-2xl space-y-5 text-[#223668]"
           >
             <div>
-              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-[#223668] uppercase tracking-wider mb-2">
                 Coordinator Email
               </label>
               <div className="relative">
@@ -230,7 +230,7 @@ export default function CoordinatorLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-600 hover:from-amber-400 hover:to-emerald-500 text-slate-950 font-extrabold text-sm tracking-wide transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-[#223668] hover:bg-[#16203a] text-white font-bold text-sm tracking-wide shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading && <Loader2 className="animate-spin" size={18} />}
               <span>{loading ? 'Verifying...' : 'Sign In to Event Portal'}</span>
@@ -239,14 +239,14 @@ export default function CoordinatorLogin() {
         ) : (
           <form
             onSubmit={handleFirstPasswordChange}
-            className="bg-slate-900/70 backdrop-blur-xl border border-amber-500/35 rounded-3xl p-7 sm:p-8 shadow-2xl space-y-5"
+            className="bg-white border border-[#223668]/15 rounded-2xl p-7 sm:p-8 shadow-2xl space-y-5 text-[#223668]"
           >
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs">
+            <div className="p-3 rounded-xl bg-[#f2e8d9] border border-[#c88c32]/40 text-[#223668] text-xs font-medium">
               For security, first-time login requires replacing your temporary password before event data is accessible.
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-[#223668] uppercase tracking-wider mb-2">
                 New Password (min 8 characters)
               </label>
               <div className="relative">
@@ -265,7 +265,7 @@ export default function CoordinatorLogin() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-[#223668] uppercase tracking-wider mb-2">
                 Confirm New Password
               </label>
               <div className="relative">
@@ -293,7 +293,7 @@ export default function CoordinatorLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-600 hover:from-amber-400 hover:to-emerald-500 text-slate-950 font-extrabold text-sm tracking-wide transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-[#c88c32] hover:bg-[#b57d29] text-white font-bold text-sm tracking-wide shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading && <Loader2 className="animate-spin" size={18} />}
               <span>{loading ? 'Updating Password...' : 'Save New Password & Continue'}</span>

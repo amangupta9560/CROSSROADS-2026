@@ -188,46 +188,46 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
     <section
       id="hero"
       ref={pinSectionRef}
-      aria-label="CROSSROADS 2027 Lost Civilization Hero"
-      className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#080D0B]"
+      aria-label="CROSSROADS 2k27 Annual Fest Hero"
+      className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between ss-navy-hero text-white"
     >
-      {/* LAYER 0: Lost Civilization Jungle Temple Environment */}
+      {/* LAYER 0: Sunstone-styled Evening Campus Amphitheatre Environment */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {isDesktop || prefersReducedMotion ? (
           <img
             ref={bgImageRef}
-            src="/assets/lost-civilization/hero-temple.webp"
-            alt="Ancient Lost Civilization Jungle Temple Entrance"
+            src="/assets/sunstone-fest/hero-campus.jpg"
+            alt="HIET Campus Evening Amphitheatre Illuminated for CROSSROADS 2k27 Annual Fest"
             style={{
               transform: 'translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06)',
             }}
-            className="w-full h-full object-cover object-center will-change-transform select-none"
+            className="w-full h-full object-cover object-center opacity-55 will-change-transform select-none"
             fetchPriority="high"
           />
         ) : (
           <Motion.img
-            src="/assets/lost-civilization/hero-temple.webp"
-            alt="Ancient Lost Civilization Jungle Temple Entrance"
+            src="/assets/sunstone-fest/hero-campus.jpg"
+            alt="HIET Campus Evening Amphitheatre Illuminated for CROSSROADS 2k27 Annual Fest"
             style={{ scale: mobileImgScale }}
-            className="w-full h-full object-cover object-center will-change-transform select-none"
+            className="w-full h-full object-cover object-center opacity-55 will-change-transform select-none"
             fetchPriority="high"
           />
         )}
 
-        {/* Warm Volumetric Sunbeams (works smoothly on both Mobile and Desktop) */}
+        {/* Warm Sunstone Ochre & Sky Beams */}
         <div
           aria-hidden="true"
-          className="lc-animate-sunbeam absolute -top-24 right-[8%] w-44 sm:w-72 h-[140%] bg-gradient-to-b from-[#F3DDA0]/20 via-[#C69B43]/8 to-transparent blur-xl origin-top"
+          className="lc-animate-sunbeam absolute -top-24 right-[8%] w-44 sm:w-72 h-[140%] bg-gradient-to-b from-[#dec8a0]/20 via-[#70cbff]/8 to-transparent blur-xl origin-top"
         />
 
-        {/* Pulsing Golden Sanctum Portal Light */}
+        {/* Pulsing Champagne Spotlight */}
         <div
           aria-hidden="true"
-          className="lc-animate-glow absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 w-[26rem] sm:w-[38rem] h-[22rem] sm:h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(232,174,78,0.28)_0%,rgba(184,107,53,0.12)_45%,transparent_72%)] blur-2xl"
+          className="lc-animate-glow absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 w-[26rem] sm:w-[38rem] h-[22rem] sm:h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(200,140,50,0.22)_0%,rgba(23,107,155,0.14)_45%,transparent_72%)] blur-2xl"
         />
       </div>
 
-      {/* LAYER 1: Interactive React Three Fiber 3D Temple Pillars, Ruins & Floating Astrolabe */}
+      {/* LAYER 1: Interactive React Three Fiber 3D Scene */}
       {show3D && (
         <div className="absolute inset-0 z-[1] pointer-events-none">
           <WebGLErrorBoundary onError={() => setWebGLOk(false)}>
@@ -242,17 +242,17 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         </div>
       )}
 
-      {/* LAYER 2: Atmospheric Mist & Cinematic Readability Scrim */}
+      {/* LAYER 2: Sunstone Navy Radial Scrim for Crisp White/Gold Legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[2] pointer-events-none bg-[radial-gradient(ellipse_at_50%_42%,rgba(8,13,11,0.34)_0%,rgba(8,13,11,0.72)_64%,rgba(8,13,11,0.96)_100%)]"
+        className="absolute inset-0 z-[2] pointer-events-none bg-[radial-gradient(214.2%_217.67%_at_14.44%_13.61%,rgba(34,54,104,0.78)_0%,rgba(22,32,58,0.88)_65%,rgba(21,31,56,0.96)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-b from-[#080D0B]/90 via-[#101D16]/25 to-[#080D0B]"
+        className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-b from-[#16203a]/70 via-transparent to-[#151f38]/92"
       />
 
-      {/* LAYER 3: GPU Floating Fireflies & Ember Motes */}
+      {/* LAYER 3: GPU Floating Bokeh Sparks */}
       <div className="absolute inset-0 z-[3] pointer-events-none">
         <FloatingParticles density={isPhone ? 'sparse' : 'normal'} />
       </div>
@@ -261,16 +261,16 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
       <Motion.div
         ref={commandLayerRef}
         style={!isDesktop && !prefersReducedMotion ? { y: mobileContentY } : undefined}
-        className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-8 flex-1 flex flex-col items-center justify-center text-center"
+        className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-6 sm:pb-8 flex-1 flex flex-col items-center justify-center text-center"
       >
         <Motion.div
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-sm bg-[#101D16]/85 border border-[#C69B43]/35 text-[#E8C574] text-[10px] sm:text-xs font-semibold tracking-[0.26em] uppercase mb-4 shadow-lg"
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[#dec8a0] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-4 shadow-sm"
         >
-          <Compass className="w-3.5 h-3.5 text-[#C69B43]" />
-          <span>HIET GHAZIABAD PRESENTS</span>
+          <Compass className="w-3.5 h-3.5 text-[#c88c32]" />
+          <span>HIET GHAZIABAD × SUNSTONE EDUCATIONAL PARTNER</span>
         </Motion.div>
 
         <Motion.div
@@ -279,18 +279,18 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-5 sm:mb-6"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 text-[#E8DFC8] text-[10px] sm:text-xs font-semibold tracking-[0.14em] uppercase">
-            <Calendar className="w-3.5 h-3.5 text-[#C69B43]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-white/10 border border-white/18 text-white text-[10px] sm:text-xs font-semibold tracking-[0.1em] uppercase">
+            <Calendar className="w-3.5 h-3.5 text-[#dec8a0]" />
             <span>05–06 FEBRUARY 2027</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 text-[#E8DFC8] text-[10px] sm:text-xs font-semibold tracking-[0.14em] uppercase">
-            <MapPin className="w-3.5 h-3.5 text-[#B86B35]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-white/10 border border-white/18 text-white text-[10px] sm:text-xs font-semibold tracking-[0.1em] uppercase">
+            <MapPin className="w-3.5 h-3.5 text-[#c88c32]" />
             <span>HIET GHAZIABAD</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-[#182B20]/90 border border-[#C69B43]/55 text-[#F3DDA0] text-[10px] sm:text-xs font-semibold tracking-[0.14em] uppercase">
-            <span className="w-2 h-2 rounded-full bg-[#E8C574] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#a6e3d8]/18 border border-[#a6e3d8]/35 text-[#a6e3d8] text-[10px] sm:text-xs font-semibold tracking-[0.1em] uppercase">
+            <span className="w-2 h-2 rounded-full bg-[#a6e3d8] animate-pulse" />
             <span>REGISTRATIONS: JAN 10 – JAN 31, 2027</span>
           </div>
         </Motion.div>
@@ -301,24 +301,24 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-5xl mx-auto mb-5"
         >
-          <h1 className="lc-font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-black tracking-[0.06em] leading-[1.03] drop-shadow-[0_12px_36px_rgba(0,0,0,0.92)]">
-            <span className="lc-gold-text block sm:inline">CROSSROADS</span>{' '}
-            <span className="text-[#E8DFC8]">2027</span>
+          <h1 className="lc-font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-extrabold tracking-tight leading-[1.03] drop-shadow-[0_12px_36px_rgba(10,16,32,0.55)]">
+            <span className="text-white block sm:inline">CROSSROADS</span>{' '}
+            <span className="text-[#dec8a0]">2k27</span>
           </h1>
 
-          <p className="lc-font-heading mt-3 text-xs sm:text-lg md:text-xl tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#E8C574] font-bold drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-            THE LOST CIVILIZATION AWAITS.
+          <p className="lc-font-heading mt-3 text-xs sm:text-lg md:text-xl tracking-[0.2em] uppercase text-[#dec8a0] font-bold">
+            THE FLAGSHIP ANNUAL FEST OF HIET GHAZIABAD
           </p>
 
           <TempleDivider className="my-3.5" />
 
-          <p className="lc-font-heading text-[11px] sm:text-sm tracking-[0.2em] uppercase text-[#C69B43] font-semibold mb-2">
-            BEYOND THE KNOWN. INTO THE UNKNOWN.
+          <p className="lc-font-heading text-[11px] sm:text-sm tracking-[0.16em] uppercase text-[#70cbff] font-semibold mb-2">
+            POWERED IN ASSOCIATION WITH SUNSTONE
           </p>
 
-          <p className="text-sm sm:text-base lg:text-lg text-[#E8DFC8]/90 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-            Where innovation meets adventure. Explore India&apos;s most exciting inter-college
-            technical and cultural festival.
+          <p className="text-sm sm:text-base lg:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
+            Celebrate talent, rhythm, creativity, esports, and campus culture across two unforgettable
+            days culminating in Celebrity Night with Flower Holi.
           </p>
         </Motion.div>
 
@@ -328,21 +328,21 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-4xl mx-auto mb-7 text-[11px] sm:text-xs"
         >
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#101D16]/80 border border-[#C69B43]/25 text-[#E8DFC8]/90">
-            <Trophy size={13} className="text-[#C69B43]" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
+            <Trophy size={13} className="text-[#dec8a0]" />
             <span>₹1,00,000+ Prize Pool</span>
           </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#101D16]/80 border border-[#C69B43]/25 text-[#E8DFC8]/90">
-            <Cpu size={13} className="text-[#E8C574]" />
-            <span>16 Flagship Competitions</span>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
+            <Cpu size={13} className="text-[#70cbff]" />
+            <span>17 Flagship Annual Events</span>
           </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#101D16]/80 border border-[#C69B43]/25 text-[#E8DFC8]/90">
-            <ShieldCheck size={13} className="text-[#C69B43]" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
+            <ShieldCheck size={13} className="text-[#dec8a0]" />
             <span>Verifiable Certificates</span>
           </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#101D16]/80 border border-[#C69B43]/25 text-[#E8DFC8]/90">
-            <Users size={13} className="text-[#B86B35]" />
-            <span>50+ Colleges Competing</span>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
+            <Users size={13} className="text-[#c88c32]" />
+            <span>50+ Colleges Joining</span>
           </div>
         </Motion.div>
 
@@ -350,24 +350,24 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full max-w-xl mx-auto mb-4"
+          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full max-w-2xl mx-auto mb-4"
         >
           {registrationOpen ? (
             <Link
               to="/register"
-              className="lc-gold-btn lc-font-heading flex-1 px-7 py-4 rounded-sm font-extrabold text-xs sm:text-sm tracking-[0.18em] uppercase inline-flex items-center justify-center gap-2.5 group cursor-pointer"
+              className="flex-1 px-7 py-4 rounded bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm tracking-[0.14em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-2.5 shadow-lg transition-all group cursor-pointer"
             >
-              <Sparkles size={16} className="text-[#080D0B] shrink-0" />
-              <span>ENTER THE LOST WORLD</span>
+              <Sparkles size={16} className="text-[#f2e8d9] shrink-0" />
+              <span>REGISTER FOR FREE</span>
               <ArrowRight
                 size={16}
-                className="text-[#080D0B] shrink-0 group-hover:translate-x-1 transition-transform duration-300"
+                className="text-white shrink-0 group-hover:translate-x-1 transition-transform duration-300"
               />
             </Link>
           ) : (
             <Link
               to="/events"
-              className="lc-stone-btn lc-font-heading flex-1 px-7 py-4 rounded-sm font-bold text-xs sm:text-sm tracking-[0.15em] uppercase inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 px-7 py-4 rounded bg-white text-[#223668] hover:bg-[#f5f6fa] lc-font-heading font-bold text-xs sm:text-sm tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Registrations Paused • View Events</span>
             </Link>
@@ -375,10 +375,10 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
 
           <Link
             to="/events"
-            className="lc-stone-btn lc-font-heading px-7 py-4 rounded-sm font-bold text-xs sm:text-sm tracking-[0.18em] uppercase inline-flex items-center justify-center gap-2.5 group cursor-pointer"
+            className="px-7 py-4 rounded bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2.5 shadow-lg transition-all group cursor-pointer"
           >
-            <Trophy size={16} className="text-[#C69B43] shrink-0" />
-            <span>EXPLORE THE ARENAS</span>
+            <Trophy size={16} className="text-[#c88c32] shrink-0" />
+            <span>EXPLORE FEST EVENTS</span>
           </Link>
         </Motion.div>
 
@@ -401,7 +401,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         </Motion.div>
       </Motion.div>
 
-      {/* BEAT 2 (Desktop Pinned Scrub Reveal): Temple Invocation & Watermark Curtain */}
+      {/* BEAT 2 (Desktop Pinned Scrub Reveal): Annual Fest Spotlight & Watermark Curtain */}
       {isDesktop && !prefersReducedMotion && (
         <div
           ref={prologueLayerRef}
@@ -411,38 +411,39 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           <div
             ref={watermarkRef}
             className="lc-watermark-text text-[12vw] leading-none whitespace-nowrap font-black uppercase mb-2"
+            style={{ color: 'rgba(222, 200, 160, 0.08)' }}
           >
-            LOST CIVILIZATION
+            CROSSROADS 2k27
           </div>
 
           <div className="max-w-3xl -mt-12 relative">
-            <span className="inline-block px-4 py-1.5 rounded-sm bg-[#080D0B]/90 border border-[#C69B43]/45 text-[#E8C574] text-xs tracking-[0.3em] uppercase font-semibold mb-4">
-              — ANCIENT INVOCATION // SEC-01
+            <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-xs tracking-[0.22em] uppercase font-semibold mb-4">
+              — HIET GHAZIABAD × SUNSTONE // ANNUAL FEST
             </span>
-            <h2 className="lc-font-display text-5xl lg:text-6xl font-black text-[#E8DFC8] leading-tight drop-shadow-[0_12px_40px_rgba(0,0,0,0.95)]">
-              BEYOND THE KNOWN. <span className="lc-gold-text">INTO THE UNKNOWN.</span>
+            <h2 className="lc-font-display text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
+              CELEBRATING CULTURE. <span className="text-[#dec8a0]">IGNITING CAMPUS SPIRIT.</span>
             </h2>
-            <p className="mt-4 text-lg text-[#E8DFC8]/90 max-w-xl mx-auto">
-              One destination. Infinite possibilities. An adventure beyond imagination.
+            <p className="mt-4 text-lg text-white/85 max-w-xl mx-auto">
+              Two days of music, dance, fine arts, drama, esports, innovation, and unforgettable memories.
             </p>
           </div>
         </div>
       )}
 
       {/* Bottom Scroll Indicator + Quick Skip Pill */}
-      <div className="relative z-20 pb-12 sm:pb-6 pt-1 px-4 flex items-center justify-center">
+      <div className="relative z-20 pb-20 sm:pb-6 pt-1 px-4 flex items-center justify-center">
         <div className="flex flex-col items-center justify-center text-center">
-          <span className="lc-font-heading text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#E8C574]/90 font-semibold mb-2">
-            SCROLL TO BEGIN YOUR JOURNEY
+          <span className="lc-font-heading text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#dec8a0] font-semibold mb-2">
+            SCROLL TO EXPLORE FEST HIGHLIGHTS
           </span>
           <div
             aria-hidden="true"
-            className="w-5 h-8 rounded-full border border-[#C69B43]/55 flex items-start justify-center p-1"
+            className="w-5 h-8 rounded-full border border-[#dec8a0]/55 flex items-start justify-center p-1"
           >
             <Motion.span
               animate={prefersReducedMotion ? undefined : { y: [0, 11, 0], opacity: [1, 0.35, 1] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-1 h-2 rounded-full bg-[#E8C574]"
+              className="w-1 h-2 rounded-full bg-[#dec8a0]"
             />
           </div>
         </div>
@@ -450,10 +451,10 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         <button
           type="button"
           onClick={skipToArenas}
-          className="hidden lg:inline-flex items-center gap-1.5 absolute right-6 bottom-5 px-3.5 py-2 rounded-sm bg-[#080D0B]/85 border border-[#C69B43]/40 hover:border-[#E8C574] text-[#E8C574] text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer"
+          className="hidden lg:inline-flex items-center gap-1.5 absolute right-6 bottom-5 px-3.5 py-2 rounded bg-white/12 border border-white/25 hover:border-[#dec8a0] text-white text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
         >
-          <span>SKIP PROLOGUE</span>
-          <ArrowDown size={12} className="text-[#C69B43]" />
+          <span>SKIP INTRO</span>
+          <ArrowDown size={12} className="text-[#dec8a0]" />
         </button>
       </div>
     </section>

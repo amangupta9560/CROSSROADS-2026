@@ -18,7 +18,7 @@ export default function SchedulePosterActions({
 
   const isGold = variant === 'gold';
   const primaryClass = isGold ? 'lc-gold-btn' : 'lc-stone-btn';
-  const iconAccent = isGold ? 'text-[#080D0B]' : 'text-[#C69B43]';
+  const iconAccent = isGold ? 'text-[#ffffff]' : 'text-[#223668]';
 
   return (
     <div className={`inline-flex flex-wrap items-center justify-center gap-2.5 ${className}`}>
@@ -26,7 +26,7 @@ export default function SchedulePosterActions({
         href="/SCHEDULE.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        className={`${primaryClass} lc-font-heading inline-flex items-center justify-center gap-2 rounded-sm font-bold uppercase ${paddingClass} cursor-pointer`}
+        className={`${primaryClass} lc-font-heading inline-flex items-center justify-center gap-2 rounded font-bold uppercase ${paddingClass} cursor-pointer`}
       >
         <FileText size={size === 'compact' ? 13 : 15} className={`${iconAccent} shrink-0`} />
         <span>View Detailed Schedule</span>
@@ -36,7 +36,7 @@ export default function SchedulePosterActions({
       {showDownload && (
         <a
           href="/SCHEDULE.pdf"
-          download="CROSSROADS-2027-Schedule.pdf"
+          download="CROSSROADS-2k27-Schedule.pdf"
           title="Download Official Schedule (PDF)"
           aria-label="Download Official Schedule (PDF)"
           className={`lc-stone-btn lc-font-heading inline-flex items-center justify-center gap-1.5 rounded-sm font-bold uppercase ${

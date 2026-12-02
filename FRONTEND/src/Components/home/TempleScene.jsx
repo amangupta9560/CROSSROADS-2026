@@ -131,28 +131,28 @@ function TempleWorld({ pointerRef, reducedMotion, isMobile }) {
 
   return (
     <>
-      <fogExp2 attach="fog" args={['#09110D', 0.062]} />
+      <fogExp2 attach="fog" args={['#151f38', 0.062]} />
 
-      <ambientLight intensity={0.44} color="#6f9177" />
-      <directionalLight position={[7, 11, 5]} intensity={1.9} color="#ffd995" />
-      <directionalLight position={[-8, 5, 3]} intensity={0.55} color="#3a6b4d" />
+      <ambientLight intensity={0.48} color="#8fa8d8" />
+      <directionalLight position={[7, 11, 5]} intensity={1.8} color="#dec8a0" />
+      <directionalLight position={[-8, 5, 3]} intensity={0.65} color="#176b9b" />
 
-      {/* Warm golden sanctum glow radiating from temple doorway axis */}
+      {/* Warm champagne stage glow radiating along central axis */}
       <pointLight
         ref={gatewayGlowRef}
         position={[0, 2.5, -2.8]}
-        intensity={3.8}
+        intensity={3.4}
         distance={14}
         decay={1.7}
-        color="#f0a83e"
+        color="#c88c32"
       />
 
-      {/* Volumetric sunbeam shaft */}
+      {/* Volumetric spotlight shaft */}
       <group ref={sunShaftsRef} position={[3.2, 6.4, -3.5]} rotation={[0, 0, -0.28]}>
         <mesh>
           <coneGeometry args={[3.2, 13, 18, 1, true]} />
           <meshBasicMaterial
-            color="#e6b75e"
+            color="#dec8a0"
             transparent
             opacity={0.055}
             side={THREE.DoubleSide}
@@ -212,7 +212,7 @@ function TempleWorld({ pointerRef, reducedMotion, isMobile }) {
             size={isMobile ? 2.2 : 2.8}
             speed={0.34}
             opacity={0.75}
-            color="#f0c766"
+            color="#dec8a0"
           />
           <Sparkles
             count={isMobile ? 14 : 34}
@@ -220,7 +220,7 @@ function TempleWorld({ pointerRef, reducedMotion, isMobile }) {
             size={3.4}
             speed={0.22}
             opacity={0.45}
-            color="#d97d3a"
+            color="#70cbff"
           />
         </>
       )}

@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { motion as Motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 
 const CHAPTERS = [
-  { id: 'contact-dispatch', label: '01 DISPATCH' },
-  { id: 'contact-transmit', label: '02 TRANSMIT' },
-  { id: 'contact-portal', label: '03 GATEWAY' },
+  { id: 'contact-dispatch', label: '01 HELPDESK' },
+  { id: 'contact-transmit', label: '02 MESSAGE' },
+  { id: 'contact-portal', label: '03 REGISTER' },
 ];
 
 /**
@@ -51,16 +51,16 @@ export default function ContactScrollProgress() {
 
   return (
     <>
-      {/* Desktop Left-Edge Expedition Rail */}
+      {/* Desktop Left-Edge Sunstone Progress Rail */}
       <nav
-        aria-label="Contact expedition progress"
+        aria-label="Contact page sections"
         className="hidden lg:flex fixed left-4 xl:left-6 top-1/2 -translate-y-1/2 z-[98] flex-col items-start gap-4 pointer-events-auto"
       >
-        <div className="relative flex flex-col gap-3.5 pl-4 py-2 border-l border-[#C69B43]/25">
-          {/* Active molten-gold fill track */}
+        <div className="relative flex flex-col gap-3.5 pl-4 py-2 pr-3 rounded-lg bg-white/90 border border-[#223668]/15 shadow-md backdrop-blur-sm border-l-2 border-l-[#223668]/25">
+          {/* Active accent fill track */}
           <Motion.div
             aria-hidden="true"
-            className="absolute left-[-1px] top-0 w-[2px] h-full origin-top bg-gradient-to-b from-[#E8C574] via-[#C69B43] to-[#B86B35]"
+            className="absolute left-[-2px] top-0 w-[2px] h-full origin-top bg-gradient-to-b from-[#223668] via-[#c88c32] to-[#0077be]"
             style={{ scaleY: prefersReduced ? 1 : smoothProgress }}
           />
 
@@ -71,20 +71,20 @@ export default function ContactScrollProgress() {
                 key={chapter.id}
                 type="button"
                 onClick={() => handleJump(chapter.id)}
-                className={`group flex items-center gap-2.5 text-left transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#E8C574] rounded px-1 ${
-                  isActive ? 'opacity-100 translate-x-0.5' : 'opacity-55 hover:opacity-90'
+                className={`group flex items-center gap-2.5 text-left transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#c88c32] rounded px-1 ${
+                  isActive ? 'opacity-100 translate-x-0.5' : 'opacity-65 hover:opacity-100'
                 }`}
               >
                 <span
                   className={`w-2 h-2 rotate-45 transition-all duration-300 border ${
                     isActive
-                      ? 'bg-[#E8C574] border-[#FFF3C4] scale-125 shadow-[0_0_10px_rgba(232,197,116,0.8)]'
-                      : 'bg-[#101D16] border-[#C69B43]/55 group-hover:border-[#E8C574]'
+                      ? 'bg-[#c88c32] border-[#c88c32] scale-125 shadow-[0_0_8px_rgba(200,140,50,0.65)]'
+                      : 'bg-white border-[#223668]/45 group-hover:border-[#223668]'
                   }`}
                 />
                 <span
-                  className={`lc-font-heading text-[10px] tracking-[0.22em] font-bold transition-colors ${
-                    isActive ? 'text-[#E8C574]' : 'text-[#E8DFC8]/75 group-hover:text-[#E8DFC8]'
+                  className={`lc-font-heading text-[10px] tracking-[0.16em] font-bold transition-colors ${
+                    isActive ? 'text-[#223668]' : 'text-[#6e6e6e] group-hover:text-[#223668]'
                   }`}
                 >
                   {chapter.label}
@@ -95,13 +95,13 @@ export default function ContactScrollProgress() {
         </div>
       </nav>
 
-      {/* Mobile Bottom Golden Progress Bar */}
+      {/* Mobile Bottom Progress Bar */}
       <div
         aria-hidden="true"
-        className="lg:hidden fixed bottom-0 left-0 right-0 h-[2px] bg-[#080D0B]/70 z-[98] pointer-events-none"
+        className="lg:hidden fixed bottom-0 left-0 right-0 h-[2px] bg-[#223668]/20 z-[98] pointer-events-none"
       >
         <Motion.div
-          className="h-full origin-left bg-gradient-to-r from-[#B86B35] via-[#E8C574] to-[#C69B43]"
+          className="h-full origin-left bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be]"
           style={{ scaleX: prefersReduced ? 1 : smoothProgress }}
         />
       </div>

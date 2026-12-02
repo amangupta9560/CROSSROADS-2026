@@ -362,7 +362,7 @@ const EventRegistration = () => {
       }));
       setFieldErrors((prev) => ({
         ...prev,
-        event: 'Please select an event arena',
+        event: 'Please select a fest event',
       }));
       return;
     }
@@ -409,7 +409,7 @@ const EventRegistration = () => {
   const validate = useCallback((name, value) => {
     switch (name) {
       case 'event':
-        return value ? '' : 'Please select an event arena';
+        return value ? '' : 'Please select a fest event';
       case 'teamName':
         return value && value.trim().length >= 3 ? '' : 'Min 3 characters';
       case 'leaderName':
@@ -540,7 +540,7 @@ const EventRegistration = () => {
         );
       }
       if (!formData.event) {
-        return setError('Please select an event arena to continue.');
+        return setError('Please select a fest event to continue.');
       }
       if (
         siteSettings.eventStatus &&
@@ -846,10 +846,10 @@ const EventRegistration = () => {
     !activeEventObj || activeEventObj.allowedSizes.length <= 1;
 
   return (
-    <main className="lc-root min-h-[100dvh] pt-[84px] sm:pt-[92px] pb-8 px-3 sm:px-6 lg:px-8 relative overflow-hidden bg-[#080D0B] flex flex-col justify-center selection:bg-[#C69B43] selection:text-[#080D0B]">
+    <main className="lc-root min-h-[100dvh] pt-[84px] sm:pt-[92px] pb-8 px-3 sm:px-6 lg:px-8 relative overflow-hidden bg-[#f5f6fa] flex flex-col justify-center selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="Register Your Squad (Free Entry) | CROSSROADS 2027 — HIET Ghaziabad"
-        description="Complete free online registration for CROSSROADS 2027 at HIET Ghaziabad (Jan 10 – Jan 31, 2027). Autosave enabled, duplicate protection, and instant team email pass."
+        title="Register Your Squad (Free Entry) | CROSSROADS 2k27 — HIET Ghaziabad"
+        description="Complete free online registration for CROSSROADS 2k27 Annual Fest at HIET Ghaziabad (Jan 10 – Jan 31, 2027). Autosave enabled, duplicate protection, and instant team email pass."
         path={ROUTE_PATHS.register}
         jsonLd={[
           buildBreadcrumbJsonLd([
@@ -860,24 +860,15 @@ const EventRegistration = () => {
           {
             '@context': 'https://schema.org',
             '@type': 'WebPage',
-            name: 'CROSSROADS 2027 Event Registration',
+            name: 'CROSSROADS 2k27 Annual Fest Registration',
             url: `${SITE_URL}/register`,
           },
         ]}
       />
-      {/* Distinct Lost Civilization Temple Gateway & Moss Stone Background */}
+      {/* Sunstone Light Slate & Subtle Navy Header Ambient Backdrop */}
       <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0">
-        <img
-          src="/assets/lost-civilization/temple-gateway.webp"
-          alt="Ancient Lost Civilization stone temple gateway entrance"
-          className="w-full h-full object-cover opacity-26"
-        />
-        <img
-          src="/assets/lost-civilization/moss-stone-texture.webp"
-          alt="Moss-covered stone temple wall texture"
-          className="w-full h-full object-cover opacity-16 mix-blend-overlay"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(198,155,67,0.14)_0%,rgba(12,22,17,0.82)_55%,rgba(8,13,11,0.97)_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-56 ss-navy-hero opacity-[0.07]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(222,200,160,0.22)_0%,rgba(245,246,250,0.92)_55%,rgba(245,246,250,1)_100%)]" />
       </div>
 
       {show3DVault && (
@@ -911,11 +902,11 @@ const EventRegistration = () => {
         {/* Compact Header Strip + Live Autosave Indicator */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 mb-3.5 sm:mb-4">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-            <h1 className="lc-font-display text-xl sm:text-3xl font-black text-[#E8DFC8] tracking-wide">
-              EVENT <span className="lc-gold-text">REGISTRATION</span>
+            <h1 className="text-xl sm:text-3xl font-extrabold text-[#223668] tracking-tight">
+              EVENT <span className="text-[#c88c32]">REGISTRATION</span>
             </h1>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-emerald-950/75 border border-emerald-400/45 text-emerald-300 font-mono text-[10px] font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#a6e3d8]/45 border border-[#006064]/25 text-[#006064] font-mono text-[10px] font-bold whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#006064] animate-ping" />
               Jan 10–31 • Feb 05–06 • Max 2 Events / Person
             </span>
           </div>
@@ -924,15 +915,15 @@ const EventRegistration = () => {
             {lastSavedAt && (
               <span
                 title="Form progress is saved automatically on this browser"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/30 text-[10px] font-mono text-[#E8C574]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#223668]/15 text-[10px] font-mono text-[#223668] shadow-xs"
               >
-                <Save size={11} className="text-emerald-400" />
+                <Save size={11} className="text-[#006064]" />
                 <span>Autosaved {lastSavedAt}</span>
                 <button
                   type="button"
                   onClick={handleResetDraft}
                   title="Clear saved draft"
-                  className="ml-1 text-[#E8DFC8]/65 hover:text-red-400 transition-colors cursor-pointer"
+                  className="ml-1 text-[#64748b] hover:text-red-600 transition-colors cursor-pointer"
                 >
                   <RotateCcw size={11} />
                 </button>
@@ -942,7 +933,7 @@ const EventRegistration = () => {
             <button
               type="button"
               onClick={() => setIsRulesOpen(true)}
-              className="lc-gold-btn lc-font-heading inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm font-extrabold text-[11px] uppercase tracking-[0.14em] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#223668] hover:bg-[#16203a] text-white font-bold text-[11px] uppercase tracking-wider shadow-xs transition-colors cursor-pointer"
             >
               <ShieldCheck size={14} />
               <span>Guidelines</span>
@@ -950,33 +941,33 @@ const EventRegistration = () => {
             <SchedulePosterActions size="compact" />
             <Link
               to="/events"
-              className="lc-stone-btn lc-font-heading inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm font-bold text-[11px] uppercase tracking-[0.14em]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-[#f2e8d9]/60 border border-[#223668]/20 text-[#223668] font-bold text-[11px] uppercase tracking-wider shadow-xs transition-colors"
             >
-              <ExternalLink size={13} className="text-[#C69B43]" />
-              <span>16 Arenas</span>
+              <ExternalLink size={13} className="text-[#176b9b]" />
+              <span>17 Events</span>
             </Link>
           </div>
         </div>
 
         {!siteSettings.registrationOpen && (
-          <div className="mb-3 p-3 rounded-lg bg-red-950/70 border border-red-400/50 text-red-200 text-xs sm:text-sm flex items-center gap-2.5">
-            <AlertCircle size={18} className="text-red-400 shrink-0" />
+          <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-center gap-2.5">
+            <AlertCircle size={18} className="text-red-600 shrink-0" />
             <p className="font-semibold">
               {siteSettings.closedMessage ||
-                'Online registrations for CROSSROADS 2027 are currently closed.'}
+                'Online registrations for CROSSROADS 2k27 are currently closed.'}
             </p>
           </div>
         )}
 
-        {/* Unified Carved Stone Registration Altar Card */}
-        <div className="relative lc-stone-surface lc-carved-border rounded-xl sm:rounded-2xl shadow-[0_26px_75px_rgba(4,7,5,0.88)] overflow-hidden">
+        {/* Unified Sunstone White Registration Form Card */}
+        <div className="relative bg-white border border-[#223668]/15 rounded-xl sm:rounded-2xl shadow-[0_20px_50px_rgba(34,54,104,0.1)] overflow-hidden">
           <TempleProgressBar progress={completionProgress} />
-          <CornerFiligree className="top-2 left-2 opacity-55" />
-          <CornerFiligree className="top-2 right-2 rotate-90 opacity-55" />
+          <CornerFiligree className="top-2 left-2 opacity-25" />
+          <CornerFiligree className="top-2 right-2 rotate-90 opacity-25" />
 
           {/* Ultra-Compact Stepper Strip */}
-          <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-[#C69B43]/25 bg-[#080D0B]/55 flex items-center justify-between gap-2 overflow-x-auto lc-no-scrollbar">
-            <div className="flex items-center gap-2 sm:gap-5 mx-auto">
+          <div className="px-3 sm:px-6 py-2.5 sm:py-3 border-b border-[#223668]/12 bg-[#f5f6fa] flex items-center justify-center gap-2 overflow-x-auto lc-no-scrollbar">
+            <div className="flex items-center justify-center gap-2.5 sm:gap-5 w-full sm:w-auto">
               {STEPS.map((label, i) => (
                 <button
                   key={label}
@@ -985,30 +976,33 @@ const EventRegistration = () => {
                     if (i < step) setStep(i);
                   }}
                   disabled={i > step}
-                  className={`flex items-center gap-2 shrink-0 ${
+                  className={`flex items-center gap-1.5 sm:gap-2 shrink-0 ${
                     i < step ? 'cursor-pointer hover:opacity-90' : 'cursor-default'
                   }`}
                 >
                   <div
                     className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md flex items-center justify-center font-black text-xs border transition-all ${
                       step > i
-                        ? 'bg-emerald-700 border-emerald-400 text-white'
+                        ? 'bg-[#006064] border-[#006064] text-white'
                         : step === i
-                        ? 'bg-gradient-to-br from-[#E8C574] to-[#9E6327] border-[#FFF2B2] text-[#080D0B]'
-                        : 'bg-[#0D1611] border-[#C69B43]/25 text-[#E8DFC8]/45'
+                        ? 'bg-[#223668] border-[#223668] text-white'
+                        : 'bg-white border-[#9e9e9e] text-[#64748b]'
                     }`}
                   >
                     {step > i ? <Check size={14} /> : i + 1}
                   </div>
                   <span
-                    className={`lc-font-heading text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] ${
-                      step >= i ? 'text-[#E8C574]' : 'text-[#E8DFC8]/45'
+                    className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap ${
+                      step >= i ? 'text-[#223668]' : 'text-[#64748b]'
                     }`}
                   >
-                    {label}
+                    <span className="sm:hidden">
+                      {i === 0 ? 'Info' : i === 1 ? 'Team' : 'Review'}
+                    </span>
+                    <span className="hidden sm:inline">{label}</span>
                   </span>
                   {i < STEPS.length - 1 && (
-                    <span className="hidden sm:inline-block w-6 h-[1px] bg-[#C69B43]/30 ml-1" />
+                    <span className="w-3 sm:w-6 h-[1px] bg-[#223668]/20 ml-0.5 sm:ml-1" />
                   )}
                 </button>
               ))}
@@ -1030,7 +1024,7 @@ const EventRegistration = () => {
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
                       <StoneSelectField
-                        label="Competition Arena *"
+                        label="Annual Fest Event *"
                         name="event"
                         value={formData.event}
                         onChange={handleEventDropdownChange}
@@ -1041,13 +1035,13 @@ const EventRegistration = () => {
                         className="sm:col-span-2"
                         labelRight={
                           activeEventObj && (
-                            <span className="text-[10px] font-mono text-emerald-300 bg-emerald-950/75 border border-emerald-400/35 px-2 py-0.5 rounded shrink-0">
+                            <span className="text-[10px] font-mono text-[#006064] bg-[#a6e3d8]/45 border border-[#006064]/25 px-2 py-0.5 rounded shrink-0">
                               {activeEventObj.badge}
                             </span>
                           )
                         }
                       >
-                        <option value="">Select Competition Arena</option>
+                        <option value="">Select Fest Event</option>
                         {ALL_EVENTS.map((ev) => {
                           const isClosed =
                             siteSettings.eventStatus &&
@@ -1076,7 +1070,7 @@ const EventRegistration = () => {
                         icon={Users}
                         labelRight={
                           activeEventObj && (
-                            <span className="text-[10px] font-mono text-[#E8DFC8]/70 shrink-0">
+                            <span className="text-[10px] font-mono text-[#64748b] shrink-0">
                               {isTeamSizeLocked ? 'Auto-Locked' : 'Rule Applied'}
                             </span>
                           )
@@ -1159,12 +1153,12 @@ const EventRegistration = () => {
                         touched={touched.leaderWhatsapp}
                         icon={Phone}
                         labelRight={
-                          <label className="inline-flex items-center gap-1 text-[10px] text-[#E8C574] cursor-pointer select-none shrink-0">
+                          <label className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#223668] cursor-pointer select-none shrink-0">
                             <input
                               type="checkbox"
                               checked={sameAsCalling}
                               onChange={handleSameAsCallingToggle}
-                              className="w-3 h-3 rounded border-[#C69B43]/60 text-[#C69B43] bg-[#080D0B] cursor-pointer"
+                              className="w-3.5 h-3.5 rounded border-[#9e9e9e] text-[#223668] bg-white cursor-pointer"
                             />
                             <span>Same</span>
                           </label>
@@ -1260,14 +1254,14 @@ const EventRegistration = () => {
                     </div>
 
                     {activeEventObj && (
-                      <div className="px-3.5 py-2 rounded-lg bg-[#080D0B]/70 border border-[#C69B43]/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#E8DFC8]/80">
+                      <div className="px-3.5 py-2.5 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4a5568]">
                         <span>
-                          <strong className="text-[#E8C574]">
+                          <strong className="text-[#223668]">
                             {activeEventObj.label}:
                           </strong>{' '}
                           {activeEventObj.desc}
                         </span>
-                        <span className="font-mono text-[#E8C574]">
+                        <span className="font-mono font-semibold text-[#176b9b]">
                           Rule: {activeEventObj.badge} • Max 2 Events/Member
                         </span>
                       </div>
@@ -1284,17 +1278,17 @@ const EventRegistration = () => {
                     transition={{ duration: 0.28 }}
                     className="space-y-4"
                   >
-                    <div className="p-3.5 sm:p-4 rounded-xl bg-[#101D16]/90 border border-[#C69B43]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div className="p-3.5 sm:p-4 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-[#182B20] border border-[#C69B43]/40 rounded-lg text-[#E8C574] shrink-0">
+                        <div className="p-2.5 bg-[#223668] rounded-lg text-[#dec8a0] shrink-0">
                           <Users size={18} />
                         </div>
                         <div className="text-left">
-                          <span className="text-[10px] font-mono uppercase tracking-widest text-[#C69B43] font-bold block">
-                            Arena: {activeEventObj?.label || 'Selected Event'} (
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#176b9b] font-bold block">
+                            Event: {activeEventObj?.label || 'Selected Event'} (
                             {activeEventObj?.badge || 'Rule Applied'})
                           </span>
-                          <h3 className="lc-font-heading text-sm sm:text-base font-bold text-[#E8DFC8]">
+                          <h3 className="text-sm sm:text-base font-bold text-[#223668]">
                             Team Roster (Unique Email &amp; Mobile • Max 2 Events Each)
                           </h3>
                         </div>
@@ -1308,10 +1302,10 @@ const EventRegistration = () => {
                               key={size}
                               type="button"
                               onClick={() => handleTeamSizeSelectChange(size)}
-                              className={`px-3 py-1.5 rounded-sm lc-font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-wider cursor-pointer ${
+                              className={`px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-colors ${
                                 isCurrent
-                                  ? 'lc-gold-btn'
-                                  : 'lc-stone-btn text-[#E8DFC8]/80'
+                                  ? 'bg-[#223668] text-white shadow-xs'
+                                  : 'bg-white border border-[#223668]/20 text-[#223668] hover:bg-[#f2e8d9]/60'
                               }`}
                             >
                               {size === 1 ? 'Solo (1)' : `${size} Members`}
@@ -1322,19 +1316,19 @@ const EventRegistration = () => {
                     </div>
 
                     {parseInt(formData.teamSize, 10) === 1 ? (
-                      <div className="p-6 sm:p-8 rounded-xl bg-[#080D0B]/70 border border-[#C69B43]/25 text-center space-y-2">
-                        <div className="w-12 h-12 mx-auto rounded-full bg-[#182B20] border border-[#C69B43]/45 flex items-center justify-center text-[#E8C574]">
+                      <div className="p-6 sm:p-8 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 text-center space-y-2">
+                        <div className="w-12 h-12 mx-auto rounded-full bg-[#223668] flex items-center justify-center text-[#dec8a0]">
                           <User size={24} />
                         </div>
-                        <h4 className="lc-font-heading text-base font-bold text-[#E8DFC8]">
+                        <h4 className="text-base font-bold text-[#223668]">
                           Solo Participant Format
                         </h4>
-                        <p className="text-xs sm:text-sm text-[#E8DFC8]/75 max-w-md mx-auto">
+                        <p className="text-xs sm:text-sm text-[#4a5568] max-w-md mx-auto">
                           Team Leader (
-                          <strong className="text-[#E8C574]">
+                          <strong className="text-[#176b9b]">
                             {formData.leaderName || 'You'}
                           </strong>
-                          ) competes individually. Click &quot;Continue&quot; to
+                          ) participates individually. Click &quot;Continue&quot; to
                           review and complete your registration.
                         </p>
                       </div>
@@ -1343,10 +1337,10 @@ const EventRegistration = () => {
                         {formData.members.map((member, idx) => (
                           <div
                             key={idx}
-                            className="p-3.5 sm:p-4 rounded-xl bg-[#080D0B]/75 border border-[#C69B43]/30 space-y-3"
+                            className="p-3.5 sm:p-4 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 space-y-3"
                           >
-                            <div className="flex items-center gap-2 text-[#E8C574] font-bold text-xs uppercase tracking-widest font-mono">
-                              <span className="w-5 h-5 rounded bg-[#182B20] border border-[#C69B43]/45 flex items-center justify-center text-[11px]">
+                            <div className="flex items-center gap-2 text-[#223668] font-bold text-xs uppercase tracking-wider font-mono">
+                              <span className="w-5 h-5 rounded bg-[#223668] text-white flex items-center justify-center text-[11px]">
                                 {idx + 2}
                               </span>
                               <span>Teammate {idx + 2} (Kept in Email CC)</span>
@@ -1414,45 +1408,45 @@ const EventRegistration = () => {
                     className="space-y-4"
                   >
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-                      <div className="bg-[#080D0B]/75 border border-[#C69B43]/30 rounded-xl p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
-                        <div className="flex items-center justify-between gap-2.5 pb-2 border-b border-[#C69B43]/20">
+                      <div className="bg-[#f5f6fa] border border-[#223668]/15 rounded-xl p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
+                        <div className="flex items-center justify-between gap-2.5 pb-2 border-b border-[#223668]/12">
                           <div className="flex items-center gap-2">
-                            <Trophy size={16} className="text-[#E8C574]" />
-                            <span className="lc-font-heading font-bold text-[#E8C574] uppercase tracking-wider">
+                            <Trophy size={16} className="text-[#c88c32]" />
+                            <span className="font-bold text-[#223668] uppercase tracking-wider">
                               {activeEventObj?.label || formData.event}
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => setStep(0)}
-                            className="text-[11px] font-mono text-[#E8C574] underline hover:text-white cursor-pointer"
+                            className="text-[11px] font-mono text-[#176b9b] font-semibold underline hover:text-[#223668] cursor-pointer"
                           >
                             Edit Info
                           </button>
                         </div>
-                        <div className="flex justify-between py-1 border-b border-[#C69B43]/15">
-                          <span className="text-[#E8DFC8]/65">Team Name:</span>
-                          <span className="text-[#E8C574] font-bold">
+                        <div className="flex justify-between py-1 border-b border-[#223668]/10">
+                          <span className="text-[#64748b]">Team Name:</span>
+                          <span className="text-[#223668] font-bold">
                             {formData.teamName}
                           </span>
                         </div>
-                        <div className="flex justify-between py-1 border-b border-[#C69B43]/15">
-                          <span className="text-[#E8DFC8]/65">
+                        <div className="flex justify-between py-1 border-b border-[#223668]/10">
+                          <span className="text-[#64748b]">
                             Team Size (Inc. Leader):
                           </span>
-                          <span className="text-[#E8DFC8] font-bold">
+                          <span className="text-[#223668] font-bold">
                             {formData.teamSize} Member(s)
                           </span>
                         </div>
-                        <div className="flex justify-between py-1 border-b border-[#C69B43]/15">
-                          <span className="text-[#E8DFC8]/65">Leader:</span>
-                          <span className="text-[#E8DFC8] font-semibold">
+                        <div className="flex justify-between py-1 border-b border-[#223668]/10">
+                          <span className="text-[#64748b]">Leader:</span>
+                          <span className="text-[#223668] font-semibold">
                             {formData.leaderName} ({formData.leaderEmail})
                           </span>
                         </div>
                         <div className="flex justify-between py-1">
-                          <span className="text-[#E8DFC8]/65">College:</span>
-                          <span className="text-[#E8DFC8] font-semibold truncate max-w-[200px]">
+                          <span className="text-[#64748b]">College:</span>
+                          <span className="text-[#223668] font-semibold truncate max-w-[200px]">
                             {formData.college === 'OTHER'
                               ? formData.customCollege
                               : formData.college}
@@ -1461,10 +1455,10 @@ const EventRegistration = () => {
                       </div>
 
                       <div className="space-y-3">
-                        <div className="bg-[#080D0B]/75 border border-[#C69B43]/30 rounded-xl p-4 space-y-2">
-                          <div className="flex items-center justify-between text-xs font-bold text-[#E8C574] lc-font-heading uppercase tracking-wider">
+                        <div className="bg-[#f5f6fa] border border-[#223668]/15 rounded-xl p-4 space-y-2">
+                          <div className="flex items-center justify-between text-xs font-bold text-[#223668] uppercase tracking-wider">
                             <span className="inline-flex items-center gap-2">
-                              <Users size={15} />
+                              <Users size={15} className="text-[#176b9b]" />
                               <span>
                                 Teammates Roster ({formData.members.length})
                               </span>
@@ -1472,13 +1466,13 @@ const EventRegistration = () => {
                             <button
                               type="button"
                               onClick={() => setStep(1)}
-                              className="text-[11px] font-mono text-[#E8C574] underline hover:text-white cursor-pointer normal-case tracking-normal"
+                              className="text-[11px] font-mono text-[#176b9b] underline hover:text-[#223668] cursor-pointer normal-case tracking-normal"
                             >
                               Edit Team
                             </button>
                           </div>
                           {formData.members.length === 0 ? (
-                            <p className="text-xs text-[#E8DFC8]/70">
+                            <p className="text-xs text-[#64748b]">
                               Solo Entry — Confirmation sent to Team Leader.
                             </p>
                           ) : (
@@ -1486,12 +1480,12 @@ const EventRegistration = () => {
                               {formData.members.map((m, i) => (
                                 <div
                                   key={i}
-                                  className="p-2 rounded bg-[#101D16]/85 border border-[#C69B43]/20 flex justify-between gap-2 text-xs"
+                                  className="p-2 rounded bg-white border border-[#223668]/12 flex justify-between gap-2 text-xs"
                                 >
-                                  <span className="font-bold text-[#E8DFC8] truncate">
+                                  <span className="font-bold text-[#223668] truncate">
                                     {m.name}
                                   </span>
-                                  <span className="text-[#E8C574] font-mono truncate">
+                                  <span className="text-[#176b9b] font-mono truncate">
                                     {m.email} • {m.mobile}
                                   </span>
                                 </div>
@@ -1500,14 +1494,14 @@ const EventRegistration = () => {
                           )}
                         </div>
 
-                        <div className="p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-400/35 flex items-start gap-2.5 text-xs text-[#E8DFC8]/85">
+                        <div className="p-3.5 rounded-xl bg-[#a6e3d8]/30 border border-[#006064]/25 flex items-start gap-2.5 text-xs text-[#223668]">
                           <CheckCircle2
                             size={18}
-                            className="text-emerald-300 shrink-0 mt-0.5"
+                            className="text-[#006064] shrink-0 mt-0.5"
                           />
                           <span>
                             Single official pass email goes <strong>TO</strong>{' '}
-                            <span className="text-emerald-300">
+                            <span className="text-[#006064] font-semibold">
                               {formData.leaderEmail}
                             </span>{' '}
                             with all teammates kept in <strong>CC</strong>.
@@ -1521,19 +1515,19 @@ const EventRegistration = () => {
             </div>
 
             {/* Compact Footer Controls */}
-            <div className="px-4 sm:px-7 py-3.5 border-t border-[#C69B43]/25 bg-[#080D0B]/65 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div className="px-4 sm:px-7 py-3.5 border-t border-[#223668]/12 bg-[#f5f6fa] flex flex-col sm:flex-row justify-between items-center gap-3">
               {step > 0 ? (
                 <button
                   type="button"
                   onClick={() => setStep((prev) => prev - 1)}
-                  className="lc-stone-btn lc-font-heading w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 rounded-sm font-bold text-xs uppercase tracking-[0.16em] cursor-pointer"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-white hover:bg-[#f2e8d9]/60 border border-[#223668]/25 text-[#223668] font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <ChevronLeft size={16} />
                   <span>Back</span>
                 </button>
               ) : (
-                <span className="text-[11px] font-mono text-[#E8DFC8]/60 hidden sm:inline">
-                  Free Entry • Instant HIET/CR/2027 Pass &amp; Auto-Saved Draft
+                <span className="text-[11px] font-mono text-[#64748b] hidden sm:inline">
+                  Free Entry • CROSSROADS 2k27 Pass &amp; Auto-Saved Draft
                 </span>
               )}
 
@@ -1541,7 +1535,7 @@ const EventRegistration = () => {
                 <button
                   type="submit"
                   disabled={checkingStep}
-                  className="lc-gold-btn lc-font-heading w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-2.5 sm:py-3 rounded-sm font-extrabold text-xs uppercase tracking-[0.16em] cursor-pointer disabled:opacity-60"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-2.5 sm:py-3 rounded-lg bg-[#223668] hover:bg-[#16203a] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {checkingStep ? (
                     <>
@@ -1560,7 +1554,7 @@ const EventRegistration = () => {
                   ref={submitBtnRef}
                   type="submit"
                   disabled={loading || !siteSettings.registrationOpen}
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-9 py-2.5 sm:py-3 rounded-sm bg-gradient-to-r from-emerald-700 to-green-700 hover:from-emerald-600 hover:to-green-600 border border-emerald-400/70 text-white lc-font-heading font-extrabold text-xs uppercase tracking-[0.16em] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-9 py-2.5 sm:py-3 rounded-lg bg-[#006064] hover:bg-[#004c4f] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -1590,7 +1584,7 @@ const EventRegistration = () => {
             transition={{ type: 'spring', stiffness: 300, damping: 26 }}
             className="fixed bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-[210] w-full max-w-md px-4"
           >
-            <div className="bg-red-950/95 border border-red-400/55 p-4 rounded-xl flex items-center gap-3 shadow-2xl">
+            <div className="bg-red-700 border border-red-400 p-4 rounded-xl flex items-center gap-3 shadow-2xl">
               <AlertCircle size={20} className="text-red-400 shrink-0" />
               <p className="text-white text-xs sm:text-sm font-semibold flex-1 text-left">
                 {error}

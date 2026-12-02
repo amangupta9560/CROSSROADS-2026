@@ -443,7 +443,7 @@ const buildAttendanceSheetPdf = ({
     try {
       // Lazy-load CommonJS pdfkit inside handler so unrelated backend routes never load PDF/font internals on cold start
       const PDFDocument = require('pdfkit');
-      const eventDisplay = cleanText(getEventDisplay(eventId), 'Festival Arena');
+      const eventDisplay = cleanText(getEventDisplay(eventId), 'Annual Fest Event');
       const eventUpper = eventDisplay.toUpperCase();
       const eventMeta = EVENT_CATALOG[eventId] || {};
       const isSoloEvent = isSoloParticipantEvent(eventId);
@@ -469,7 +469,7 @@ const buildAttendanceSheetPdf = ({
           Title: `${BRAND_NAME} - ${eventDisplay} Attendance Sheet`,
           Author: `${BRAND_NAME} (${IDENTITY.club})`,
           Subject: `Official Portrait Attendance & Verification Sheet for ${eventDisplay}`,
-          Creator: 'CROSSROADS 2027 Coordinator Portal'
+          Creator: 'CROSSROADS 2k27 Coordinator Portal'
         }
       });
 

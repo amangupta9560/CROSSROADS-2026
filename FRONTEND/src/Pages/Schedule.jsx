@@ -77,7 +77,7 @@ export default function Schedule() {
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'CROSSROADS 2027 Two-Day Event Schedule',
+        name: 'CROSSROADS 2k27 Two-Day Annual Fest Schedule',
         url: `${SITE_URL}/schedule`,
         itemListElement: [...(SCHEDULE_DATA['Day 1'] || []), ...(SCHEDULE_DATA['Day 2'] || [])].map(
           (slot, idx) => ({
@@ -92,10 +92,10 @@ export default function Schedule() {
   );
 
   return (
-    <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#C69B43] selection:text-[#080D0B]">
+    <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="Event Schedule (Feb 05–06, 2027) | CROSSROADS 2027 — HIET Ghaziabad"
-        description="View the complete Day 1 (Feb 05) and Day 2 (Feb 06) event schedule, competition slots, and campus venues for CROSSROADS 2027 at HIET Ghaziabad."
+        title="Event Schedule (Feb 05–06, 2027) | CROSSROADS 2k27 — HIET Ghaziabad × Sunstone"
+        description="View the complete Day 1 (Feb 05, opening with Inauguration followed by Reel Making & Rangoli) and Day 2 (Feb 06) Annual Fest schedule for CROSSROADS 2k27 at HIET Ghaziabad."
         path={ROUTE_PATHS.schedule}
         jsonLd={jsonLd}
       />
@@ -123,7 +123,7 @@ export default function Schedule() {
         id="schedule-gateway"
         ref={gatewayRef}
         aria-label="Schedule Registration Gateway"
-        className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 text-center overflow-hidden bg-[#080D0B] border-t border-[#C69B43]/30 scroll-mt-24"
+        className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 text-center overflow-hidden ss-ocean-section ss-ocean border-t border-white/15 scroll-mt-24"
       >
         <Motion.div
           aria-hidden="true"
@@ -131,12 +131,12 @@ export default function Schedule() {
           className="absolute inset-0 pointer-events-none will-change-transform"
         >
           <img
-            src="/assets/lost-civilization/treasure-chest.webp"
-            alt="Ancient Treasure Vault of CROSSROADS 2027"
+            src="/assets/sunstone-fest/prize-trophy.png"
+            alt="CROSSROADS 2k27 Grand Prize Pool Trophies"
             loading="lazy"
-            className="w-full h-full object-cover opacity-48"
+            className="w-full h-full object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,13,11,0.34)_0%,rgba(8,13,11,0.86)_72%,rgba(8,13,11,0.98)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,78,115,0.45)_0%,rgba(6,41,62,0.88)_72%,rgba(6,41,62,0.96)_100%)]" />
         </Motion.div>
 
         <div
@@ -145,7 +145,7 @@ export default function Schedule() {
         >
           <Motion.div
             style={!prefersReduced ? { rotate: discRotate } : undefined}
-            className="w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] opacity-[0.14] text-[#C69B43] will-change-transform"
+            className="w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] opacity-[0.12] text-[#70cbff] will-change-transform"
           >
             <AncientSunDisc className="w-full h-full" />
           </Motion.div>
@@ -154,29 +154,29 @@ export default function Schedule() {
         <FloatingParticles density="sparse" />
 
         <div className="relative z-10 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#101D16]/90 border border-[#C69B43]/45 mb-5 shadow-xl">
-            <Trophy className="w-4 h-4 text-[#E8C574]" />
-            <span className="lc-font-heading text-xs sm:text-sm font-bold tracking-[0.16em] uppercase lc-gold-text">
-              May the Best Talent Win!
+          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/12 border border-[#dec8a0]/40 mb-5 shadow-md">
+            <Trophy className="w-4 h-4 text-[#dec8a0]" />
+            <span className="lc-font-heading text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-[#dec8a0]">
+              Celebrate &amp; Shine at CROSSROADS 2k27!
             </span>
-            <Sparkles className="w-4 h-4 text-[#E8C574]" />
+            <Sparkles className="w-4 h-4 text-[#dec8a0]" />
           </div>
 
-          <h2 className="lc-font-display text-3xl sm:text-5xl font-black text-[#E8DFC8] tracking-wide mb-3">
-            CLAIM YOUR <span className="lc-gold-text">DESTINY</span>
+          <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+            RESERVE YOUR <span className="text-[#dec8a0]">FEST PASS</span>
           </h2>
 
           <TempleDivider className="my-4" />
 
-          <p className="text-sm sm:text-lg text-[#E8DFC8]/85 max-w-xl mx-auto mb-8">
-            Two days of discovery await across HIET Ghaziabad. Lock your team slot before
+          <p className="text-sm sm:text-lg text-white/85 max-w-xl mx-auto mb-8">
+            Two days of celebrations await across HIET Ghaziabad. Lock your slot before
             registrations close on January 31, 2027.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-2xl mx-auto">
             <Link
               to={ROUTE_PATHS.register}
-              className="lc-gold-btn lc-font-heading flex-1 px-7 py-4 rounded-sm font-extrabold text-xs sm:text-sm uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 group"
+              className="flex-1 px-7 py-4 rounded bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all group"
             >
               <span>Register Your Squad</span>
               <ArrowUpRight
@@ -187,10 +187,10 @@ export default function Schedule() {
 
             <Link
               to="/events"
-              className="lc-stone-btn lc-font-heading px-6 py-4 rounded-sm font-bold text-xs sm:text-sm uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2"
+              className="px-6 py-4 rounded bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all"
             >
-              <span>All 16 Arenas</span>
-              <ArrowRight size={15} className="text-[#C69B43]" />
+              <span>All 17 Events</span>
+              <ArrowRight size={15} className="text-[#c88c32]" />
             </Link>
 
             <SchedulePosterActions size="lg" showDownload={false} />

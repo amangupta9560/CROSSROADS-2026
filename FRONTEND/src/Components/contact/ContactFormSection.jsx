@@ -27,10 +27,10 @@ const BRANCH_OPTIONS = [
 ];
 
 const INPUT_CLASS =
-  'w-full px-4 py-3.5 rounded-md bg-[#080D0B]/85 border border-[#C69B43]/30 text-[#E8DFC8] placeholder-[#777568] text-sm sm:text-base transition-all duration-300 focus:outline-none focus:border-[#E8C574] focus:ring-1 focus:ring-[#E8C574]/50 focus:bg-[#0D1611]';
+  'w-full px-4 py-3.5 rounded bg-white border border-[#9e9e9e] text-[#0d0d0d] placeholder-[#929cb5] text-sm sm:text-base transition-all duration-300 focus:outline-none focus:border-[#223668] focus:ring-2 focus:ring-[#223668]/20';
 
 const LABEL_CLASS =
-  'block lc-font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8C574]/90 mb-2';
+  'block lc-font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#223668] mb-2';
 
 /**
  * Expedition message dispatch tablet and HIET Ghaziabad campus sanctuary locator with scroll parallax layers.
@@ -59,30 +59,32 @@ export default function ContactFormSection({
     <section
       ref={sectionRef}
       aria-label="Send Message and Visit HIET"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#0C1611] overflow-hidden"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f6fa] overflow-hidden"
     >
-      {/* Stone & Moss Parallax Texture Planes */}
+      {/* Subtle Parallax Grid Pattern */}
       <Motion.div
         aria-hidden="true"
         style={!prefersReduced ? { y: textureY } : undefined}
-        className="absolute -inset-8 pointer-events-none will-change-transform"
+        className="absolute -inset-8 pointer-events-none opacity-45 will-change-transform"
       >
-        <img
-          src="/assets/lost-civilization/moss-stone-texture.webp"
-          alt="Moss-covered carved temple stone wall background"
-          loading="lazy"
-          className="w-full h-full object-cover opacity-22"
+        <div
+          className="w-full h-full"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(34, 54, 104, 0.08) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+          }}
         />
       </Motion.div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#080D0B]/92 via-[#0D1812]/72 to-[#080D0B]/94 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-white/75 via-transparent to-[#f2e8d9]/65 pointer-events-none"
       />
 
-      {/* Scroll-Rotating Background Astrolabe */}
+      {/* Scroll-Rotating Background Disc */}
       <div
         aria-hidden="true"
-        className="hidden md:flex absolute -right-28 top-1/4 w-[460px] h-[460px] opacity-[0.07] text-[#C69B43] pointer-events-none"
+        className="hidden md:flex absolute -right-28 top-1/4 w-[460px] h-[460px] opacity-[0.06] text-[#223668] pointer-events-none"
       >
         <Motion.div
           style={!prefersReduced ? { rotate: compassRotate } : undefined}
@@ -94,7 +96,7 @@ export default function ContactFormSection({
 
       <FloatingParticles density="sparse" />
 
-      {/* Scrubbed Horizontal Sanctuary Watermark */}
+      {/* Scrubbed Horizontal Campus Watermark */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none overflow-hidden mb-10 relative z-[2]"
@@ -103,18 +105,18 @@ export default function ContactFormSection({
           style={!prefersReduced ? { x: watermarkX } : undefined}
           className="lc-watermark-text text-[2.2rem] sm:text-[4.2rem] lg:text-[5.8rem] whitespace-nowrap leading-none text-center will-change-transform"
         >
-          TRANSMIT SCROLL • HIET GHAZIABAD SANCTUARY
+          CONNECT WITH US • HIET GHAZIABAD × SUNSTONE
         </Motion.div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
-        {/* Left: Dispatch Scroll Form */}
+        {/* Left: Message Form */}
         <Motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7 relative lc-stone-surface lc-carved-border rounded-xl p-6 sm:p-9 lg:p-10 shadow-[0_30px_80px_rgba(4,7,5,0.75)]"
+          className="lg:col-span-7 relative bg-white border border-[#223668]/15 shadow-[0_18px_50px_rgba(34,54,104,0.1)] rounded-xl p-6 sm:p-9 lg:p-10"
         >
           <CornerFiligree className="top-3 left-3 opacity-65" />
           <CornerFiligree className="top-3 right-3 rotate-90 opacity-65" />
@@ -123,20 +125,20 @@ export default function ContactFormSection({
 
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>
-              <div className="inline-flex items-center gap-2 text-[#C69B43] lc-font-heading text-[10px] tracking-[0.25em] uppercase font-bold mb-2">
+              <div className="inline-flex items-center gap-2 text-[#c88c32] lc-font-heading text-[10px] tracking-[0.18em] uppercase font-bold mb-2">
                 <ScrollText className="w-3.5 h-3.5" />
-                <span>Carved Dispatch Tablet</span>
+                <span>Fest Inquiry Desk</span>
               </div>
-              <h2 className="lc-font-display text-2xl sm:text-4xl font-black text-[#E8DFC8] tracking-wide">
-                Send us a <span className="lc-gold-text">Message</span>
+              <h2 className="lc-font-display text-2xl sm:text-4xl font-extrabold text-[#0d0d0d] tracking-tight">
+                Send us a <span className="text-[#c88c32]">Message</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#E8DFC8]/75 mt-2">
+              <p className="text-xs sm:text-sm text-[#6e6e6e] mt-2">
                 Fill out the form below and Team Tech Fusion will get back to you soon.
               </p>
             </div>
             {focusedField && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#101D16] border border-[#E8C574]/40 text-[#E8C574] font-mono text-[10px] uppercase tracking-widest shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E8C574] animate-pulse" />
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f6fa] border border-[#223668]/20 text-[#223668] font-mono text-[10px] font-bold uppercase tracking-widest shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#c88c32] animate-pulse" />
                 {focusedField}
               </span>
             )}
@@ -152,9 +154,9 @@ export default function ContactFormSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 role="status"
-                className="mb-6 p-4 rounded-md bg-emerald-950/60 border border-emerald-400/45 text-emerald-200 flex items-center gap-3 text-sm"
+                className="mb-6 p-4 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-3 text-sm font-medium"
               >
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                 <span>Message sent successfully! We will get back to you soon.</span>
               </Motion.div>
             )}
@@ -166,9 +168,9 @@ export default function ContactFormSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 role="alert"
-                className="mb-6 p-4 rounded-md bg-red-950/60 border border-red-400/45 text-red-200 flex items-center gap-3 text-sm"
+                className="mb-6 p-4 rounded bg-red-50 border border-red-200 text-red-800 flex items-center gap-3 text-sm font-medium"
               >
-                <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+                <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
                 <span>{formError}</span>
               </Motion.div>
             )}
@@ -243,7 +245,7 @@ export default function ContactFormSection({
                     <option
                       key={opt.value || 'empty'}
                       value={opt.value}
-                      className="bg-[#0B140F] text-[#E8DFC8]"
+                      className="bg-white text-[#0d0d0d]"
                     >
                       {opt.label}
                     </option>
@@ -273,7 +275,7 @@ export default function ContactFormSection({
               disabled={isSubmitting}
               whileHover={!isSubmitting && !prefersReduced ? { scale: 1.012 } : undefined}
               whileTap={!isSubmitting && !prefersReduced ? { scale: 0.988 } : undefined}
-              className="lc-gold-btn lc-font-heading w-full py-4 rounded-sm font-extrabold text-xs sm:text-sm uppercase tracking-[0.18em] flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer shadow-[0_14px_32px_rgba(198,155,67,0.22)]"
+              className="w-full py-4 rounded bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer shadow-md transition-colors"
             >
               {isSubmitting ? (
                 <>
@@ -290,7 +292,7 @@ export default function ContactFormSection({
           </form>
         </Motion.div>
 
-        {/* Right: Visit Us Tablet + Interactive Relic Map */}
+        {/* Right: Visit Us Card + Campus Map */}
         <Motion.div
           style={!prefersReduced ? { y: mapCardY } : undefined}
           className="lg:col-span-5 flex flex-col gap-6 will-change-transform"
@@ -300,25 +302,25 @@ export default function ContactFormSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lc-moss-surface lc-carved-border rounded-xl p-6 sm:p-7 shadow-[0_24px_60px_rgba(4,7,5,0.68)]"
+            className="relative bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-6 sm:p-7"
           >
             <CornerFiligree className="top-2.5 right-2.5 rotate-90 opacity-60" />
 
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-md bg-[#101D16]/95 border border-[#C69B43]/45 flex items-center justify-center text-[#E8C574] shrink-0 shadow-inner">
+              <div className="w-12 h-12 rounded-md bg-[#223668] flex items-center justify-center text-[#dec8a0] shrink-0 shadow-sm">
                 <MapPin className="w-6 h-6" />
               </div>
               <div>
-                <span className="lc-font-heading text-[10px] tracking-[0.24em] uppercase text-[#C69B43] font-bold">
-                  SANCTUARY COORDINATES
+                <span className="lc-font-heading text-[10px] tracking-[0.18em] uppercase text-[#c88c32] font-bold">
+                  CAMPUS LOCATION
                 </span>
-                <h3 className="lc-font-heading text-xl sm:text-2xl font-bold text-[#E8DFC8] mt-1">
+                <h3 className="lc-font-heading text-xl sm:text-2xl font-bold text-[#0d0d0d] mt-1">
                   Visit Us
                 </h3>
-                <p className="text-sm sm:text-base text-[#E8C574] font-semibold mt-1">
+                <p className="text-sm sm:text-base text-[#223668] font-bold mt-1">
                   HIET Ghaziabad Campus
                 </p>
-                <p className="text-xs sm:text-sm text-[#E8DFC8]/80 mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#6e6e6e] mt-2 leading-relaxed">
                   Plot No. 766, 26th KM Milestone, NH-9
                   <br />
                   Ghaziabad, Uttar Pradesh – 201015
@@ -332,26 +334,23 @@ export default function ContactFormSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lc-stone-surface lc-carved-border rounded-xl p-2.5 sm:p-3.5 shadow-[0_28px_72px_rgba(4,7,5,0.75)]"
+            className="relative bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-2.5 sm:p-3.5"
           >
-            <div className="flex items-center justify-between px-2 pb-2.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[#C69B43]/85">
+            <div className="flex items-center justify-between px-2 pb-2.5 text-[10px] font-mono uppercase tracking-[0.14em] text-[#223668] font-bold">
               <span className="inline-flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5" />
-                <span>EXPEDITION ATLAS</span>
+                <Compass className="w-3.5 h-3.5 text-[#c88c32]" />
+                <span>CAMPUS DIRECTIONS</span>
               </span>
-              <span className="text-[#E8DFC8]/60">28.6733° N, 77.4913° E</span>
+              <span className="text-[#6e6e6e]">28.6733° N, 77.4913° E</span>
             </div>
 
-            <div className="relative h-72 sm:h-80 rounded-lg overflow-hidden border border-[#C69B43]/35 bg-[#080D0B]">
+            <div className="relative h-72 sm:h-80 rounded-lg overflow-hidden border border-[#0d0d0d]/10 bg-[#f5f6fa]">
               <iframe
                 title="HIET Ghaziabad Campus Map"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.545251972305!2d77.49128877566565!3d28.673331882226368!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf2c4cac27f99%3A0xd9961659aee6d5b2!2sHi-Tech%20Institute%20of%20Engineering%20%26%20Technology!5e0!3m2!1sen!2sin!4v1739723721387!5m2!1sen!2sin"
                 width="100%"
                 height="100%"
-                style={{
-                  border: 0,
-                  filter: 'sepia(18%) contrast(1.04) brightness(0.92)',
-                }}
+                style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

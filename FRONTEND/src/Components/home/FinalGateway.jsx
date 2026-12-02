@@ -10,7 +10,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FINALE_WORDS = [
   { text: 'YOUR', gold: false },
-  { text: 'LEGEND', gold: true },
+  { text: 'FEST', gold: true },
+  { text: 'MOMENT', gold: false },
   { text: 'STARTS', gold: false },
   { text: 'HERE.', gold: true },
 ];
@@ -93,50 +94,50 @@ export default function FinalGateway({ registrationOpen }) {
       id="gateway"
       ref={sectionRef}
       aria-label="Final Registration Gateway"
-      className="relative z-10 min-h-[78dvh] sm:min-h-[84dvh] py-20 sm:py-32 px-4 sm:px-6 lg:px-8 flex items-center justify-center text-center overflow-hidden bg-[#080D0B] border-t border-[#C69B43]/25"
+      className="relative z-10 min-h-[78dvh] sm:min-h-[84dvh] py-20 sm:py-32 px-4 sm:px-6 lg:px-8 flex items-center justify-center text-center overflow-hidden ss-navy-section ss-dark border-t border-[#dec8a0]/25"
     >
-      {/* Massive Stone Temple Doorway Environment */}
+      {/* Campus Annual Fest Grand Celebration Environment */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
           ref={bgRef}
-          src="/assets/lost-civilization/temple-gateway.webp"
-          alt="Ancient Temple Gateway Opening with Golden Light"
+          src="/assets/sunstone-fest/gateway-celebration.jpg"
+          alt="CROSSROADS 2k27 Annual Fest Celebration at HIET Ghaziabad"
           loading="lazy"
-          className="w-full h-full object-cover object-center will-change-transform"
+          className="w-full h-full object-cover object-center opacity-50 will-change-transform"
         />
         <div
           ref={portalBeamRef}
           aria-hidden="true"
-          className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[28rem] sm:w-[44rem] bg-[radial-gradient(ellipse_at_center,rgba(232,174,78,0.28)_0%,rgba(184,107,53,0.1)_48%,transparent_75%)] blur-2xl"
+          className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[28rem] sm:w-[44rem] bg-[radial-gradient(ellipse_at_center,rgba(200,140,50,0.22)_0%,rgba(23,107,155,0.12)_48%,transparent_75%)] blur-2xl"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,13,11,0.3)_0%,rgba(8,13,11,0.78)_68%,rgba(8,13,11,0.96)_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,54,104,0.55)_0%,rgba(22,37,75,0.85)_68%,rgba(21,31,56,0.96)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#080D0B] via-transparent to-[#080D0B]"
+          className="absolute inset-0 bg-gradient-to-b from-[#16254b]/85 via-transparent to-[#151f38]"
         />
       </div>
 
       <FloatingParticles density="normal" />
 
       <div className="relative z-10 max-w-4xl mx-auto">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 text-[#E8C574] text-[10px] sm:text-[11px] uppercase tracking-[0.24em] font-semibold mb-6">
-          <Compass size={13} className="text-[#C69B43]" />
-          <span>The End Is Not The End // The Final Threshold</span>
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-6">
+          <Compass size={13} className="text-[#c88c32]" />
+          <span>HIET GHAZIABAD × SUNSTONE // JOIN CROSSROADS 2k27</span>
         </span>
 
         {/* Kinetic Scroll-Lit Display Words (Desktop + Mobile) */}
         <h2
           ref={wordsContainerRef}
-          className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-wide leading-[1.08] drop-shadow-[0_12px_36px_rgba(0,0,0,0.92)] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1"
+          className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1"
         >
           {FINALE_WORDS.map((word) => (
             <span
               key={word.text}
               className={`lc-finale-word inline-block ${
-                word.gold ? 'lc-gold-text' : 'text-[#E8DFC8]'
+                word.gold ? 'text-[#dec8a0]' : 'text-white'
               }`}
             >
               {word.text}
@@ -146,27 +147,28 @@ export default function FinalGateway({ registrationOpen }) {
 
         <TempleDivider className="my-6" />
 
-        <p className="text-sm sm:text-xl text-[#E8DFC8]/90 max-w-2xl mx-auto leading-relaxed mb-9 sm:mb-10 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-          The civilization is waiting. The challenges are ready. Will you answer the call?
+        <p className="text-sm sm:text-xl text-white/88 max-w-2xl mx-auto leading-relaxed mb-9 sm:mb-10">
+          Two unforgettable days of campus celebration, live stage spotlights, competitions, and
+          Flower Holi await you. Reserve your free pass before slots fill up.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 max-w-lg mx-auto">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 max-w-xl mx-auto">
           {registrationOpen ? (
             <Link
               to="/register"
-              className="lc-gold-btn lc-font-heading flex-1 px-8 py-4 rounded-sm font-extrabold text-xs sm:text-sm uppercase tracking-[0.18em] inline-flex items-center justify-center gap-2.5 group cursor-pointer"
+              className="flex-1 px-8 py-4 rounded bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] whitespace-nowrap inline-flex items-center justify-center gap-2.5 shadow-lg transition-all group cursor-pointer"
             >
-              <Sparkles size={16} className="text-[#080D0B]" />
-              <span>REGISTER YOUR SQUAD</span>
+              <Sparkles size={16} className="text-[#f2e8d9]" />
+              <span>REGISTER NOW FOR FREE</span>
               <ArrowRight
                 size={16}
-                className="text-[#080D0B] group-hover:translate-x-1 transition-transform duration-200"
+                className="text-white group-hover:translate-x-1 transition-transform duration-200"
               />
             </Link>
           ) : (
             <Link
               to="/events"
-              className="lc-stone-btn lc-font-heading flex-1 px-8 py-4 rounded-sm font-bold text-xs sm:text-sm uppercase tracking-[0.15em] inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 px-8 py-4 rounded bg-white text-[#223668] hover:bg-[#f5f6fa] lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Registrations Paused • View Events</span>
             </Link>
@@ -174,10 +176,10 @@ export default function FinalGateway({ registrationOpen }) {
 
           <Link
             to="/events"
-            className="lc-stone-btn lc-font-heading px-7 py-4 rounded-sm font-bold text-xs sm:text-sm uppercase tracking-[0.18em] inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="px-7 py-4 rounded bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
           >
             <span>Explore Events</span>
-            <ArrowRight size={15} className="text-[#C69B43]" />
+            <ArrowRight size={15} className="text-[#c88c32]" />
           </Link>
         </div>
       </div>

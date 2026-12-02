@@ -1,9 +1,9 @@
 import {
   Award,
-  Code2,
-  Cpu,
+  Music,
+  Palette,
   Layers,
-  Lightbulb,
+  Sparkles,
   Rocket,
   TrendingUp,
   Trophy,
@@ -12,10 +12,15 @@ import {
   Zap,
 } from 'lucide-react';
 
+import imgDance from '../../assets/ai-events/solo-dance.jpg';
+import imgRangoli from '../../assets/ai-events/rangoli-competition.jpg';
+import imgProject from '../../assets/ai-events/project-exhibition.jpg';
+import imgTreasure from '../../assets/ai-events/treasure-hunt.jpg';
+
 export const aboutStats = [
   {
     icon: Users2,
-    label: 'Innovators Expected',
+    label: 'Students Expected',
     value: '1,500+',
     numericTarget: 1500,
     prefix: '',
@@ -25,9 +30,9 @@ export const aboutStats = [
   },
   {
     icon: Trophy,
-    label: 'Flagship Arenas',
-    value: '11',
-    numericTarget: 11,
+    label: 'Annual Fest Events',
+    value: '16',
+    numericTarget: 16,
     prefix: '',
     suffix: '',
     formatComma: false,
@@ -45,7 +50,7 @@ export const aboutStats = [
   },
   {
     icon: TrendingUp,
-    label: 'Colleges Competing',
+    label: 'Colleges Joining',
     value: '50+',
     numericTarget: 50,
     prefix: '',
@@ -57,82 +62,82 @@ export const aboutStats = [
 
 export const uniqueFeatures = [
   {
-    icon: Code2,
-    rune: 'CHAMBER I',
-    title: 'Engineering & Code First',
-    desc: 'From 20-minute algorithmic code sprints to hardware robotics tracks, built for builders and problem solvers.',
+    icon: Music,
+    rune: 'PILLAR 01',
+    title: 'Culture & Creativity First',
+    desc: 'From high-energy Live Rock Bands, Dance, and Fashion Shows to Rangoli and Street Theatre—built to celebrate student spirit.',
   },
   {
     icon: Users,
-    rune: 'CHAMBER II',
-    title: 'Cross-Campus Collaboration',
-    desc: 'Developers, roboticists, designers, performers, and strategists competing across unified arenas.',
+    rune: 'PILLAR 02',
+    title: 'Cross-Campus Community',
+    desc: 'Performers, artists, storytellers, innovators, and gamers uniting across 50+ colleges under one campus banner.',
   },
   {
     icon: Zap,
-    rune: 'CHAMBER III',
-    title: 'Applied Problem Solving',
-    desc: 'Challenges modeled around live prototyping, debugging under pressure, and rapid system execution.',
+    rune: 'PILLAR 03',
+    title: 'Post-Inaugural Kick-Off',
+    desc: 'Day 1 opens cleanly with Inauguration followed directly by the Reel Making Contest and Rangoli Competition.',
   },
   {
     icon: Trophy,
-    rune: 'CHAMBER IV',
-    title: 'Verified Credentials',
-    desc: 'Winners earn cash awards, rolling trophies, and verifiable merit certificates across all 11 events.',
+    rune: 'PILLAR 04',
+    title: 'Verified Honors & Prizes',
+    desc: 'Winners earn cash awards, rolling trophies, and verifiable merit certificates across all 17 Annual Fest events.',
   },
   {
     icon: Rocket,
-    rune: 'CHAMBER V',
-    title: 'Prototype Launchpad',
-    desc: 'Present hardware and AI prototypes directly before academic mentors and technical judging panels.',
+    rune: 'PILLAR 05',
+    title: 'Powered by Sunstone Ecosystem',
+    desc: 'Backed by HIET Ghaziabad and Educational Partner Sunstone for high-craft campus experiences and career inspiration.',
   },
   {
-    icon: Lightbulb,
-    rune: 'CHAMBER VI',
-    title: 'Peer & Mentor Network',
-    desc: 'Connect directly with faculty heads, Team Tech Fusion organizers, and top student talent from 50+ colleges.',
+    icon: Sparkles,
+    rune: 'PILLAR 06',
+    title: 'Celebrity Night & Flower Holi',
+    desc: 'Two unforgettable days culminating in Awards, Celebrity Night performances, Flower Holi, and closing dinner.',
   },
 ];
 
 export const eventTypes = [
   {
-    category: 'Technical, Coding & Esports',
-    badge: '05 ARENAS',
-    chamber: 'SANCTUM OF LOGIC & HARDWARE',
-    image: '/assets/lost-civilization/arena-code-puzzle.webp',
-    events: [
-      'Project Exhibition (Day I)',
-      'Robot Competition & Coding Competition',
-      'Poster Making & Online Game Competition',
-    ],
-  },
-  {
     category: 'Music, Dance & Runway',
-    badge: '05 ARENAS',
-    chamber: 'AMPHITHEATRE OF RHYTHM',
-    image: '/assets/lost-civilization/arena-dance-competition.webp',
+    badge: '05 EVENTS',
+    chamber: 'MAIN AMPHITHEATRE STAGE',
+    image: imgDance,
     events: [
-      'Dance Competition (Solo) & Cultural Event (Group Dance)',
+      'Dance Competition (Solo) & Group Dance (2 Rounds)',
       'Live Rock Musical Band & Fashion Show',
       'Celebrity Night & Flower Holi (Day II Evening)',
     ],
   },
   {
-    category: 'Drama, Oratory & Creative Craft',
-    badge: '05 ARENAS',
-    chamber: 'OBSERVATORY OF CRAFT',
-    image: '/assets/lost-civilization/arena-project-exhibition.webp',
+    category: 'Fine Arts, Media & Oratory',
+    badge: '06 EVENTS',
+    chamber: 'CREATIVE COURTYARD & STAGE',
+    image: imgRangoli,
     events: [
-      'Youth Parliament & Ad-Mad Show',
-      'Reel Making Contest & Nukkad-Natak',
-      'Rangoli Competition & Food Without Fire',
+      'Reel Making Contest & Rangoli Competition (Post-Inaugural)',
+      'Youth Parliament, Ad-Mad Show & Nukkad-Natak',
+      'Food Without Fire & Creative Poster Making',
+    ],
+  },
+  {
+    category: 'Innovation, Coding & Esports',
+    badge: '04 EVENTS',
+    chamber: 'CAMPUS SHOWCASE LABS',
+    image: imgProject,
+    events: [
+      'Project Exhibition (Day I)',
+      'Robot Competition & Coding Competition',
+      'Online Game Competition (Esports Arena)',
     ],
   },
   {
     category: 'Adventure & Honors',
     badge: '02 HIGHLIGHTS',
-    chamber: 'CROSSROADS COMPASS VAULT',
-    image: '/assets/lost-civilization/arena-treasure-hunt.webp',
+    chamber: 'CAMPUS-WIDE CELEBRATION',
+    image: imgTreasure,
     events: [
       'Campus-Wide Treasure Hunt (5–8 Squad)',
       'Academics Award & Grand Award Ceremony',
@@ -141,52 +146,52 @@ export const eventTypes = [
 ];
 
 export const participantCategories = [
-  'First-year explorers',
-  'Final-year builders',
-  'Competitive programmers',
-  'Hardware & robotics teams',
-  'UI/UX & poster designers',
-  'Campus filmmakers',
-  'Dancers & street theatre',
-  'Inter-college squads',
+  'First-year freshers',
+  'Final-year graduates',
+  'Dancers & musicians',
+  'Content & reel creators',
+  'Artists & rangoli teams',
+  'Street theatre squads',
+  'Innovators & gamers',
+  'Inter-college teams',
 ];
 
 export const whyJoin = [
   {
     icon: Trophy,
     glyph: '01',
-    title: 'Portfolio & Recognition',
-    desc: 'Stand out with competitive wins, project showcases, and official HIET & Tech Fusion merit honors.',
+    title: 'Recognition & Rewards',
+    desc: 'Stand out with stage wins, cultural laurels, and official HIET × Sunstone merit certificates.',
   },
   {
-    icon: Cpu,
+    icon: Palette,
     glyph: '02',
-    title: 'Hands-On Mastery',
-    desc: 'Pressure-test your coding speed, circuit design, presentation craft, and stage confidence.',
+    title: 'Creative Expression',
+    desc: 'Showcase your choreography, music, storytelling, fashion styling, culinary flair, and visual art.',
   },
   {
     icon: Users,
     glyph: '03',
-    title: 'High-Signal Network',
-    desc: 'Collaborate with ambitious engineering and creative teams across Delhi-NCR and North India.',
+    title: 'Vibrant Campus Network',
+    desc: 'Connect and celebrate with ambitious college teams across Delhi-NCR and North India.',
   },
   {
     icon: Layers,
     glyph: '04',
-    title: 'Zero Entry Fee',
-    desc: '100% free online registration for all college students with instant confirmation Team IDs.',
+    title: '100% Free Entry',
+    desc: 'Zero registration fee for all college students with instant digital confirmation Team IDs.',
   },
   {
     icon: Rocket,
     glyph: '05',
-    title: 'Two Days of Momentum',
-    desc: 'Two uninterrupted days of back-to-back technical duels, exhibitions, and live amphitheatre nights.',
+    title: 'Two Days of Celebration',
+    desc: 'Uninterrupted festival energy from morning Inauguration, Reel & Rangoli to Live Rock Band & Flower Holi.',
   },
   {
     icon: Zap,
     glyph: '06',
-    title: 'Push Past Limits',
-    desc: 'Step onto the stage, debug against the clock, and leave sharper than you arrived.',
+    title: 'Unforgettable Memories',
+    desc: 'Step onto the HIET amphitheatre stage and make CROSSROADS 2k27 the highlight of your semester.',
   },
 ];
 
@@ -195,7 +200,7 @@ export const timelineMilestones = [
     step: '01',
     label: 'Registration Opens',
     date: 'January 10, 2027',
-    detail: 'Online squad portal goes live',
+    detail: 'Online fest registration portal goes live',
   },
   {
     step: '02',
@@ -205,7 +210,7 @@ export const timelineMilestones = [
   },
   {
     step: '03',
-    label: 'Main Event Dates',
+    label: 'Annual Fest Dates',
     date: '05 Feb & 06 Feb 2027',
     detail: 'HIET Ghaziabad Campus (NH-9)',
   },

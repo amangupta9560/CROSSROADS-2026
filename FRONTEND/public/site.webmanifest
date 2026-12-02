@@ -1,11 +1,11 @@
 {
-  "name": "CROSSROADS 2027 — THE LOST CIVILIZATION",
-  "short_name": "CROSSROADS 2027",
-  "description": "Official Inter-College Technical & Cultural Festival of HIET Ghaziabad — February 05–06, 2027.",
+  "name": "CROSSROADS 2k27 — HIET Ghaziabad Annual Fest",
+  "short_name": "CROSSROADS 2k27",
+  "description": "Official Inter-College Annual Fest of HIET Ghaziabad (Educational Partner: Sunstone) — February 05–06, 2027.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080D0B",
-  "theme_color": "#C69B43",
+  "background_color": "#ffffff",
+  "theme_color": "#223668",
   "lang": "en-IN",
   "icons": [
     {

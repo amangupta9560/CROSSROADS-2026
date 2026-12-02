@@ -4,7 +4,7 @@ export function CornerFiligree({ className = '' }) {
       aria-hidden="true"
       viewBox="0 0 40 40"
       fill="none"
-      className={`w-6 h-6 text-[#C69B43] pointer-events-none ${className}`}
+      className={`absolute w-6 h-6 text-[#c88c32] pointer-events-none ${className}`}
     >
       <path
         d="M2 38V10C2 5.58172 5.58172 2 10 2H38"
@@ -14,12 +14,12 @@ export function CornerFiligree({ className = '' }) {
       />
       <path
         d="M7 32V12C7 9.23858 9.23858 7 12 7H32"
-        stroke="currentColor"
+        stroke="#223668"
         strokeWidth="1"
-        strokeOpacity="0.45"
+        strokeOpacity="0.4"
       />
       <rect x="2" y="2" width="5" height="5" fill="currentColor" fillOpacity="0.9" />
-      <circle cx="15" cy="15" r="1.5" fill="currentColor" fillOpacity="0.7" />
+      <circle cx="15" cy="15" r="1.5" fill="#223668" fillOpacity="0.55" />
     </svg>
   );
 }
@@ -27,18 +27,18 @@ export function CornerFiligree({ className = '' }) {
 export function TempleDivider({ className = '' }) {
   return (
     <div aria-hidden="true" className={`flex items-center justify-center gap-4 my-2 ${className}`}>
-      <div className="h-[1px] flex-1 max-w-[140px] bg-gradient-to-r from-transparent via-[#C69B43]/55 to-[#C69B43]/80" />
-      <svg viewBox="0 0 36 20" fill="none" className="w-8 h-5 text-[#C69B43] shrink-0">
+      <div className="h-[1px] flex-1 max-w-[140px] bg-gradient-to-r from-transparent via-[#c88c32]/55 to-[#223668]/45" />
+      <svg viewBox="0 0 36 20" fill="none" className="w-8 h-5 text-[#c88c32] shrink-0">
         <path
           d="M18 1L23 10L18 19L13 10L18 1Z"
           stroke="currentColor"
           strokeWidth="1.4"
-          fill="rgba(198,155,67,0.18)"
+          fill="rgba(200,140,50,0.16)"
         />
-        <path d="M1 10H10M26 10H35" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.75" />
+        <path d="M1 10H10M26 10H35" stroke="#223668" strokeWidth="1.2" strokeOpacity="0.55" />
         <circle cx="18" cy="10" r="2" fill="currentColor" />
       </svg>
-      <div className="h-[1px] flex-1 max-w-[140px] bg-gradient-to-l from-transparent via-[#C69B43]/55 to-[#C69B43]/80" />
+      <div className="h-[1px] flex-1 max-w-[140px] bg-gradient-to-l from-transparent via-[#c88c32]/55 to-[#223668]/45" />
     </div>
   );
 }

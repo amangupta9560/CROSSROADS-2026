@@ -355,7 +355,7 @@ export default function CoordinatorDashboard() {
     const eventLabel = activeEventMeta?.name || selectedEventId;
     return downloadScopedFile({
       endpointPath: '/api/coordinator/export',
-      filename: `CROSSROADS_2027_${selectedEventId}_${new Date().toISOString().split('T')[0]}.xlsx`,
+      filename: `CROSSROADS_2k27_${selectedEventId}_${new Date().toISOString().split('T')[0]}.xlsx`,
       setBusyState: setExportLoading,
       successMessage: `Exported ${eventLabel} registrations!`
     });
@@ -365,7 +365,7 @@ export default function CoordinatorDashboard() {
     const eventLabel = activeEventMeta?.name || selectedEventId;
     return downloadScopedFile({
       endpointPath: '/api/coordinator/attendance-sheet',
-      filename: `CROSSROADS_2027_${selectedEventId}_Attendance_Sheet_${new Date().toISOString().split('T')[0]}.pdf`,
+      filename: `CROSSROADS_2k27_${selectedEventId}_Attendance_Sheet_${new Date().toISOString().split('T')[0]}.pdf`,
       setBusyState: setAttendancePdfLoading,
       successMessage: `Downloaded ${eventLabel} Attendance Sheet (Portrait PDF)!`
     });
@@ -519,8 +519,8 @@ export default function CoordinatorDashboard() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#060D09] via-[#0A1610] to-[#08100C] text-gray-100 pt-6 pb-20 px-3 sm:px-6 lg:px-8">
       <SeoHead
-        title="Coordinator Dashboard | CROSSROADS 2027"
-        description="Read-only event-scoped dashboard for CROSSROADS 2027 coordinators."
+        title="Coordinator Dashboard | CROSSROADS 2k27"
+        description="Read-only event-scoped dashboard for CROSSROADS 2k27 Annual Fest coordinators."
         path="/coordinator/dashboard"
         robots="noindex, nofollow"
       />
@@ -541,7 +541,7 @@ export default function CoordinatorDashboard() {
               )}
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-300 bg-clip-text text-transparent mt-2">
-              CROSSROADS 2027 Event Coordinator Portal
+              CROSSROADS 2k27 Event Coordinator Portal
             </h1>
           </div>
 
@@ -675,7 +675,7 @@ export default function CoordinatorDashboard() {
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-bold uppercase">
-                      {activeEventMeta.category || 'Arena'}
+                      {activeEventMeta.category || 'Fest Event'}
                     </span>
                     {activeEventMeta.teamSizeRule && (
                       <span className="px-2.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/35 text-indigo-300 text-[11px] font-semibold">

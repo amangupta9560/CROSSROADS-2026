@@ -16,11 +16,11 @@ function WinnerRelicCard({ winner, index, onSelect }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.035, 0.25), ease: [0.22, 1, 0.36, 1] }}
-      className="group relative rounded-lg lc-stone-surface lc-carved-border p-1.5 hover:border-[#E8C574]/75 transition-all duration-300 hover:-translate-y-1 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C574]"
+      className="group relative rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.06)] p-1.5 hover:border-[#223668]/40 hover:shadow-[0_14px_30px_rgba(34,54,104,0.14)] transition-all duration-300 hover:-translate-y-1 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32]"
       aria-label={`View ${winner.name} full photo`}
     >
-      <div className="relative h-64 sm:h-72 rounded-md overflow-hidden bg-[#080D0B]">
-        {!loaded && <div className="absolute inset-0 bg-[#182B20]/70 animate-pulse" />}
+      <div className="relative h-64 sm:h-72 rounded-md overflow-hidden bg-[#f5f6fa]">
+        {!loaded && <div className="absolute inset-0 bg-[#f5f6fa] animate-pulse" />}
         <img
           className={`w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 ${
             loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
@@ -30,11 +30,11 @@ function WinnerRelicCard({ winner, index, onSelect }) {
           loading="lazy"
           onLoad={() => setLoaded(true)}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/85 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#151f38]/55 via-transparent to-transparent" />
         <CornerFiligree className="absolute top-1.5 left-1.5 opacity-60 group-hover:opacity-100 transition-opacity" />
         <div className="absolute top-3 right-3">
-          <div className="bg-gradient-to-br from-[#DFB961] to-[#9E6327] p-2 rounded-full shadow-lg">
-            <Trophy className="w-4 h-4 text-[#080D0B]" />
+          <div className="bg-[#c88c32] p-2 rounded-full shadow-lg">
+            <Trophy className="w-4 h-4 text-white" />
           </div>
         </div>
       </div>
@@ -69,24 +69,22 @@ export default function HallOfFameSection() {
     <section
       ref={sectionRef}
       aria-label="Hall of Fame"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#0C1510] overflow-hidden"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-[#fcfaf5] to-[#f2e8d9] border-t border-[#0d0d0d]/10 overflow-hidden"
     >
       <Motion.div
         aria-hidden="true"
         style={!prefersReducedMotion ? { y: mapParallaxY } : undefined}
         className="absolute -inset-8 pointer-events-none opacity-35 will-change-transform"
       >
-        <img
-          src="/assets/lost-civilization/parchment-map.webp"
-          alt="Aged expedition parchment scroll texture behind Hall of Fame"
-          className="w-full h-full object-cover"
-          loading="lazy"
+        <div
+          className="w-full h-full"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(200, 140, 50, 0.14) 1px, transparent 1px)',
+            backgroundSize: '30px 30px',
+          }}
         />
       </Motion.div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#080D0B]/90 via-[#0C1510]/65 to-[#080D0B]/92 pointer-events-none"
-      />
       <FloatingParticles density="sparse" />
 
       {/* Scrubbed Horizontal Monumental Watermark */}
@@ -98,7 +96,7 @@ export default function HallOfFameSection() {
           style={!prefersReducedMotion ? { x: watermarkX } : undefined}
           className="lc-watermark-text text-[2.4rem] sm:text-[4.5rem] lg:text-[6rem] whitespace-nowrap leading-none text-center will-change-transform"
         >
-          CHAMPIONS OF THE LOST ERA • HALL OF FAME
+          CHAMPIONS OF CROSSROADS • HALL OF FAME
         </Motion.div>
       </div>
 
@@ -110,14 +108,14 @@ export default function HallOfFameSection() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12"
         >
-          <div className="w-14 h-14 rounded-md bg-[#101D16]/90 border border-[#C69B43]/45 flex items-center justify-center text-[#E8C574] mx-auto mb-5 shadow-lg">
+          <div className="w-14 h-14 rounded-lg bg-[#223668] border border-[#223668] flex items-center justify-center text-[#dec8a0] mx-auto mb-5 shadow-md">
             <Trophy className="w-7 h-7" />
           </div>
-          <h2 className="lc-font-display text-3xl sm:text-5xl font-black text-[#E8DFC8] tracking-wide">
-            HALL OF <span className="lc-gold-text">FAME</span>
+          <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-[#0d0d0d] tracking-tight">
+            HALL OF <span className="text-[#c88c32]">FAME</span>
           </h2>
           <TempleDivider className="my-4" />
-          <p className="text-sm sm:text-lg text-[#E8DFC8]/80">
+          <p className="text-sm sm:text-lg text-[#6e6e6e]">
             Proud Winners • Past Editions of CROSSROADS
           </p>
         </Motion.div>
@@ -152,7 +150,7 @@ export default function HallOfFameSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={() => setActiveWinner(null)}
-            className="fixed inset-0 z-[210] flex items-center justify-center p-4 bg-[#040705]/90 backdrop-blur-md"
+            className="fixed inset-0 z-[210] flex items-center justify-center p-4 bg-[#151f38]/75 backdrop-blur-md"
           >
             <Motion.div
               initial={{ scale: 0.94, opacity: 0 }}
@@ -160,20 +158,20 @@ export default function HallOfFameSection() {
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: 'spring', damping: 28, stiffness: 320 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-3xl w-full rounded-xl lc-stone-surface lc-carved-border p-3 sm:p-4"
+              className="relative max-w-3xl w-full rounded-xl bg-white border border-[#223668]/20 shadow-2xl p-3 sm:p-4"
             >
               <button
                 type="button"
                 onClick={() => setActiveWinner(null)}
                 aria-label="Close winner preview"
-                className="absolute top-5 right-5 z-20 p-2 rounded-full bg-[#080D0B]/90 border border-[#C69B43]/50 text-[#E8C574] hover:text-white cursor-pointer"
+                className="absolute top-5 right-5 z-20 p-2 rounded-full bg-white/95 border border-[#223668]/20 text-[#223668] hover:text-[#c88c32] shadow-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
               <img
                 src={activeWinner.imageSrc}
                 alt={activeWinner.name}
-                className="w-full max-h-[80dvh] object-contain rounded-lg bg-[#080D0B]"
+                className="w-full max-h-[80dvh] object-contain rounded-lg bg-[#f5f6fa]"
               />
             </Motion.div>
           </Motion.div>

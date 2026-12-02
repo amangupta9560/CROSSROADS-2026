@@ -29,10 +29,10 @@ const About = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'AboutPage',
-        name: 'About CROSSROADS 2027 — THE LOST CIVILIZATION',
+        name: 'About CROSSROADS 2k27 — Annual Fest | HIET Ghaziabad × Sunstone',
         url: `${SITE_URL}/about`,
         description:
-          'Discover the origins, vision, eligibility criteria, prize milestones, and Team Tech Fusion organizing heritage behind CROSSROADS 2027 at HIET Ghaziabad.',
+          'Discover the story, vision, eligibility guidelines, prize pool, and Sunstone × HIET Ghaziabad partnership behind CROSSROADS 2k27 Annual Fest.',
         mainEntity: { '@id': `${SITE_URL}/#festival` },
       },
     ],
@@ -54,10 +54,10 @@ const About = () => {
   }, []);
 
   return (
-    <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#C69B43] selection:text-[#080D0B]">
+    <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="About CROSSROADS 2027 — Story, Vision & Rules | HIET Ghaziabad"
-        description="Discover the story behind CROSSROADS 2027 at HIET Ghaziabad: eligibility guidelines, ₹1,00,000+ prize pool, 16 competition chambers, Celebrity Night & Flower Holi, and Team Tech Fusion milestones."
+        title="About CROSSROADS 2k27 — Story, Vision & Guidelines | HIET Ghaziabad × Sunstone"
+        description="Discover CROSSROADS 2k27, HIET Ghaziabad's flagship Annual Fest powered by Sunstone: eligibility guidelines, ₹1,00,000+ prize pool, 17 annual events, Celebrity Night & Flower Holi."
         path={ROUTE_PATHS.about}
         jsonLd={jsonLd}
       />

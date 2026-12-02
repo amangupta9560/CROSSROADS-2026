@@ -21,9 +21,9 @@ function VaultDiorama() {
 
   return (
     <>
-      <ambientLight intensity={0.45} color="#7c967e" />
-      <directionalLight position={[4, 6, 4]} intensity={2.2} color="#ffe09e" />
-      <pointLight position={[0, 1.4, 0.4]} intensity={3.5} distance={7} color="#f5a638" />
+      <ambientLight intensity={0.55} color="#8fa8d8" />
+      <directionalLight position={[4, 6, 4]} intensity={2.2} color="#dec8a0" />
+      <pointLight position={[0, 1.4, 0.4]} intensity={3.5} distance={7} color="#c88c32" />
 
       <group ref={groupRef} position={[0, -0.55, 0]}>
         <primitive object={chestGltf.scene.clone(true)} scale={[1.15, 1.15, 1.15]} />
@@ -32,7 +32,7 @@ function VaultDiorama() {
         </group>
       </group>
 
-      <Sparkles count={32} scale={[4, 3, 4]} size={2.2} speed={0.4} color="#f0c766" />
+      <Sparkles count={32} scale={[4, 3, 4]} size={2.2} speed={0.4} color="#70cbff" />
       <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={0.9} maxPolarAngle={1.65} />
     </>
   );

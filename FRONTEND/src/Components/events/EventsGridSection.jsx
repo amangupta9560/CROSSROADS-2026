@@ -29,22 +29,22 @@ function EventChamberCard({ event, onClick, index }) {
         ref={cardRef}
         onPointerMove={handlePointerMove}
         onClick={onClick}
-        className="group relative h-full rounded-lg lc-stone-surface lc-carved-border overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-[#E8C574]/65"
+        className="group relative h-full rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-[#223668]/35 hover:shadow-[0_14px_32px_rgba(34,54,104,0.12)]"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"
           style={{
             background:
-              'radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 155, 67, 0.24), transparent 65%)',
+              'radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 140, 50, 0.14), transparent 65%)',
           }}
         />
 
         <CornerFiligree className="absolute top-2 left-2 z-20 opacity-65 group-hover:opacity-100 transition-opacity" />
 
         <div>
-          <div className="relative h-52 sm:h-56 overflow-hidden bg-[#080D0B]">
-            {!loaded && <div className="absolute inset-0 bg-[#182B20]/70 animate-pulse" />}
+          <div className="relative h-52 sm:h-56 overflow-hidden bg-[#151f38]">
+            {!loaded && <div className="absolute inset-0 bg-[#f5f6fa] animate-pulse" />}
             <img
               className={`w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 ${
                 loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
@@ -54,12 +54,12 @@ function EventChamberCard({ event, onClick, index }) {
               loading="lazy"
               onLoad={() => setLoaded(true)}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#101D16] via-[#101D16]/35 to-[#080D0B]/40" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#151f38]/65 via-transparent to-transparent" />
 
             <div className="absolute top-3.5 right-3.5 z-10">
               <span
-                className={`px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] rounded-sm shadow-md ${
-                  CATEGORY_BADGE_MAP[event.category] || 'bg-[#C69B43] text-[#080D0B]'
+                className={`px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] rounded-full shadow-md ${
+                  CATEGORY_BADGE_MAP[event.category] || 'bg-[#223668] text-white'
                 }`}
               >
                 {event.category}
@@ -68,18 +68,18 @@ function EventChamberCard({ event, onClick, index }) {
           </div>
 
           <div className="p-5 sm:p-6 pb-4">
-            <h3 className="lc-font-heading text-lg sm:text-xl font-bold text-[#E8DFC8] mb-2 group-hover:text-[#F3DDA0] transition-colors duration-300 leading-snug">
+            <h3 className="lc-font-heading text-lg sm:text-xl font-bold text-[#0d0d0d] mb-2 group-hover:text-[#223668] transition-colors duration-300 leading-snug">
               {event.name}
             </h3>
-            <p className="text-sm text-[#E8DFC8]/75 line-clamp-2 leading-relaxed">
+            <p className="text-sm text-[#6e6e6e] line-clamp-2 leading-relaxed">
               {event.details.description}
             </p>
           </div>
         </div>
 
-        <div className="px-5 sm:px-6 pb-5 pt-3.5 border-t border-[#C69B43]/20 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs text-[#E8DFC8]/75 font-medium">
-            <Calendar className="w-3.5 h-3.5 text-[#C69B43]" />
+        <div className="px-5 sm:px-6 pb-5 pt-3.5 border-t border-[#0d0d0d]/10 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-xs text-[#6e6e6e] font-semibold">
+            <Calendar className="w-3.5 h-3.5 text-[#c88c32]" />
             <span>{event.dayBadge}</span>
           </div>
 
@@ -90,9 +90,9 @@ function EventChamberCard({ event, onClick, index }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#E8C574] hover:text-[#FFF0BF] transition-colors"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#223668] hover:text-[#c88c32] transition-colors"
               >
-                <FileText className="w-3.5 h-3.5 text-[#C69B43]" />
+                <FileText className="w-3.5 h-3.5 text-[#c88c32]" />
                 <span>Rules</span>
               </a>
             )}
@@ -103,15 +103,15 @@ function EventChamberCard({ event, onClick, index }) {
                 e.stopPropagation();
                 onClick();
               }}
-              className="relative z-20 lc-font-heading inline-flex items-center gap-0.5 px-2.5 py-1 rounded-sm bg-[#C69B43]/12 border border-[#C69B43]/35 hover:border-[#E8C574] text-[#E8C574] text-[11px] font-bold uppercase tracking-wider group-hover:translate-x-0.5 transition-all duration-300 cursor-pointer"
+              className="relative z-20 lc-font-heading inline-flex items-center gap-0.5 px-2.5 py-1 rounded bg-[#a6e3d8]/65 border border-[#006064]/15 hover:bg-[#a6e3d8] text-[#006064] text-[11px] font-bold uppercase tracking-wider group-hover:translate-x-0.5 transition-all duration-300 cursor-pointer"
             >
               <span>View Details</span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#C69B43] pointer-events-none" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#006064] pointer-events-none" />
             </button>
           </div>
         </div>
 
-        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#C69B43] to-transparent opacity-30 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be] opacity-30 group-hover:opacity-100 transition-opacity duration-300" />
       </article>
     </Motion.div>
   );
@@ -137,27 +137,27 @@ export default function EventsGridSection({
   return (
     <section
       ref={sectionRef}
-      aria-label="Flagship Arenas Catalog"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#0D1711] overflow-hidden"
+      aria-label="Annual Fest Events Catalog"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f6fa] overflow-hidden"
     >
-      {/* Parallax Moss & Stone Texture Plane */}
+      {/* Subtle Parallax Grid Pattern */}
       <Motion.div
         aria-hidden="true"
         style={!prefersReducedMotion ? { y: textureParallaxY } : undefined}
-        className="absolute -inset-12 pointer-events-none opacity-35 will-change-transform"
-        >
+        className="absolute -inset-12 pointer-events-none opacity-45 will-change-transform"
+      >
         <div
           className="w-full h-full"
           style={{
-            backgroundImage: "url('/assets/lost-civilization/moss-stone-texture.webp')",
-            backgroundSize: '440px 440px',
-            backgroundRepeat: 'repeat',
+            backgroundImage:
+              'radial-gradient(rgba(34, 54, 104, 0.08) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
           }}
         />
       </Motion.div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#080D0B]/92 via-[#0D1711]/78 to-[#080D0B]/94 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-[#f2e8d9]/65 pointer-events-none"
       />
 
       <FloatingParticles density="sparse" />
@@ -168,22 +168,22 @@ export default function EventsGridSection({
         style={!prefersReducedMotion ? { x: watermarkX } : undefined}
         className="lc-watermark-text absolute top-20 left-0 text-[10vw] whitespace-nowrap font-black uppercase leading-none will-change-transform"
       >
-        16 ANCIENT CHAMBERS • CROSSROADS 2027
+        17 ANNUAL EVENTS • CROSSROADS 2k27
       </Motion.div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="text-center mb-10">
-          <span className="inline-block px-4 py-1 rounded-sm bg-[#080D0B]/90 border border-[#C69B43]/35 text-[#E8C574] text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-semibold mb-3">
-            The 16 Temple Chambers
+          <span className="inline-block px-4 py-1 rounded-full bg-white border border-[#223668]/15 text-[#223668] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-3 shadow-xs">
+            Official Annual Fest Lineup
           </span>
-          <h2 className="lc-font-display text-3xl sm:text-5xl font-black text-[#E8DFC8] tracking-wide">
-            CHOOSE YOUR <span className="lc-gold-text">ARENA</span>
+          <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-[#0d0d0d] tracking-tight">
+            CHOOSE YOUR <span className="text-[#c88c32]">EVENTS</span>
           </h2>
           <TempleDivider className="mt-4" />
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-          <div className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-md bg-[#080D0B]/90 border border-[#C69B43]/30">
+          <div className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full bg-white border border-[#0d0d0d]/10 shadow-xs">
             {categories.map((cat) => {
               const isSelected = filter === cat;
               return (
@@ -191,15 +191,15 @@ export default function EventsGridSection({
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className={`relative lc-font-heading px-4 sm:px-5 py-2.5 rounded-sm text-xs sm:text-sm font-bold uppercase tracking-[0.12em] transition-colors duration-300 cursor-pointer ${
-                    isSelected ? 'text-[#080D0B]' : 'text-[#E8DFC8]/75 hover:text-[#E8DFC8]'
+                  className={`relative lc-font-heading px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.08em] transition-colors duration-300 cursor-pointer ${
+                    isSelected ? 'text-white' : 'text-[#22366a] hover:text-[#223668]'
                   }`}
                 >
                   {isSelected && (
                     <Motion.span
                       layoutId="eventsCategoryPill"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-sm bg-gradient-to-r from-[#DFB961] via-[#C69B43] to-[#9E6327] shadow-md"
+                      className="absolute inset-0 rounded-full bg-[#223668] shadow-sm"
                     />
                   )}
                   <span className="relative z-10">{cat}</span>
@@ -208,8 +208,8 @@ export default function EventsGridSection({
             })}
           </div>
 
-          <span className="px-3 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/25 text-[11px] uppercase tracking-[0.18em] text-[#E8C574] font-semibold">
-            {filteredEvents.length} {filteredEvents.length === 1 ? 'Arena' : 'Arenas'}
+          <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#223668]/15 text-[11px] uppercase tracking-[0.14em] text-[#223668] font-bold shadow-xs">
+            {filteredEvents.length} {filteredEvents.length === 1 ? 'Event' : 'Events'}
           </span>
         </div>
 

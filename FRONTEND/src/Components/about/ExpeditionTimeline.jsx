@@ -66,26 +66,24 @@ export default function ExpeditionTimeline() {
   return (
     <section
       ref={sectionRef}
-      aria-label="The Expedition Timeline"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#0E1611] overflow-hidden"
+      aria-label="The Fest Timeline"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f5f6fa] via-[#f9f7f2] to-[#f2e8d9] border-t border-[#0d0d0d]/10 overflow-hidden"
     >
-      {/* Parallax Ancient Map Backdrop */}
+      {/* Subtle Parallax Grid Backdrop */}
       <Motion.div
         aria-hidden="true"
         style={!prefersReducedMotion ? { y: mapParallaxY } : undefined}
-        className="absolute -inset-8 pointer-events-none opacity-40 will-change-transform"
+        className="absolute -inset-8 pointer-events-none opacity-45 will-change-transform"
       >
-        <img
-          src="/assets/lost-civilization/parchment-map.webp"
-          alt="CROSSROADS 2027 expedition timeline parchment map backdrop"
-          className="w-full h-full object-cover"
-          loading="lazy"
+        <div
+          className="w-full h-full"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(200, 140, 50, 0.14) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+          }}
         />
       </Motion.div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#080D0B]/85 via-[#0E1611]/70 to-[#080D0B]/92 pointer-events-none"
-      />
 
       <div className="relative z-10 max-w-6xl mx-auto">
         <Motion.div
@@ -95,17 +93,17 @@ export default function ExpeditionTimeline() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-14"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-[#080D0B]/90 border border-[#C69B43]/35 text-[#E8C574] text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-semibold mb-4">
-            <Compass size={13} className="text-[#C69B43]" />
-            <span>Schedule Telemetry // Official 2027 Timeline</span>
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#223668]/15 text-[#223668] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-4 shadow-xs">
+            <Compass size={13} className="text-[#c88c32]" />
+            <span>Official 2k27 Key Dates</span>
           </span>
-          <h2 className="lc-font-display text-3xl sm:text-5xl font-black text-[#E8DFC8] tracking-wide">
-            THE EXPEDITION <span className="lc-gold-text">TIMELINE</span>
+          <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-[#0d0d0d] tracking-tight">
+            THE ANNUAL FEST <span className="text-[#c88c32]">TIMELINE</span>
           </h2>
           <TempleDivider className="my-4" />
-          <p className="inline-flex items-center gap-2 text-xs text-[#E8DFC8]/75 tracking-[0.16em] uppercase">
-            <Clock size={13} className="text-[#C69B43]" />
-            <span>28.6733° N, 77.4913° E • HIET • GZB</span>
+          <p className="inline-flex items-center gap-2 text-xs text-[#6e6e6e] tracking-[0.14em] uppercase font-semibold">
+            <Clock size={13} className="text-[#c88c32]" />
+            <span>HIET GHAZIABAD × SUNSTONE • NH-9 CAMPUS</span>
           </p>
         </Motion.div>
 
@@ -119,14 +117,14 @@ export default function ExpeditionTimeline() {
           >
             <path
               d="M 110 60 C 260 15, 360 105, 500 60 C 640 15, 740 105, 890 60"
-              stroke="rgba(198,155,67,0.22)"
+              stroke="rgba(34,54,104,0.18)"
               strokeWidth="2.5"
               strokeDasharray="8 8"
             />
             <path
               ref={pathRef}
               d="M 110 60 C 260 15, 360 105, 500 60 C 640 15, 740 105, 890 60"
-              stroke="#E8C574"
+              stroke="#c88c32"
               strokeWidth="3"
               strokeLinecap="round"
             />
@@ -134,8 +132,8 @@ export default function ExpeditionTimeline() {
         </div>
 
         <div className="relative">
-          <div className="lg:hidden absolute left-5 top-4 bottom-4 w-[2px] bg-[#C69B43]/20 pointer-events-none">
-            <div ref={mobileLineRef} className="w-full h-full bg-gradient-to-b from-[#E8C574] to-[#B86B35]" />
+          <div className="lg:hidden absolute left-5 top-4 bottom-4 w-[2px] bg-[#223668]/20 pointer-events-none">
+            <div ref={mobileLineRef} className="w-full h-full bg-gradient-to-b from-[#223668] to-[#c88c32]" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -150,30 +148,30 @@ export default function ExpeditionTimeline() {
               >
                 <span
                   aria-hidden="true"
-                  className="lg:hidden absolute left-[13px] top-7 w-4 h-4 rounded-full bg-[#080D0B] border-2 border-[#E8C574] shadow-[0_0_10px_rgba(232,197,116,0.7)]"
+                  className="lg:hidden absolute left-[13px] top-7 w-4 h-4 rounded-full bg-white border-2 border-[#c88c32] shadow-sm"
                 />
 
-                <div className="relative rounded-xl lc-stone-surface lc-carved-border p-6 sm:p-8 hover:border-[#C69B43]/70 transition-colors h-full">
+                <div className="relative rounded-xl bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] p-6 sm:p-8 hover:border-[#c88c32] transition-colors h-full">
                   <CornerFiligree className="absolute top-2 left-2 opacity-65" />
                   <CornerFiligree className="absolute bottom-2 right-2 rotate-180 opacity-65" />
 
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="lc-font-heading px-3 py-1 rounded-sm bg-[#080D0B]/90 border border-[#C69B43]/50 text-xs font-bold text-[#E8C574] tracking-widest">
+                    <span className="lc-font-heading px-3 py-1 rounded bg-[#223668] text-xs font-bold text-[#dec8a0] tracking-widest">
                       {m.step}
                     </span>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#C69B43] font-bold">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#c88c32] font-bold">
                       MILESTONE
                     </span>
                   </div>
 
-                  <span className="block text-xs uppercase tracking-[0.2em] text-[#E8DFC8]/75 font-semibold mb-1.5">
+                  <span className="block text-xs uppercase tracking-[0.16em] text-[#6e6e6e] font-bold mb-1.5">
                     {m.label}
                   </span>
-                  <h3 className="lc-font-display lc-gold-text text-xl sm:text-2xl font-black mb-2">
+                  <h3 className="lc-font-display text-[#223668] text-xl sm:text-2xl font-black mb-2">
                     {m.date}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#E8DFC8]/80 flex items-center gap-1.5">
-                    <MapPin size={13} className="text-[#C69B43] shrink-0" />
+                  <p className="text-xs sm:text-sm text-[#6e6e6e] flex items-center gap-1.5 font-medium">
+                    <MapPin size={13} className="text-[#c88c32] shrink-0" />
                     <span>{m.detail}</span>
                   </p>
                 </div>

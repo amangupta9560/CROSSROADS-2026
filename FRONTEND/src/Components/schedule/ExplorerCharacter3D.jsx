@@ -198,82 +198,82 @@ function ExplorerAvatarMesh({
         <mesh ref={discRef} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.72, 0.075, 12, 32]} />
           <meshStandardMaterial
-            color="#E8C574"
+            color="#dec8a0"
             metalness={0.85}
             roughness={0.22}
-            emissive="#8F631F"
-            emissiveIntensity={0.45}
+            emissive="#c88c32"
+            emissiveIntensity={0.4}
           />
         </mesh>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.58, 0.64, 0.08, 24]} />
           <meshStandardMaterial
-            color="#182B20"
+            color="#223668"
             metalness={0.35}
-            roughness={0.75}
-            emissive="#123020"
-            emissiveIntensity={0.4}
+            roughness={0.65}
+            emissive="#16254b"
+            emissiveIntensity={0.45}
           />
         </mesh>
         {/* Expanding landing ring wave */}
         <mesh ref={pulseRingRef} rotation={[Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
           <ringGeometry args={[0.76, 0.92, 32]} />
-          <meshBasicMaterial color="#F3DDA0" transparent opacity={0} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#70cbff" transparent opacity={0} side={THREE.DoubleSide} />
         </mesh>
       </group>
 
-      {/* Articulated Explorer Character Body */}
+      {/* Articulated Fest Ambassador Character Body */}
       <group ref={bodyRef} position={[0, -0.1, 0]}>
         {/* Left & Right Legs */}
         <group ref={leftLegRef} position={[-0.2, -0.28, 0]}>
           <mesh position={[0, -0.22, 0]}>
             <cylinderGeometry args={[0.1, 0.09, 0.42, 12]} />
-            <meshStandardMaterial color="#243D2C" roughness={0.82} />
+            <meshStandardMaterial color="#151f38" roughness={0.75} />
           </mesh>
           <mesh position={[0, -0.46, 0.05]}>
             <boxGeometry args={[0.19, 0.14, 0.28]} />
-            <meshStandardMaterial color="#3A2212" roughness={0.65} />
+            <meshStandardMaterial color="#0f172a" roughness={0.65} />
           </mesh>
         </group>
 
         <group ref={rightLegRef} position={[0.2, -0.28, 0]}>
           <mesh position={[0, -0.22, 0]}>
             <cylinderGeometry args={[0.1, 0.09, 0.42, 12]} />
-            <meshStandardMaterial color="#243D2C" roughness={0.82} />
+            <meshStandardMaterial color="#151f38" roughness={0.75} />
           </mesh>
           <mesh position={[0, -0.46, 0.05]}>
             <boxGeometry args={[0.19, 0.14, 0.28]} />
-            <meshStandardMaterial color="#3A2212" roughness={0.65} />
+            <meshStandardMaterial color="#0f172a" roughness={0.65} />
           </mesh>
         </group>
 
-        {/* Torso Tunic + Golden Belt & Chest Emblem */}
+        {/* Sunstone Navy Blazer Torso + Ochre Gold Sash & Emblem */}
         <mesh position={[0, 0.05, 0]}>
           <cylinderGeometry args={[0.3, 0.25, 0.62, 16]} />
-          <meshStandardMaterial color="#6D4B2B" roughness={0.78} metalness={0.12} />
+          <meshStandardMaterial color="#223668" roughness={0.62} metalness={0.18} />
         </mesh>
-        {/* Belt Buckle */}
+        {/* Gold Waist Band */}
         <mesh position={[0, -0.2, 0]}>
           <cylinderGeometry args={[0.265, 0.265, 0.09, 16]} />
-          <meshStandardMaterial color="#C69B43" metalness={0.82} roughness={0.28} />
+          <meshStandardMaterial color="#c88c32" metalness={0.78} roughness={0.28} />
         </mesh>
-        {/* Glowing Relic Core on Chest */}
+        {/* Glowing Crest Core on Chest */}
         <mesh position={[0, 0.08, 0.27]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.09, 0.09, 0.05, 6]} />
           <meshStandardMaterial
-            color="#FFE08C"
-            emissive="#F0B13E"
-            emissiveIntensity={1.6}
+            color="#dec8a0"
+            emissive="#c88c32"
+            emissiveIntensity={1.4}
             metalness={0.5}
             roughness={0.2}
           />
         </mesh>
 
-        {/* Expedition Satchel Scarf / Cape */}
+        {/* Sunstone Ochre Scarf / Cape */}
         <group ref={capeRef} position={[0, 0.28, -0.24]}>
           <mesh position={[0, -0.32, -0.05]}>
             <boxGeometry args={[0.48, 0.68, 0.06]} />
-            <meshStandardMaterial color="#B86B35" roughness={0.88} side={THREE.DoubleSide} />
+            <meshStandardMaterial color="#c88c32" roughness={0.78} side={THREE.DoubleSide} />
           </mesh>
         </group>
 
@@ -281,7 +281,7 @@ function ExplorerAvatarMesh({
         <group ref={leftArmRef} position={[-0.38, 0.25, 0]}>
           <mesh position={[0, -0.2, 0]}>
             <cylinderGeometry args={[0.085, 0.075, 0.44, 12]} />
-            <meshStandardMaterial color="#7C5633" roughness={0.78} />
+            <meshStandardMaterial color="#223668" roughness={0.65} />
           </mesh>
           <mesh position={[0, -0.44, 0]}>
             <sphereGeometry args={[0.085, 12, 12]} />
@@ -289,11 +289,11 @@ function ExplorerAvatarMesh({
           </mesh>
         </group>
 
-        {/* Right Arm + Golden Expedition Torch */}
+        {/* Right Arm + Torch */}
         <group ref={rightArmRef} position={[0.38, 0.25, 0]} rotation={[-0.55, 0, 0]}>
           <mesh position={[0, -0.18, 0]}>
             <cylinderGeometry args={[0.085, 0.075, 0.42, 12]} />
-            <meshStandardMaterial color="#7C5633" roughness={0.78} />
+            <meshStandardMaterial color="#223668" roughness={0.65} />
           </mesh>
           {/* Torch Handle */}
           <group position={[0, -0.4, 0.14]} rotation={[Math.PI / 2.2, 0, 0]}>
@@ -324,33 +324,33 @@ function ExplorerAvatarMesh({
           {/* Head sphere */}
           <mesh>
             <sphereGeometry args={[0.24, 16, 16]} />
-            <meshStandardMaterial color="#18261E" roughness={0.45} metalness={0.35} />
+            <meshStandardMaterial color="#151f38" roughness={0.45} metalness={0.35} />
           </mesh>
-          {/* Golden Relic Visor */}
+          {/* Champagne Visor */}
           <mesh position={[0, 0.02, 0.19]}>
             <boxGeometry args={[0.3, 0.09, 0.12]} />
             <meshStandardMaterial
-              color="#FFE7A1"
-              emissive="#E8B84B"
-              emissiveIntensity={1.5}
+              color="#dec8a0"
+              emissive="#c88c32"
+              emissiveIntensity={1.4}
               metalness={0.4}
               roughness={0.2}
             />
           </mesh>
-          {/* Adventurer Hat Brim */}
+          {/* Cap Brim */}
           <mesh position={[0, 0.17, 0]} rotation={[0.06, 0, 0]}>
             <cylinderGeometry args={[0.42, 0.44, 0.035, 24]} />
-            <meshStandardMaterial color="#4A321F" roughness={0.85} />
+            <meshStandardMaterial color="#16254b" roughness={0.7} />
           </mesh>
-          {/* Hat Crown */}
+          {/* Cap Crown */}
           <mesh position={[0, 0.29, 0]} rotation={[0.06, 0, 0]}>
             <cylinderGeometry args={[0.19, 0.24, 0.22, 20]} />
-            <meshStandardMaterial color="#593C25" roughness={0.82} />
+            <meshStandardMaterial color="#223668" roughness={0.68} />
           </mesh>
-          {/* Gold Hat Band */}
+          {/* Gold Cap Band */}
           <mesh position={[0, 0.2, 0]} rotation={[0.06, 0, 0]}>
             <cylinderGeometry args={[0.246, 0.246, 0.05, 20]} />
-            <meshStandardMaterial color="#E8C574" metalness={0.88} roughness={0.2} />
+            <meshStandardMaterial color="#c88c32" metalness={0.82} roughness={0.2} />
           </mesh>
         </group>
       </group>
@@ -399,9 +399,9 @@ export default function ExplorerCharacter3D({
         style={{ pointerEvents: 'none' }}
         className="w-full h-full !pointer-events-none"
       >
-        <ambientLight intensity={0.65} color="#8fb599" />
-        <directionalLight position={[5, 8, 8]} intensity={1.85} color="#ffe3a8" />
-        <directionalLight position={[-6, -3, 4]} intensity={0.85} color="#B86B35" />
+        <ambientLight intensity={0.7} color="#9db8e0" />
+        <directionalLight position={[5, 8, 8]} intensity={1.85} color="#ffe7b8" />
+        <directionalLight position={[-6, -3, 4]} intensity={0.85} color="#0077be" />
         <Suspense fallback={null}>
           <ExplorerAvatarMesh
             timelineBoundsRef={timelineBoundsRef}

@@ -41,14 +41,14 @@ function RelicCard({ feature, idx, isMobileCard = false }) {
         ref={cardRef}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="group relative h-full min-h-[290px] rounded-xl lc-stone-surface lc-carved-border p-7 sm:p-8 flex flex-col justify-between overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        className="group relative h-full min-h-[290px] rounded-xl bg-white border border-white/60 shadow-[0_18px_45px_rgba(10,16,32,0.22)] p-7 sm:p-8 flex flex-col justify-between overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           style={{
             background:
-              'radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 155, 67, 0.22), transparent 65%)',
+              'radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 140, 50, 0.14), transparent 65%)',
           }}
         />
 
@@ -57,26 +57,26 @@ function RelicCard({ feature, idx, isMobileCard = false }) {
 
         <div className="relative z-10">
           <div className="flex items-center justify-between gap-3 mb-6">
-            <div className="w-12 h-12 rounded-md bg-[#080D0B]/90 border border-[#C69B43]/45 flex items-center justify-center text-[#E8C574] group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-md bg-[#223668] flex items-center justify-center text-[#dec8a0] group-hover:scale-105 transition-transform shadow-sm">
               <Icon size={22} />
             </div>
-            <span className="lc-font-heading text-[10px] tracking-[0.24em] text-[#C69B43] font-bold uppercase">
+            <span className="lc-font-heading text-[10px] tracking-[0.18em] text-[#c88c32] font-bold uppercase">
               {feature.rune}
             </span>
           </div>
 
-          <h3 className="lc-font-display text-xl sm:text-2xl font-black text-[#E8DFC8] group-hover:text-[#F3DDA0] transition-colors mb-3 leading-snug">
+          <h3 className="lc-font-display text-xl sm:text-2xl font-extrabold text-[#223668] group-hover:text-[#c88c32] transition-colors mb-3 leading-snug">
             {feature.title}
           </h3>
-          <p className="text-sm text-[#E8DFC8]/80 leading-relaxed">{feature.desc}</p>
+          <p className="text-sm text-[#6e6e6e] leading-relaxed">{feature.desc}</p>
         </div>
 
         <div
           aria-hidden="true"
-          className="relative z-10 mt-6 pt-4 border-t border-[#C69B43]/20 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#C69B43]/80 font-semibold"
+          className="relative z-10 mt-6 pt-4 border-t border-[#0d0d0d]/10 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#223668]/75 font-bold"
         >
-          <span>CROSSROADS 2027</span>
-          <span>RELIC ARTIFACT</span>
+          <span>CROSSROADS 2k27</span>
+          <span className="text-[#c88c32]">ANNUAL FEST</span>
         </div>
       </div>
     </article>
@@ -157,7 +157,7 @@ export default function FeatureChambers() {
       <section
         aria-label="What Makes CROSSROADS Different"
         style={{ zIndex: 50 }}
-        className="relative py-18 sm:py-24 bg-[#080D0B] rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-[#C69B43]/40 shadow-[0_-28px_85px_rgba(0,0,0,0.92)] overflow-hidden"
+        className="relative py-18 sm:py-24 ss-navy-section text-white rounded-t-[1.5rem] sm:rounded-t-[2.25rem] border-t border-white/20 shadow-[0_-24px_65px_rgba(10,16,32,0.4)] overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-8">
           <Motion.div
@@ -167,12 +167,12 @@ export default function FeatureChambers() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-center"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/35 text-[#E8C574] text-[10px] uppercase tracking-[0.24em] font-semibold mb-3">
-              <Compass size={12} className="text-[#C69B43]" />
-              <span>Core Architecture</span>
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] uppercase tracking-[0.2em] font-bold mb-3">
+              <Compass size={12} className="text-[#c88c32]" />
+              <span>Fest Signature</span>
             </span>
-            <h2 className="lc-font-display text-3xl sm:text-4xl font-black text-[#E8DFC8] tracking-wide">
-              WHAT MAKES <span className="lc-gold-text">CROSSROADS</span> DIFFERENT
+            <h2 className="lc-font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              WHAT MAKES <span className="text-[#dec8a0]">CROSSROADS</span> STAND OUT
             </h2>
             <TempleDivider className="mt-3.5" />
           </Motion.div>
@@ -195,38 +195,38 @@ export default function FeatureChambers() {
       ref={sectionRef}
       aria-label="What Makes CROSSROADS Different"
       style={{ zIndex: 50 }}
-      className="relative min-h-[100dvh] w-full flex flex-col justify-center py-20 bg-[#080D0B] rounded-t-[2.25rem] border-t border-[#C69B43]/45 shadow-[0_-32px_90px_rgba(0,0,0,0.95)] overflow-hidden"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-center py-20 ss-navy-section text-white rounded-t-[2.25rem] border-t border-white/25 shadow-[0_-28px_80px_rgba(10,16,32,0.5)] overflow-hidden"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[2px] z-30 bg-gradient-to-r from-transparent via-[#E8C574]/85 to-transparent"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[3px] z-30 bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be]"
       />
 
       <div
         aria-hidden="true"
-        style={{ transform: `translate3d(${Math.round(progress * -180)}px, 0, 0)` }}
+        style={{ transform: `translate3d(${Math.round(progress * -180)}px, 0, 0)`, color: 'rgba(222, 200, 160, 0.08)' }}
         className="lc-watermark-text absolute top-14 left-12 text-[8vw] whitespace-nowrap font-black uppercase leading-none will-change-transform"
       >
-        ANCIENT RELICS • CORE PILLARS
+        CROSSROADS 2k27 • SIGNATURE HIGHLIGHTS
       </div>
 
-      {/* Scroll-Synced Rotating Sun Disc */}
+      {/* Scroll-Synced Rotating Geometric Halo */}
       <div
         aria-hidden="true"
         style={{ transform: `rotate(${Math.round(progress * 120)}deg)` }}
-        className="pointer-events-none absolute -right-24 bottom-8 w-80 h-80 opacity-[0.07] transition-transform duration-100 ease-out"
+        className="pointer-events-none absolute -right-24 bottom-8 w-80 h-80 opacity-[0.07] text-[#dec8a0] transition-transform duration-100 ease-out"
       >
         <AncientSunDisc className="w-full h-full" />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 mb-8 flex items-end justify-between gap-6">
         <div>
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/35 text-[#E8C574] text-[11px] uppercase tracking-[0.26em] font-semibold mb-3">
-            <Compass size={12} className="text-[#C69B43]" />
-            <span>Core Architecture // Scroll Horizontally</span>
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[11px] uppercase tracking-[0.2em] font-bold mb-3">
+            <Compass size={12} className="text-[#c88c32]" />
+            <span>Annual Fest Highlights // Scroll Horizontally</span>
           </span>
-          <h2 className="lc-font-display text-3xl lg:text-5xl font-black text-[#E8DFC8] tracking-wide">
-            WHAT MAKES <span className="lc-gold-text">CROSSROADS</span> DIFFERENT
+          <h2 className="lc-font-display text-3xl lg:text-5xl font-extrabold text-white tracking-tight">
+            WHAT MAKES <span className="text-[#dec8a0]">CROSSROADS</span> STAND OUT
           </h2>
         </div>
 
@@ -235,7 +235,7 @@ export default function FeatureChambers() {
             type="button"
             onClick={() => stepScroll(-1)}
             aria-label="Scroll features left"
-            className="w-10 h-10 rounded-sm bg-[#101D16] border border-[#C69B43]/40 hover:border-[#E8C574] text-[#E8C574] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded bg-white/12 border border-white/25 hover:border-[#dec8a0] text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronLeft size={18} />
           </button>
@@ -243,7 +243,7 @@ export default function FeatureChambers() {
             type="button"
             onClick={() => stepScroll(1)}
             aria-label="Scroll features right"
-            className="w-10 h-10 rounded-sm bg-[#101D16] border border-[#C69B43]/40 hover:border-[#E8C574] text-[#E8C574] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded bg-white/12 border border-white/25 hover:border-[#dec8a0] text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronRight size={18} />
           </button>
@@ -259,9 +259,9 @@ export default function FeatureChambers() {
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 mt-6">
-        <div className="h-[2px] w-full bg-[#182B20] overflow-hidden">
+        <div className="h-[3px] w-full bg-white/15 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#B86B35] via-[#E8C574] to-[#C69B43]"
+            className="h-full bg-gradient-to-r from-[#c88c32] via-[#dec8a0] to-[#70cbff]"
             style={{ width: `${Math.max(12, Math.round(progress * 100))}%` }}
           />
         </div>

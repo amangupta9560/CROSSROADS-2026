@@ -83,10 +83,10 @@ function EventsRelicWorld({ pointerRef, reducedMotion }) {
 
   return (
     <>
-      <fogExp2 attach="fog" args={['#080D0B', 0.068]} />
-      <ambientLight intensity={0.4} color="#6d8f75" />
-      <directionalLight position={[6, 10, 5]} intensity={1.85} color="#ffd995" />
-      <pointLight position={[0, 2.5, -1]} intensity={3.2} distance={14} color="#f0a83e" />
+      <fogExp2 attach="fog" args={['#151f38', 0.068]} />
+      <ambientLight intensity={0.48} color="#8fa8d8" />
+      <directionalLight position={[6, 10, 5]} intensity={1.85} color="#dec8a0" />
+      <pointLight position={[0, 2.5, -1]} intensity={3.2} distance={14} color="#c88c32" />
 
       <primitive object={leftPillar} position={[-5.4, -1.3, 0.5]} rotation={[0, 0.35, 0]} scale={[1.05, 1.15, 1.05]} />
       <primitive object={rightPillar} position={[5.4, -1.3, 0.5]} rotation={[0, -0.35, 0]} scale={[1.05, 1.15, 1.05]} />
@@ -99,7 +99,7 @@ function EventsRelicWorld({ pointerRef, reducedMotion }) {
       </group>
 
       {!reducedMotion && (
-        <Sparkles count={56} scale={[13, 7, 10]} size={2.6} speed={0.3} opacity={0.72} color="#f0c766" />
+        <Sparkles count={56} scale={[13, 7, 10]} size={2.6} speed={0.3} opacity={0.72} color="#70cbff" />
       )}
     </>
   );

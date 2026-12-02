@@ -32,37 +32,38 @@ const Team = () => {
     {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
-      name: 'CROSSROADS 2027 Leadership & Organizing Team',
+      name: 'CROSSROADS 2k27 Leadership & Organizing Team',
       url: `${SITE_URL}/team`,
       about: { '@id': `${SITE_URL}/#organization` },
     },
   ];
 
   return (
-    <main className="lc-root relative py-28 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#080D0B] text-[#E8DFC8] min-h-screen overflow-hidden selection:bg-[#C69B43] selection:text-[#080D0B]">
+    <main className="lc-root relative py-28 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#f5f6fa] text-[#0d0d0d] min-h-screen overflow-hidden selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="Leadership Council & Faculty Team | CROSSROADS 2027 — HIET Ghaziabad"
-        description="Meet the HIET Ghaziabad executive leadership council, advisory board, and heads of department guiding CROSSROADS 2027 and Team Tech Fusion."
+        title="Leadership Council & Faculty Team | CROSSROADS 2k27 — HIET Ghaziabad × Sunstone"
+        description="Meet the HIET Ghaziabad executive leadership council, Sunstone academic partners, and organizing heads guiding CROSSROADS 2k27 Annual Fest."
         path={ROUTE_PATHS.team}
         jsonLd={jsonLd}
       />
 
-      {/* Atmospheric Lost Civilization Sanctuary Backdrop */}
+      {/* Subtle Sunstone Geometric Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
+        className="pointer-events-none absolute inset-0 opacity-45"
         style={{
-          backgroundImage: "url('/assets/lost-civilization/stone-texture.webp')",
-          backgroundSize: '420px 420px',
+          backgroundImage:
+            'radial-gradient(rgba(34, 54, 104, 0.08) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(198,155,67,0.14)_0%,rgba(16,29,22,0.72)_45%,rgba(8,13,11,0.98)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-transparent to-[#f2e8d9]/65"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-24 -translate-x-1/2 w-[36rem] h-[36rem] opacity-[0.07] text-[#C69B43]"
+        className="pointer-events-none absolute left-1/2 top-24 -translate-x-1/2 w-[36rem] h-[36rem] opacity-[0.06] text-[#223668]"
       >
         <AncientSunDisc className="w-full h-full lc-animate-spin-slow" />
       </div>
@@ -83,10 +84,10 @@ const Team = () => {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-[#101D16]/90 border border-[#C69B43]/40 mb-5"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#223668]/15 shadow-xs mb-5"
           >
-            <Compass className="w-3.5 h-3.5 text-[#C69B43]" />
-            <span className="text-[11px] uppercase tracking-[0.24em] text-[#E8C574] font-semibold">
+            <Compass className="w-3.5 h-3.5 text-[#c88c32]" />
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#223668] font-bold">
               HIET Council &amp; Patronage
             </span>
           </Motion.div>
@@ -95,9 +96,9 @@ const Team = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="lc-font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-wide text-[#E8DFC8] mb-3"
+            className="lc-font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0d0d0d] mb-3"
           >
-            COUNCIL &amp; <span className="lc-gold-text">LEADERSHIP TEAM</span>
+            COUNCIL &amp; <span className="text-[#c88c32]">LEADERSHIP TEAM</span>
           </Motion.h1>
 
           <TempleDivider className="my-4" />
@@ -106,13 +107,13 @@ const Team = () => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.65 }}
-            className="text-sm sm:text-lg text-[#E8DFC8]/80 max-w-2xl mx-auto leading-relaxed px-2"
+            className="text-sm sm:text-lg text-[#6e6e6e] max-w-2xl mx-auto leading-relaxed px-2"
           >
-            Visionary patrons, advisory board members, and academic department heads mentoring Team
-            Tech Fusion across CROSSROADS 2027 at HIET Ghaziabad.
+            Visionary patrons, academic mentors, and student organizers powering CROSSROADS 2k27
+            Annual Fest at HIET Ghaziabad in collaboration with Sunstone.
           </Motion.p>
 
-          {/* Institutional, Academic & Technical Society Cards */}
+          {/* Educational Partner, Host Institution & Organizing Cards */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mt-8">
             {institutionalPartners.map((partner) => (
               <a
@@ -120,9 +121,9 @@ const Team = () => {
                 href={partner.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#101D16]/90 border border-[#C69B43]/30 hover:border-[#E8C574]/75 transition-all duration-300 shadow-lg hover:-translate-y-0.5"
+                className="group flex items-center gap-3 px-4 py-2.5 rounded-lg bg-white border border-[#0d0d0d]/10 hover:border-[#223668]/35 transition-all duration-300 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] hover:-translate-y-0.5"
               >
-                <div className="bg-[#F6F1E4] p-1.5 rounded-md flex items-center justify-center shadow-sm">
+                <div className="bg-[#f5f6fa] border border-[#0d0d0d]/5 p-1.5 rounded-md flex items-center justify-center">
                   <img
                     src={partner.logo}
                     alt={`${partner.alt} Official Emblem`}
@@ -130,10 +131,10 @@ const Team = () => {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#C69B43] font-bold block">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#c88c32] font-bold block">
                     {partner.eyebrow}
                   </span>
-                  <span className="lc-font-heading text-xs sm:text-sm font-bold text-[#E8DFC8] group-hover:text-[#F3DDA0] transition-colors block">
+                  <span className="lc-font-heading text-xs sm:text-sm font-bold text-[#223668] group-hover:text-[#c88c32] transition-colors block">
                     {partner.title}
                   </span>
                 </div>
@@ -154,70 +155,70 @@ const Team = () => {
               variants={cardVariants}
               whileHover={{ y: -8 }}
               transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-              className="group relative rounded-lg overflow-hidden lc-stone-surface lc-carved-border hover:border-[#E8C574]/70 transition-all duration-400 shadow-[0_24px_60px_rgba(4,7,5,0.75)] flex flex-col"
+              className="group relative rounded-lg overflow-hidden bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] hover:border-[#223668]/35 hover:shadow-[0_14px_32px_rgba(34,54,104,0.12)] transition-all duration-400 flex flex-col"
             >
               <CornerFiligree className="top-2 left-2 z-20 opacity-65 group-hover:opacity-100 transition-opacity" />
 
               {member.featured && (
-                <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-sm bg-gradient-to-r from-[#DFB961] to-[#C69B43] shadow-md">
-                  <span className="text-[10px] font-extrabold text-[#080D0B] flex items-center gap-1 uppercase tracking-[0.14em]">
+                <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-[#223668] shadow-md">
+                  <span className="text-[10px] font-bold text-[#dec8a0] flex items-center gap-1 uppercase tracking-[0.12em]">
                     <Sparkles className="w-3 h-3" />
                     Leadership
                   </span>
                 </div>
               )}
 
-              <div className="relative h-64 sm:h-72 overflow-hidden bg-[#080D0B]">
+              <div className="relative h-64 sm:h-72 overflow-hidden bg-[#f5f6fa]">
                 <img
                   src={member.image}
                   alt={`${member.name} — ${member.role}, ${member.dept}`}
                   loading="lazy"
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1711] via-transparent to-transparent opacity-85" />
+                <div className="absolute inset-0 bg-gradient-to-t from-white/50 via-transparent to-transparent" />
               </div>
 
-              <div className="relative p-5 text-center border-t border-[#C69B43]/30 flex-1 flex flex-col justify-between">
+              <div className="relative p-5 text-center border-t border-[#223668]/10 flex-1 flex flex-col justify-between bg-white">
                 <div>
-                  <h2 className="lc-font-heading text-lg font-bold text-[#E8DFC8] mb-2 group-hover:text-[#F3DDA0] transition-colors leading-snug">
+                  <h2 className="lc-font-heading text-lg font-bold text-[#223668] mb-2 group-hover:text-[#c88c32] transition-colors leading-snug">
                     {member.name}
                   </h2>
-                  <div className="inline-block px-3 py-1 rounded-sm bg-[#182B20] border border-[#C69B43]/40 mb-2">
-                    <span className="text-[#E8C574] font-semibold text-xs uppercase tracking-[0.1em]">
+                  <div className="inline-block px-3 py-1 rounded-full bg-[#f5f6fa] border border-[#223668]/15 mb-2">
+                    <span className="text-[#c88c32] font-bold text-xs uppercase tracking-[0.08em]">
                       {member.role}
                     </span>
                   </div>
                 </div>
-                <p className="text-[#E8DFC8]/70 text-xs mt-1 leading-relaxed">{member.dept}</p>
+                <p className="text-[#6e6e6e] text-xs mt-1 leading-relaxed">{member.dept}</p>
               </div>
             </Motion.article>
           ))}
         </div>
 
         {/* Internal Cross-Links Band */}
-        <div className="mt-16 text-center lc-stone-surface lc-carved-border rounded-xl p-7 sm:p-9 max-w-4xl mx-auto">
-          <p className="text-[#E8DFC8]/85 text-sm sm:text-base mb-5">
-            Explore the arenas curated under our council&apos;s mentorship or lock your squad pass
-            for February 05–06, 2027.
+        <div className="mt-16 text-center bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-7 sm:p-9 max-w-4xl mx-auto">
+          <p className="text-[#222222]/85 text-sm sm:text-base mb-5 font-medium">
+            Explore all 17 Annual Fest events or register your squad free of cost for February
+            05–06, 2027.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3.5">
             <Link
               to={ROUTE_PATHS.register}
-              className="lc-gold-btn lc-font-heading px-6 py-3 rounded-sm font-extrabold text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2"
+              className="px-6 py-3 rounded bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs uppercase tracking-[0.14em] inline-flex items-center gap-2 shadow-md transition-colors"
             >
               <span>Register Your Squad</span>
               <ArrowRight size={14} />
             </Link>
             <Link
               to={ROUTE_PATHS.events}
-              className="lc-stone-btn lc-font-heading px-6 py-3 rounded-sm font-bold text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2"
+              className="lc-stone-btn lc-font-heading px-6 py-3 rounded font-bold text-xs uppercase tracking-[0.14em] inline-flex items-center gap-2"
             >
-              <span>Explore 16 Arenas</span>
-              <ArrowRight size={14} className="text-[#C69B43]" />
+              <span>Explore 17 Events</span>
+              <ArrowRight size={14} className="text-[#c88c32]" />
             </Link>
             <Link
               to={ROUTE_PATHS.contact}
-              className="lc-stone-btn lc-font-heading px-6 py-3 rounded-sm font-bold text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2"
+              className="lc-stone-btn lc-font-heading px-6 py-3 rounded font-bold text-xs uppercase tracking-[0.14em] inline-flex items-center gap-2"
             >
               <span>Contact Organizers</span>
             </Link>

@@ -15,15 +15,15 @@ const Attendance = () => {
       }}
     >
       <SeoHead
-        title="Attendance Verification Portal | CROSSROADS 2027"
-        description="Official squad attendance and QR check-in portal for CROSSROADS 2027 at HIET Ghaziabad."
+        title="Attendance Verification Portal | CROSSROADS 2k27"
+        description="Official squad attendance and QR check-in portal for CROSSROADS 2k27 Annual Fest at HIET Ghaziabad."
         path="/attendance"
         robots="noindex, nofollow"
       />
-      <h1 className="sr-only">CROSSROADS 2027 Attendance Verification Portal</h1>
+      <h1 className="sr-only">CROSSROADS 2k27 Attendance Verification Portal</h1>
       <iframe
         src="https://attendence-crossroads.lovable.app"
-        title="CROSSROADS 2027 Attendance Scanner"
+        title="CROSSROADS 2k27 Attendance Scanner"
         style={{
           width: '100%',
           height: '100%',

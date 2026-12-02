@@ -10,8 +10,8 @@ const MODELS = {
   artifact: '/assets/lost-civilization/models/ancient-artifact.glb',
 };
 
-const FOG_START = new THREE.Color('#09130D');
-const FOG_END = new THREE.Color('#19150C');
+const FOG_START = new THREE.Color('#151f38');
+const FOG_END = new THREE.Color('#1b2d56');
 
 function PathwayWorld({ progressRef, pointerRef, reducedMotion }) {
   const templeGltf = useGLTF(MODELS.temple);
@@ -137,26 +137,26 @@ function PathwayWorld({ progressRef, pointerRef, reducedMotion }) {
 
   return (
     <>
-      <fogExp2 ref={fogRef} attach="fog" args={['#09130D', 0.068]} />
+      <fogExp2 ref={fogRef} attach="fog" args={['#151f38', 0.068]} />
 
-      <ambientLight intensity={0.42} color="#688d70" />
-      <directionalLight position={[8, 12, 6]} intensity={1.85} color="#ffd894" />
-      <directionalLight position={[-7, 4, 5]} intensity={0.5} color="#2d573d" />
+      <ambientLight intensity={0.48} color="#8fa8d8" />
+      <directionalLight position={[8, 12, 6]} intensity={1.85} color="#dec8a0" />
+      <directionalLight position={[-7, 4, 5]} intensity={0.55} color="#176b9b" />
 
-      {/* Warm Golden Light Increasing as Camera Approaches Temple */}
+      {/* Warm Golden Light Increasing as Camera Approaches Showcase Stage */}
       <pointLight
         ref={sanctumLightRef}
         position={[0, 2.4, -5.0]}
         intensity={4}
         distance={22}
         decay={1.5}
-        color="#f2aa3d"
+        color="#c88c32"
       />
 
-      {/* Stone Pathway Floor Plane */}
+      {/* Navy Campus Walkway Floor Plane */}
       <mesh position={[0, -1.25, 3]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[14, 34]} />
-        <meshStandardMaterial color="#111b14" roughness={0.96} metalness={0.05} />
+        <meshStandardMaterial color="#151f38" roughness={0.92} metalness={0.08} />
       </mesh>
 
       {/* Stepped Temple Destination */}
@@ -196,7 +196,7 @@ function PathwayWorld({ progressRef, pointerRef, reducedMotion }) {
           size={2.8}
           speed={0.34}
           opacity={0.78}
-          color="#f2ca6b"
+          color="#dec8a0"
         />
       )}
     </>
