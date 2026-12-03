@@ -55,7 +55,7 @@ export default function SeoHead({
   jsonLd = null,
 }) {
   const canonicalUrl = getCanonicalUrl(path);
-  const fullTitle = title || `${SITE_NAME} — HIET Ghaziabad Annual Fest | Powered by Sunstone`;
+  const fullTitle = title || `${SITE_NAME} — HIET Ghaziabad Annual Fest`;
 
   useEffect(() => {
     document.title = fullTitle;

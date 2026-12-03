@@ -116,7 +116,7 @@ export default function AboutHero() {
           >
             <AncientSunDisc className="lc-animate-spin-slow w-36 h-36 opacity-25 mb-4 text-[#dec8a0]" />
             <p className="lc-font-heading text-[11px] uppercase tracking-[0.24em] text-[#dec8a0] font-bold mb-2">
-              HIET GHAZIABAD × SUNSTONE EDUCATIONAL PARTNER
+              HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD
             </p>
             <h2 className="lc-font-display text-2xl sm:text-4xl font-extrabold text-white mb-6">
               CROSSROADS <span className="text-[#dec8a0]">2k27</span> STORY
@@ -224,7 +224,7 @@ export default function AboutHero() {
             className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-5 shadow-sm"
           >
             <Compass size={13} className="text-[#c88c32]" />
-            <span>HIET GHAZIABAD × SUNSTONE EDUCATIONAL PARTNER</span>
+            <span>HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD</span>
           </Motion.div>
 
           <h1 className="lc-font-display text-3xl sm:text-5xl md:text-6xl lg:text-[4.4rem] font-extrabold tracking-tight leading-[1.08] drop-shadow-[0_12px_36px_rgba(0,0,0,0.55)] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1 mb-4">
@@ -263,7 +263,7 @@ export default function AboutHero() {
               text="CELEBRATE "
               completions={[
                 'CULTURE & CAMPUS PRIDE.',
-                '17 FLAGSHIP ANNUAL EVENTS.',
+                '17 ANNUAL FEST EVENTS.',
                 'WHERE TALENT TAKES STAGE.',
                 'HIET GHAZIABAD • FEB 05–06.',
               ]}

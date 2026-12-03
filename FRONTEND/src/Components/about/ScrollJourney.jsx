@@ -142,7 +142,7 @@ export default function ScrollJourney() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#151f38]/75 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 border border-[#223668]/15 text-[10px] font-bold tracking-[0.14em] uppercase text-[#223668]">
-                    ANNUAL FEST // HIET × SUNSTONE
+                    ANNUAL FEST // HIET GHAZIABAD
                   </span>
                 </div>
               </div>
@@ -154,7 +154,7 @@ export default function ScrollJourney() {
                     completions={[
                       '20+ YEARS OF HIET LEGACY',
                       '17 ANNUAL FEST EVENTS',
-                      'SUNSTONE × HIET GHAZIABAD',
+                      'HIET GHAZIABAD',
                     ]}
                     className="text-[10px] uppercase tracking-[0.18em] text-[#c88c32] font-bold"
                     accentColor="#223668"
@@ -164,9 +164,9 @@ export default function ScrollJourney() {
                   What is <span className="text-[#c88c32]">CROSSROADS 2k27?</span>
                 </h2>
                 <p className="text-sm sm:text-base text-[#222222] leading-relaxed mb-4">
-                  CROSSROADS 2k27 is the flagship Annual Fest hosted by Hi-Tech Institute of
-                  Engineering &amp; Technology (HIET) alongside Educational Partner Sunstone. Over
-                  20+ years of institutional legacy come alive across 17 vibrant campus events.
+                  CROSSROADS 2k27 is the Annual Fest hosted by Hi-Tech Institute of Engineering and
+                  Technology Ghaziabad (HIET). Over 20+ years of institutional legacy come alive
+                  across 17 vibrant campus events.
                 </p>
                 <p className="text-sm sm:text-base text-[#6e6e6e] leading-relaxed mb-4">
                   CROSSROADS is built to celebrate student culture, performing arts, creative
@@ -184,7 +184,7 @@ export default function ScrollJourney() {
                     campuses, and every moment becomes a memory.&rdquo;
                   </p>
                   <footer className="mt-2.5 text-[11px] uppercase tracking-[0.16em] text-[#c88c32] font-bold">
-                    HIET Ghaziabad × Sunstone
+                    Hi-Tech Institute of Engineering and Technology Ghaziabad
                   </footer>
                 </blockquote>
               </div>
@@ -272,7 +272,7 @@ export default function ScrollJourney() {
                   <span>THE STORY // CHAPTER 0{phase + 1} OF 03</span>
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.16em] text-[#c88c32] font-bold">
-                  {phase === 0 ? 'CAMPUS HERITAGE' : phase === 1 ? 'SUNSTONE × HIET' : 'TWO-DAY CELEBRATION'}
+                  {phase === 0 ? 'CAMPUS HERITAGE' : phase === 1 ? 'HIET GHAZIABAD' : 'TWO-DAY CELEBRATION'}
                 </span>
               </div>
 
@@ -281,9 +281,9 @@ export default function ScrollJourney() {
                   text="FEST CHRONICLE // "
                   completions={[
                     '20+ YEARS OF HIET LEGACY',
-                    '17 FLAGSHIP ANNUAL EVENTS',
+                    '17 ANNUAL FEST EVENTS',
                     'CULTURE, ARTS & INNOVATION',
-                    'HIET GHAZIABAD × SUNSTONE',
+                    'HIET GHAZIABAD',
                   ]}
                   className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#223668]"
                   accentColor="#c88c32"
@@ -297,9 +297,9 @@ export default function ScrollJourney() {
 
               <div className="space-y-4 text-sm lg:text-base text-[#222222]/85 leading-relaxed">
                 <p className={`transition-opacity duration-500 ${phase >= 0 ? 'opacity-100' : 'opacity-45'}`}>
-                  CROSSROADS 2k27 is the flagship Annual Fest hosted by Hi-Tech Institute of
-                  Engineering &amp; Technology (HIET) in collaboration with Educational Partner
-                  Sunstone — celebrating 20+ years of vibrant campus heritage across 17 events.
+                  CROSSROADS 2k27 is the Annual Fest hosted by Hi-Tech Institute of Engineering and
+                  Technology Ghaziabad (HIET) — celebrating 20+ years of vibrant campus heritage
+                  across 17 events.
                 </p>
 
                 <p
@@ -334,7 +334,7 @@ export default function ScrollJourney() {
               </p>
               <div className="h-[2px] w-16 bg-[#c88c32] mb-3" />
               <span className="text-xs uppercase tracking-[0.16em] text-[#c88c32] font-bold block">
-                HIET Ghaziabad × Sunstone
+                Hi-Tech Institute of Engineering and Technology Ghaziabad
               </span>
             </div>
 

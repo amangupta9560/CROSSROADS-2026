@@ -6,8 +6,9 @@ const CHAPTERS = [
   { id: 'scale', code: '03', label: 'SCALE' },
   { id: 'vault', code: '04', label: 'PRIZES' },
   { id: 'guardians', code: '05', label: 'LEADERS' },
-  { id: 'faq', code: '06', label: 'FAQ' },
-  { id: 'gateway', code: '07', label: 'REGISTER' },
+  { id: 'partners', code: '06', label: 'PARTNERS' },
+  { id: 'faq', code: '07', label: 'FAQ' },
+  { id: 'gateway', code: '08', label: 'REGISTER' },
 ];
 
 export default function ScrollHudRail() {

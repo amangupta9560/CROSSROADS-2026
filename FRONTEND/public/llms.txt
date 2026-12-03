@@ -1,14 +1,14 @@
 # CROSSROADS 2k27 — HIET Ghaziabad Annual Fest
 
-> Official inter-college Annual Fest hosted by Hi-Tech Institute of Engineering and Technology (HIET Ghaziabad) with Educational Partner Sunstone, taking place on February 05–06, 2027.
+> Official inter-college Annual Fest hosted by Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET), taking place on February 05–06, 2027.
 
 - Canonical Site URL: https://crossroads-hiet.netlify.app/
-- Theme & Partner Alignment: Powered by Sunstone Educational Partner Ecosystem
+- Event Format: Two-Day Inter-College Annual Fest (5,000+ Campus Footfall)
 - Event Dates: February 05–06, 2027
 - Registration Window: January 10 – January 31, 2027 (Free Entry)
 - Participation Cap: Maximum 2 events per student (same student email or phone blocked after 2 events)
-- Prize Pool: ₹1,00,000+ across 17 flagship annual fest events
-- Campus Location: Hi-Tech Institute of Engineering and Technology (HIET), Plot No. 766, 26th KM Milestone, NH-9, Ghaziabad, Uttar Pradesh 201015, India
+- Prize Pool: ₹1,00,000+ across 17 annual fest events
+- Campus Location: Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET), Plot No. 766, 26th KM Milestone, NH-9, Ghaziabad, Uttar Pradesh 201015, India
 - Contact Email: crossroads2k27@hietgroup.org
 - Official Helpline / WhatsApp: +91 8377916454
 - Official Participant Group: https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu
@@ -16,7 +16,7 @@
 ## Primary Navigation & Clean URLs
 
 - [Home](https://crossroads-hiet.netlify.app/): Annual Fest overview, live countdown to Feb 05, 2027, featured events, prizes, leadership council, and FAQs.
-- [About CROSSROADS 2k27](https://crossroads-hiet.netlify.app/about): Origins, vision and mission, eligibility rules, milestones, and HIET × Sunstone annual fest heritage.
+- [About CROSSROADS 2k27](https://crossroads-hiet.netlify.app/about): Origins, vision and mission, eligibility rules, milestones, and HIET Ghaziabad annual fest heritage.
 - [Events & Competitions](https://crossroads-hiet.netlify.app/events): Full catalog of 17 cultural, music, dance, fine arts, drama, culinary, gaming, innovation, and adventure fest events with rulebook PDFs.
 - [Event Schedule](https://crossroads-hiet.netlify.app/schedule): Complete Day 1 (Feb 05, 2027 — starting with Inauguration followed by Reel Making & Rangoli Competition) and Day 2 (Feb 06, 2027) timetable including Grand Celebrity Night.
 - [Leadership & Team](https://crossroads-hiet.netlify.app/team): HIET Ghaziabad leadership council, advisory board, and faculty heads of department.

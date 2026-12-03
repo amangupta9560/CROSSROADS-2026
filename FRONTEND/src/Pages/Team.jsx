@@ -41,8 +41,8 @@ const Team = () => {
   return (
     <main className="lc-root relative py-28 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#f5f6fa] text-[#0d0d0d] min-h-screen overflow-hidden selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="Leadership Council & Faculty Team | CROSSROADS 2k27 — HIET Ghaziabad × Sunstone"
-        description="Meet the HIET Ghaziabad executive leadership council, Sunstone academic partners, and organizing heads guiding CROSSROADS 2k27 Annual Fest."
+        title="Leadership Council & Faculty Team | CROSSROADS 2k27 — HIET Ghaziabad"
+        description="Meet the Hi-Tech Institute of Engineering and Technology Ghaziabad executive leadership council, department heads, and program heads guiding CROSSROADS 2k27 Annual Fest."
         path={ROUTE_PATHS.team}
         jsonLd={jsonLd}
       />
@@ -109,11 +109,11 @@ const Team = () => {
             transition={{ delay: 0.2, duration: 0.65 }}
             className="text-sm sm:text-lg text-[#6e6e6e] max-w-2xl mx-auto leading-relaxed px-2"
           >
-            Visionary patrons, academic mentors, and student organizers powering CROSSROADS 2k27
-            Annual Fest at HIET Ghaziabad in collaboration with Sunstone.
+            Visionary patrons, academic mentors, department heads, and faculty leaders guiding
+            CROSSROADS 2k27 Annual Fest at Hi-Tech Institute of Engineering and Technology Ghaziabad.
           </Motion.p>
 
-          {/* Educational Partner, Host Institution & Organizing Cards */}
+          {/* Host Institution, Powered By & Tech Club Cards */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mt-8">
             {institutionalPartners.map((partner) => (
               <a
@@ -183,8 +183,8 @@ const Team = () => {
                   <h2 className="lc-font-heading text-lg font-bold text-[#223668] mb-2 group-hover:text-[#c88c32] transition-colors leading-snug">
                     {member.name}
                   </h2>
-                  <div className="inline-block px-3 py-1 rounded-full bg-[#f5f6fa] border border-[#223668]/15 mb-2">
-                    <span className="text-[#c88c32] font-bold text-xs uppercase tracking-[0.08em]">
+                  <div className="inline-block px-3 py-1 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 mb-2">
+                    <span className="text-[#c88c32] font-bold text-[11px] sm:text-xs uppercase tracking-[0.06em] leading-snug block">
                       {member.role}
                     </span>
                   </div>

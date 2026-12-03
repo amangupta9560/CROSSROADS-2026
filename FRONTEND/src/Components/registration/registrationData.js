@@ -33,7 +33,7 @@ export const COLLEGES = [
   'GL Bajaj Institute of Technology & Management, Greater Noida',
   'GNIOT Group of Institutions, Greater Noida',
   'H.R. Group of Institutions, Ghaziabad',
-  'HI-TECH Institute of Engineering & Technology, Ghaziabad',
+  'Hi-Tech Institute of Engineering and Technology Ghaziabad',
   'HIMT Group of Institutions, Greater Noida',
   'Ideal Institute of Technology, Ghaziabad',
   'Inderprastha Engineering College (IPEC), Ghaziabad',

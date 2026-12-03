@@ -270,8 +270,8 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[#dec8a0] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-4 shadow-sm"
         >
-          <Compass className="w-3.5 h-3.5 text-[#c88c32]" />
-          <span>HIET GHAZIABAD × SUNSTONE EDUCATIONAL PARTNER</span>
+          <Compass className="w-3.5 h-3.5 text-[#c88c32] shrink-0" />
+          <span>HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD</span>
         </Motion.div>
 
         <Motion.div
@@ -308,14 +308,29 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           </h1>
 
           <p className="lc-font-heading mt-3 text-xs sm:text-lg md:text-xl tracking-[0.2em] uppercase text-[#dec8a0] font-bold">
-            THE FLAGSHIP ANNUAL FEST OF HIET GHAZIABAD
+            THE ANNUAL FEST OF HIET GHAZIABAD
           </p>
 
           <TempleDivider className="my-3.5" />
 
-          <p className="lc-font-heading text-[11px] sm:text-sm tracking-[0.16em] uppercase text-[#70cbff] font-semibold mb-2">
-            POWERED IN ASSOCIATION WITH SUNSTONE
-          </p>
+          <div className="inline-flex items-center justify-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/18 backdrop-blur-md mb-3">
+            <span className="lc-font-heading text-[10px] sm:text-xs tracking-[0.16em] uppercase text-[#dec8a0] font-bold">
+              POWERED BY
+            </span>
+            <a
+              href="https://sunstone.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white rounded px-2.5 py-1 flex items-center justify-center shadow-xs hover:scale-[1.03] transition-transform"
+              aria-label="Powered by Sunstone"
+            >
+              <img
+                src="/sunstone.jpg"
+                alt="Sunstone"
+                className="h-3.5 sm:h-4 w-auto object-contain"
+              />
+            </a>
+          </div>
 
           <p className="text-sm sm:text-base lg:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
             Celebrate talent, rhythm, creativity, esports, and campus culture across two unforgettable
@@ -335,7 +350,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
             <Cpu size={13} className="text-[#70cbff]" />
-            <span>17 Flagship Annual Events</span>
+            <span>17 Annual Fest Events</span>
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
             <ShieldCheck size={13} className="text-[#dec8a0]" />
@@ -419,7 +434,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
 
           <div className="max-w-3xl -mt-12 relative">
             <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-xs tracking-[0.22em] uppercase font-semibold mb-4">
-              — HIET GHAZIABAD × SUNSTONE // ANNUAL FEST
+              — HIET GHAZIABAD // ANNUAL FEST
             </span>
             <h2 className="lc-font-display text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
               CELEBRATING CULTURE. <span className="text-[#dec8a0]">IGNITING CAMPUS SPIRIT.</span>

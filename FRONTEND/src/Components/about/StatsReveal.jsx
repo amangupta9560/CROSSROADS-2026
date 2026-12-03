@@ -86,8 +86,8 @@ export default function StatsReveal() {
             <GhostTypeText
               text="ANNUAL FEST METRICS // "
               completions={[
-                '1,500+ PARTICIPANTS EXPECTED',
-                '17 FLAGSHIP FEST EVENTS',
+                '5,000+ PARTICIPANTS EXPECTED',
+                '17 ANNUAL FEST EVENTS',
                 '₹1L+ TOTAL PRIZE POOL',
                 '50+ COLLEGES JOINING',
               ]}
@@ -97,7 +97,7 @@ export default function StatsReveal() {
           </div>
 
           <p className="text-[#6e6e6e] text-sm sm:text-base max-w-md leading-relaxed">
-            Celebrated across 17 flagship events hosted at HIET Ghaziabad powered by Sunstone on 05 &amp; 06 Feb 2027.
+            Celebrated across 17 annual fest events hosted at Hi-Tech Institute of Engineering and Technology Ghaziabad on 05 &amp; 06 Feb 2027.
           </p>
         </Motion.div>
 

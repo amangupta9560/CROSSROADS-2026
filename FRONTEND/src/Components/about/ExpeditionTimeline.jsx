@@ -103,7 +103,7 @@ export default function ExpeditionTimeline() {
           <TempleDivider className="my-4" />
           <p className="inline-flex items-center gap-2 text-xs text-[#6e6e6e] tracking-[0.14em] uppercase font-semibold">
             <Clock size={13} className="text-[#c88c32]" />
-            <span>HIET GHAZIABAD × SUNSTONE • NH-9 CAMPUS</span>
+            <span>HIET GHAZIABAD • NH-9 CAMPUS</span>
           </p>
         </Motion.div>
 

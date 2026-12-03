@@ -1,14 +1,14 @@
 const nodemailer = require('nodemailer');
 
 const BRAND_NAME = 'CROSSROADS 2k27';
-const THEME_TAGLINE = 'HIET GHAZIABAD ANNUAL FEST • EDUCATIONAL PARTNER: SUNSTONE';
+const THEME_TAGLINE = 'HIET GHAZIABAD ANNUAL FEST';
 const FRONTEND_URL = (process.env.FRONTEND_PUBLIC_URL || 'https://crossroads-hiet.netlify.app').replace(/\/+$/, '');
 const EMAIL_BANNER_URL = process.env.EMAIL_BANNER_URL || `${FRONTEND_URL}/email%20banner.png`;
 const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu';
 
 const IDENTITY = {
   club: 'Team Tech Fusion',
-  institute: 'Hi-Tech Institute of Engineering & Technology (HIET), Ghaziabad',
+  institute: 'Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET)',
   email: 'crossroads2k27@hietgroup.org',
   whatsappDisplay: '+91 8377916454',
   whatsappUrl: 'https://wa.me/918377916454',
@@ -280,11 +280,11 @@ const buildResponsiveEmailDocument = ({
             </td>
           </tr>
 
-          <!-- Sunstone Educational Partner & Deep Navy Seal Strip -->
+          <!-- Deep Navy Seal Strip -->
           <tr>
             <td style="margin:0; padding:10px 14px; background-color:#151f38; border-top:3px solid ${accentColor}; text-align:center;">
               <span style="font-size:10px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:#dec8a0;">
-                ${escapeHtml(badgeText)} &bull; ${IDENTITY.festDates} &bull; SUNSTONE PARTNER
+                ${escapeHtml(badgeText)} &bull; ${IDENTITY.festDates} &bull; HIET GHAZIABAD
               </span>
             </td>
           </tr>
@@ -324,7 +324,7 @@ const buildResponsiveEmailDocument = ({
                 ${BRAND_NAME} &bull; HIET Ghaziabad Annual Fest
               </div>
               <div style="font-size:11.5px; color:#cbd2e1; margin-top:4px;">
-                ${IDENTITY.institute} &bull; Educational Partner: Sunstone
+                ${IDENTITY.institute}
               </div>
 
               <div style="margin:14px 0 12px;">

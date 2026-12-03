@@ -75,14 +75,14 @@ const Footer = () => {
       href: 'https://sunstone.in/',
       logo: '/sunstone.jpg',
       alt: 'Sunstone',
-      eyebrow: 'Educational Partner',
+      eyebrow: 'Powered By',
       title: 'Sunstone',
       subtitle: 'Higher Education & Careers',
     },
     {
       href: 'https://hiet.org/',
       logo: '/hiet.png',
-      alt: 'HI-TECH Institute of Engineering & Technology',
+      alt: 'Hi-Tech Institute of Engineering and Technology Ghaziabad',
       eyebrow: 'Host Institution',
       title: 'HIET Ghaziabad',
       subtitle: 'Campus & Higher Education',
@@ -91,9 +91,9 @@ const Footer = () => {
       href: 'https://linkedin.com/company/hiet-techfusion',
       logo: '/techfusion.png',
       alt: 'Team Tech Fusion',
-      eyebrow: 'Organizing Committee',
+      eyebrow: 'Tech Club',
       title: 'Team Tech Fusion',
-      subtitle: 'Student Council & Fest Organizers',
+      subtitle: 'Campus Tech Club',
     },
   ];
 
@@ -122,10 +122,10 @@ const Footer = () => {
             <div className="text-center mb-6">
               <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#223668] font-bold px-3.5 py-1 rounded-full bg-white border border-[#223668]/15 shadow-xs mb-2.5">
                 <Compass size={12} className="text-[#c88c32]" />
-                <span>Presented &amp; Organized By</span>
+                <span>Hosted &amp; Presented By</span>
               </span>
               <h3 className="lc-font-heading text-base sm:text-xl font-bold text-[#0d0d0d] tracking-tight">
-                Educational Partner, Host Institution &amp; Organizing Council
+                Host Institution, Powered By &amp; Tech Club
               </h3>
             </div>
 
@@ -282,7 +282,7 @@ const Footer = () => {
                         </p>
                       </div>
                       <p className="text-xs font-semibold text-[#0d0d0d]">
-                        Crossroads Annual Fest (Powered by Sunstone)
+                        Crossroads 2k27 Annual Fest
                       </p>
                     </div>
 
@@ -294,7 +294,7 @@ const Footer = () => {
                         </p>
                       </div>
                       <p className="text-xs font-semibold text-[#0d0d0d]">
-                        HI-TECH Institute of Engineering and Technology
+                        Hi-Tech Institute of Engineering and Technology Ghaziabad
                       </p>
                     </div>
 
@@ -335,21 +335,21 @@ const Footer = () => {
               <span className="text-[#c88c32] mx-1">2k27</span>
             </h2>
             <p className="text-[#6e6e6e] text-xs md:text-sm leading-relaxed">
-              CROSSROADS 2k27 is the flagship Annual Fest of HI-TECH Institute of Engineering and
-              Technology in collaboration with Sunstone, celebrating culture, performing arts,
-              creativity, esports, innovation, and unforgettable campus spirit.
+              CROSSROADS 2k27 is the Annual Fest of Hi-Tech Institute of Engineering and Technology
+              Ghaziabad, celebrating culture, performing arts, creativity, esports, innovation, and
+              unforgettable campus spirit.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Sunstone Deep Navy Bottom Bar */}
+      {/* Deep Navy Bottom Bar */}
       <div className="bg-[#151f38] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="space-y-0.5 text-xs text-white/75">
-            <p>© 2027 CROSSROADS 2k27 Annual Fest · HIET Ghaziabad. All rights reserved.</p>
+            <p>© 2027 CROSSROADS 2k27 Annual Fest · Hi-Tech Institute of Engineering and Technology Ghaziabad. All rights reserved.</p>
             <p className="text-white/60">
-              Organized by{' '}
+              Tech Club:{' '}
               <a
                 href="https://linkedin.com/company/hiet-techfusion"
                 target="_blank"
@@ -357,15 +357,6 @@ const Footer = () => {
                 className="text-[#dec8a0] font-semibold hover:text-white hover:underline transition-colors"
               >
                 Team Tech Fusion
-              </a>{' '}
-              · Educational Partner{' '}
-              <a
-                href="https://sunstone.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#dec8a0] font-semibold hover:text-white hover:underline transition-colors"
-              >
-                Sunstone
               </a>
             </p>
           </div>

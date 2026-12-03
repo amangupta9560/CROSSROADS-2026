@@ -136,7 +136,7 @@ export default function StatsSection() {
         >
           <p className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#223668] font-bold mb-3 bg-[#f5f6fa] border border-[#223668]/15 px-3.5 py-1 rounded-full">
             <MapPin size={12} className="text-[#c88c32] shrink-0" />
-            <span>HIET GHAZIABAD · EDUCATIONAL PARTNER: SUNSTONE</span>
+            <span>HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD</span>
           </p>
 
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
@@ -154,7 +154,7 @@ export default function StatsSection() {
             >
               <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#223668] font-bold mb-2">
                 <Compass size={13} className="text-[#c88c32]" />
-                <span>FLAGSHIP ANNUAL FEST EXPERIENCE</span>
+                <span>ANNUAL FEST EXPERIENCE</span>
               </div>
               <p className="text-xs sm:text-sm text-[#222222]/85 leading-relaxed">
                 CROSSROADS 2k27 brings together students from across Delhi-NCR for two high-energy
@@ -171,12 +171,11 @@ export default function StatsSection() {
             >
               <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#223668] font-bold mb-2">
                 <Compass size={13} className="text-[#c88c32]" />
-                <span>POWERED WITH SUNSTONE EXCELLENCE</span>
+                <span>INTER-COLLEGE FEST EXCELLENCE</span>
               </div>
               <p className="text-xs sm:text-sm text-[#222222]/85 leading-relaxed">
-                Hosted by HI-TECH Institute of Engineering and Technology alongside Educational
-                Partner Sunstone — offering free inter-college entry, verified certificates, and
-                ₹1,00,000+ in prizes.
+                Hosted by Hi-Tech Institute of Engineering and Technology Ghaziabad — offering free
+                inter-college entry, verified certificates, and ₹1,00,000+ in prizes.
               </p>
             </Motion.div>
           </div>

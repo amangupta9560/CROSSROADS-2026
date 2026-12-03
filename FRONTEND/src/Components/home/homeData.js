@@ -14,10 +14,16 @@ import {
 import chairman from '../../Teams/chairman.jpg';
 import segalsir from '../../Teams/segalsir.webp';
 import laveen from '../../Teams/laveen.webp';
-import director from '../../Teams/director.jpeg';
-import hodcs from '../../Teams/hodcs.png';
+import director from '../../Teams/director-sir.jpeg';
+import hodcs from '../../Teams/hod-mam.jpeg';
 import hodmca from '../../Teams/hodmca.png';
 import hodee from '../../Teams/hodee.png';
+import akanshaMam from '../../Teams/akansha-mam.jpeg';
+import ektaMam from '../../Teams/ekta-mam.jpeg';
+import shipraMam from '../../Teams/shipra-mam.jpeg';
+import neenuMam from '../../Teams/neenu-mam.jpeg';
+import pradeepSir from '../../Teams/pradeep-sir.jpeg';
+import deepakSir from '../../Teams/deepak-sir.jpeg';
 
 import imgReelMaking from '../../assets/ai-events/reel-making.jpg';
 import imgRangoli from '../../assets/ai-events/rangoli-competition.jpg';
@@ -98,8 +104,8 @@ export const featuredEvents = [
 export const expeditionStats = [
   {
     icon: Users,
-    value: '1,500+',
-    numericTarget: 1500,
+    value: '5,000+',
+    numericTarget: 5000,
     suffix: '+',
     formatComma: true,
     label: 'Students Expected',
@@ -163,7 +169,7 @@ export const teamMembers = [
   {
     name: 'Dr. Pankaj Kumar Mishra',
     role: 'Director',
-    dept: 'HIET Ghaziabad',
+    dept: 'Hi-Tech Institute of Engineering and Technology Ghaziabad',
     image: director,
     category: 'Executive Leadership',
     featured: true,
@@ -178,7 +184,7 @@ export const teamMembers = [
   },
   {
     name: 'Mr. Bhaskar Sharma',
-    role: 'HOD - BCA / MCA',
+    role: 'Head of Department BCA/MCA',
     dept: 'Computer Applications',
     image: hodmca,
     category: 'Department Heads',
@@ -192,13 +198,61 @@ export const teamMembers = [
     category: 'Department Heads',
     featured: false,
   },
+  {
+    name: 'Akanksha Sharma',
+    role: 'Head of Department BBA/B.Com/MBA',
+    dept: 'Management & Commerce',
+    image: akanshaMam,
+    category: 'Department Heads',
+    featured: false,
+  },
+  {
+    name: 'Prof (Dr.) Neenu Gupta',
+    role: 'Professor & Head of Department of Applied Science and Humanities',
+    dept: 'Applied Science and Humanities',
+    image: neenuMam,
+    category: 'Department Heads',
+    featured: false,
+  },
+  {
+    name: 'Pradeep Bhardwaj',
+    role: 'Head of Department - ECE',
+    dept: 'Electronics & Communication Engineering',
+    image: pradeepSir,
+    category: 'Department Heads',
+    featured: false,
+  },
+  {
+    name: 'Deepak Kumar Bhaskar',
+    role: 'Head of Department of Mechanical Engineering',
+    dept: 'Mechanical Engineering',
+    image: deepakSir,
+    category: 'Department Heads',
+    featured: false,
+  },
+  {
+    name: 'Ekta Tyagi',
+    role: 'Program Head',
+    dept: 'Hi-Tech Institute of Engineering and Technology Ghaziabad',
+    image: ektaMam,
+    category: 'Department Heads',
+    featured: false,
+  },
+  {
+    name: 'Dr. Shipra Jindal',
+    role: 'Program Head Management Sunstone',
+    dept: 'Management Program',
+    image: shipraMam,
+    category: 'Department Heads',
+    featured: false,
+  },
 ];
 
 export const institutionalPartners = [
   {
     href: 'https://hiet.org/',
     logo: '/hiet.png',
-    alt: 'HIET Ghaziabad',
+    alt: 'Hi-Tech Institute of Engineering and Technology Ghaziabad',
     eyebrow: 'Host Institution',
     title: 'HIET Ghaziabad',
   },
@@ -206,15 +260,42 @@ export const institutionalPartners = [
     href: 'https://sunstone.in/',
     logo: '/sunstone.jpg',
     alt: 'Sunstone',
-    eyebrow: 'Educational Partner',
+    eyebrow: 'Powered By',
     title: 'Sunstone',
   },
   {
     href: 'https://linkedin.com/company/hiet-techfusion',
     logo: '/techfusion.png',
     alt: 'Team Tech Fusion',
-    eyebrow: 'Organizing Committee',
+    eyebrow: 'Tech Club',
     title: 'Team Tech Fusion',
+  },
+];
+
+export const educationalPartners = [
+  {
+    name: 'Sunstone',
+    logo: '/sunstone.jpg',
+    alt: 'Sunstone Educational Partner Logo',
+    eyebrow: 'Educational Partner',
+    href: 'https://sunstone.in/',
+    darkLogoBg: false,
+  },
+  {
+    name: 'Stride',
+    logo: '/stride.webp',
+    alt: 'Stride Educational Partner Logo',
+    eyebrow: 'Educational Partner',
+    href: null,
+    darkLogoBg: true,
+  },
+  {
+    name: 'Mirai School of Technology',
+    logo: '/mirai.svg',
+    alt: 'Mirai School of Technology Educational Partner Logo',
+    eyebrow: 'Educational Partner',
+    href: null,
+    darkLogoBg: true,
   },
 ];
 
@@ -222,7 +303,7 @@ export const faqs = [
   {
     question: 'What is CROSSROADS 2k27?',
     answer:
-      'CROSSROADS 2k27 is the flagship Annual Fest hosted by Hi-Tech Institute of Engineering & Technology (HIET), Ghaziabad in collaboration with Educational Partner Sunstone. It brings together over 1,500 students across North India for 17 vibrant cultural, creative, stage, innovation, and celebration events including Grand Celebrity Night.',
+      'CROSSROADS 2k27 is the Annual Fest hosted by Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET). It brings together over 5,000 students across North India for 17 vibrant cultural, creative, stage, innovation, and celebration events including Grand Celebrity Night.',
   },
   {
     question: 'When and where will CROSSROADS 2k27 take place?',

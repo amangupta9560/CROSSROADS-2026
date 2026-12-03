@@ -10,6 +10,7 @@ import FeaturedArenas from '../Components/home/FeaturedArenas.jsx';
 import StatsSection from '../Components/home/StatsSection.jsx';
 import PrizeShowcase from '../Components/home/PrizeShowcase.jsx';
 import LeadershipSection from '../Components/home/LeadershipSection.jsx';
+import EducationalPartnersSection from '../Components/home/EducationalPartnersSection.jsx';
 import FAQSection from '../Components/home/FAQSection.jsx';
 import FinalGateway from '../Components/home/FinalGateway.jsx';
 import { faqs } from '../Components/home/homeData.js';
@@ -126,8 +127,8 @@ const Home = () => {
   return (
     <main className="lc-root min-h-screen overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="CROSSROADS 2k27 — Annual Fest | HIET Ghaziabad × Sunstone"
-        description="Join CROSSROADS 2k27, the flagship Annual Fest at HIET Ghaziabad powered by Sunstone on February 5–6, 2027. Culture, music, dance, fine arts, drama, gaming, innovation & Celebrity Night. Free registrations open Jan 10 – Jan 31, 2027."
+        title="CROSSROADS 2k27 — Annual Fest | Hi-Tech Institute of Engineering and Technology Ghaziabad"
+        description="Join CROSSROADS 2k27, the Annual Fest at Hi-Tech Institute of Engineering and Technology Ghaziabad on February 5–6, 2027. Culture, music, dance, fine arts, drama, gaming, innovation & Celebrity Night. Free registrations open Jan 10 – Jan 31, 2027."
         path={ROUTE_PATHS.home}
         jsonLd={jsonLd}
       />
@@ -138,6 +139,7 @@ const Home = () => {
       <StatsSection />
       <PrizeShowcase />
       <LeadershipSection teamCategory={teamCategory} setTeamCategory={setTeamCategory} />
+      <EducationalPartnersSection />
       <FAQSection openFAQ={openFAQ} toggleFAQ={toggleFAQ} />
       <FinalGateway registrationOpen={registrationOpen} />
     </main>

@@ -76,8 +76,8 @@ function GuardianCard({ member, idx }) {
             <h3 className="lc-font-heading text-base sm:text-lg font-bold text-[#223668] group-hover:text-[#c88c32] transition-colors leading-snug">
               {member.name}
             </h3>
-            <div className="inline-block px-3 py-1 rounded-full bg-[#f5f6fa] border border-[#223668]/15 my-2.5">
-              <span className="text-[#c88c32] font-bold text-xs tracking-[0.08em] uppercase">
+            <div className="inline-block px-3 py-1 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 my-2.5">
+              <span className="text-[#c88c32] font-bold text-[11px] sm:text-xs tracking-[0.06em] uppercase leading-snug block">
                 {member.role}
               </span>
             </div>
@@ -173,7 +173,11 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
                     />
                   )}
                   <span className="relative z-10">
-                    {cat === 'All' ? 'All Leadership' : cat}
+                    {cat === 'All'
+                      ? 'All Leadership'
+                      : cat === 'Department Heads'
+                      ? 'Department & Program Heads'
+                      : cat}
                   </span>
                 </button>
               );

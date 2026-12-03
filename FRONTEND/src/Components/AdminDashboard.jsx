@@ -898,7 +898,7 @@ const AdminDashboard = () => {
         setEmailForm({
           subject: 'CROSSROADS 2k27 – Campus Venue & Parking Directions',
           headline: 'Campus Navigation & Venue Directions',
-          message: `Dear Participants,\n\nWe look forward to welcoming you to Hi-Tech Institute of Engineering & Technology, Ghaziabad for CROSSROADS 2k27!\n\n• Campus Address: 766, 26th KM Milestone, NH-24, Delhi-Hapur Bypass, Ghaziabad\n• Helpdesk: Ground Floor, Block 1 Main Lobby\n• Free parking is available for registered participant vehicles near the College Ground.\n\nSafe travels!`,
+          message: `Dear Participants,\n\nWe look forward to welcoming you to Hi-Tech Institute of Engineering and Technology Ghaziabad for CROSSROADS 2k27!\n\n• Campus Address: 766, 26th KM Milestone, NH-24, Delhi-Hapur Bypass, Ghaziabad\n• Helpdesk: Ground Floor, Block 1 Main Lobby\n• Free parking is available for registered participant vehicles near the College Ground.\n\nSafe travels!`,
           ctaText: 'Open Google Maps',
           ctaLink: 'https://maps.google.com/?q=Hi-Tech+Institute+of+Engineering+and+Technology+Ghaziabad',
           urgency: 'normal'

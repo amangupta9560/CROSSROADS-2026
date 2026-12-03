@@ -125,7 +125,7 @@ export default function FinalGateway({ registrationOpen }) {
       <div className="relative z-10 max-w-4xl mx-auto">
         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-6">
           <Compass size={13} className="text-[#c88c32]" />
-          <span>HIET GHAZIABAD × SUNSTONE // JOIN CROSSROADS 2k27</span>
+          <span>HIET GHAZIABAD // JOIN CROSSROADS 2k27</span>
         </span>
 
         {/* Kinetic Scroll-Lit Display Words (Desktop + Mobile) */}

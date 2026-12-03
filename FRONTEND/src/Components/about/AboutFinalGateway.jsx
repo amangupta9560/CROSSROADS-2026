@@ -159,7 +159,7 @@ export default function AboutFinalGateway() {
         </div>
 
         <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed mb-4">
-          Your moment awaits. Be part of CROSSROADS 2k27 at HIET Ghaziabad powered by Sunstone.
+          Your moment awaits. Be part of CROSSROADS 2k27 at Hi-Tech Institute of Engineering and Technology Ghaziabad.
         </p>
 
         <p className="text-xs sm:text-sm text-white/75 max-w-2xl mx-auto leading-relaxed mb-9">
@@ -194,7 +194,7 @@ export default function AboutFinalGateway() {
             CROSSROADS 2k27 | 05 Feb &amp; 06 Feb 2027
           </p>
           <p className="text-white/60">
-            Registration Window: January 10 – January 31, 2027 • HIET Ghaziabad × Sunstone
+            Registration Window: January 10 – January 31, 2027 • Hi-Tech Institute of Engineering and Technology Ghaziabad
           </p>
         </div>
       </div>

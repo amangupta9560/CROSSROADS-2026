@@ -65,7 +65,7 @@ const VAULT_PHASES = [
       eyebrow: 'PARTNER GIFTS',
       value: 'EXCLUSIVE',
       title: 'Goodies & Badges',
-      detail: 'Limited-edition CROSSROADS 2k27 badges, Sunstone goodies, and fest keepsakes.',
+      detail: 'Limited-edition CROSSROADS 2k27 badges, exclusive goodies, and fest keepsakes.',
     },
     rightPlaque: {
       eyebrow: 'FREE ENTRY',

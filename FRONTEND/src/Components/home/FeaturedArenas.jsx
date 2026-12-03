@@ -252,7 +252,7 @@ export default function FeaturedArenas() {
             </h2>
             <TempleDivider className="my-3.5" />
             <p className="text-[#6e6e6e] text-sm sm:text-base max-w-xl mx-auto">
-              Discover flagship cultural, creative, esports, and innovation tracks at HIET Ghaziabad.
+              Discover annual cultural, creative, esports, and innovation tracks at HIET Ghaziabad.
             </p>
           </Motion.div>
 

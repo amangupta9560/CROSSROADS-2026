@@ -3,13 +3,12 @@ export const SITE_URL = (
 ).replace(/\/+$/, '');
 
 export const SITE_NAME = 'CROSSROADS 2k27';
-export const SITE_TAGLINE = 'HIET GHAZIABAD ANNUAL FEST | POWERED BY SUNSTONE';
+export const SITE_TAGLINE = 'HIET GHAZIABAD ANNUAL FEST';
 export const OG_IMAGE_URL = `${SITE_URL}/og-banner.jpg`;
 
 export const INSTITUTE_INFO = {
-  name: 'Hi-Tech Institute of Engineering and Technology',
+  name: 'Hi-Tech Institute of Engineering and Technology Ghaziabad',
   shortName: 'HIET Ghaziabad',
-  partnerName: 'Sunstone',
   organizerName: 'HIET Ghaziabad Annual Fest Committee',
   email: 'crossroads2k27@hietgroup.org',
   telephone: '+91-8377916454',
@@ -22,7 +21,6 @@ export const INSTITUTE_INFO = {
   longitude: 77.5037,
   sameAs: [
     'https://hiet.org/',
-    'https://sunstone.in/',
     'https://linkedin.com/company/hiet-techfusion',
     'https://www.instagram.com/hiet.techfusion',
     'https://www.youtube.com/@hietgroup',
@@ -66,10 +64,10 @@ export function buildOrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': ['EducationalOrganization'],
     '@id': `${SITE_URL}/#organization`,
-    name: `${INSTITUTE_INFO.name} (${INSTITUTE_INFO.shortName})`,
-    alternateName: ['HIET Ghaziabad', 'CROSSROADS HIET', 'HIET Powered by Sunstone'],
+    name: `${INSTITUTE_INFO.name} (HIET)`,
+    alternateName: ['HIET Ghaziabad', 'CROSSROADS HIET'],
     description:
-      'Hi-Tech Institute of Engineering and Technology (HIET), Ghaziabad — host institution of CROSSROADS 2k27, the flagship inter-college Annual Fest organized in collaboration with Educational Partner Sunstone.',
+      'Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET) — host institution of CROSSROADS 2k27, the inter-college Annual Fest.',
     url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
@@ -135,7 +133,7 @@ export function buildFestivalJsonLd() {
     '@id': `${SITE_URL}/#festival`,
     name: 'CROSSROADS 2k27 — HIET Ghaziabad Annual Fest',
     description:
-      'Annual inter-college cultural and campus festival hosted by HIET Ghaziabad featuring 17 flagship events across dance, live rock band, fashion show, rangoli, reel making, youth parliament, ad-mad show, nukkad natak, culinary arts, innovation showcase, esports, treasure hunt, and Grand Celebrity Night.',
+      'Annual inter-college cultural and campus festival hosted by HIET Ghaziabad featuring 17 annual fest events across dance, live rock band, fashion show, rangoli, reel making, youth parliament, ad-mad show, nukkad natak, culinary arts, innovation showcase, esports, treasure hunt, and Grand Celebrity Night.',
     startDate: '2027-02-05T10:00:00+05:30',
     endDate: '2027-02-06T20:00:00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',

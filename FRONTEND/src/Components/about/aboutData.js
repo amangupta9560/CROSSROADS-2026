@@ -21,8 +21,8 @@ export const aboutStats = [
   {
     icon: Users2,
     label: 'Students Expected',
-    value: '1,500+',
-    numericTarget: 1500,
+    value: '5,000+',
+    numericTarget: 5000,
     prefix: '',
     suffix: '+',
     formatComma: true,
@@ -88,8 +88,8 @@ export const uniqueFeatures = [
   {
     icon: Rocket,
     rune: 'PILLAR 05',
-    title: 'Powered by Sunstone Ecosystem',
-    desc: 'Backed by HIET Ghaziabad and Educational Partner Sunstone for high-craft campus experiences and career inspiration.',
+    title: 'Vibrant Campus Ecosystem',
+    desc: 'Backed by Hi-Tech Institute of Engineering and Technology Ghaziabad for high-craft campus experiences and career inspiration.',
   },
   {
     icon: Sparkles,
@@ -161,7 +161,7 @@ export const whyJoin = [
     icon: Trophy,
     glyph: '01',
     title: 'Recognition & Rewards',
-    desc: 'Stand out with stage wins, cultural laurels, and official HIET × Sunstone merit certificates.',
+    desc: 'Stand out with stage wins, cultural laurels, and official HIET merit certificates.',
   },
   {
     icon: Palette,

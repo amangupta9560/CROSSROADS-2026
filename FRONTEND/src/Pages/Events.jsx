@@ -196,7 +196,7 @@ const Events = () => {
         title={
           selectedEvent
             ? `${selectedEvent.name} (${selectedEvent.dayBadge}) | CROSSROADS 2k27 — HIET Ghaziabad`
-            : 'Events & 17 Annual Fest Lineup | CROSSROADS 2k27 — HIET Ghaziabad × Sunstone'
+            : 'Events & 17 Annual Fest Lineup | CROSSROADS 2k27 — HIET Ghaziabad'
         }
         description={
           selectedEvent
@@ -214,7 +214,7 @@ const Events = () => {
         <EventsHero timeLeft={timeLeft} selectedEvent={selectedEvent} />
       </StackingChapter>
 
-      {/* Stacked Chapter 02: 17 Flagship Events & Filter Grid */}
+      {/* Stacked Chapter 02: 17 Annual Events & Filter Grid */}
       <StackingChapter anchorId="events-arenas" zIndex={20} disableSticky>
         <EventsGridSection
           categories={categories}

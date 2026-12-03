@@ -54,13 +54,13 @@ export default function PreloaderCurtain() {
 
           <div className="relative z-10 max-w-xl w-full">
             <p className="lc-font-heading text-[11px] uppercase tracking-[0.26em] text-[#dec8a0] font-bold mb-3">
-              HIET GHAZIABAD • EDUCATIONAL PARTNER: SUNSTONE
+              HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD
             </p>
             <h2 className="lc-font-display text-4xl sm:text-6xl font-black tracking-tight text-white mb-2">
               CROSSROADS <span className="text-[#dec8a0]">2k27</span>
             </h2>
             <p className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.2em] text-white/80 mb-8">
-              THE FLAGSHIP ANNUAL FEST • 05–06 FEB 2027
+              THE ANNUAL FEST • 05–06 FEB 2027
             </p>
 
             <div className="max-w-sm mx-auto">

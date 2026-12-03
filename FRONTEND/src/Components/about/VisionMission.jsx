@@ -134,7 +134,7 @@ export default function VisionMission() {
             eyebrow="North Star"
             title="Our Vision"
             primaryText="To cultivate a vibrant student ecosystem where cultural talent, artistic creativity, leadership, and innovation flourish together."
-            secondaryText="We envision CROSSROADS 2k27 as HIET Ghaziabad's signature Annual Fest with Educational Partner Sunstone, inspiring lifelong collaboration and campus pride."
+            secondaryText="We envision CROSSROADS 2k27 as Hi-Tech Institute of Engineering and Technology Ghaziabad's signature Annual Fest, inspiring lifelong collaboration and campus pride."
             parallaxY={leftPillarY}
           />
 

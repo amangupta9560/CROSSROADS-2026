@@ -140,7 +140,7 @@ const BrandEmblem = () => (
           <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
         </span>
         <span className="text-[10px] font-mono text-[#6e6e6e] font-semibold uppercase tracking-wider hidden sm:inline-block">
-          HIET Annual Fest · Sunstone
+          HIET Annual Fest
         </span>
       </div>
     </div>
@@ -324,7 +324,7 @@ export default function Navbar() {
                         CROSSROADS 2k27
                       </h2>
                       <span className="text-[10px] font-mono font-semibold text-[#c88c32] tracking-wider">
-                        HIET × SUNSTONE
+                        HIET GHAZIABAD
                       </span>
                     </div>
                   </div>

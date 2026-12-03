@@ -105,7 +105,7 @@ export default function ContactFormSection({
           style={!prefersReduced ? { x: watermarkX } : undefined}
           className="lc-watermark-text text-[2.2rem] sm:text-[4.2rem] lg:text-[5.8rem] whitespace-nowrap leading-none text-center will-change-transform"
         >
-          CONNECT WITH US • HIET GHAZIABAD × SUNSTONE
+          CONNECT WITH US • HIET GHAZIABAD
         </Motion.div>
       </div>
 
