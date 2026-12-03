@@ -1,0 +1,25 @@
+name: Daily Registration Report Cron (3x IST)
+
+on:
+  schedule:
+    # 04:30 UTC = 10:00 AM IST | 07:30 UTC = 01:00 PM IST | 10:30 UTC = 04:00 PM IST
+    - cron: '30 4,7,10 * * *'
+  workflow_dispatch:
+
+jobs:
+  dispatch-daily-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger backend scheduled registration report endpoint
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$BACKEND_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "BACKEND_URL or CRON_SECRET GitHub Secret not configured; skipping webhook trigger."
+            exit 0
+          fi
+          CLEAN_URL="${BACKEND_URL%/}"
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${CLEAN_URL}/api/cron/daily-registration-report"

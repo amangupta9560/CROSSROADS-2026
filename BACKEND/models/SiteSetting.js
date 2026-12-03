@@ -59,6 +59,27 @@ const siteSettingSchema = new mongoose.Schema({
     hodEeName: { type: String, default: 'Mr. Aman Srivastava' },
     culturalHeadEmail: { type: String, default: 'ag902065@gmail.com' },
     culturalHeadName: { type: String, default: 'Cultural Committee Head' }
+  },
+  dailyReportSchedule: {
+    enabled: { type: Boolean, default: true },
+    primaryToEmail: { type: String, default: 'kksnehapal@gmail.com', trim: true },
+    ccEmails: {
+      type: [String],
+      default: ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com']
+    },
+    scheduleSlotsIst: {
+      type: [String],
+      default: ['10:00', '13:00', '16:00']
+    },
+    includeExcel: { type: Boolean, default: true },
+    includeEventWiseDetails: { type: Boolean, default: true },
+    includeAllEvents: { type: Boolean, default: true },
+    sentSlotHistory: { type: [String], default: [] },
+    lastDispatchedSlotKey: { type: String, default: '' },
+    lastDispatchedSlotLabel: { type: String, default: '' },
+    lastDispatchedAt: { type: Date, default: null },
+    lastDispatchStatus: { type: String, default: '' },
+    lastDispatchError: { type: String, default: '' }
   }
 }, { timestamps: true });
 
@@ -135,6 +156,31 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
             dirty = true;
           }
         }
+      }
+      if (!settings.dailyReportSchedule || !settings.dailyReportSchedule.primaryToEmail) {
+        settings.dailyReportSchedule = {
+          enabled: settings.dailyReportSchedule?.enabled ?? true,
+          primaryToEmail: settings.dailyReportSchedule?.primaryToEmail || 'kksnehapal@gmail.com',
+          ccEmails:
+            Array.isArray(settings.dailyReportSchedule?.ccEmails) && settings.dailyReportSchedule.ccEmails.length > 0
+              ? settings.dailyReportSchedule.ccEmails
+              : ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com'],
+          scheduleSlotsIst:
+            Array.isArray(settings.dailyReportSchedule?.scheduleSlotsIst) &&
+            settings.dailyReportSchedule.scheduleSlotsIst.length > 0
+              ? settings.dailyReportSchedule.scheduleSlotsIst
+              : ['10:00', '13:00', '16:00'],
+          includeExcel: settings.dailyReportSchedule?.includeExcel ?? true,
+          includeEventWiseDetails: settings.dailyReportSchedule?.includeEventWiseDetails ?? true,
+          includeAllEvents: settings.dailyReportSchedule?.includeAllEvents ?? true,
+          sentSlotHistory: settings.dailyReportSchedule?.sentSlotHistory || [],
+          lastDispatchedSlotKey: settings.dailyReportSchedule?.lastDispatchedSlotKey || '',
+          lastDispatchedSlotLabel: settings.dailyReportSchedule?.lastDispatchedSlotLabel || '',
+          lastDispatchedAt: settings.dailyReportSchedule?.lastDispatchedAt || null,
+          lastDispatchStatus: settings.dailyReportSchedule?.lastDispatchStatus || '',
+          lastDispatchError: settings.dailyReportSchedule?.lastDispatchError || ''
+        };
+        dirty = true;
       }
       if (dirty) {
         await settings.save();

@@ -14,19 +14,29 @@ const ExcelJS = require('exceljs');
 const { ensureInitialAdminExists } = require('../utils/seedAdmin');
 const {
   BRAND_NAME,
-  THEME_TAGLINE,
   FRONTEND_URL,
   IDENTITY,
   transporters,
   EVENT_DISPLAY_NAMES,
   getEventDisplay,
   getUniqueMemberEmails,
-  escapeHtml,
-  buildResponsiveEmailDocument,
   buildTeamConfirmationEmailPayload,
   buildUnifiedAdminDispatchHtml
 } = require('../utils/mailer');
 const { buildFormattedRegistrationWorkbook } = require('../utils/excelReport');
+const {
+  computeDetailedMeetingStats,
+  buildDetailedReportEmailHtml
+} = require('../utils/registrationReportService');
+const {
+  DEFAULT_SLOTS_IST,
+  DEFAULT_PRIMARY_TO,
+  DEFAULT_CC_LIST,
+  getNextScheduledSlotInfo,
+  parseSlotMinutes,
+  resolveScheduledRecipients,
+  dispatchScheduledDailyReport
+} = require('../utils/reportScheduler');
 const {
   TECHNICAL_EVENTS,
   REGISTRATION_STATUSES,
@@ -286,121 +296,10 @@ const runAnalyticsFacetPipeline = async (matchStage = {}) => {
 };
 
 /**
- * Lightweight JS aggregation over pre-fetched team slice (used in report generation).
+ * Compute detailed executive aggregations over a pre-fetched team slice (shared with report & Excel builders).
  */
-const computeAggregations = (teams) => {
-  const { start: todayStart, end: todayEnd } = getIstTodayRange();
-  let totalParticipants = 0;
-  let todayCount = 0;
-  let todayParticipants = 0;
-  let technicalCount = 0;
-  let culturalCount = 0;
-
-  const eventMap = new Map();
-  const collegeMap = new Map();
-
-  teams.forEach((t) => {
-    const size = t.teamSize || 1;
-    totalParticipants += size;
-
-    const applied = t.appliedAt ? new Date(t.appliedAt) : null;
-    if (applied && applied >= todayStart && applied < todayEnd) {
-      todayCount += 1;
-      todayParticipants += size;
-    }
-
-    if (TECHNICAL_EVENTS.includes(t.event)) technicalCount += 1;
-    else culturalCount += 1;
-
-    const evKey = t.event || 'unknown';
-    if (!eventMap.has(evKey)) {
-      eventMap.set(evKey, {
-        _id: evKey,
-        event: evKey,
-        eventName: getEventDisplay(evKey),
-        track: TECHNICAL_EVENTS.includes(evKey) ? 'Technical' : 'Cultural',
-        count: 0,
-        teamsCount: 0,
-        participants: 0,
-        studentsCount: 0,
-        collegesSet: new Set(),
-        soloCount: 0,
-        groupCount: 0
-      });
-    }
-    const ev = eventMap.get(evKey);
-    ev.count += 1;
-    ev.teamsCount += 1;
-    ev.participants += size;
-    ev.studentsCount += size;
-    if (t.college) ev.collegesSet.add(t.college.trim());
-    if (size === 1) ev.soloCount += 1;
-    else ev.groupCount += 1;
-
-    const colName = (t.college || 'Unspecified').trim();
-    if (!collegeMap.has(colName)) {
-      collegeMap.set(colName, {
-        _id: colName,
-        college: colName,
-        count: 0,
-        teamsCount: 0,
-        studentsCount: 0,
-        eventsSet: new Set(),
-        eventBreakdown: {}
-      });
-    }
-    const col = collegeMap.get(colName);
-    col.count += 1;
-    col.teamsCount += 1;
-    col.studentsCount += size;
-    col.eventsSet.add(getEventDisplay(evKey));
-    col.eventBreakdown[evKey] = (col.eventBreakdown[evKey] || 0) + size;
-  });
-
-  const eventWise = Array.from(eventMap.values())
-    .map((ev) => ({
-      _id: ev._id,
-      event: ev.event,
-      eventName: ev.eventName,
-      track: ev.track,
-      count: ev.count,
-      teamsCount: ev.teamsCount,
-      participants: ev.participants,
-      studentsCount: ev.studentsCount,
-      collegesCount: ev.collegesSet.size,
-      soloCount: ev.soloCount,
-      groupCount: ev.groupCount
-    }))
-    .sort((a, b) => b.count - a.count);
-
-  const allColleges = Array.from(collegeMap.values())
-    .map((c) => ({
-      _id: c._id,
-      college: c.college,
-      count: c.count,
-      teamsCount: c.teamsCount,
-      studentsCount: c.studentsCount,
-      eventsCount: c.eventsSet.size,
-      events: Array.from(c.eventsSet),
-      eventBreakdown: c.eventBreakdown
-    }))
-    .sort((a, b) => b.studentsCount - a.studentsCount || b.teamsCount - a.teamsCount);
-
-  return {
-    total: teams.length,
-    totalTeams: teams.length,
-    totalParticipants,
-    totalStudents: totalParticipants,
-    totalColleges: allColleges.length,
-    today: todayCount,
-    todayParticipants,
-    technicalCount,
-    culturalCount,
-    eventWise,
-    collegeWise: allColleges.slice(0, 8),
-    allColleges
-  };
-};
+const computeAggregations = (teams) =>
+  computeDetailedMeetingStats(teams, { includeAllCatalogEvents: true });
 
 const parseEmailList = (input) => {
   if (!input) return [];
@@ -1273,7 +1172,14 @@ const getSettings = async (req, res) => {
 const updateSettings = async (req, res) => {
   try {
     const settings = await SiteSetting.getSettings();
-    const { registrationOpen, closedMessage, eventStatus, broadcastBanner, authorityContacts } = req.body || {};
+    const {
+      registrationOpen,
+      closedMessage,
+      eventStatus,
+      broadcastBanner,
+      authorityContacts,
+      dailyReportSchedule
+    } = req.body || {};
 
     if (typeof registrationOpen === 'boolean') settings.registrationOpen = registrationOpen;
     if (typeof closedMessage === 'string') settings.closedMessage = closedMessage.trim().slice(0, 1000);
@@ -1324,6 +1230,50 @@ const updateSettings = async (req, res) => {
       }
     }
 
+    if (dailyReportSchedule && typeof dailyReportSchedule === 'object' && !Array.isArray(dailyReportSchedule)) {
+      const existing = settings.dailyReportSchedule || {};
+      const validSlots = Array.isArray(dailyReportSchedule.scheduleSlotsIst)
+        ? [...new Set(
+            dailyReportSchedule.scheduleSlotsIst
+              .map((s) => String(s || '').trim())
+              .filter((s) => parseSlotMinutes(s) !== null)
+          )].sort()
+        : existing.scheduleSlotsIst || DEFAULT_SLOTS_IST;
+
+      const resolved = resolveScheduledRecipients(existing, {
+        primaryToEmail: dailyReportSchedule.primaryToEmail,
+        ccEmails: dailyReportSchedule.ccEmails
+      });
+
+      settings.dailyReportSchedule = {
+        enabled:
+          typeof dailyReportSchedule.enabled === 'boolean'
+            ? dailyReportSchedule.enabled
+            : existing.enabled ?? true,
+        primaryToEmail: resolved.toEmails[0] || DEFAULT_PRIMARY_TO,
+        ccEmails: resolved.ccEmails.length > 0 ? resolved.ccEmails : DEFAULT_CC_LIST,
+        scheduleSlotsIst: validSlots.length > 0 ? validSlots : DEFAULT_SLOTS_IST,
+        includeExcel:
+          typeof dailyReportSchedule.includeExcel === 'boolean'
+            ? dailyReportSchedule.includeExcel
+            : existing.includeExcel ?? true,
+        includeEventWiseDetails:
+          typeof dailyReportSchedule.includeEventWiseDetails === 'boolean'
+            ? dailyReportSchedule.includeEventWiseDetails
+            : existing.includeEventWiseDetails ?? true,
+        includeAllEvents:
+          typeof dailyReportSchedule.includeAllEvents === 'boolean'
+            ? dailyReportSchedule.includeAllEvents
+            : existing.includeAllEvents ?? true,
+        sentSlotHistory: Array.isArray(existing.sentSlotHistory) ? existing.sentSlotHistory : [],
+        lastDispatchedSlotKey: existing.lastDispatchedSlotKey || '',
+        lastDispatchedSlotLabel: existing.lastDispatchedSlotLabel || '',
+        lastDispatchedAt: existing.lastDispatchedAt || null,
+        lastDispatchStatus: existing.lastDispatchStatus || '',
+        lastDispatchError: existing.lastDispatchError || ''
+      };
+    }
+
     await settings.save();
     SiteSetting.invalidateCache();
     res.json({ msg: 'Website settings updated successfully', settings });
@@ -1334,6 +1284,13 @@ const updateSettings = async (req, res) => {
 };
 
 const REPORT_TYPE_META = {
+  director_meeting_dossier: {
+    badge: 'DIRECTOR MEETING & DAILY BRIEFING',
+    subtitlePrefix: 'Complete Fest + Event-Wise + College Meeting Report',
+    gradient: 'linear-gradient(135deg,#0f172a 0%,#1e3a8a 52%,#0284c7 100%)',
+    accent: '#c88c32',
+    defaultSalutation: 'Respected Director Sir, HOD & Core Committee,'
+  },
   executive_summary: {
     badge: 'EXECUTIVE REGISTRATION REPORT',
     subtitlePrefix: 'Comprehensive Status & Breakdown',
@@ -1384,7 +1341,7 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
       ccEmails = [],
       bccEmails = [],
       dossierToHod = false,
-      reportType = isLegacyOrStakeholder ? 'authority_digest' : 'executive_summary',
+      reportType = isLegacyOrStakeholder ? 'authority_digest' : 'director_meeting_dossier',
       track = 'all',
       event = 'all',
       collegeType = 'all',
@@ -1399,12 +1356,13 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
       remarks = '',
       attachExcel = true,
       includeRosterTable = true,
+      includeEventWiseDetails = true,
       preferredSmtpUser = '',
       replyTo = '',
       previewHtmlOnly = false
     } = req.body || {};
 
-    const meta = REPORT_TYPE_META[reportType] || REPORT_TYPE_META.executive_summary;
+    const meta = REPORT_TYPE_META[reportType] || REPORT_TYPE_META.director_meeting_dossier;
 
     const filterInput = {
       event: event && event !== 'all' ? event : undefined,
@@ -1426,7 +1384,21 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
     }
 
     const teams = await EventTeam.find(query).sort({ appliedAt: -1 }).lean();
-    const stats = computeAggregations(teams);
+    const isSpecificEvent = Boolean(event && event !== 'all');
+    const isFilteredSubScope = Boolean(
+      isSpecificEvent ||
+        (track && track !== 'all') ||
+        (collegeType && collegeType !== 'all') ||
+        (specificCollege && specificCollege !== 'all') ||
+        (branch && branch !== 'all') ||
+        (year && year !== 'all') ||
+        (teamType && teamType !== 'all')
+    );
+
+    const stats = computeDetailedMeetingStats(teams, {
+      includeAllCatalogEvents: !isFilteredSubScope
+    });
+
     const scopeLabel = specificCollege && specificCollege !== 'all'
       ? specificCollege
       : event && event !== 'all'
@@ -1435,226 +1407,18 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
           ? `${track.toUpperCase()} Track`
           : 'All Events & Colleges';
 
-    const eventRowsHtml = stats.eventWise
-      .map((ev) => {
-        const pct = stats.total > 0 ? Math.round((ev.count / stats.total) * 100) : 0;
-        return `
-          <tr>
-            <td style="padding:9px 10px; border-bottom:1px solid #e2e8f0; font-weight:600; color:#0f172a; font-size:13px;">${escapeHtml(ev.eventName)}</td>
-            <td style="padding:9px 8px; border-bottom:1px solid #e2e8f0; text-align:center; font-size:12px; color:#475569;">${escapeHtml(ev.track)}</td>
-            <td style="padding:9px 8px; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:700; color:#1d4ed8; font-size:13px;">${ev.teamsCount}</td>
-            <td style="padding:9px 8px; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:700; color:#047857; font-size:13px;">${ev.studentsCount}</td>
-            <td style="padding:9px 8px; border-bottom:1px solid #e2e8f0; text-align:center; color:#334155; font-size:13px;">${ev.collegesCount}</td>
-            <td style="padding:9px 8px; border-bottom:1px solid #e2e8f0; text-align:center; color:#475569; font-size:12px;">${pct}%</td>
-          </tr>
-        `;
-      })
-      .join('');
-
-    const collegeRowsHtml = stats.allColleges
-      .slice(0, 25)
-      .map((col, idx) => `
-        <tr>
-          <td style="padding:8px 8px; border-bottom:1px solid #e2e8f0; text-align:center; color:#64748b; font-size:12px;">${idx + 1}</td>
-          <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; color:#0f172a; font-weight:600; font-size:12.5px;">${escapeHtml(col.college)}</td>
-          <td style="padding:8px 8px; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:700; color:#1d4ed8; font-size:13px;">${col.teamsCount}</td>
-          <td style="padding:8px 8px; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:700; color:#047857; font-size:13px;">${col.studentsCount}</td>
-          <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; color:#475569; font-size:12px;">${escapeHtml(col.events.join(', '))}</td>
-        </tr>
-      `)
-      .join('');
-
-    const isSpecificEvent = event && event !== 'all';
-    const shouldRenderRoster =
-      teams.length > 0 &&
-      (isSpecificEvent || reportType === 'event_roster' || reportType === 'today_snapshot' || includeRosterTable);
-    const rosterSlice = teams.slice(0, 120);
-    const rosterTruncated = teams.length - rosterSlice.length;
-
-    const rosterRowsHtml = rosterSlice
-      .map((t) => {
-        const membersText = (t.members || []).map((m) => `${m.name} (${m.email})`).join(', ');
-        return `
-          <tr>
-            <td style="padding:8px; border-bottom:1px solid #e2e8f0; font-family:monospace; font-size:11.5px; color:#1e3a8a; font-weight:700;">${escapeHtml(t.teamId)}</td>
-            <td style="padding:8px; border-bottom:1px solid #e2e8f0; font-size:12.5px; font-weight:600; color:#0f172a;">
-              ${escapeHtml(t.teamName)}
-              <div style="font-size:11px; color:#0284c7; font-weight:600;">${escapeHtml(getEventDisplay(t.event))}</div>
-            </td>
-            <td style="padding:8px; border-bottom:1px solid #e2e8f0; font-size:12px; color:#334155;">
-              <strong>${escapeHtml(t.leader?.name)}</strong><br />
-              <span style="color:#64748b; font-size:11px;">${escapeHtml(t.leader?.email)} &bull; ${escapeHtml(t.leader?.mobile)}</span>
-            </td>
-            <td style="padding:8px; border-bottom:1px solid #e2e8f0; font-size:12px; color:#334155;">
-              ${escapeHtml(t.college)}<br />
-              <span style="color:#64748b; font-size:11px;">${escapeHtml(t.branch)} &bull; ${escapeHtml(t.year)}</span>
-            </td>
-            <td style="padding:8px; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:700; color:#047857; font-size:12.5px;">
-              ${t.teamSize || 1}
-              ${membersText ? `<div style="font-size:10.5px; color:#64748b; font-weight:400; text-align:left; margin-top:2px;">${escapeHtml(membersText)}</div>` : ''}
-            </td>
-          </tr>
-        `;
-      })
-      .join('');
-
-    const showEventWiseTable = reportType !== 'college_digest' && (!isSpecificEvent || stats.eventWise.length > 0);
-    const showCollegeTable = reportType === 'college_digest' || reportType === 'executive_summary' || reportType === 'authority_digest';
-
-    const bodyHtml = `
-      <p style="font-size:15px; margin:0 0 8px; color:#223668; font-weight:700;">
-        ${escapeHtml(salutation || meta.defaultSalutation)}
-      </p>
-      <div style="margin:0 0 14px; padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #c88c32;">
-        <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#223668; text-transform:uppercase;">
-          ${BRAND_NAME} &bull; HIET GHAZIABAD ANNUAL FEST
-        </div>
-        <div style="font-size:12px; font-weight:600; color:#444444; margin-top:2px;">
-          ${THEME_TAGLINE}
-        </div>
-      </div>
-      <p style="font-size:14px; line-height:1.65; color:#222222; margin:0 0 16px;">
-        Here is the official registration dossier for <strong style="color:#223668;">${BRAND_NAME}</strong> covering
-        <strong style="color:#006064;">${escapeHtml(scopeLabel)}</strong> as of
-        <strong>${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })} IST</strong>.
-      </p>
-
-      ${remarks ? `
-        <div style="margin:0 0 18px; padding:12px 14px; background:#f2e8d9; border-left:3px solid #c88c32; border-radius:6px;">
-          <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#223668;">Coordinator Note</div>
-          <p style="margin:5px 0 0; font-size:13.5px; color:#222222; line-height:1.6; white-space:pre-wrap;">${escapeHtml(remarks)}</p>
-        </div>
-      ` : ''}
-
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; margin:0 0 18px;">
-        <tr>
-          <td class="kpi-col" width="25%" style="padding:0 4px 0 0; vertical-align:top;">
-            <div style="background:#f5f6fa; border:1px solid #d9dee9; border-radius:6px; padding:10px 6px; text-align:center;">
-              <div style="font-size:10px; color:#6e6e6e; font-weight:700; text-transform:uppercase;">Total Teams</div>
-              <div style="font-size:22px; font-weight:800; color:#223668; margin-top:3px;">${stats.totalTeams}</div>
-            </div>
-          </td>
-          <td class="kpi-col" width="25%" style="padding:0 4px; vertical-align:top;">
-            <div style="background:#f5f6fa; border:1px solid #a6e3d8; border-radius:6px; padding:10px 6px; text-align:center;">
-              <div style="font-size:10px; color:#006064; font-weight:700; text-transform:uppercase;">Total Students</div>
-              <div style="font-size:22px; font-weight:800; color:#006064; margin-top:3px;">${stats.totalStudents}</div>
-            </div>
-          </td>
-          <td class="kpi-col" width="25%" style="padding:0 4px; vertical-align:top;">
-            <div style="background:#f2e8d9; border:1px solid #dec8a0; border-radius:6px; padding:10px 6px; text-align:center;">
-              <div style="font-size:10px; color:#8c5a12; font-weight:700; text-transform:uppercase;">Total Colleges</div>
-              <div style="font-size:22px; font-weight:800; color:#c88c32; margin-top:3px;">${stats.totalColleges}</div>
-            </div>
-          </td>
-          <td class="kpi-col" width="25%" style="padding:0 0 0 4px; vertical-align:top;">
-            <div style="background:#f5f6fa; border:1px solid #d9dee9; border-radius:6px; padding:10px 6px; text-align:center;">
-              <div style="font-size:10px; color:#176b9b; font-weight:700; text-transform:uppercase;">Today (IST)</div>
-              <div style="font-size:22px; font-weight:800; color:#176b9b; margin-top:3px;">${stats.today}</div>
-            </div>
-          </td>
-        </tr>
-      </table>
-
-      ${showEventWiseTable ? `
-        <div style="margin:0 0 20px;">
-          <h3 style="margin:0 0 8px; font-size:14px; color:#223668; border-bottom:2px solid #223668; padding-bottom:5px; text-transform:uppercase;">
-            Event-Wise Registration Breakdown
-          </h3>
-          <div style="width:100%; overflow-x:auto;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #d9dee9; background:#ffffff;">
-              <thead>
-                <tr style="background:#223668; color:#ffffff; text-align:left;">
-                  <th style="padding:9px 10px; font-size:11.5px;">Event Name</th>
-                  <th style="padding:9px 8px; font-size:11.5px; text-align:center;">Track</th>
-                  <th style="padding:9px 8px; font-size:11.5px; text-align:center;">Teams</th>
-                  <th style="padding:9px 8px; font-size:11.5px; text-align:center;">Students</th>
-                  <th style="padding:9px 8px; font-size:11.5px; text-align:center;">Colleges</th>
-                  <th style="padding:9px 8px; font-size:11.5px; text-align:center;">Share</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${eventRowsHtml || '<tr><td colspan="6" style="padding:14px; text-align:center; color:#64748b; font-size:13px;">No registrations match this scope.</td></tr>'}
-                ${stats.eventWise.length > 0 ? `
-                  <tr style="background:#f5f6fa; font-weight:700;">
-                    <td style="padding:9px 10px; color:#223668; font-size:12.5px;">GRAND TOTAL</td>
-                    <td style="padding:9px 8px; text-align:center; color:#475569; font-size:12px;">All</td>
-                    <td style="padding:9px 8px; text-align:center; color:#223668; font-size:13px;">${stats.totalTeams}</td>
-                    <td style="padding:9px 8px; text-align:center; color:#006064; font-size:13px;">${stats.totalStudents}</td>
-                    <td style="padding:9px 8px; text-align:center; color:#c88c32; font-size:13px;">${stats.totalColleges}</td>
-                    <td style="padding:9px 8px; text-align:center; color:#223668; font-size:12px;">100%</td>
-                  </tr>
-                ` : ''}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ` : ''}
-
-      ${showCollegeTable ? `
-        <div style="margin:0 0 20px;">
-          <h3 style="margin:0 0 8px; font-size:14px; color:#223668; border-bottom:2px solid #223668; padding-bottom:5px; text-transform:uppercase;">
-            College-Wise Participation &amp; Student Count ${stats.allColleges.length > 25 ? `(Top 25 of ${stats.allColleges.length})` : ''}
-          </h3>
-          <div style="width:100%; overflow-x:auto;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #d9dee9; background:#ffffff;">
-              <thead>
-                <tr style="background:#223668; color:#ffffff; text-align:left;">
-                  <th style="padding:8px; font-size:11.5px; text-align:center;">#</th>
-                  <th style="padding:8px 10px; font-size:11.5px;">College / Institution</th>
-                  <th style="padding:8px; font-size:11.5px; text-align:center;">Teams</th>
-                  <th style="padding:8px; font-size:11.5px; text-align:center;">Students</th>
-                  <th style="padding:8px 10px; font-size:11.5px;">Events Participated</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${collegeRowsHtml || '<tr><td colspan="5" style="padding:14px; text-align:center; color:#64748b; font-size:13px;">No college data available.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ` : ''}
-
-      ${shouldRenderRoster ? `
-        <div style="margin:0 0 18px;">
-          <h3 style="margin:0 0 8px; font-size:14px; color:#223668; border-bottom:2px solid #223668; padding-bottom:5px; text-transform:uppercase;">
-            Registered Teams &amp; Participant Roster (${escapeHtml(scopeLabel)})
-          </h3>
-          <div style="width:100%; overflow-x:auto;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border:1px solid #d9dee9; background:#ffffff;">
-              <thead>
-                <tr style="background:#223668; color:#ffffff; text-align:left;">
-                  <th style="padding:8px; font-size:11.5px;">Team ID</th>
-                  <th style="padding:8px; font-size:11.5px;">Team &amp; Event</th>
-                  <th style="padding:8px; font-size:11.5px;">Team Leader</th>
-                  <th style="padding:8px; font-size:11.5px;">Institution</th>
-                  <th style="padding:8px; font-size:11.5px; text-align:center;">Size &amp; Members</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rosterRowsHtml}
-              </tbody>
-            </table>
-          </div>
-          ${rosterTruncated > 0 ? `
-            <p style="margin:8px 0 0; font-size:12px; color:#6e6e6e; font-style:italic;">
-              Showing ${rosterSlice.length} of ${teams.length} teams in email body. See the attached Excel workbook for all ${teams.length} teams.
-            </p>
-          ` : ''}
-        </div>
-      ` : ''}
-
-      ${attachExcel && teams.length > 0 ? `
-        <div style="margin:0; padding:12px 14px; background:#e6f6f3; border:1px solid #a6e3d8; border-radius:6px; font-size:12.5px; color:#006064;">
-          <strong>Attached Master Excel Workbook (.xlsx):</strong> Includes Executive Summary, Overall All-Teams sheet, and Event-Wise tabs.
-        </div>
-      ` : ''}
-    `;
-
-    const reportHtml = buildResponsiveEmailDocument({
+    const reportHtml = buildDetailedReportEmailHtml({
+      teams,
+      stats,
       badgeText: meta.badge,
-      title: BRAND_NAME,
-      accentColor: '#c88c32',
-      bodyHtml
+      salutation: salutation || meta.defaultSalutation,
+      scopeLabel,
+      remarks,
+      reportType,
+      attachExcel,
+      includeRosterTable,
+      includeEventWiseDetails,
+      isSpecificEvent
     });
 
     const slug = (event && event !== 'all' ? event : track && track !== 'all' ? track : 'All')
@@ -1713,6 +1477,10 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
       return res.status(400).json({ msg: 'Please enter at least one valid recipient (To) email address' });
     }
 
+    // Deduplicate CC against TO so only one email reaches each recipient cleanly
+    const toLowerSet = new Set(finalToList.map((e) => e.toLowerCase()));
+    validCc = validCc.filter((em) => !toLowerSet.has(em.toLowerCase()));
+
     const validBcc = parseEmailList(bccEmails);
 
     const logResult = await enqueueEmail(
@@ -1725,7 +1493,7 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
         subject: resolvedSubject,
         html: reportHtml,
         preferredSmtpUser: preferredSmtpUser && preferredSmtpUser !== 'auto' ? preferredSmtpUser : '',
-        hasAttachment: Boolean(attachExcel && teams.length > 0),
+        hasAttachment: Boolean(attachExcel),
         attachmentFilename,
         reportParams: attachExcel
           ? {
@@ -1761,6 +1529,77 @@ const handleRegistrationReportDispatch = async (req, res, isLegacyOrStakeholder 
   } catch (err) {
     console.error('Registration report dispatch error:', err);
     res.status(500).json({ msg: 'Failed to send registration report' });
+  }
+};
+
+const getScheduledReportStatus = async (_req, res) => {
+  try {
+    const settings = await SiteSetting.getSettings({ bypassCache: true });
+    const cfg = settings.dailyReportSchedule || {};
+    res.json({
+      success: true,
+      schedule: cfg,
+      nextSlot: getNextScheduledSlotInfo(cfg)
+    });
+  } catch (err) {
+    console.error('getScheduledReportStatus error:', err);
+    res.status(500).json({ msg: 'Failed to load scheduled report status' });
+  }
+};
+
+const runScheduledReportNow = async (req, res) => {
+  try {
+    const {
+      previewHtmlOnly = false,
+      remarks = '',
+      primaryToEmail,
+      ccEmails,
+      includeExcel,
+      includeEventWiseDetails,
+      includeAllEvents
+    } = req.body || {};
+
+    const hasOverrides =
+      primaryToEmail !== undefined ||
+      ccEmails !== undefined ||
+      includeExcel !== undefined ||
+      includeEventWiseDetails !== undefined ||
+      includeAllEvents !== undefined;
+
+    const result = await dispatchScheduledDailyReport({
+      triggeredBy: 'manual',
+      remarks,
+      previewHtmlOnly: Boolean(previewHtmlOnly),
+      overrides: hasOverrides
+        ? {
+            primaryToEmail,
+            ccEmails,
+            includeExcel,
+            includeEventWiseDetails,
+            includeAllEvents
+          }
+        : null
+    });
+
+    if (previewHtmlOnly) {
+      return res.json(result);
+    }
+
+    if (!result.success) {
+      return res.status(502).json({
+        success: false,
+        msg: `Scheduled meeting report failed (${result.error}). Logged in Email Queue & Logs for retry.`,
+        logId: result.logId
+      });
+    }
+
+    return res.json({
+      ...result,
+      msg: `Full Meeting Dossier + Excel sent to ${result.to.join(', ')}${result.cc.length > 0 ? ` (CC: ${result.cc.join(', ')})` : ''} via ${result.sentVia}.`
+    });
+  } catch (err) {
+    console.error('runScheduledReportNow error:', err);
+    return res.status(500).json({ msg: 'Failed to run scheduled meeting report' });
   }
 };
 
@@ -2205,6 +2044,8 @@ module.exports = {
   sendAuthorityReport,
   sendRegistrationReport,
   sendStakeholderReport,
+  getScheduledReportStatus,
+  runScheduledReportNow,
   getEmailLogs,
   resendEmailLog,
   processEmailQueueNow,

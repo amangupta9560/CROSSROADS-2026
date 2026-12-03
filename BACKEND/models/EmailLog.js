@@ -9,6 +9,7 @@ const emailLogSchema = new mongoose.Schema({
       'conditional_email',
       'stakeholder_report',
       'registration_report',
+      'daily_scheduled_report',
       'manual_resend'
     ],
     default: 'registration_confirmation',

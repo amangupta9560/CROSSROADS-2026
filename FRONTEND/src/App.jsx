@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import Navbar from './Pages/Navbar.jsx';
 import Footer from './Pages/Footer.jsx';
 import BroadcastBanner from './Components/BroadcastBanner.jsx';
+import TentativeRegistrationModal from './Components/common/TentativeRegistrationModal.jsx';
 
 // Route-level code splitting for faster initial load and smaller bundles
 const Home = lazy(() => import('./Pages/Home.jsx'));
@@ -93,6 +94,7 @@ const App = () => {
     <MotionConfig reducedMotion="user">
       <Router>
         <AppErrorBoundary>
+          <TentativeRegistrationModal />
           <Suspense fallback={<RouteLoader />}>
             <Routes>
               {/* Public Pages */}

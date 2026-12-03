@@ -7,6 +7,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import SeoHead from './common/SeoHead.jsx';
 import FailedRegistrationsPanel from './admin/FailedRegistrationsPanel.jsx';
 import CoordinatorsAdminPanel from './admin/CoordinatorsAdminPanel.jsx';
+import DirectorMeetingReportCard from './admin/DirectorMeetingReportCard.jsx';
 import { SITE_URL } from '../config/siteConfig.js';
 import {
   Users, User, Mail, Phone, Trophy, Download, Upload, LogOut, Search, Home,
@@ -168,10 +169,10 @@ const AdminDashboard = () => {
 
   // Dynamic Registration Report Sharing Studio State
   const [reportForm, setReportForm] = useState({
-    toEmails: [],
-    ccEmails: [],
+    toEmails: ['kksnehapal@gmail.com'],
+    ccEmails: ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com'],
     bccEmails: [],
-    reportType: 'executive_summary',
+    reportType: 'director_meeting_dossier',
     track: 'all',
     event: 'all',
     collegeType: 'all',
@@ -241,6 +242,13 @@ const AdminDashboard = () => {
       setAnalytics(analyticsRes.data);
       setTeams(teamsRes.data.teams || []);
       setSiteSettings(settingsRes.data);
+      if (settingsRes.data?.dailyReportSchedule?.primaryToEmail) {
+        setReportForm((prev) => ({
+          ...prev,
+          toEmails: [settingsRes.data.dailyReportSchedule.primaryToEmail],
+          ccEmails: settingsRes.data.dailyReportSchedule.ccEmails || prev.ccEmails
+        }));
+      }
       setBroadcasts(broadcastsRes.data || []);
       if (smtpRes.data?.pool?.length > 0) setSmtpPool(smtpRes.data.pool);
       if (emailLogsRes.data) {
@@ -539,6 +547,103 @@ const AdminDashboard = () => {
       fetchEmailLogs();
     } catch (err) {
       toast.error(err.response?.data?.msg || 'Failed to dispatch Official Dossier');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // Dispatch Complete Director Meeting Report + Excel Immediately (ONE Email: TO Primary + CC Others)
+  const handleRunMeetingReportNow = async () => {
+    const sched = siteSettings?.dailyReportSchedule || {};
+    const primaryTo = sched.primaryToEmail || 'kksnehapal@gmail.com';
+    const ccList = Array.isArray(sched.ccEmails) && sched.ccEmails.length > 0
+      ? sched.ccEmails
+      : ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com'];
+
+    if (
+      !window.confirm(
+        `Send Complete CROSSROADS 2k27 Director Meeting Briefing + Master Excel (.xlsx) now?\n\n• TO: ${primaryTo}\n• CC: ${ccList.join(', ')}\n• Includes: Overall KPIs, All Events Summary, Per-Event College & Headcount Breakdown, Branch/Year Summary & Excel Sheets`
+      )
+    ) {
+      return;
+    }
+
+    try {
+      setActionLoading(true);
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+      const res = await axios.post(
+        `${backendUrl}/api/admin/scheduled-report/run-now`,
+        {
+          primaryToEmail: primaryTo,
+          ccEmails: ccList,
+          includeExcel: sched.includeExcel !== false,
+          includeEventWiseDetails: sched.includeEventWiseDetails !== false,
+          includeAllEvents: sched.includeAllEvents !== false,
+          remarks: reportForm.remarks
+        },
+        getAuthHeaders()
+      );
+      toast.success(res.data.msg);
+      fetchEmailLogs();
+      axios
+        .get(`${backendUrl}/api/admin/settings`, getAuthHeaders())
+        .then((r) => setSiteSettings(r.data))
+        .catch(() => {});
+    } catch (err) {
+      toast.error(err.response?.data?.msg || 'Failed to dispatch Meeting Report');
+      fetchEmailLogs();
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // Preview Complete Director Meeting Email HTML
+  const handlePreviewMeetingReport = async () => {
+    try {
+      const sched = siteSettings?.dailyReportSchedule || {};
+      setReportPreview((prev) => ({ ...prev, open: true, loading: true }));
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+      const res = await axios.post(
+        `${backendUrl}/api/admin/scheduled-report/run-now`,
+        {
+          previewHtmlOnly: true,
+          primaryToEmail: sched.primaryToEmail || 'kksnehapal@gmail.com',
+          ccEmails: sched.ccEmails || ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com'],
+          includeExcel: sched.includeExcel !== false,
+          includeEventWiseDetails: sched.includeEventWiseDetails !== false,
+          includeAllEvents: sched.includeAllEvents !== false,
+          remarks: reportForm.remarks
+        },
+        getAuthHeaders()
+      );
+      setReportPreview((prev) => ({
+        ...prev,
+        open: true,
+        loading: false,
+        html: res.data.html || '',
+        subject: res.data.subject || '',
+        attachmentFilename: res.data.attachmentFilename || ''
+      }));
+    } catch (err) {
+      setReportPreview((prev) => ({ ...prev, open: false, loading: false }));
+      toast.error(err.response?.data?.msg || 'Failed to generate Meeting Report preview');
+    }
+  };
+
+  // Save 3x Daily Auto-Cron Report Schedule & Recipients
+  const handleSaveDailyReportSchedule = async () => {
+    try {
+      setActionLoading(true);
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+      const res = await axios.put(
+        `${backendUrl}/api/admin/settings`,
+        { dailyReportSchedule: siteSettings?.dailyReportSchedule },
+        getAuthHeaders()
+      );
+      if (res.data?.settings) setSiteSettings(res.data.settings);
+      toast.success('3× Daily Auto-Report schedule & recipients saved');
+    } catch (err) {
+      toast.error(err.response?.data?.msg || 'Failed to save auto-report schedule');
     } finally {
       setActionLoading(false);
     }
@@ -1208,13 +1313,13 @@ const AdminDashboard = () => {
             </Link>
 
             <button
-              onClick={handleSendQuickHodDossier}
+              onClick={handleRunMeetingReportNow}
               disabled={actionLoading}
               className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white rounded-xl font-bold text-xs sm:text-sm transition shadow-lg cursor-pointer disabled:opacity-50"
-              title="1-Click Send Official Executive Dossier + Master Excel to HOD (TO) & Director (CC)"
+              title="1-Click Send Complete Meeting Dossier + Excel Sheet (TO primary + CC others)"
             >
               <SendHorizontal size={15} />
-              <span>Send Official Dossier to HOD</span>
+              <span>Send Meeting Report</span>
             </button>
 
             <button
@@ -1469,6 +1574,48 @@ const AdminDashboard = () => {
                     No SMTP accounts reported by backend. Check Vercel environment variables (`SMTP_1_USER` / `SMTP_1_PASS`, etc.).
                   </div>
                 )}
+              </div>
+            </div>
+
+            {/* Director Meeting Briefing & 3x Daily Auto-Cron Quick Card */}
+            <div className="bg-gradient-to-r from-amber-950/35 via-slate-900/90 to-indigo-950/45 border border-amber-500/35 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 text-[11px] font-bold uppercase tracking-wider">
+                    <Sparkles size={12} /> Director Meeting Emailer (3&times; Daily Cron)
+                  </span>
+                  <span className="text-[11px] text-emerald-300 font-semibold">
+                    10:00 AM &bull; 01:00 PM &bull; 04:00 PM IST
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-gray-200">
+                  <strong>TO:</strong>{' '}
+                  {siteSettings?.dailyReportSchedule?.primaryToEmail || 'kksnehapal@gmail.com'}
+                  {' '}&nbsp;|&nbsp;{' '}
+                  <strong>CC:</strong>{' '}
+                  {(siteSettings?.dailyReportSchedule?.ccEmails || ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com']).join(', ')}
+                </p>
+                <p className="text-[11px] text-gray-400">
+                  Single email with full fest + event-wise + college-wise meeting numbers and multi-sheet Excel (.xlsx).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('authority')}
+                  className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 rounded-xl text-xs font-bold cursor-pointer transition"
+                >
+                  Open Cron &amp; Preview Studio
+                </button>
+                <button
+                  type="button"
+                  onClick={handleRunMeetingReportNow}
+                  disabled={actionLoading}
+                  className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white rounded-xl text-xs font-bold shadow-lg flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  <SendHorizontal size={14} />
+                  <span>Send Meeting Report Now</span>
+                </button>
               </div>
             </div>
 
@@ -2388,6 +2535,7 @@ const AdminDashboard = () => {
                     className="px-3 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
                   >
                     <option value="all">All Categories</option>
+                    <option value="daily_scheduled_report">Daily Auto-Report (3&times; Cron)</option>
                     <option value="registration_confirmation">Registration Confirmation</option>
                     <option value="stakeholder_report">Stakeholder Dossier</option>
                     <option value="registration_report">Registration Report</option>
@@ -2919,28 +3067,38 @@ const AdminDashboard = () => {
           </div>
         )}
 
-        {/* TAB 6: STAKEHOLDER DOSSIER & REGISTRATION REPORT SHARING STUDIO */}
+        {/* TAB 6: STAKEHOLDER DOSSIER, DIRECTOR BRIEFING & 3X DAILY CRON STUDIO */}
         {activeTab === 'authority' && (
           <div className="space-y-6">
-            {/* 1-Click Stakeholder Dossier Banner */}
-            <div className="bg-gradient-to-r from-amber-950/50 via-indigo-950/50 to-slate-900 border border-amber-500/35 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+            <DirectorMeetingReportCard
+              siteSettings={siteSettings}
+              setSiteSettings={setSiteSettings}
+              analytics={analytics}
+              actionLoading={actionLoading}
+              onSaveSchedule={handleSaveDailyReportSchedule}
+              onSendNow={handleRunMeetingReportNow}
+              onPreviewNow={handlePreviewMeetingReport}
+            />
+
+            {/* 1-Click HOD Briefing Banner */}
+            <div className="bg-slate-900/75 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-1.5">
-                  <Sparkles size={12} /> 1-Click Administrative Briefing
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 text-[11px] font-bold uppercase tracking-wider mb-1">
+                  <Sparkles size={12} /> Legacy HOD / Authority Preset
                 </div>
-                <h3 className="text-lg font-bold text-white">Send Official Dossier to HOD &amp; Director</h3>
-                <p className="text-xs text-gray-300 mt-0.5">
-                  Aggregates latest registrations &amp; college counts via MongoDB <code>$facet</code>, attaches formatted Master Excel (.xlsx), and sends TO HOD with Director &amp; Coordinator in CC.
+                <h3 className="text-base font-bold text-white">Send Official Dossier to HOD &amp; Authority Contacts</h3>
+                <p className="text-xs text-gray-400 mt-0.5">
+                  Uses Site Controls Authority Directory (TO HOD CSE, CC Director &amp; Committee) with attached Excel workbook.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleSendQuickHodDossier}
                 disabled={actionLoading}
-                className="px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/35 font-bold rounded-xl text-xs shadow transition flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
               >
-                <SendHorizontal size={16} />
-                <span>Send Official Dossier to HOD</span>
+                <SendHorizontal size={15} />
+                <span>Send HOD Directory Dossier</span>
               </button>
             </div>
 
@@ -2980,6 +3138,7 @@ const AdminDashboard = () => {
                       onChange={(e) => setReportForm({ ...reportForm, reportType: e.target.value })}
                       className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
                     >
+                      <option value="director_meeting_dossier">Director Meeting Dossier (Full Fest + Event-Wise + College Matrix)</option>
                       <option value="executive_summary">Executive Summary (KPIs + Event-Wise + College Tables)</option>
                       <option value="event_roster">Event Roster Report (Includes Complete Registered Teams Table)</option>
                       <option value="college_digest">College-Wise Participation Digest (Colleges &amp; Student Counts)</option>
@@ -3109,6 +3268,20 @@ const AdminDashboard = () => {
                       Recipient Email(s) — TO *
                     </label>
                     <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReportForm((prev) => ({
+                            ...prev,
+                            toEmails: [siteSettings?.dailyReportSchedule?.primaryToEmail || 'kksnehapal@gmail.com'],
+                            ccEmails: siteSettings?.dailyReportSchedule?.ccEmails || ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com']
+                          }));
+                          toast.success('Loaded Meeting Recipients (TO + CC)');
+                        }}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-600/40 cursor-pointer"
+                      >
+                        <Plus size={11} /> Load Meeting Team (TO+CC)
+                      </button>
                       {siteSettings?.authorityContacts?.directorEmail && (
                         <button
                           type="button"

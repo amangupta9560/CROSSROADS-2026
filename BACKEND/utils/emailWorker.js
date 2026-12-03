@@ -26,7 +26,6 @@ const buildAttachmentsForLog = async (logDoc) => {
   }
 
   const teams = await EventTeam.find(query).sort({ appliedAt: -1 }).lean();
-  if (teams.length === 0) return [];
 
   const workbook = await buildFormattedRegistrationWorkbook(
     teams,

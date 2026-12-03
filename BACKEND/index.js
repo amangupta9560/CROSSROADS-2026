@@ -17,6 +17,11 @@ const {
   stopEmailWorker,
   processPendingEmailQueue
 } = require('./utils/emailWorker');
+const {
+  startDailyReportScheduler,
+  stopDailyReportScheduler,
+  checkAndRunDueScheduledReports
+} = require('./utils/reportScheduler');
 
 // Singleton DB connection & in-flight promise coalescing prevent cold-start storms under bursts
 let cachedDb = null;
@@ -51,6 +56,7 @@ async function connectToDatabase() {
         require('./utils/seedAdmin').ensureInitialAdminExists().catch(() => {})
       ]).catch(() => {});
       startEmailWorker();
+      startDailyReportScheduler();
       return db;
     })
     .catch((err) => {
@@ -166,23 +172,45 @@ app.use('/api', eventRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/coordinator', coordinatorRoutes);
 
+const isCronAuthorized = (req) => {
+  const cronSecret = process.env.CRON_SECRET;
+  const authHeader = String(req.headers.authorization || '');
+  const expected = cronSecret ? `Bearer ${cronSecret}` : '';
+  return (
+    Boolean(cronSecret) &&
+    authHeader.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected))
+  );
+};
+
 app.get('/api/cron/process-email-queue', async (req, res) => {
   try {
-    const cronSecret = process.env.CRON_SECRET;
-    const authHeader = String(req.headers.authorization || '');
-    const expected = cronSecret ? `Bearer ${cronSecret}` : '';
-    const isAuthorized =
-      Boolean(cronSecret) &&
-      authHeader.length === expected.length &&
-      crypto.timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected));
-
-    if (!isAuthorized) {
+    if (!isCronAuthorized(req)) {
       return res.status(401).json({ message: 'Unauthorized cron trigger' });
     }
     const result = await processPendingEmailQueue(25);
     return res.status(200).json({ ok: true, ...result });
   } catch {
     return res.status(500).json({ ok: false, message: 'Queue processing failed' });
+  }
+});
+
+// Scheduled 3x daily IST (10:00 AM, 01:00 PM, 04:00 PM) executive registration + Excel dossier webhook
+app.get('/api/cron/daily-registration-report', async (req, res) => {
+  try {
+    if (!isCronAuthorized(req)) {
+      return res.status(401).json({ message: 'Unauthorized cron trigger' });
+    }
+    const forcedSlot = typeof req.query?.slot === 'string' ? req.query.slot.trim() : null;
+    const force = String(req.query?.force || '').toLowerCase() === 'true';
+    const result = await checkAndRunDueScheduledReports({
+      forcedSlot: forcedSlot || null,
+      force,
+      triggeredBy: 'cron_http_endpoint'
+    });
+    return res.status(200).json({ ok: true, ...result });
+  } catch (err) {
+    return res.status(500).json({ ok: false, message: err.message || 'Scheduled report failed' });
   }
 });
 
@@ -260,10 +288,12 @@ if (!process.env.VERCEL && require.main === module) {
   server = app.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
     startEmailWorker();
+    startDailyReportScheduler();
   });
 
   const gracefulShutdown = (signal) => {
     console.log(`[Shutdown] Received ${signal}, draining connections...`);
+    stopDailyReportScheduler();
     stopEmailWorker();
     if (server) {
       server.close(() => {

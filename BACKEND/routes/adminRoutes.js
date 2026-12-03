@@ -29,6 +29,8 @@ const {
   sendAuthorityReport,
   sendRegistrationReport,
   sendStakeholderReport,
+  getScheduledReportStatus,
+  runScheduledReportNow,
   getEmailLogs,
   resendEmailLog,
   processEmailQueueNow,
@@ -131,6 +133,8 @@ router.put('/settings', protect, updateSettings);
 router.post('/send-registration-report', protect, sendRegistrationReport);
 router.post('/send-authority-report', protect, sendAuthorityReport);
 router.post('/send-stakeholder-report', protect, sendStakeholderReport);
+router.get('/scheduled-report/status', protect, getScheduledReportStatus);
+router.post('/scheduled-report/run-now', protect, runScheduledReportNow);
 
 // Event Coordinator Management (Create, Assign Events, Activate/Deactivate, Reset Password)
 router.get('/coordinators', protect, getCoordinators);
