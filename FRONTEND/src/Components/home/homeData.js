@@ -24,6 +24,7 @@ import shipraMam from '../../Teams/shipra-mam.jpeg';
 import neenuMam from '../../Teams/neenu-mam.jpeg';
 import pradeepSir from '../../Teams/pradeep-sir.jpeg';
 import deepakSir from '../../Teams/deepak-sir.jpeg';
+import apoorvaMam from '../../Teams/apporva-mam.jpeg';
 
 import imgReelMaking from '../../assets/ai-events/reel-making.jpg';
 import imgRangoli from '../../assets/ai-events/rangoli-competition.jpg';
@@ -243,6 +244,14 @@ export const teamMembers = [
     role: 'Program Head Management Sunstone',
     dept: 'Management Program',
     image: shipraMam,
+    category: 'Department Heads',
+    featured: false,
+  },
+  {
+    name: 'Ms. Apoorva Mishra',
+    role: 'Campus Program Manager',
+    dept: 'Stride School of Business',
+    image: apoorvaMam,
     category: 'Department Heads',
     featured: false,
   },
