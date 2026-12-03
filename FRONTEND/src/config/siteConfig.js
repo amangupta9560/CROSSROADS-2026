@@ -11,7 +11,7 @@ export const INSTITUTE_INFO = {
   shortName: 'HIET Ghaziabad',
   partnerName: 'Sunstone',
   organizerName: 'HIET Ghaziabad Annual Fest Committee',
-  email: 'techfusion@hietgroup.org',
+  email: 'crossroads2k27@hietgroup.org',
   telephone: '+91-8377916454',
   streetAddress: 'Plot No. 766, 26th KM Milestone, NH-9',
   city: 'Ghaziabad',

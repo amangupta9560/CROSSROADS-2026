@@ -252,12 +252,12 @@ export default function ContactHero() {
             accentGlow="rgba(34, 54, 104, 0.08)"
           />
           <DispatchCard
-            href="mailto:techfusion@hietgroup.org"
+            href="mailto:crossroads2k27@hietgroup.org"
             icon={Mail}
             badge="OFFICIAL EMAIL"
             title="Email"
             subtitle="Drop us a message anytime"
-            value="techfusion@hietgroup.org"
+            value="crossroads2k27@hietgroup.org"
             ctaLabel="Send Email"
             accentGlow="rgba(200, 140, 50, 0.12)"
           />

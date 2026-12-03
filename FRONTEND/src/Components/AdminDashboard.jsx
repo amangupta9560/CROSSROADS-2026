@@ -187,7 +187,7 @@ const AdminDashboard = () => {
     attachExcel: true,
     includeRosterTable: true,
     preferredSmtpUser: 'auto',
-    replyTo: 'techfusion@hietgroup.org'
+    replyTo: 'crossroads2k27@hietgroup.org'
   });
   const [newToEmailInput, setNewToEmailInput] = useState('');
   const [newCcEmailInput, setNewCcEmailInput] = useState('');
@@ -517,7 +517,7 @@ const AdminDashboard = () => {
   const handleSendQuickHodDossier = async () => {
     const hodEmail = siteSettings?.authorityContacts?.hodCseEmail || 'ag902065@gmail.com';
     const directorEmail = siteSettings?.authorityContacts?.directorEmail || 'ag0567688@gmail.com';
-    if (!window.confirm(`Send Official CROSSROADS 2k27 Dossier (Summary + Master Excel Sheet) immediately?\n\n• TO (HOD): ${hodEmail}\n• CC (Director & Coordinator): ${directorEmail}, techfusion@hietgroup.org`)) {
+    if (!window.confirm(`Send Official CROSSROADS 2k27 Dossier (Summary + Master Excel Sheet) immediately?\n\n• TO (HOD): ${hodEmail}\n• CC (Director & Coordinator): ${directorEmail}, crossroads2k27@hietgroup.org`)) {
       return;
     }
 
@@ -878,7 +878,7 @@ const AdminDashboard = () => {
         setEmailForm({
           subject: 'CROSSROADS 2k27 – Reporting Schedule & Slot Timings',
           headline: 'Official Event Schedule & Arrival Guidelines',
-          message: `Dear Participants,\n\nPlease note the reporting time and schedule for your registered event at CROSSROADS 2k27 (05 Feb & 06 Feb 2027).\n\n• Reporting Time: 09:00 AM sharp at the central registration desk\n• Document Required: College ID Card / Aadhaar Card & Team ID\n• In case of queries, reach out to techfusion@hietgroup.org or +91 8377916454.\n\nBest regards,\nTeam Tech Fusion • CROSSROADS 2k27`,
+          message: `Dear Participants,\n\nPlease note the reporting time and schedule for your registered event at CROSSROADS 2k27 (05 Feb & 06 Feb 2027).\n\n• Reporting Time: 09:00 AM sharp at the central registration desk\n• Document Required: College ID Card / Aadhaar Card & Team ID\n• In case of queries, reach out to crossroads2k27@hietgroup.org or +91 8377916454.\n\nBest regards,\nTeam Tech Fusion • CROSSROADS 2k27`,
           ctaText: 'View Schedule',
           ctaLink: `${SITE_URL}/schedule`,
           urgency: 'normal'
@@ -3129,7 +3129,7 @@ const AdminDashboard = () => {
                       )}
                       <button
                         type="button"
-                        onClick={() => addEmailsToReportField('toEmails', 'techfusion@hietgroup.org')}
+                        onClick={() => addEmailsToReportField('toEmails', 'crossroads2k27@hietgroup.org')}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer"
                       >
                         <Plus size={11} /> Team Tech Fusion
@@ -3295,7 +3295,7 @@ const AdminDashboard = () => {
                       type="email"
                       value={reportForm.replyTo}
                       onChange={(e) => setReportForm({ ...reportForm, replyTo: e.target.value })}
-                      placeholder="techfusion@hietgroup.org"
+                      placeholder="crossroads2k27@hietgroup.org"
                       className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
                     />
                   </div>

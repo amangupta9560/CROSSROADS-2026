@@ -9,7 +9,7 @@ const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu';
 const IDENTITY = {
   club: 'Team Tech Fusion',
   institute: 'Hi-Tech Institute of Engineering & Technology (HIET), Ghaziabad',
-  email: 'techfusion@hietgroup.org',
+  email: 'crossroads2k27@hietgroup.org',
   whatsappDisplay: '+91 8377916454',
   whatsappUrl: 'https://wa.me/918377916454',
   whatsappGroupUrl: WHATSAPP_GROUP_URL,
@@ -208,7 +208,7 @@ const escapeHtml = (str) => {
 /**
  * Full-bleed edge-to-edge Sunstone-aligned email document (0 outer margin & 0 outer padding)
  * displaying top global `email banner.png`, salutation/tagline zone, modular body, activated WhatsApp
- * community block, social links, and support contact (`techfusion@hietgroup.org`).
+ * community block, social links, and support contact (`crossroads2k27@hietgroup.org`).
  */
 const buildResponsiveEmailDocument = ({
   badgeText = 'ANNUAL FEST 2k27',

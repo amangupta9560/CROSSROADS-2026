@@ -66,7 +66,7 @@ const Footer = () => {
     {
       name: 'Email',
       icon: Mail,
-      url: 'mailto:techfusion@hietgroup.org',
+      url: 'mailto:crossroads2k27@hietgroup.org',
     },
   ];
 
@@ -220,11 +220,11 @@ const Footer = () => {
 
                 <div className="flex flex-col gap-2 pb-2">
                   <a
-                    href="mailto:techfusion@hietgroup.org"
+                    href="mailto:crossroads2k27@hietgroup.org"
                     className="inline-flex items-center gap-2 text-[#222222] hover:text-[#223668] font-medium transition-colors w-fit"
                   >
                     <Mail size={14} className="text-[#c88c32] shrink-0" />
-                    <span>techfusion@hietgroup.org</span>
+                    <span>crossroads2k27@hietgroup.org</span>
                   </a>
                   <a
                     href="https://wa.me/918377916454"

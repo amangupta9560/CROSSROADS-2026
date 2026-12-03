@@ -96,7 +96,7 @@ export default function Contact() {
     <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
         title="Contact Fest Helpdesk & HIET Campus Directions | CROSSROADS 2k27"
-        description="Reach the CROSSROADS 2k27 organizing committee via WhatsApp (+91 8377916454), email (techfusion@hietgroup.org), or visit HIET Ghaziabad on NH-9."
+        description="Reach the CROSSROADS 2k27 organizing committee via WhatsApp (+91 8377916454), email (crossroads2k27@hietgroup.org), or visit HIET Ghaziabad on NH-9."
         path={ROUTE_PATHS.contact}
         jsonLd={jsonLd}
       />
