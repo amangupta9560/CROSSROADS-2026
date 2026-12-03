@@ -284,7 +284,7 @@ const Events = () => {
           <div className="relative z-10 max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-4">
               <Compass size={13} className="text-[#c88c32]" />
-              <span>Registrations Open • Jan 10 – Jan 31, 2027</span>
+              <span>Registrations Open • Dec 15, 2026 – Jan 20, 2027</span>
             </span>
 
             <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">

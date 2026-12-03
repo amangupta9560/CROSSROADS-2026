@@ -292,7 +292,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
 
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#a6e3d8]/18 border border-[#a6e3d8]/35 text-[#a6e3d8] text-[10px] sm:text-xs font-semibold tracking-[0.1em] uppercase">
             <span className="w-2 h-2 rounded-full bg-[#a6e3d8] animate-pulse" />
-            <span>REGISTRATIONS: JAN 10 – JAN 31, 2027</span>
+            <span>REGISTRATIONS: DEC 15, 2026 – JAN 20, 2027</span>
           </div>
         </Motion.div>
 

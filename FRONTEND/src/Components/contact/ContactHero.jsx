@@ -235,7 +235,7 @@ export default function ContactHero() {
           className="text-sm sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed mb-10 sm:mb-12"
         >
           Join us for two unforgettable days of culture, talent, and campus celebration at Hi-Tech
-          Institute of Engineering and Technology Ghaziabad. Registrations open January 10 – January 31, 2027.
+          Institute of Engineering and Technology Ghaziabad. Registrations open December 15, 2026 – January 20, 2027.
         </Motion.p>
 
         {/* Quick-Access Direct Channels */}

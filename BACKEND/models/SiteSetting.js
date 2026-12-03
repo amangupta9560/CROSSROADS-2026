@@ -31,7 +31,7 @@ const siteSettingSchema = new mongoose.Schema({
   },
   closedMessage: {
     type: String,
-    default: 'Online registrations for CROSSROADS 2k27 run from January 10, 2027 to January 31, 2027. The main fest takes place on February 5–6, 2027. Please contact the event helpdesk at crossroads2k27@hietgroup.org for queries.'
+    default: 'Online registrations for CROSSROADS 2k27 run from December 15, 2026 to January 20, 2027. The main fest takes place on February 5–6, 2027. Please contact the event helpdesk at crossroads2k27@hietgroup.org for queries.'
   },
   eventStatus: {
     type: Map,
@@ -109,8 +109,15 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
         settings.authorityContacts.culturalHeadEmail = 'ag902065@gmail.com';
         dirty = true;
       }
-      if (settings.closedMessage && (settings.closedMessage.includes('November 20, 2026') || settings.closedMessage.includes('CROSSROADS 2026'))) {
-        settings.closedMessage = 'Online registrations for CROSSROADS 2k27 run from January 10, 2027 to January 31, 2027. The main fest takes place on February 5–6, 2027. Please contact the event helpdesk at crossroads2k27@hietgroup.org for queries.';
+      if (
+        settings.closedMessage &&
+        (
+          settings.closedMessage.includes('November 20, 2026') ||
+          settings.closedMessage.includes('January 10, 2027') ||
+          settings.closedMessage.includes('CROSSROADS 2026')
+        )
+      ) {
+        settings.closedMessage = 'Online registrations for CROSSROADS 2k27 run from December 15, 2026 to January 20, 2027. The main fest takes place on February 5–6, 2027. Please contact the event helpdesk at crossroads2k27@hietgroup.org for queries.';
         dirty = true;
       }
       if (settings.closedMessage && /techfusion@hietgroup\.org/i.test(settings.closedMessage)) {

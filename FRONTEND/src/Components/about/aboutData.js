@@ -199,13 +199,13 @@ export const timelineMilestones = [
   {
     step: '01',
     label: 'Registration Opens',
-    date: 'January 10, 2027',
+    date: 'December 15, 2026',
     detail: 'Online fest registration portal goes live',
   },
   {
     step: '02',
     label: 'Last Date to Register',
-    date: 'January 31, 2027',
+    date: 'January 20, 2027',
     detail: 'Portal locks at 11:59 PM IST',
   },
   {

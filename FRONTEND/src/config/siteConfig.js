@@ -161,7 +161,7 @@ export function buildFestivalJsonLd() {
       price: '0',
       priceCurrency: 'INR',
       availability: 'https://schema.org/InStock',
-      validFrom: '2027-01-10T00:00:00+05:30',
+      validFrom: '2026-12-15T00:00:00+05:30',
       url: `${SITE_URL}/register`,
     },
   };

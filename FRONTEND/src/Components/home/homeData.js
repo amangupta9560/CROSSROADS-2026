@@ -313,7 +313,7 @@ export const faqs = [
   {
     question: 'When do registrations start and what is the last date?',
     answer:
-      'Online registrations start on January 10, 2027 and officially close on January 31, 2027 at 11:59 PM. To ensure your team pass is generated and logistical arrangements are finalized, all participants must register online before the deadline.',
+      'Online registrations start on December 15, 2026 and officially close on January 20, 2027 at 11:59 PM. To ensure your team pass is generated and logistical arrangements are finalized, all participants must register online before the deadline.',
   },
   {
     question: 'Is there any registration fee?',

@@ -95,8 +95,8 @@ export default function CountdownPanel({ timeLeft }) {
             <span className="flex items-center gap-2 font-medium text-[#223668]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#c88c32] shrink-0" />
               <span>
-                Reg Starts: <strong className="text-[#0d0d0d]">Jan 10, 2027</strong> • Last Date:{' '}
-                <strong className="text-[#0d0d0d]">Jan 31, 2027</strong>
+                Reg Starts: <strong className="text-[#0d0d0d]">Dec 15, 2026</strong> • Last Date:{' '}
+                <strong className="text-[#0d0d0d]">Jan 20, 2027</strong>
               </span>
             </span>
             <span className="text-[11px] uppercase tracking-[0.12em] text-[#006064] font-bold bg-[#a6e3d8]/45 px-2.5 py-0.5 rounded-full">

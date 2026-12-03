@@ -845,7 +845,7 @@ const EventRegistration = () => {
     <main className="lc-root min-h-[100dvh] pt-[84px] sm:pt-[92px] pb-8 px-3 sm:px-6 lg:px-8 relative overflow-hidden bg-[#f5f6fa] flex flex-col justify-center selection:bg-[#223668] selection:text-white">
       <SeoHead
         title="Register Your Squad (Free Entry) | CROSSROADS 2k27 — HIET Ghaziabad"
-        description="Complete free online registration for CROSSROADS 2k27 Annual Fest at HIET Ghaziabad (Jan 10 – Jan 31, 2027). Autosave enabled, duplicate protection, and instant team email pass."
+        description="Complete free online registration for CROSSROADS 2k27 Annual Fest at HIET Ghaziabad (Dec 15, 2026 – Jan 20, 2027). Autosave enabled, duplicate protection, and instant team email pass."
         path={ROUTE_PATHS.register}
         jsonLd={[
           buildBreadcrumbJsonLd([
@@ -903,7 +903,7 @@ const EventRegistration = () => {
             </h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#a6e3d8]/45 border border-[#006064]/25 text-[#006064] font-mono text-[10px] font-bold whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-[#006064] animate-ping" />
-              Jan 10–31 • Feb 05–06 • Max 2 Events / Person
+              Dec 15 – Jan 20 • Feb 05–06 • Max 2 Events / Person
             </span>
           </div>
 

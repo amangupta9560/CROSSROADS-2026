@@ -318,7 +318,7 @@ const Footer = () => {
                         </p>
                       </div>
                       <p className="text-xs font-bold text-[#223668]">
-                        10 Jan – 31 Jan 2027
+                        15 Dec 2026 – 20 Jan 2027
                       </p>
                     </div>
                   </div>

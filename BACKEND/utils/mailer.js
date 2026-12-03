@@ -19,7 +19,7 @@ const IDENTITY = {
   linkedinUrl: 'https://linkedin.com/company/hiet-techfusion',
   websiteUrl: FRONTEND_URL,
   festDates: '05 Feb & 06 Feb 2027',
-  registrationWindow: 'January 10 – January 31, 2027'
+  registrationWindow: 'December 15, 2026 – January 20, 2027'
 };
 
 // Discover all configured SMTP credentials from environment variables ONLY (never hardcode secrets)

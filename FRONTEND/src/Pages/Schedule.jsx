@@ -170,7 +170,7 @@ export default function Schedule() {
 
           <p className="text-sm sm:text-lg text-white/85 max-w-xl mx-auto mb-8">
             Two days of celebrations await across HIET Ghaziabad. Lock your slot before
-            registrations close on January 31, 2027.
+            registrations close on January 20, 2027.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-2xl mx-auto">
