@@ -199,7 +199,7 @@ export const teamMembers = [
     featured: false,
   },
   {
-    name: 'Akanksha Sharma',
+    name: 'Ms. Akanksha Sharma',
     role: 'Head of Department BBA/B.Com/MBA',
     dept: 'Management & Commerce',
     image: akanshaMam,
@@ -215,7 +215,7 @@ export const teamMembers = [
     featured: false,
   },
   {
-    name: 'Pradeep Bhardwaj',
+    name: 'Mr. Pradeep Bhardwaj',
     role: 'Head of Department - ECE',
     dept: 'Electronics & Communication Engineering',
     image: pradeepSir,
@@ -223,7 +223,7 @@ export const teamMembers = [
     featured: false,
   },
   {
-    name: 'Deepak Kumar Bhaskar',
+    name: 'Mr. Deepak Kumar Bhaskar',
     role: 'Head of Department of Mechanical Engineering',
     dept: 'Mechanical Engineering',
     image: deepakSir,
@@ -231,7 +231,7 @@ export const teamMembers = [
     featured: false,
   },
   {
-    name: 'Ekta Tyagi',
+    name: 'Ms. Ekta Tyagi',
     role: 'Program Head',
     dept: 'Hi-Tech Institute of Engineering and Technology Ghaziabad',
     image: ektaMam,
