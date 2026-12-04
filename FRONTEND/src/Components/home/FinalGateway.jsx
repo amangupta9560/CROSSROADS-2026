@@ -5,6 +5,7 @@ import { ArrowRight, Compass, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import FloatingParticles from './FloatingParticles.jsx';
 import { TempleDivider } from './OrnamentDivider.jsx';
+import { CircularTextRing } from './ReactBitsMotion.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +22,8 @@ export default function FinalGateway({ registrationOpen }) {
   const bgRef = useRef(null);
   const portalBeamRef = useRef(null);
   const wordsContainerRef = useRef(null);
+  const leftFrameRef = useRef(null);
+  const rightFrameRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,21 +67,60 @@ export default function FinalGateway({ registrationOpen }) {
         );
       }
 
-      if (wordsContainerRef.current) {
-        const wordEls = wordsContainerRef.current.querySelectorAll('.lc-finale-word');
+      // Parting side horizon gate frames
+      if (leftFrameRef.current && rightFrameRef.current) {
         gsap.fromTo(
-          wordEls,
-          { opacity: 0.22, y: 18 },
+          leftFrameRef.current,
+          { x: 36, opacity: 0.2 },
           {
-            opacity: 1,
-            y: 0,
-            stagger: 0.18,
+            x: 0,
+            opacity: 0.85,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 80%',
+              start: 'top 85%',
               end: 'center center',
-              scrub: 0.6,
+              scrub: 0.65,
+              refreshPriority: 0,
+            },
+          }
+        );
+        gsap.fromTo(
+          rightFrameRef.current,
+          { x: -36, opacity: 0.2 },
+          {
+            x: 0,
+            opacity: 0.85,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 85%',
+              end: 'center center',
+              scrub: 0.65,
+              refreshPriority: 0,
+            },
+          }
+        );
+      }
+
+      // Hacknovate-inspired character-by-character scroll assembly
+      if (wordsContainerRef.current) {
+        const charEls = wordsContainerRef.current.querySelectorAll('.lc-finale-char');
+        gsap.fromTo(
+          charEls,
+          { opacity: 0.16, y: 26, rotateX: 38, scale: 0.9 },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            stagger: 0.045,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 84%',
+              end: 'center center',
+              scrub: 0.55,
               refreshPriority: 0,
             },
           }
@@ -120,6 +162,33 @@ export default function FinalGateway({ registrationOpen }) {
         />
       </div>
 
+      {/* Circular Portal Vortex Ring */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.14]"
+      >
+        <CircularTextRing
+          text="JOIN CROSSROADS 2K27 • REGISTER FREE • FEB 05–06 • "
+          sizeClass="w-[340px] h-[340px] sm:w-[500px] sm:h-[500px]"
+          textColor="#dec8a0"
+          ringColor="#c88c32"
+          baseSpeed={7}
+          direction={-1}
+        />
+      </div>
+
+      {/* Parting Horizon Corner Brackets */}
+      <div
+        ref={leftFrameRef}
+        aria-hidden="true"
+        className="hidden md:block pointer-events-none absolute left-8 lg:left-16 top-1/2 -translate-y-1/2 w-10 h-44 border-l-2 border-t-2 border-b-2 border-[#dec8a0]/40 rounded-l-lg"
+      />
+      <div
+        ref={rightFrameRef}
+        aria-hidden="true"
+        className="hidden md:block pointer-events-none absolute right-8 lg:right-16 top-1/2 -translate-y-1/2 w-10 h-44 border-r-2 border-t-2 border-b-2 border-[#dec8a0]/40 rounded-r-lg"
+      />
+
       <FloatingParticles density="normal" />
 
       <div className="relative z-10 max-w-4xl mx-auto">
@@ -128,19 +197,25 @@ export default function FinalGateway({ registrationOpen }) {
           <span>HIET GHAZIABAD // JOIN CROSSROADS 2k27</span>
         </span>
 
-        {/* Kinetic Scroll-Lit Display Words (Desktop + Mobile) */}
+        {/* Kinetic Scroll-Assembled Character Display Words */}
         <h2
           ref={wordsContainerRef}
+          style={{ perspective: '900px' }}
           className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1"
         >
           {FINALE_WORDS.map((word) => (
             <span
               key={word.text}
-              className={`lc-finale-word inline-block ${
-                word.gold ? 'text-[#dec8a0]' : 'text-white'
-              }`}
+              className={`inline-flex ${word.gold ? 'text-[#dec8a0]' : 'text-white'}`}
             >
-              {word.text}
+              {word.text.split('').map((ch, charIdx) => (
+                <span
+                  key={`${word.text}-${charIdx}`}
+                  className="lc-finale-char inline-block will-change-transform"
+                >
+                  {ch}
+                </span>
+              ))}
             </span>
           ))}
         </h2>

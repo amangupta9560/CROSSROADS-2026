@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../Components/home/lostCivilization.css';
 import SeoHead from '../Components/common/SeoHead.jsx';
 import PreloaderCurtain from '../Components/home/PreloaderCurtain.jsx';
+import StackingChapter from '../Components/about/StackingChapter.jsx';
 import HeroSection from '../Components/home/HeroSection.jsx';
 import FeaturedArenas from '../Components/home/FeaturedArenas.jsx';
 import StatsSection from '../Components/home/StatsSection.jsx';
@@ -133,11 +134,29 @@ const Home = () => {
       />
       <PreloaderCurtain />
       <HeroSection timeLeft={timeLeft} registrationOpen={registrationOpen} />
-      <FeaturedArenas />
-      <StatsSection />
+
+      {/* Overlapping Pair 1: StatsSection glides smoothly over FeaturedArenas */}
+      <div className="relative">
+        <StackingChapter anchorId="arenas" zIndex={10} isFirst>
+          <FeaturedArenas />
+        </StackingChapter>
+        <StackingChapter anchorId="scale" zIndex={20} isLast>
+          <StatsSection />
+        </StackingChapter>
+      </div>
+
       <PrizeShowcase />
-      <LeadershipSection teamCategory={teamCategory} setTeamCategory={setTeamCategory} />
-      <EducationalPartnersSection />
+
+      {/* Overlapping Pair 2: EducationalPartnersSection glides over LeadershipSection */}
+      <div className="relative">
+        <StackingChapter anchorId="guardians" zIndex={10} isFirst>
+          <LeadershipSection teamCategory={teamCategory} setTeamCategory={setTeamCategory} />
+        </StackingChapter>
+        <StackingChapter anchorId="partners" zIndex={20} isLast>
+          <EducationalPartnersSection />
+        </StackingChapter>
+      </div>
+
       <FAQSection openFAQ={openFAQ} toggleFAQ={toggleFAQ} />
       <FinalGateway registrationOpen={registrationOpen} />
     </main>

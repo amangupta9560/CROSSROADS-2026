@@ -4,6 +4,7 @@ import { Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { institutionalPartners, teamMembers } from './homeData.js';
 import { CornerFiligree, TempleDivider } from './OrnamentDivider.jsx';
+import { BlurText, ShinyText } from './ReactBitsMotion.jsx';
 
 function GuardianCard({ member, idx }) {
   const cardRef = useRef(null);
@@ -29,10 +30,20 @@ function GuardianCard({ member, idx }) {
   return (
     <Motion.article
       layout
-      initial={{ opacity: 0, scale: 0.96, y: 18 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
+      initial={
+        prefersReducedMotion
+          ? false
+          : { opacity: 0, scale: 0.94, y: 26, rotateZ: idx % 2 === 0 ? -1.5 : 1.5 }
+      }
+      whileInView={{ opacity: 1, scale: 1, y: 0, rotateZ: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
       exit={{ opacity: 0, scale: 0.94, y: 10 }}
-      transition={{ duration: 0.38, delay: Math.min(idx * 0.035, 0.2), ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        type: 'spring',
+        stiffness: 160,
+        damping: 20,
+        delay: Math.min((idx % 4) * 0.055, 0.22),
+      }}
       className="h-full"
     >
       <div
@@ -98,7 +109,7 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
 
   return (
     <section
-      id="guardians"
+      aria-label="Fest Leadership and Patrons"
       className="relative z-10 py-18 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f6fa] border-t border-[#0d0d0d]/10"
     >
       <div className="max-w-7xl mx-auto">
@@ -113,7 +124,9 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
             Council &amp; Patronage
           </span>
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
-            FEST <span className="text-[#c88c32]">LEADERSHIP</span> &amp; PATRONS
+            <BlurText text="FEST" wordClassName="text-[#0d0d0d]" />{' '}
+            <ShinyText className="text-[#c88c32]">LEADERSHIP</ShinyText>{' '}
+            <BlurText text="& PATRONS" wordClassName="text-[#0d0d0d]" delay={0.1} />
           </h2>
           <TempleDivider className="my-4" />
           <p className="text-[#6e6e6e] text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">

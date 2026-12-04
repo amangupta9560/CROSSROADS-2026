@@ -1,16 +1,42 @@
-import { useState } from 'react';
-import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion as Motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight, Calendar, ChevronLeft, ChevronRight, Compass, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { featuredEvents } from './homeData.js';
 import { CornerFiligree, TempleDivider } from './OrnamentDivider.jsx';
+import { BlurText, ScrollVelocityMarquee, ShinyText } from './ReactBitsMotion.jsx';
+
+const MARQUEE_EVENT_NAMES = featuredEvents.map((e) => e.title);
 
 export default function FeaturedArenas() {
   const prefersReducedMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
+  const sectionRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 26,
+    mass: 0.4,
+  });
+
+  // Circular scroll-linked rotation for the orbital event dial
+  const dialScrollRotate = useTransform(smoothScroll, [0, 1], [-45, 225]);
+  const spotlightScale = useTransform(smoothScroll, [0, 0.25], [0.95, 1]);
 
   const current = featuredEvents[activeIdx] || featuredEvents[0];
   const CurrentIcon = current.icon;
+  const activeAngle = (activeIdx / featuredEvents.length) * 360;
 
   const handleStep = (delta) => {
     setActiveIdx((prev) => (prev + delta + featuredEvents.length) % featuredEvents.length);
@@ -19,15 +45,25 @@ export default function FeaturedArenas() {
   return (
     <section
       id="arenas"
+      ref={sectionRef}
       aria-label="Explore All 17 Annual Fest Events"
-      className="relative z-10 w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#f5f6fa] border-t border-[#223668]/10 overflow-hidden"
+      className="relative z-10 w-full pb-16 sm:pb-20 bg-[#f5f6fa] border-t border-[#223668]/10 overflow-hidden"
     >
+      {/* Scroll-Velocity Kinetic Marquee Strip */}
+      <div className="bg-[#151f38] border-b border-[#dec8a0]/25 py-3 mb-12 sm:mb-14 shadow-md">
+        <ScrollVelocityMarquee
+          items={MARQUEE_EVENT_NAMES}
+          baseVelocity={-2.6}
+          itemClassName="lc-font-heading text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#dec8a0]"
+        />
+      </div>
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 w-[56rem] h-[22rem] bg-[radial-gradient(ellipse_at_center,rgba(34,54,104,0.06),transparent_70%)]"
+        className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[56rem] h-[22rem] bg-[radial-gradient(ellipse_at_center,rgba(34,54,104,0.06),transparent_70%)]"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#223668]/15 text-[#223668] text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase mb-3 shadow-xs">
@@ -36,7 +72,9 @@ export default function FeaturedArenas() {
           </div>
 
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
-            FEATURED <span className="text-[#c88c32]">ANNUAL FEST</span> EVENTS
+            <BlurText text="FEATURED" wordClassName="text-[#0d0d0d]" />{' '}
+            <ShinyText className="text-[#c88c32]">ANNUAL FEST</ShinyText>{' '}
+            <BlurText text="EVENTS" wordClassName="text-[#0d0d0d]" delay={0.12} />
           </h2>
 
           <TempleDivider className="my-3.5" />
@@ -47,12 +85,29 @@ export default function FeaturedArenas() {
           </p>
         </div>
 
-        {/* Interactive Spotlight Preview Panel */}
-        <div className="rounded-2xl bg-white border border-[#223668]/15 shadow-[0_20px_50px_rgba(34,54,104,0.1)] p-4 sm:p-7 mb-10 relative overflow-hidden">
+        {/* Interactive Spotlight Preview Panel with Circular Orbital Dial */}
+        <Motion.div
+          style={!prefersReducedMotion ? { scale: spotlightScale } : undefined}
+          className="rounded-2xl bg-white border border-[#223668]/15 shadow-[0_20px_50px_rgba(34,54,104,0.1)] p-4 sm:p-7 mb-10 relative overflow-hidden will-change-transform"
+        >
           <CornerFiligree className="absolute top-2.5 left-2.5 opacity-80" />
           <CornerFiligree className="absolute top-2.5 right-2.5 rotate-90 opacity-80" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          {/* Circular Scroll-Driven Background Orbital Compass */}
+          <Motion.div
+            aria-hidden="true"
+            style={!prefersReducedMotion ? { rotate: dialScrollRotate } : undefined}
+            className="pointer-events-none hidden md:block absolute -right-14 -bottom-14 w-56 h-56 opacity-[0.07] text-[#223668]"
+          >
+            <svg viewBox="0 0 200 200" fill="none" className="w-full h-full">
+              <circle cx="100" cy="100" r="88" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" />
+              <circle cx="100" cy="100" r="64" stroke="#c88c32" strokeWidth="1.2" />
+              <polygon points="100,10 108,28 92,28" fill="#c88c32" />
+              <circle cx="100" cy="100" r="6" fill="currentColor" />
+            </svg>
+          </Motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
             {/* Spotlight Image */}
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-[#223668]/15 bg-[#151f38]">
@@ -96,7 +151,24 @@ export default function FeaturedArenas() {
                     <span>{current.chamber}</span>
                   </span>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
+                    {/* Interactive Circular Orbital Event Ring Indicator */}
+                    <div
+                      aria-hidden="true"
+                      className="hidden sm:flex relative w-8 h-8 items-center justify-center rounded-full bg-[#f5f6fa] border border-[#223668]/15"
+                    >
+                      <Motion.div
+                        animate={prefersReducedMotion ? undefined : { rotate: activeAngle }}
+                        transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+                        className="absolute inset-0 flex items-start justify-center p-[2px]"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#c88c32]" />
+                      </Motion.div>
+                      <span className="font-mono text-[9px] font-bold text-[#223668]">
+                        {current.glyph}
+                      </span>
+                    </div>
+
                     <button
                       type="button"
                       onClick={() => handleStep(-1)}
@@ -116,21 +188,36 @@ export default function FeaturedArenas() {
                   </div>
                 </div>
 
-                <h3 className="lc-font-display text-2xl sm:text-3xl font-extrabold text-[#223668] mb-3 leading-tight">
-                  {current.title}
-                </h3>
+                <AnimatePresence mode="wait">
+                  <Motion.div
+                    key={current.title}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <h3 className="lc-font-display text-2xl sm:text-3xl font-extrabold text-[#223668] mb-3 leading-tight">
+                      {current.title}
+                    </h3>
 
-                <p className="text-sm sm:text-base text-[#222222]/85 leading-relaxed mb-6">
-                  {current.desc}
-                </p>
+                    <p className="text-sm sm:text-base text-[#222222]/85 leading-relaxed mb-6">
+                      {current.desc}
+                    </p>
+                  </Motion.div>
+                </AnimatePresence>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   to={current.link}
-                  className="px-6 py-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center gap-2 shadow-md transition-colors"
+                  className="lc-gold-btn px-6 py-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center gap-2 shadow-md transition-colors"
+                  style={{ backgroundColor: '#c88c32' }}
                 >
-                  <span>{current.urlSlug === 'closing-ceremony' ? 'View Ceremony Details' : 'Register Free'}</span>
+                  <span>
+                    {current.urlSlug === 'closing-ceremony'
+                      ? 'View Ceremony Details'
+                      : 'Register Free'}
+                  </span>
                   <ArrowRight size={14} />
                 </Link>
 
@@ -145,16 +232,29 @@ export default function FeaturedArenas() {
               </div>
             </div>
           </div>
-        </div>
+        </Motion.div>
 
-        {/* All 17 AI-Generated Event Cards in Exact Schedule Sequence */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 mb-10">
+        {/* All 17 Event Cards with 3D Perspective Flip-Up Cascade */}
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 mb-10"
+          style={{ perspective: 1100 }}
+        >
           {featuredEvents.map((event, idx) => {
             const isSelected = idx === activeIdx;
             const Icon = event.icon;
             return (
-              <div
+              <Motion.div
                 key={event.title}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, y: 24, rotateX: 16, scale: 0.96 }
+                }
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.48,
+                  delay: Math.min((idx % 5) * 0.055, 0.24),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 onClick={() => setActiveIdx(idx)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -164,7 +264,7 @@ export default function FeaturedArenas() {
                 }}
                 role="button"
                 tabIndex={0}
-                className={`group rounded-xl overflow-hidden bg-white border transition-all duration-300 flex flex-col justify-between cursor-pointer ${
+                className={`group rounded-xl overflow-hidden bg-white border transition-all duration-300 flex flex-col justify-between cursor-pointer will-change-transform ${
                   isSelected
                     ? 'border-[#c88c32] ring-2 ring-[#c88c32]/30 shadow-[0_12px_28px_rgba(34,54,104,0.14)] -translate-y-1'
                     : 'border-[#0d0d0d]/10 hover:border-[#223668]/35 shadow-[4px_4px_12px_rgba(13,13,13,0.04)] hover:-translate-y-1'
@@ -211,7 +311,7 @@ export default function FeaturedArenas() {
                     <ArrowRight size={12} />
                   </Link>
                 </div>
-              </div>
+              </Motion.div>
             );
           })}
         </div>

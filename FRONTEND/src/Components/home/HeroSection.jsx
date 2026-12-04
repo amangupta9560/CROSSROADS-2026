@@ -18,6 +18,7 @@ import CountdownPanel from './CountdownPanel.jsx';
 import FloatingParticles from './FloatingParticles.jsx';
 import { TempleDivider } from './OrnamentDivider.jsx';
 import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
+import { BlurText, CircularTextRing, DecryptedText, ShinyText } from './ReactBitsMotion.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,6 +73,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
   const commandLayerRef = useRef(null);
   const prologueLayerRef = useRef(null);
   const watermarkRef = useRef(null);
+  const heroRingRef = useRef(null);
 
   // Mobile/Tablet smooth GPU scroll-linked background depth (no pin trap on touch devices)
   const { scrollYProgress: mobileScroll } = useScroll({
@@ -168,6 +170,15 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
       if (watermarkRef.current) {
         tl.fromTo(watermarkRef.current, { xPercent: 12 }, { xPercent: -14, ease: 'none' }, 0.25);
       }
+
+      if (heroRingRef.current) {
+        tl.fromTo(
+          heroRingRef.current,
+          { rotate: 0, scale: 0.92 },
+          { rotate: 140, scale: 1.15, ease: 'none' },
+          0
+        );
+      }
     });
 
     return () => mm.revert();
@@ -252,9 +263,18 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-b from-[#16203a]/70 via-transparent to-[#151f38]/92"
       />
 
-      {/* LAYER 3: GPU Floating Bokeh Sparks */}
-      <div className="absolute inset-0 z-[3] pointer-events-none">
+      {/* LAYER 3: GPU Floating Bokeh Sparks & Circular Astrolabe Ring */}
+      <div className="absolute inset-0 z-[3] pointer-events-none flex items-center justify-center overflow-hidden">
         <FloatingParticles density={isPhone ? 'sparse' : 'normal'} />
+        <div ref={heroRingRef} className="opacity-[0.14] will-change-transform hidden sm:block">
+          <CircularTextRing
+            text="CROSSROADS 2K27 • HIET GHAZIABAD • INNOVATION • CULTURE • "
+            sizeClass="w-[520px] h-[520px] lg:w-[680px] lg:h-[680px]"
+            textColor="#dec8a0"
+            ringColor="#c88c32"
+            baseSpeed={6}
+          />
+        </div>
       </div>
 
       {/* BEAT 1: IMMEDIATE HERO COMMAND SCREEN */}
@@ -281,7 +301,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         >
           <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-white/14 border border-white/25 text-white text-xs sm:text-sm md:text-base font-bold tracking-[0.1em] uppercase shadow-md backdrop-blur-md">
             <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#dec8a0] shrink-0" />
-            <span>05–06 FEBRUARY 2027</span>
+            <DecryptedText text="05–06 FEBRUARY 2027" speedMs={24} />
           </div>
 
           <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#a6e3d8]/20 border border-[#a6e3d8]/45 text-[#a6e3d8] text-xs sm:text-sm md:text-base font-bold tracking-[0.08em] uppercase shadow-md backdrop-blur-md">
@@ -297,12 +317,14 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           className="max-w-5xl mx-auto mb-5"
         >
           <h1 className="lc-font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-extrabold tracking-tight leading-[1.03] drop-shadow-[0_12px_36px_rgba(10,16,32,0.55)]">
-            <span className="text-white block sm:inline">CROSSROADS</span>{' '}
-            <span className="text-[#dec8a0]">2k27</span>
+            <BlurText text="CROSSROADS" immediate wordClassName="text-white" stagger={0.08} />{' '}
+            <ShinyText className="text-[#dec8a0]" shimmerColor="rgba(255,244,214,0.95)">
+              2k27
+            </ShinyText>
           </h1>
 
           <p className="lc-font-heading mt-3 text-sm sm:text-lg md:text-xl tracking-[0.24em] uppercase text-[#dec8a0] font-bold">
-            THE ANNUAL FEST
+            <ShinyText>THE ANNUAL FEST</ShinyText>
           </p>
 
           <TempleDivider className="my-3.5" />
