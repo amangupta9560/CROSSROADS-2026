@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion as Motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import {
+  motion as Motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import '../Components/home/lostCivilization.css';
@@ -18,6 +24,8 @@ import {
   buildOrganizationJsonLd,
 } from '../config/siteConfig.js';
 
+const FORMINIT_ENDPOINT = 'https://forminit.com/f/ar7gq3aqeeg';
+
 export default function Contact() {
   const [formSuccess, setFormSuccess] = useState(false);
   const [formError, setFormError] = useState('');
@@ -30,8 +38,15 @@ export default function Contact() {
     target: gatewayRef,
     offset: ['start end', 'end start'],
   });
-  const portalScale = useTransform(gatewayScroll, [0, 1], [1.14, 1.0]);
-  const portalDiscRotate = useTransform(gatewayScroll, [0, 1], [-18, 28]);
+  const smoothGateway = useSpring(gatewayScroll, {
+    stiffness: 140,
+    damping: 26,
+    mass: 0.4,
+  });
+
+  const portalScale = useTransform(smoothGateway, [0, 1], [1.1, 1.0]);
+  const portalDiscRotate = useTransform(smoothGateway, [0, 1], [-16, 24]);
+  const portalContentY = useTransform(smoothGateway, [0, 1], [18, -8]);
 
   const jsonLd = useMemo(
     () => [
@@ -52,13 +67,13 @@ export default function Contact() {
   );
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e, resetFields) => {
     e.preventDefault();
     setIsSubmitting(true);
     setFormError('');
@@ -68,7 +83,7 @@ export default function Contact() {
     const formData = new FormData(form);
 
     try {
-      const response = await fetch('https://forminit.com/f/azygdkgb', {
+      const response = await fetch(FORMINIT_ENDPOINT, {
         method: 'POST',
         body: formData,
       });
@@ -76,6 +91,7 @@ export default function Contact() {
       if (response.ok) {
         setFormSuccess(true);
         form.reset();
+        resetFields?.();
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
         timeoutRef.current = setTimeout(() => setFormSuccess(false), 5000);
       } else {
@@ -95,19 +111,19 @@ export default function Contact() {
   return (
     <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="Contact Fest Helpdesk & HIET Campus Directions | CROSSROADS 2k27"
-        description="Reach the CROSSROADS 2k27 organizing committee via WhatsApp (+91 8377916454), email (crossroads2k27@hietgroup.org), or visit HIET Ghaziabad on NH-9."
+        title="Contact Fest Convenors & HIET Campus Directions | CROSSROADS 2k27"
+        description="Connect with CROSSROADS 2k27 Convenors (Mr. Bhaskar Sharma & Dr. Tripti Choudhary) on WhatsApp, email (crossroads2k27@hietgroup.org), or visit HIET Ghaziabad on NH-9."
         path={ROUTE_PATHS.contact}
         jsonLd={jsonLd}
       />
       <ContactScrollProgress />
 
-      {/* Chapter 01: Dispatch Beacon Hero & Direct Channels */}
+      {/* Chapter 01: Compact Dispatch Beacon Hero & Our Convenors */}
       <StackingChapter anchorId="contact-dispatch" zIndex={10} isFirst>
         <ContactHero />
       </StackingChapter>
 
-      {/* Chapter 02: Expedition Message Tablet & HIET Campus Locator */}
+      {/* Chapter 02: Compact Expedition Message Tablet & HIET Campus Locator */}
       <StackingChapter anchorId="contact-transmit" zIndex={20}>
         <ContactFormSection
           formSuccess={formSuccess}
@@ -117,12 +133,12 @@ export default function Contact() {
         />
       </StackingChapter>
 
-      {/* Chapter 03: Final Expedition Gateway */}
+      {/* Chapter 03: Compact Final Expedition Gateway */}
       <StackingChapter anchorId="contact-portal" zIndex={30} isLast>
         <section
           ref={gatewayRef}
           aria-label="Annual Fest Registration Portal"
-          className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 text-center overflow-hidden ss-navy-section ss-dark"
+          className="relative py-11 sm:py-16 px-4 sm:px-6 lg:px-8 text-center overflow-hidden ss-navy-section ss-dark"
         >
           <Motion.div
             aria-hidden="true"
@@ -133,7 +149,7 @@ export default function Contact() {
               src="/assets/sunstone-fest/gateway-celebration.jpg"
               alt="CROSSROADS 2k27 Campus Celebration"
               loading="lazy"
-              className="w-full h-full object-cover opacity-45"
+              className="w-full h-full object-cover opacity-40"
             />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,54,104,0.52)_0%,rgba(22,37,75,0.88)_72%,rgba(21,31,56,0.97)_100%)]" />
           </Motion.div>
@@ -144,7 +160,7 @@ export default function Contact() {
           >
             <Motion.div
               style={!prefersReduced ? { rotate: portalDiscRotate } : undefined}
-              className="w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] opacity-[0.12] text-[#dec8a0] will-change-transform"
+              className="w-[260px] h-[260px] sm:w-[380px] sm:h-[380px] opacity-[0.12] text-[#dec8a0] will-change-transform"
             >
               <AncientSunDisc className="w-full h-full" />
             </Motion.div>
@@ -152,27 +168,34 @@ export default function Contact() {
 
           <FloatingParticles density="sparse" />
 
-          <div className="relative z-10 max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-4">
-              <Compass size={13} className="text-[#c88c32]" />
+          <Motion.div
+            style={!prefersReduced ? { y: portalContentY } : undefined}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 max-w-3xl mx-auto will-change-transform"
+          >
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-[10px] uppercase tracking-[0.2em] font-bold mb-3">
+              <Compass size={12} className="text-[#c88c32]" />
               <span>HIET GHAZIABAD</span>
             </span>
 
-            <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+            <h2 className="lc-font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
               JOIN <span className="text-[#dec8a0]">CROSSROADS 2k27</span>
             </h2>
 
-            <TempleDivider className="my-4" />
+            <TempleDivider className="my-2.5" />
 
-            <p className="text-sm sm:text-lg text-white/85 max-w-xl mx-auto mb-8">
+            <p className="text-xs sm:text-base text-white/85 max-w-xl mx-auto mb-6">
               Got your question answered? Explore all 17 Annual Fest events or register your squad
               before entries close on January 20, 2027.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-md mx-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md mx-auto">
               <Link
                 to={ROUTE_PATHS.register}
-                className="flex-1 px-7 py-4 rounded bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all group"
+                className="lc-gold-btn flex-1 px-6 py-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all group"
               >
                 <span>Register Your Squad</span>
                 <ArrowUpRight
@@ -183,13 +206,13 @@ export default function Contact() {
 
               <Link
                 to="/events"
-                className="px-6 py-4 rounded bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all"
+                className="px-5 py-3 rounded-lg bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all"
               >
                 <span>Explore Events</span>
                 <ArrowRight size={15} className="text-[#c88c32]" />
               </Link>
             </div>
-          </div>
+          </Motion.div>
         </section>
       </StackingChapter>
     </main>
