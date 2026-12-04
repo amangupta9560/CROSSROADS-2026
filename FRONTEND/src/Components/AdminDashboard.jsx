@@ -1,4 +1,4 @@
-// AdminDashboard.jsx - Comprehensive CROSSROADS 2027 Management Suite with Persistent Round Robin SMTP
+// AdminDashboard.jsx - Comprehensive CROSSROADS 2k27 Management Suite with Persistent Round Robin SMTP
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';

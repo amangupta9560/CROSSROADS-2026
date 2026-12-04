@@ -84,7 +84,7 @@ export default function StatsReveal() {
               BY THE <span className="text-[#c88c32]">NUMBERS</span>
             </h2>
             <GhostTypeText
-              text="CROSSROADS 2027 METRICS // "
+              text="CROSSROADS 2k27 METRICS // "
               completions={[
                 '5,000 CAMPUS FOOTFALL',
                 '17 ANNUAL EVENTS',
@@ -97,7 +97,7 @@ export default function StatsReveal() {
           </div>
 
           <p className="text-[#6e6e6e] text-sm sm:text-base max-w-lg leading-relaxed">
-            Celebrated across 17 CROSSROADS 2027 events hosted at{' '}
+            Celebrated across 17 CROSSROADS 2k27 events hosted at{' '}
             <a
               href="https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad"
               target="_blank"

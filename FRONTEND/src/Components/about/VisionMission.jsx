@@ -108,7 +108,7 @@ export default function VisionMission() {
           className="text-center mb-12 sm:mb-14"
         >
           <span className="inline-block px-4 py-1.5 rounded-full bg-white border border-[#223668]/15 text-[#223668] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-4 shadow-xs">
-            CROSSROADS 2027 Pillars
+            CROSSROADS 2k27 Pillars
           </span>
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
             OUR <span className="text-[#c88c32]">VISION</span> &amp;{' '}
@@ -134,7 +134,7 @@ export default function VisionMission() {
             eyebrow="North Star"
             title="Our Vision"
             primaryText="To cultivate a vibrant student ecosystem where technical innovation, cultural talent, artistic creativity, and leadership flourish together."
-            secondaryText="We envision CROSSROADS 2027 as the signature fest of Hi-Tech Institute of Engineering & Technology Ghaziabad, inspiring lifelong collaboration and campus pride."
+            secondaryText="We envision CROSSROADS 2k27 as the signature fest of Hi-Tech Institute of Engineering & Technology Ghaziabad, inspiring lifelong collaboration and campus pride."
             parallaxY={leftPillarY}
           />
 

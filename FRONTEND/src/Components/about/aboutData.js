@@ -65,7 +65,7 @@ export const uniqueFeatures = [
     icon: Rocket,
     rune: 'PILLAR 01',
     title: 'Zero Registration Fees',
-    desc: '100% free participation across every track so talent—not budgets—decides who steps onto the CROSSROADS 2027 stage.',
+    desc: '100% free participation across every track so talent—not budgets—decides who steps onto the CROSSROADS 2k27 stage.',
   },
   {
     icon: Users,
@@ -83,7 +83,7 @@ export const uniqueFeatures = [
     icon: Trophy,
     rune: 'PILLAR 04',
     title: '₹3 Lakh+ Cash Prize Pool',
-    desc: 'Winners earn up to ₹3 Lakh in cash prizes, rolling trophies, and verifiable merit certificates across all 17 CROSSROADS 2027 events.',
+    desc: 'Winners earn up to ₹3 Lakh in cash prizes, rolling trophies, and verifiable merit certificates across all 17 CROSSROADS 2k27 events.',
   },
   {
     icon: Zap,
@@ -233,7 +233,7 @@ export const timelineMilestones = [
   },
   {
     step: '03',
-    label: 'CROSSROADS 2027 Dates',
+    label: 'CROSSROADS 2k27 Dates',
     date: '05 Feb & 06 Feb 2027',
     detail: 'Hi-Tech Institute of Engineering & Technology Ghaziabad',
   },

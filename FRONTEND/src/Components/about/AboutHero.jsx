@@ -13,7 +13,7 @@ const HERO_WORDS = [
   { text: 'STORY', gold: true },
   { text: 'BEHIND', gold: false },
   { text: 'CROSSROADS', gold: false },
-  { text: '2027', gold: true },
+  { text: '2k27', gold: true },
 ];
 
 export default function AboutHero() {
@@ -261,7 +261,7 @@ export default function AboutHero() {
             className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed mb-3"
           >
             Two unforgettable days of campus innovation, culture, artistry, and celebration.
-            Welcome to CROSSROADS 2027.
+            Welcome to CROSSROADS 2k27.
           </Motion.p>
 
           {/* GhostType Predictive Subtitle */}

@@ -98,7 +98,7 @@ export default function ExpeditionTimeline() {
             <span>Official 2k27 Key Dates</span>
           </span>
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-[#0d0d0d] tracking-tight">
-            THE CROSSROADS 2027 <span className="text-[#c88c32]">TIMELINE</span>
+            THE CROSSROADS 2k27 <span className="text-[#c88c32]">TIMELINE</span>
           </h2>
           <TempleDivider className="my-4" />
           <p className="inline-flex items-center gap-2 text-xs sm:text-sm md:text-base text-[#223668] tracking-[0.12em] uppercase font-bold">

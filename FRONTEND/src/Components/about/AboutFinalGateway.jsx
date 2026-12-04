@@ -94,14 +94,14 @@ export default function AboutFinalGateway() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Final CROSSROADS 2027 Gateway"
+      aria-label="Final CROSSROADS 2k27 Gateway"
       className="relative min-h-[85dvh] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center overflow-hidden ss-navy-section ss-dark"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
           ref={bgRef}
           src="/assets/sunstone-fest/gateway-celebration.jpg"
-          alt="CROSSROADS 2027 Celebration at Hi-Tech Institute of Engineering & Technology Ghaziabad"
+          alt="CROSSROADS 2k27 Celebration at Hi-Tech Institute of Engineering & Technology Ghaziabad"
           loading="lazy"
           className="w-full h-full object-cover object-center opacity-50 will-change-transform"
         />
@@ -159,7 +159,7 @@ export default function AboutFinalGateway() {
         </div>
 
         <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed mb-4">
-          Your moment awaits. Be part of CROSSROADS 2027 at{' '}
+          Your moment awaits. Be part of CROSSROADS 2k27 at{' '}
           <a
             href="https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad"
             target="_blank"
@@ -200,7 +200,7 @@ export default function AboutFinalGateway() {
 
         <div className="pt-7 border-t border-white/15 text-xs sm:text-sm text-white/75 space-y-1.5">
           <p className="lc-font-heading text-[#dec8a0] font-bold tracking-wider">
-            CROSSROADS 2027 | 05 Feb &amp; 06 Feb 2027
+            CROSSROADS 2k27 | 05 Feb &amp; 06 Feb 2027
           </p>
           <p className="text-white/75 text-sm sm:text-base font-medium">
             Registration Window: December 15, 2026 – January 20, 2027 •{' '}

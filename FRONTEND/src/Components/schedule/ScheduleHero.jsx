@@ -64,7 +64,7 @@ export default function ScheduleHero({
         </div>
 
         <h1 className="lc-font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-2">
-          CROSSROADS <span className="text-[#dec8a0]">2027</span>
+          CROSSROADS <span className="text-[#dec8a0]">2k27</span>
         </h1>
 
         <TempleDivider className="my-3.5" />

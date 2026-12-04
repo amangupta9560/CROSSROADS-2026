@@ -75,7 +75,7 @@ function RelicCard({ feature, idx, isMobileCard = false }) {
           aria-hidden="true"
           className="relative z-10 mt-6 pt-4 border-t border-[#0d0d0d]/10 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#223668]/75 font-bold"
         >
-          <span>CROSSROADS 2027</span>
+          <span>CROSSROADS 2k27</span>
           <span className="text-[#c88c32]">HIGHLIGHTS</span>
         </div>
       </div>
@@ -224,7 +224,7 @@ export default function FeatureChambers() {
         <div>
           <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[11px] uppercase tracking-[0.2em] font-bold mb-3">
             <Compass size={12} className="text-[#c88c32]" />
-            <span>CROSSROADS 2027 Highlights // Scroll Horizontally</span>
+            <span>CROSSROADS 2k27 Highlights // Scroll Horizontally</span>
           </span>
           <h2 className="lc-font-display text-3xl lg:text-5xl font-extrabold text-white tracking-tight">
             WHAT MAKES <span className="text-[#dec8a0]">CROSSROADS</span> STAND OUT

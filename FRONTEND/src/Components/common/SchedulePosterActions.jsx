@@ -1,7 +1,7 @@
 import { Download, ExternalLink, FileText } from 'lucide-react';
 
 /**
- * Reusable CTA buttons to open or download the official CROSSROADS 2027 schedule PDF (/SCHEDULE.pdf).
+ * Reusable CTA buttons to open or download the official CROSSROADS 2k27 schedule PDF (/SCHEDULE.pdf).
  */
 export default function SchedulePosterActions({
   size = 'md',

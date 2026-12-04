@@ -113,7 +113,7 @@ const BrandEmblem = () => (
     <span className="h-5 w-px bg-[#223668]/20" aria-hidden="true" />
     <img
       src="/logo.png"
-      alt="CROSSROADS 2027 Official Logo"
+      alt="CROSSROADS 2k27 Official Logo"
       className="h-9 sm:h-10 w-auto object-contain"
     />
   </NavLink>

@@ -63,7 +63,7 @@ export default function EligibilitySection() {
             <TempleDivider className="justify-start my-3" />
 
             <p className="text-[#6e6e6e] text-base sm:text-lg leading-relaxed max-w-3xl mb-8">
-              CROSSROADS 2027 welcomes technocrats, undergraduate &amp; postgraduate scholars, and
+              CROSSROADS 2k27 welcomes technocrats, undergraduate &amp; postgraduate scholars, and
               senior secondary school students across India — uniting 100+ campuses from code
               sprints to Celebrity Night.
             </p>

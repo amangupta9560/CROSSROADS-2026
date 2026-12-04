@@ -29,10 +29,10 @@ const About = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'AboutPage',
-        name: 'About CROSSROADS 2027 | Hi-Tech Institute of Engineering & Technology Ghaziabad',
+        name: 'About CROSSROADS 2k27 | Hi-Tech Institute of Engineering & Technology Ghaziabad',
         url: `${SITE_URL}/about`,
         description:
-          'Discover the story, vision, eligibility guidelines, ₹3 Lakh+ prize pool, and HIET Ghaziabad campus culture behind CROSSROADS 2027.',
+          'Discover the story, vision, eligibility guidelines, ₹3 Lakh+ prize pool, and HIET Ghaziabad campus culture behind CROSSROADS 2k27.',
         mainEntity: { '@id': `${SITE_URL}/#festival` },
       },
     ],
@@ -56,8 +56,8 @@ const About = () => {
   return (
     <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="About CROSSROADS 2027 — Story, Vision & Guidelines | HIET Ghaziabad"
-        description="Discover CROSSROADS 2027 at Hi-Tech Institute of Engineering & Technology Ghaziabad: Technocrat, UG, PG & school eligibility guidelines, up to ₹3 Lakh in cash prizes, 17 annual events & Grand Celebrity Night."
+        title="About CROSSROADS 2k27 — Story, Vision & Guidelines | HIET Ghaziabad"
+        description="Discover CROSSROADS 2k27 at Hi-Tech Institute of Engineering & Technology Ghaziabad: Technocrat, UG, PG & school eligibility guidelines, up to ₹3 Lakh in cash prizes, 17 annual events & Grand Celebrity Night."
         path={ROUTE_PATHS.about}
         jsonLd={jsonLd}
       />

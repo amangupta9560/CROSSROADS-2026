@@ -174,7 +174,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(10,16,32,0.55)]"
         >
-          CROSSROADS <span className="text-[#dec8a0]">2027</span>
+          CROSSROADS <span className="text-[#dec8a0]">2k27</span>
         </Motion.h1>
 
         <TempleDivider className="my-4" />
