@@ -108,7 +108,7 @@ export default function VisionMission() {
           className="text-center mb-12 sm:mb-14"
         >
           <span className="inline-block px-4 py-1.5 rounded-full bg-white border border-[#223668]/15 text-[#223668] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-4 shadow-xs">
-            Annual Fest Pillars
+            CROSSROADS 2027 Pillars
           </span>
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
             OUR <span className="text-[#c88c32]">VISION</span> &amp;{' '}
@@ -121,7 +121,7 @@ export default function VisionMission() {
               'CELEBRATE WITHOUT BARRIERS.',
               'FAIR & TRANSPARENT SHOWCASES.',
               'ZERO REGISTRATION COST.',
-              '50+ COLLEGES UNITED.',
+              '100+ CAMPUSES UNITED.',
             ]}
             className="text-xs uppercase tracking-[0.16em] font-bold text-[#223668]"
             accentColor="#c88c32"
@@ -133,8 +133,8 @@ export default function VisionMission() {
             icon={Rocket}
             eyebrow="North Star"
             title="Our Vision"
-            primaryText="To cultivate a vibrant student ecosystem where cultural talent, artistic creativity, leadership, and innovation flourish together."
-            secondaryText="We envision CROSSROADS 2k27 as Hi-Tech Institute of Engineering and Technology Ghaziabad's signature Annual Fest, inspiring lifelong collaboration and campus pride."
+            primaryText="To cultivate a vibrant student ecosystem where technical innovation, cultural talent, artistic creativity, and leadership flourish together."
+            secondaryText="We envision CROSSROADS 2027 as the signature fest of Hi-Tech Institute of Engineering & Technology Ghaziabad, inspiring lifelong collaboration and campus pride."
             parallaxY={leftPillarY}
           />
 
@@ -143,7 +143,7 @@ export default function VisionMission() {
             eyebrow="Execution"
             title="Our Mission"
             primaryText="To deliver inclusive, energetic competitions and cultural stages backed by transparent judging, verifiable credentials, and zero registration fee."
-            secondaryText="We bring 50+ colleges together on one campus to celebrate music, dance, drama, fine arts, esports, and creative expression."
+            secondaryText="We bring 100+ campuses and schools together to celebrate coding, robotics, E-Sports, music, dance, drama, fine arts, and creative expression."
             delay={0.08}
             parallaxY={rightPillarY}
           />

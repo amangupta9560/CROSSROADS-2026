@@ -2,20 +2,20 @@
 import event1 from '../../assets/ai-events/coding-competition.jpg';
 import event2 from '../../assets/ai-events/project-exhibition.jpg';
 import event3 from '../../assets/ai-events/robo-race.jpg';
-import event4 from '../../assets/ai-events/group-dance.png';
+import event4 from '../../assets/ai-events/group-dance.jpg';
 import event5 from '../../assets/ai-events/rangoli-competition.jpg';
 import event6 from '../../assets/ai-events/food-without-fire.jpg';
-import event9 from '../../assets/ai-events/poster-making.png';
-import dramaImg from '../../assets/ai-events/nukkad-natak.png';
+import event9 from '../../assets/ai-events/poster-making.jpg';
+import dramaImg from '../../assets/ai-events/nukkad-natak.jpg';
 import event11 from '../../assets/ai-events/solo-dance.jpg';
 import event12 from '../../assets/ai-events/treasure-hunt.jpg';
 import event13 from '../../assets/ai-events/reel-making.jpg';
-import rockImg from '../../assets/ai-events/rock-band.png';
+import rockImg from '../../assets/ai-events/rock-band.jpg';
 import onlineGameImg from '../../assets/ai-events/online-game.jpg';
-import parliamentImg from '../../assets/ai-events/youth-parliament.png';
+import parliamentImg from '../../assets/ai-events/youth-parliament.jpg';
 import adMadImg from '../../assets/ai-events/ad-mad-show.jpg';
 import fashionImg from '../../assets/ai-events/fashion-show.jpg';
-import celebrityImg from '../../assets/ai-events/celebrity-night.png';
+import celebrityImg from '../../assets/ai-events/celebrity-night.jpg';
 
 // Hall of Fame Archive Images
 import w1 from '../../assets/w1.jpg';
@@ -44,21 +44,114 @@ import treasureRules from '../../assets/TREASURE.pdf';
 
 export const eventsList = [
   {
+    id: 2,
+    imageSrc: event2,
+    name: 'Project Exhibition',
+    category: 'Innovation',
+    urlSlug: 'project-exhibition',
+    eventSlug: 'project-exhibition',
+    dayBadge: 'Day 1 • Feb 05, 2027',
+    startDateIso: '2027-02-05T11:00:00+05:30',
+    endDateIso: '2027-02-05T14:00:00+05:30',
+    details: {
+      description:
+        'Showcase working hardware, software, IoT, and AI prototypes (1–4 members) to industry judges and faculty visitors.',
+      timing: 'Day 1 — Feb 05, 2027 · 11:00 AM – 2:00 PM',
+      judgingCriteria: 'Originality, Practical Execution, Real-World Impact, Live Demo & Presentation',
+      organizer: 'HIET Ghaziabad',
+    },
+  },
+  {
+    id: 1,
+    imageSrc: event1,
+    name: 'Coding Competition',
+    category: 'Innovation',
+    urlSlug: 'code-puzzle',
+    eventSlug: 'code-puzzle',
+    dayBadge: 'Day 2 • Feb 06, 2027',
+    startDateIso: '2027-02-06T10:00:00+05:30',
+    endDateIso: '2027-02-06T13:00:00+05:30',
+    rulesPdf: codeRules,
+    details: {
+      description:
+        'Solo coding & problem-solving showcase (Python, Java, C++, or C) testing speed, logic, and clean implementation.',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
+      judgingCriteria: 'Test Case Pass Rate, Execution Time, Algorithmic Efficiency & Clean Code',
+      organizer: 'HIET Ghaziabad',
+    },
+  },
+  {
+    id: 3,
+    imageSrc: event3,
+    name: 'Robot Competition',
+    category: 'Innovation',
+    urlSlug: 'robo-race',
+    eventSlug: 'robo-race',
+    dayBadge: 'Day 2 • Feb 06, 2027',
+    startDateIso: '2027-02-06T10:00:00+05:30',
+    endDateIso: '2027-02-06T13:00:00+05:30',
+    rulesPdf: roboRules,
+    details: {
+      description:
+        'Race custom robots (max 3 kg, 12V, wired/wireless) in teams of 1–4 through ramps, seesaws, slippery zones, and marble pits.',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
+      judgingCriteria: 'Course Completion Speed, Obstacle Navigation, Bot Build Quality & Control',
+      organizer: 'HIET Ghaziabad',
+    },
+  },
+  {
+    id: 9,
+    imageSrc: event9,
+    name: 'Poster Making',
+    category: 'Innovation',
+    urlSlug: 'technical-poster',
+    eventSlug: 'technical-poster',
+    dayBadge: 'Day 2 • Feb 06, 2027',
+    startDateIso: '2027-02-06T10:00:00+05:30',
+    endDateIso: '2027-02-06T13:00:00+05:30',
+    rulesPdf: posterRules,
+    details: {
+      description:
+        'Create handmade original technical & sustainability posters (1–4 members) on chart paper and pitch your concept before the jury.',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
+      judgingCriteria:
+        'Content Clarity, Visual Design & Creativity, Topic Relevance & Verbal Explanation',
+      organizer: 'HIET Ghaziabad',
+    },
+  },
+  {
+    id: 16,
+    imageSrc: onlineGameImg,
+    name: 'Online Game Competition (E-Sports)',
+    category: 'Innovation',
+    urlSlug: 'online-game',
+    eventSlug: 'online-game',
+    dayBadge: 'Day 2 • Feb 06, 2027',
+    startDateIso: '2027-02-06T10:00:00+05:30',
+    endDateIso: '2027-02-06T13:00:00+05:30',
+    details: {
+      description:
+        'High-energy inter-college multiplayer E-Sports arena (1–4 players per squad) competing through bracket knockouts and finals.',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
+      judgingCriteria: 'Tournament Bracket Wins, Squad Coordination, Objective Points & Fair Play',
+      organizer: 'HIET Ghaziabad',
+    },
+  },
+  {
     id: 11,
     imageSrc: event13,
     name: 'Reel Making Contest',
     category: 'Cultural',
     urlSlug: 'short-film-making',
     eventSlug: 'short-film-maker',
-    dayBadge: 'Day I (Post-Inaugural) & Day II',
+    dayBadge: 'Day 1 (Post-Inaugural) & Day 2',
     startDateIso: '2027-02-05T11:00:00+05:30',
     endDateIso: '2027-02-06T13:00:00+05:30',
     rulesPdf: shortFilmRules,
     details: {
       description:
-        'Right after Inauguration — teams of 1–2 creators shoot and edit an original campus reel or 30–60 sec short film capturing CROSSROADS 2k27 live.',
-      timing: 'Day I (Feb 05): 11:00 AM Onwards (Right after Inauguration) · Day II (Feb 06): 10:00 AM – 1:00 PM',
-      location: 'Entire Campus / Block 1 Lab F',
+        'Right after Inauguration — teams of 1–2 creators shoot and edit an original campus reel or 30–60 sec short film capturing CROSSROADS 2k27 live across both days.',
+      timing: 'Day 1 (Feb 05): 11:00 AM Onwards · Day 2 (Feb 06): 10:00 AM – 1:00 PM',
       judgingCriteria:
         'Concept & Storytelling, Creativity & Innovation, Editing Quality, Visual Impact',
       organizer: 'HIET Ghaziabad',
@@ -71,36 +164,16 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'rangoli-competition',
     eventSlug: 'rangoli-competition',
-    dayBadge: 'Day I (Post-Inaugural) • Feb 05',
+    dayBadge: 'Day 1 (Post-Inaugural) • Feb 05',
     startDateIso: '2027-02-05T11:00:00+05:30',
     endDateIso: '2027-02-05T14:00:00+05:30',
     rulesPdf: rangoliRules,
     details: {
       description:
-        'Right after Inauguration — craft a 5x5 ft vibrant traditional or contemporary floor art rangoli in teams of 1–3 in the Amphitheatre Courtyard.',
-      timing: 'Day I — Feb 05, 2027 · 11:00 AM – 2:00 PM (Right after Inauguration)',
-      location: 'Amphitheatre Courtyard',
+        'Right after Inauguration — craft a 5x5 ft vibrant traditional or contemporary floor art rangoli in teams of 1–3.',
+      timing: 'Day 1 — Feb 05, 2027 · 11:00 AM – 2:00 PM (Right after Inauguration)',
       judgingCriteria:
         'Theme Relevance, Creativity, Color Harmony, Neatness & Visual Appeal',
-      organizer: 'HIET Ghaziabad',
-    },
-  },
-  {
-    id: 2,
-    imageSrc: event2,
-    name: 'Project Exhibition',
-    category: 'Innovation',
-    urlSlug: 'project-exhibition',
-    eventSlug: 'project-exhibition',
-    dayBadge: 'Day I • Feb 05, 2027',
-    startDateIso: '2027-02-05T11:00:00+05:30',
-    endDateIso: '2027-02-05T14:00:00+05:30',
-    details: {
-      description:
-        'Showcase working hardware, software, IoT, and AI prototypes (1–4 members) to industry judges and faculty visitors.',
-      timing: 'Day I — Feb 05, 2027 · 11:00 AM – 2:00 PM',
-      location: 'Exhibition Ground',
-      judgingCriteria: 'Originality, Practical Execution, Real-World Impact, Live Demo & Presentation',
       organizer: 'HIET Ghaziabad',
     },
   },
@@ -111,14 +184,13 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'dance-competition',
     eventSlug: 'dance-competition',
-    dayBadge: 'Day I & II • 2 Rounds',
+    dayBadge: 'Day 1 & Day 2',
     startDateIso: '2027-02-05T14:00:00+05:30',
     endDateIso: '2027-02-06T15:00:00+05:30',
     details: {
       description:
-        'Two-round solo dance showcase (1 member) featuring classical, Bollywood, hip-hop, contemporary, and fusion choreography.',
-      timing: 'Round I: Feb 05 (2:00 – 4:00 PM) · Round II: Feb 06 (1:00 – 3:00 PM)',
-      location: 'Main Amphitheatre',
+        'Solo dance showcase (1 member) held across both Day 1 & Day 2 featuring classical, Bollywood, hip-hop, contemporary, and fusion choreography.',
+      timing: 'Day 1 (Feb 05): 2:00 – 4:00 PM & Day 2 (Feb 06): 1:00 – 3:00 PM',
       judgingCriteria:
         'Choreography (20), Rhythm & Sync (20), Expression (20), Costume & Props (20), Stage Presence (20)',
       organizer: 'HIET Ghaziabad',
@@ -131,14 +203,13 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'cultural-events',
     eventSlug: 'cultural-events',
-    dayBadge: 'Day I & II • 2 Rounds',
+    dayBadge: 'Day 1 & Day 2',
     startDateIso: '2027-02-05T14:00:00+05:30',
     endDateIso: '2027-02-06T15:00:00+05:30',
     details: {
       description:
-        'Electrifying two-round group dance championship (1–4 members) across folk, Bollywood, hip-hop, and fusion choreography.',
-      timing: 'Round I: Feb 05 (2:00 – 4:00 PM) · Round II: Feb 06 (1:00 – 3:00 PM)',
-      location: 'Main Amphitheatre',
+        'Electrifying group dance championship (1–4 members) held across both Day 1 & Day 2 spanning folk, Bollywood, hip-hop, and fusion choreography.',
+      timing: 'Day 1 (Feb 05): 2:00 – 4:00 PM & Day 2 (Feb 06): 1:00 – 3:00 PM',
       judgingCriteria:
         'Choreography (25), Synchronization (25), Expressions & Energy (25), Costumes & Stage Impact (25)',
       organizer: 'HIET Ghaziabad',
@@ -151,35 +222,14 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'rock-band',
     eventSlug: 'rock-band',
-    dayBadge: 'Day I • Feb 05, 2027',
+    dayBadge: 'Day 1 • Feb 05, 2027',
     startDateIso: '2027-02-05T17:30:00+05:30',
     endDateIso: '2027-02-05T19:30:00+05:30',
     details: {
       description:
-        'Inter-college live musical band performance (1–6 members) igniting Day I evening with vocals, guitars, keys, and live percussion.',
-      timing: 'Day I — Feb 05, 2027 · 5:30 PM – 7:30 PM',
-      location: 'Main Stage / Amphitheatre',
+        'Inter-college live musical band performance (1–6 members) igniting Day 1 evening with vocals, guitars, keys, and live percussion.',
+      timing: 'Day 1 — Feb 05, 2027 · 5:30 PM – 7:30 PM',
       judgingCriteria: 'Vocal & Instrumental Tightness, Arrangement, Originality, Crowd Energy',
-      organizer: 'HIET Ghaziabad',
-    },
-  },
-  {
-    id: 3,
-    imageSrc: event3,
-    name: 'Robot Competition',
-    category: 'Innovation',
-    urlSlug: 'robo-race',
-    eventSlug: 'robo-race',
-    dayBadge: 'Day II • Feb 06, 2027',
-    startDateIso: '2027-02-06T10:00:00+05:30',
-    endDateIso: '2027-02-06T13:00:00+05:30',
-    rulesPdf: roboRules,
-    details: {
-      description:
-        'Race custom robots (max 3 kg, 12V, wired/wireless) in teams of 1–4 through ramps, seesaws, slippery zones, and marble pits.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Block 3 Ground',
-      judgingCriteria: 'Course Completion Speed, Obstacle Navigation, Bot Build Quality & Control',
       organizer: 'HIET Ghaziabad',
     },
   },
@@ -190,15 +240,14 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'food-without-fire',
     eventSlug: 'food-without-fire',
-    dayBadge: 'Day II • Feb 06, 2027',
+    dayBadge: 'Day 2 • Feb 06, 2027',
     startDateIso: '2027-02-06T10:00:00+05:30',
     endDateIso: '2027-02-06T13:00:00+05:30',
     rulesPdf: foodRules,
     details: {
       description:
         'Prepare creative no-cook dishes, healthy platters, shakes, and mocktails in teams of 1–4 without flame or electric heating.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Block 3 Corridor Area',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
       judgingCriteria: 'Nutritional Value, Taste, Presentation, Cleanliness & Hygiene',
       organizer: 'HIET Ghaziabad',
     },
@@ -210,95 +259,14 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'youth-parliament',
     eventSlug: 'youth-parliament',
-    dayBadge: 'Day II • Feb 06, 2027',
+    dayBadge: 'Day 2 • Feb 06, 2027',
     startDateIso: '2027-02-06T10:00:00+05:30',
     endDateIso: '2027-02-06T13:00:00+05:30',
     details: {
       description:
         'Individual parliamentary simulation (1 member) testing diplomacy, national policy debate, rebuttal clarity, and legislative decorum.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Seminar Hall / Auditorium',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
       judgingCriteria: 'Policy Knowledge, Oratory & Rebuttal, Parliamentary Decor & Diplomacy',
-      organizer: 'HIET Ghaziabad',
-    },
-  },
-  {
-    id: 9,
-    imageSrc: event9,
-    name: 'Poster Making',
-    category: 'Cultural',
-    urlSlug: 'technical-poster',
-    eventSlug: 'technical-poster',
-    dayBadge: 'Day II • Feb 06, 2027',
-    startDateIso: '2027-02-06T10:00:00+05:30',
-    endDateIso: '2027-02-06T13:00:00+05:30',
-    rulesPdf: posterRules,
-    details: {
-      description:
-        'Create handmade original creative & concept posters (1–4 members) on chart paper and pitch your concept before the jury.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Block 3 304 / Stage',
-      judgingCriteria:
-        'Content Clarity, Visual Design & Creativity, Topic Relevance & Verbal Explanation',
-      organizer: 'HIET Ghaziabad',
-    },
-  },
-  {
-    id: 1,
-    imageSrc: event1,
-    name: 'Coding Competition',
-    category: 'Innovation',
-    urlSlug: 'code-puzzle',
-    eventSlug: 'code-puzzle',
-    dayBadge: 'Day II • Feb 06, 2027',
-    startDateIso: '2027-02-06T10:00:00+05:30',
-    endDateIso: '2027-02-06T13:00:00+05:30',
-    rulesPdf: codeRules,
-    details: {
-      description:
-        'Solo coding & problem-solving showcase (Python, Java, C++, or C) testing speed, logic, and clean implementation.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Block 1 Computer Lab',
-      judgingCriteria: 'Test Case Pass Rate, Execution Time, Algorithmic Efficiency & Clean Code',
-      organizer: 'HIET Ghaziabad',
-    },
-  },
-  {
-    id: 16,
-    imageSrc: onlineGameImg,
-    name: 'Online Game Competition',
-    category: 'Innovation',
-    urlSlug: 'online-game',
-    eventSlug: 'online-game',
-    dayBadge: 'Day II • Feb 06, 2027',
-    startDateIso: '2027-02-06T10:00:00+05:30',
-    endDateIso: '2027-02-06T13:00:00+05:30',
-    details: {
-      description:
-        'High-energy inter-college multiplayer esports arena (1–4 players per squad) competing through bracket knockouts and finals.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Block 1 Gaming Arena',
-      judgingCriteria: 'Tournament Bracket Wins, Squad Coordination, Objective Points & Fair Play',
-      organizer: 'HIET Ghaziabad',
-    },
-  },
-  {
-    id: 12,
-    imageSrc: event12,
-    name: 'Treasure Hunt',
-    category: 'Adventure',
-    urlSlug: 'treasure-hunt',
-    eventSlug: 'treasure-hunt',
-    dayBadge: 'Day II • Feb 06, 2027',
-    startDateIso: '2027-02-06T10:00:00+05:30',
-    endDateIso: '2027-02-06T13:00:00+05:30',
-    rulesPdf: treasureRules,
-    details: {
-      description:
-        'Squad adventure (5–8 members) decoding cryptic campus clues and checkpoints. Fastest fair team claims the grand win.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Entire Campus / Block 3 Ground',
-      judgingCriteria: 'Checkpoint Completion Speed, Clue Accuracy, Teamwork & Fair Play',
       organizer: 'HIET Ghaziabad',
     },
   },
@@ -309,14 +277,13 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'ad-mad-show',
     eventSlug: 'ad-mad-show',
-    dayBadge: 'Day II • Feb 06, 2027',
+    dayBadge: 'Day 2 • Feb 06, 2027',
     startDateIso: '2027-02-06T10:00:00+05:30',
     endDateIso: '2027-02-06T13:00:00+05:30',
     details: {
       description:
         'Witty, hilarious, and inventive live advertisement pitch stage showcase (1–5 members) with props and taglines.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Block 2 Stage',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
       judgingCriteria: 'Creativity & Humor, Jingle/Tagline Punch, Stage Energy & Time Management',
       organizer: 'HIET Ghaziabad',
     },
@@ -328,14 +295,13 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'nukkad-natak',
     eventSlug: 'nukkad-natak',
-    dayBadge: 'Day II • Feb 06, 2027',
+    dayBadge: 'Day 2 • Feb 06, 2027',
     startDateIso: '2027-02-06T10:00:00+05:30',
     endDateIso: '2027-02-06T13:00:00+05:30',
     details: {
       description:
         'Impactful campus street theatre & social-awareness live drama performed by squads of 5–8 members.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Amphitheatre / Open Stage',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
       judgingCriteria: 'Script & Social Message, Voice Projection, Coordination & Audience Connect',
       organizer: 'HIET Ghaziabad',
     },
@@ -347,15 +313,33 @@ export const eventsList = [
     category: 'Cultural',
     urlSlug: 'fashion-show',
     eventSlug: 'fashion-show',
-    dayBadge: 'Day II • Feb 06, 2027',
+    dayBadge: 'Day 2 • Feb 06, 2027',
     startDateIso: '2027-02-06T10:00:00+05:30',
     endDateIso: '2027-02-06T13:00:00+05:30',
     details: {
       description:
         'Haute couture & thematic costume runway walk (1–8 members) combining design aesthetics, poise, music & choreography.',
-      timing: 'Day II — Feb 06, 2027 · 10:00 AM – 1:00 PM',
-      location: 'Main Runway / Amphitheatre',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
       judgingCriteria: 'Theme Originality, Costume Styling, Ramp Walk & Poise, Stage Choreography',
+      organizer: 'HIET Ghaziabad',
+    },
+  },
+  {
+    id: 12,
+    imageSrc: event12,
+    name: 'Treasure Hunt',
+    category: 'Adventure',
+    urlSlug: 'treasure-hunt',
+    eventSlug: 'treasure-hunt',
+    dayBadge: 'Day 2 • Feb 06, 2027',
+    startDateIso: '2027-02-06T10:00:00+05:30',
+    endDateIso: '2027-02-06T13:00:00+05:30',
+    rulesPdf: treasureRules,
+    details: {
+      description:
+        'Squad adventure (5–8 members) decoding cryptic campus clues and checkpoints. Fastest fair team claims the grand win.',
+      timing: 'Day 2 — Feb 06, 2027 · 10:00 AM – 1:00 PM',
+      judgingCriteria: 'Checkpoint Completion Speed, Clue Accuracy, Teamwork & Fair Play',
       organizer: 'HIET Ghaziabad',
     },
   },
@@ -366,14 +350,13 @@ export const eventsList = [
     category: 'Ceremony',
     urlSlug: 'closing-ceremony',
     eventSlug: null,
-    dayBadge: 'Day II Evening • Feb 06',
+    dayBadge: 'Day 2 Evening • Feb 06',
     startDateIso: '2027-02-06T16:00:00+05:30',
     endDateIso: '2027-02-06T20:00:00+05:30',
     details: {
       description:
         'Grand finale featuring the CROSSROADS 2k27 Award Ceremony (4:00–5:00 PM) and Celebrity Night (5:00–8:00 PM), followed by festive Dinner.',
       timing: 'Feb 06, 2027 · Awards 4:00 PM · Celebrity Night 5:00–8:00 PM · Dinner 8:00 PM',
-      location: 'Main Ground / Amphitheatre',
       judgingCriteria: 'Based on cumulative podium finishes across official festival events',
       organizer: 'HIET Ghaziabad',
     },
@@ -408,7 +391,7 @@ export const winnersList = [
   {
     id: 5,
     imageSrc: w5,
-    name: 'Poster Presentation Winning Creators at HIET Block 3',
+    name: 'Poster Presentation Winning Creators at HIET Ghaziabad',
     edition: 'Design & Research',
   },
   {
@@ -456,13 +439,13 @@ export const winnersList = [
   {
     id: 13,
     imageSrc: w13,
-    name: 'HIET Director and HODs Honouring Inter-College Squads',
+    name: 'HIET Director and Heads of Department Honouring Inter-College Squads',
     edition: 'Leadership Council',
   },
   {
     id: 14,
     imageSrc: w14,
-    name: 'CROSSROADS Closing Ceremony Group Photograph at Amphitheatre',
+    name: 'CROSSROADS Closing Ceremony Group Photograph at HIET Campus',
     edition: 'Festival Closing',
   },
 ];

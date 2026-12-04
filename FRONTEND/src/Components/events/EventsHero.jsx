@@ -165,7 +165,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] mb-5 shadow-sm"
         >
           <Compass size={13} className="text-[#c88c32]" />
-          <span>CROSSROADS 2k27 • OFFICIAL ANNUAL FEST LINEUP</span>
+          <span>17 ANNUAL FEST COMPETITIONS • 05–06 FEB 2027</span>
         </Motion.div>
 
         <Motion.h1
@@ -174,7 +174,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(10,16,32,0.55)]"
         >
-          EXPERIENCE <span className="text-[#dec8a0]">17 ANNUAL EVENTS</span>
+          CROSSROADS <span className="text-[#dec8a0]">2027</span>
         </Motion.h1>
 
         <TempleDivider className="my-4" />
@@ -185,18 +185,19 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
           className="text-sm sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed mb-3"
         >
-          Two days of reel making, rangoli artistry, dance battles, fashion runway, rock bands,
-          innovation showcases, esports, and Grand Celebrity Night at HIET Ghaziabad.
+          Two days of coding, robotics, E-Sports, reel making, rangoli artistry, dance battles,
+          fashion runway, rock bands, and Grand Celebrity Night at Hi-Tech Institute of Engineering
+          &amp; Technology Ghaziabad.
         </Motion.p>
 
         <div className="mb-6 min-h-[26px] flex items-center justify-center">
           <GhostTypeText
             text="EXPLORE FEST TRACKS // "
             completions={[
-              'REEL MAKING & RANGOLI CONTEST.',
-              'DANCE, ROCK BAND & NUKKAD-NATAK.',
-              'FASHION SHOW & YOUTH PARLIAMENT.',
-              'ESPORTS, TREASURE HUNT & CELEBRITY NIGHT.',
+              'CODING, ROBOTICS & PROJECT EXHIBITION.',
+              'E-SPORTS, REEL MAKING & RANGOLI ART.',
+              'DANCE, ROCK BAND & FASHION SHOW.',
+              'TREASURE HUNT & CELEBRITY NIGHT.',
             ]}
             className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.18em] font-bold text-white"
             accentColor="#dec8a0"

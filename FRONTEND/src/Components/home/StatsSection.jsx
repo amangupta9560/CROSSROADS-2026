@@ -134,9 +134,9 @@ export default function StatsSection() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-10 sm:mb-14"
         >
-          <p className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#223668] font-bold mb-3 bg-[#f5f6fa] border border-[#223668]/15 px-3.5 py-1 rounded-full">
-            <MapPin size={12} className="text-[#c88c32] shrink-0" />
-            <span>HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD</span>
+          <p className="inline-flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[0.16em] text-[#223668] font-bold mb-3 bg-[#f5f6fa] border border-[#223668]/15 px-4 py-1.5 rounded-full">
+            <MapPin size={14} className="text-[#c88c32] shrink-0" />
+            <span>HI-TECH INSTITUTE OF ENGINEERING &amp; TECHNOLOGY GHAZIABAD</span>
           </p>
 
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
@@ -157,9 +157,9 @@ export default function StatsSection() {
                 <span>ANNUAL FEST EXPERIENCE</span>
               </div>
               <p className="text-xs sm:text-sm text-[#222222]/85 leading-relaxed">
-                CROSSROADS 2k27 brings together students from across Delhi-NCR for two high-energy
-                days of cultural showcases, live music, stage drama, fine arts, esports, and student
-                innovation.
+                CROSSROADS 2k27 unites 100+ campuses from Delhi-NCR and across India for two
+                high-energy days of coding, robotics, E-Sports, live music, dance, drama, and fine
+                arts.
               </p>
             </Motion.div>
             <Motion.div
@@ -174,8 +174,8 @@ export default function StatsSection() {
                 <span>INTER-COLLEGE FEST EXCELLENCE</span>
               </div>
               <p className="text-xs sm:text-sm text-[#222222]/85 leading-relaxed">
-                Hosted by Hi-Tech Institute of Engineering and Technology Ghaziabad — offering free
-                inter-college entry, verified certificates, and ₹1,00,000+ in prizes.
+                Hosted by Hi-Tech Institute of Engineering &amp; Technology Ghaziabad — offering
+                free inter-college entry, verified certificates, and up to ₹3 Lakh+ in cash prizes.
               </p>
             </Motion.div>
           </div>

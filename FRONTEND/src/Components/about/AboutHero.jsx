@@ -12,8 +12,8 @@ const HERO_WORDS = [
   { text: 'THE', gold: false },
   { text: 'STORY', gold: true },
   { text: 'BEHIND', gold: false },
-  { text: 'THE', gold: false },
-  { text: 'ANNUAL FEST', gold: true },
+  { text: 'CROSSROADS', gold: false },
+  { text: '2027', gold: true },
 ];
 
 export default function AboutHero() {
@@ -115,8 +115,8 @@ export default function AboutHero() {
             className="fixed inset-0 z-[120] ss-navy-hero flex flex-col items-center justify-center px-6 text-center cursor-pointer select-none"
           >
             <AncientSunDisc className="lc-animate-spin-slow w-36 h-36 opacity-25 mb-4 text-[#dec8a0]" />
-            <p className="lc-font-heading text-[11px] uppercase tracking-[0.24em] text-[#dec8a0] font-bold mb-2">
-              HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD
+            <p className="lc-font-heading text-xs sm:text-sm md:text-base uppercase tracking-[0.18em] text-[#dec8a0] font-extrabold mb-3 max-w-2xl">
+              HI-TECH INSTITUTE OF ENGINEERING &amp; TECHNOLOGY GHAZIABAD
             </p>
             <h2 className="lc-font-display text-2xl sm:text-4xl font-extrabold text-white mb-6">
               CROSSROADS <span className="text-[#dec8a0]">2k27</span> STORY
@@ -221,10 +221,17 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-5 shadow-sm"
+            className="mb-6"
           >
-            <Compass size={13} className="text-[#c88c32]" />
-            <span>HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/14 hover:bg-white/22 border border-white/25 hover:border-[#dec8a0] text-[#dec8a0] text-xs sm:text-sm md:text-base font-extrabold tracking-[0.14em] uppercase shadow-md backdrop-blur-md transition-all"
+            >
+              <Compass size={16} className="text-[#c88c32] shrink-0" />
+              <span>HI-TECH INSTITUTE OF ENGINEERING &amp; TECHNOLOGY GHAZIABAD ↗</span>
+            </a>
           </Motion.div>
 
           <h1 className="lc-font-display text-3xl sm:text-5xl md:text-6xl lg:text-[4.4rem] font-extrabold tracking-tight leading-[1.08] drop-shadow-[0_12px_36px_rgba(0,0,0,0.55)] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1 mb-4">
@@ -253,8 +260,8 @@ export default function AboutHero() {
             transition={{ duration: 0.7, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed mb-3"
           >
-            Two unforgettable days of campus culture, artistry, and celebration. Welcome to
-            CROSSROADS 2k27.
+            Two unforgettable days of campus innovation, culture, artistry, and celebration.
+            Welcome to CROSSROADS 2027.
           </Motion.p>
 
           {/* GhostType Predictive Subtitle */}
@@ -262,10 +269,10 @@ export default function AboutHero() {
             <GhostTypeText
               text="CELEBRATE "
               completions={[
-                'CULTURE & CAMPUS PRIDE.',
-                '17 ANNUAL FEST EVENTS.',
+                'INNOVATION, CULTURE & ARTISTRY.',
+                '17 ANNUAL EVENTS (05–06 FEB 2027).',
                 'WHERE TALENT TAKES STAGE.',
-                'HIET GHAZIABAD • FEB 05–06.',
+                '100+ CAMPUSES UNITED.',
               ]}
               className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.18em] font-bold text-white"
               accentColor="#dec8a0"
@@ -277,22 +284,41 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full max-w-3xl mx-auto mb-8 text-[11px] sm:text-xs"
+            className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full max-w-4xl mx-auto mb-8 text-xs"
           >
             {[
               { icon: Calendar, text: '05 & 06 Feb 2027' },
-              { icon: MapPin, text: 'HIET NH-9 Campus' },
-              { icon: Award, text: '₹1L+ Prize Pool' },
+              {
+                icon: MapPin,
+                text: 'Hi-Tech Institute of Engineering & Technology Ghaziabad ↗',
+                href: 'https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad',
+              },
+              { icon: Award, text: '₹3 Lakh+ Prize Pool' },
               { icon: Sparkles, text: '100% Free Entry' },
             ].map((chip) => {
               const Icon = chip.icon;
+              if (chip.href) {
+                return (
+                  <a
+                    key={chip.text}
+                    href={chip.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open campus location in Google Maps"
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-white/14 hover:bg-white/22 border border-[#dec8a0]/45 text-[#dec8a0] font-bold transition-colors text-center"
+                  >
+                    <Icon size={14} className="text-[#dec8a0] shrink-0" />
+                    <span className="font-bold leading-snug">{chip.text}</span>
+                  </a>
+                );
+              }
               return (
                 <div
                   key={chip.text}
-                  className="flex items-center justify-center gap-2 px-3 py-2.5 rounded bg-white/10 border border-white/18 text-white font-medium"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-white/10 border border-white/18 text-white font-medium"
                 >
                   <Icon size={13} className="text-[#dec8a0] shrink-0" />
-                  <span className="truncate font-medium">{chip.text}</span>
+                  <span className="font-medium whitespace-nowrap">{chip.text}</span>
                 </div>
               );
             })}

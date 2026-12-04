@@ -8,7 +8,7 @@ const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu';
 
 const IDENTITY = {
   club: 'Team Tech Fusion',
-  institute: 'Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET)',
+  institute: 'Hi-Tech Institute of Engineering & Technology Ghaziabad (HIET)',
   email: 'crossroads2k27@hietgroup.org',
   whatsappDisplay: '+91 8377916454',
   whatsappUrl: 'https://wa.me/918377916454',

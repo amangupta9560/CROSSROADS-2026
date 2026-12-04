@@ -98,12 +98,19 @@ export default function ExpeditionTimeline() {
             <span>Official 2k27 Key Dates</span>
           </span>
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-[#0d0d0d] tracking-tight">
-            THE ANNUAL FEST <span className="text-[#c88c32]">TIMELINE</span>
+            THE CROSSROADS 2027 <span className="text-[#c88c32]">TIMELINE</span>
           </h2>
           <TempleDivider className="my-4" />
-          <p className="inline-flex items-center gap-2 text-xs text-[#6e6e6e] tracking-[0.14em] uppercase font-semibold">
-            <Clock size={13} className="text-[#c88c32]" />
-            <span>HIET GHAZIABAD • NH-9 CAMPUS</span>
+          <p className="inline-flex items-center gap-2 text-xs sm:text-sm md:text-base text-[#223668] tracking-[0.12em] uppercase font-bold">
+            <Clock size={15} className="text-[#c88c32] shrink-0" />
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#c88c32] underline decoration-[#c88c32]/50 transition-colors"
+            >
+              Hi-Tech Institute of Engineering &amp; Technology Ghaziabad ↗
+            </a>
           </p>
         </Motion.div>
 

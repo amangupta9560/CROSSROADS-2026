@@ -136,13 +136,13 @@ export default function ScrollJourney() {
                   <Motion.img
                     style={!prefersReducedMotion ? { scale: mobileBgScale } : undefined}
                     src="/assets/sunstone-fest/gateway-celebration.jpg"
-                    alt="CROSSROADS 2k27 Annual Fest Celebration at HIET"
+                    alt="CROSSROADS 2027 Celebration at Hi-Tech Institute of Engineering & Technology Ghaziabad"
                     loading="lazy"
                     className="w-full h-full object-cover will-change-transform"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#151f38]/75 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 border border-[#223668]/15 text-[10px] font-bold tracking-[0.14em] uppercase text-[#223668]">
-                    ANNUAL FEST // HIET GHAZIABAD
+                    CROSSROADS 2027 // HIET GHAZIABAD
                   </span>
                 </div>
               </div>
@@ -153,7 +153,7 @@ export default function ScrollJourney() {
                     text="STORY // "
                     completions={[
                       '20+ YEARS OF HIET LEGACY',
-                      '17 ANNUAL FEST EVENTS',
+                      '17 ANNUAL EVENTS',
                       'HIET GHAZIABAD',
                     ]}
                     className="text-[10px] uppercase tracking-[0.18em] text-[#c88c32] font-bold"
@@ -161,30 +161,38 @@ export default function ScrollJourney() {
                   />
                 </div>
                 <h2 className="lc-font-display text-2xl sm:text-4xl font-extrabold text-[#0d0d0d] mb-4">
-                  What is <span className="text-[#c88c32]">CROSSROADS 2k27?</span>
+                  What is <span className="text-[#c88c32]">CROSSROADS 2027?</span>
                 </h2>
                 <p className="text-sm sm:text-base text-[#222222] leading-relaxed mb-4">
-                  CROSSROADS 2k27 is the Annual Fest hosted by Hi-Tech Institute of Engineering and
-                  Technology Ghaziabad (HIET). Over 20+ years of institutional legacy come alive
-                  across 17 vibrant campus events.
+                  CROSSROADS 2027 is hosted by Hi-Tech Institute of Engineering &amp; Technology
+                  Ghaziabad (HIET). Over 20+ years of institutional legacy come alive across 17
+                  vibrant innovation and cultural events.
                 </p>
                 <p className="text-sm sm:text-base text-[#6e6e6e] leading-relaxed mb-4">
-                  CROSSROADS is built to celebrate student culture, performing arts, creative
-                  storytelling, friendly competition, and unforgettable stage energy.
+                  CROSSROADS is built to champion campus innovation, student culture, performing
+                  arts, creative storytelling, and unforgettable stage energy.
                 </p>
                 <p className="text-xs sm:text-sm text-[#6e6e6e] leading-relaxed mb-6">
-                  From Day 1 Inauguration, Reel Making, and Rangoli artistry to rock bands, fashion
-                  runway, esports, treasure hunt, and Celebrity Night, every student finds a spotlight.
+                  From Project Exhibition, Coding, Robotics, and E-Sports to Reel Making, Rangoli,
+                  rock bands, fashion runway, treasure hunt, and Celebrity Night, every student
+                  finds a spotlight.
                 </p>
 
                 <blockquote className="p-5 rounded-lg bg-white border border-[#223668]/15 shadow-xs">
                   <Quote size={18} className="text-[#c88c32] mb-2" />
                   <p className="lc-font-heading text-base font-bold text-[#223668] leading-snug">
-                    &ldquo;CROSSROADS 2k27 is where talent takes center stage, friendships form across
+                    &ldquo;CROSSROADS 2027 is where talent takes center stage, friendships form across
                     campuses, and every moment becomes a memory.&rdquo;
                   </p>
-                  <footer className="mt-2.5 text-[11px] uppercase tracking-[0.16em] text-[#c88c32] font-bold">
-                    Hi-Tech Institute of Engineering and Technology Ghaziabad
+                  <footer className="mt-2.5">
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs sm:text-sm uppercase tracking-[0.12em] text-[#c88c32] hover:text-[#223668] font-bold underline decoration-[#c88c32]/40 transition-colors inline-block"
+                    >
+                      Hi-Tech Institute of Engineering &amp; Technology Ghaziabad ↗
+                    </a>
                   </footer>
                 </blockquote>
               </div>
@@ -200,7 +208,7 @@ export default function ScrollJourney() {
     <div key="journey-desktop" className="relative w-full" style={{ zIndex: 20 }}>
       <section
         ref={sectionRef}
-        aria-label="Scroll-Controlled Annual Fest Journey & Origin"
+        aria-label="Scroll-Controlled CROSSROADS 2027 Journey & Origin"
         className="relative min-h-[100dvh] w-full overflow-hidden flex items-center ss-navy-section text-white rounded-t-[2.25rem] border-t border-white/25 shadow-[0_-28px_80px_rgba(10,16,32,0.55)]"
       >
       <div
@@ -213,7 +221,7 @@ export default function ScrollJourney() {
         <img
           ref={bgImgRef}
           src="/assets/sunstone-fest/gateway-celebration.jpg"
-          alt="CROSSROADS 2k27 Annual Fest Atmosphere"
+          alt="CROSSROADS 2027 Campus Atmosphere"
           loading="lazy"
           className="w-full h-full object-cover object-center opacity-32 will-change-transform"
         />
@@ -281,8 +289,8 @@ export default function ScrollJourney() {
                   text="FEST CHRONICLE // "
                   completions={[
                     '20+ YEARS OF HIET LEGACY',
-                    '17 ANNUAL FEST EVENTS',
-                    'CULTURE, ARTS & INNOVATION',
+                    '17 ANNUAL EVENTS',
+                    'INNOVATION, CULTURE & ARTISTRY',
                     'HIET GHAZIABAD',
                   ]}
                   className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#223668]"
@@ -291,31 +299,33 @@ export default function ScrollJourney() {
               </div>
 
               <h2 className="lc-font-display text-3xl lg:text-5xl font-extrabold text-[#0d0d0d] leading-tight mb-4">
-                What is <span className="text-[#c88c32]">CROSSROADS 2k27?</span>
+                What is <span className="text-[#c88c32]">CROSSROADS 2027?</span>
               </h2>
               <TempleDivider className="justify-start my-3" />
 
               <div className="space-y-4 text-sm lg:text-base text-[#222222]/85 leading-relaxed">
                 <p className={`transition-opacity duration-500 ${phase >= 0 ? 'opacity-100' : 'opacity-45'}`}>
-                  CROSSROADS 2k27 is the Annual Fest hosted by Hi-Tech Institute of Engineering and
-                  Technology Ghaziabad (HIET) — celebrating 20+ years of vibrant campus heritage
-                  across 17 events.
+                  CROSSROADS 2027 is hosted by Hi-Tech Institute of Engineering &amp; Technology
+                  Ghaziabad (HIET) — celebrating 20+ years of vibrant campus heritage across 17
+                  events.
                 </p>
 
                 <p
                   className={`transition-all duration-500 ${phase >= 1 ? 'opacity-100 translate-y-0' : 'opacity-40 translate-y-1'
                     }`}
                 >
-                  Built to champion student expression, artistic flair, teamwork, and joyful energy,
-                  CROSSROADS unites performers, creators, strategists, and innovators across Delhi-NCR.
+                  Built to champion campus innovation, student expression, artistic flair, teamwork,
+                  and joyful energy, CROSSROADS unites technocrats, performers, creators, and
+                  innovators across 100+ campuses.
                 </p>
 
                 <p
                   className={`transition-all duration-500 text-[#6e6e6e] ${phase >= 2 ? 'opacity-100 translate-y-0' : 'opacity-35 translate-y-1'
                     }`}
                 >
-                  Starting right after Inauguration with Reel Making and Rangoli and cresting at
-                  Celebrity Night, every stage welcomes your best moment.
+                  Starting with Project Exhibition, Coding, Robotics &amp; E-Sports alongside Reel
+                  Making and Rangoli right through Celebrity Night, every stage welcomes your best
+                  moment.
                 </p>
               </div>
             </div>
@@ -329,13 +339,18 @@ export default function ScrollJourney() {
               <CornerFiligree className="absolute bottom-2 right-2 rotate-180 opacity-80" />
               <Quote size={24} className="text-[#c88c32] mb-3" />
               <p className="lc-font-heading text-lg lg:text-xl font-bold text-[#223668] leading-snug mb-4">
-                &ldquo;CROSSROADS 2k27 is where talent takes center stage, friendships form across
+                &ldquo;CROSSROADS 2027 is where talent takes center stage, friendships form across
                 campuses, and every moment becomes a memory.&rdquo;
               </p>
               <div className="h-[2px] w-16 bg-[#c88c32] mb-3" />
-              <span className="text-xs uppercase tracking-[0.16em] text-[#c88c32] font-bold block">
-                Hi-Tech Institute of Engineering and Technology Ghaziabad
-              </span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm uppercase tracking-[0.12em] text-[#c88c32] hover:text-[#223668] font-bold underline decoration-[#c88c32]/40 block transition-colors"
+              >
+                Hi-Tech Institute of Engineering &amp; Technology Ghaziabad ↗
+              </a>
             </div>
 
             <div className="flex items-center justify-between gap-4 px-5 py-3.5 rounded-lg bg-white/12 border border-white/25 backdrop-blur-md">

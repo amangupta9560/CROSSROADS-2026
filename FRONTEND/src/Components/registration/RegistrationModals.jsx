@@ -203,7 +203,7 @@ export function RulesModal({ isOpen, onClose }) {
       num: '03',
       title: 'Awards & Recognition',
       items: [
-        'Total fest prize pool exceeding ₹1,00,000 across competitive categories.',
+        'Total fest prize pool exceeding ₹3 Lakh+ across competitive categories (up to ₹3 Lakh in cash prizes).',
         'Winners receive trophies, certificates of merit, cash prizes, and sponsor hampers.',
         'All attending registered participants receive official Certificates of Participation.',
       ],

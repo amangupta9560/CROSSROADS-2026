@@ -8,7 +8,6 @@ import {
   Calendar,
   Compass,
   Cpu,
-  MapPin,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -268,30 +267,25 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[#dec8a0] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-4 shadow-sm"
+          className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/12 border border-white/25 backdrop-blur-md text-[#dec8a0] text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mb-5 shadow-md"
         >
-          <Compass className="w-3.5 h-3.5 text-[#c88c32] shrink-0" />
-          <span>HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD</span>
+          <Compass className="w-4 h-4 text-[#c88c32] shrink-0" />
+          <span>HI-TECH INSTITUTE OF ENGINEERING &amp; TECHNOLOGY GHAZIABAD</span>
         </Motion.div>
 
         <Motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-5 sm:mb-6"
+          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-7"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-white/10 border border-white/18 text-white text-[10px] sm:text-xs font-semibold tracking-[0.1em] uppercase">
-            <Calendar className="w-3.5 h-3.5 text-[#dec8a0]" />
+          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-white/14 border border-white/25 text-white text-xs sm:text-sm md:text-base font-bold tracking-[0.1em] uppercase shadow-md backdrop-blur-md">
+            <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#dec8a0] shrink-0" />
             <span>05–06 FEBRUARY 2027</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-white/10 border border-white/18 text-white text-[10px] sm:text-xs font-semibold tracking-[0.1em] uppercase">
-            <MapPin className="w-3.5 h-3.5 text-[#c88c32]" />
-            <span>HIET GHAZIABAD</span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#a6e3d8]/18 border border-[#a6e3d8]/35 text-[#a6e3d8] text-[10px] sm:text-xs font-semibold tracking-[0.1em] uppercase">
-            <span className="w-2 h-2 rounded-full bg-[#a6e3d8] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#a6e3d8]/20 border border-[#a6e3d8]/45 text-[#a6e3d8] text-xs sm:text-sm md:text-base font-bold tracking-[0.08em] uppercase shadow-md backdrop-blur-md">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#a6e3d8] animate-pulse shrink-0" />
             <span>REGISTRATIONS: DEC 15, 2026 – JAN 20, 2027</span>
           </div>
         </Motion.div>
@@ -307,34 +301,50 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
             <span className="text-[#dec8a0]">2k27</span>
           </h1>
 
-          <p className="lc-font-heading mt-3 text-xs sm:text-lg md:text-xl tracking-[0.2em] uppercase text-[#dec8a0] font-bold">
-            THE ANNUAL FEST OF HIET GHAZIABAD
+          <p className="lc-font-heading mt-3 text-sm sm:text-lg md:text-xl tracking-[0.24em] uppercase text-[#dec8a0] font-bold">
+            THE ANNUAL FEST
           </p>
 
           <TempleDivider className="my-3.5" />
 
-          <div className="inline-flex items-center justify-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/18 backdrop-blur-md mb-3">
-            <span className="lc-font-heading text-[10px] sm:text-xs tracking-[0.16em] uppercase text-[#dec8a0] font-bold">
-              POWERED BY
-            </span>
+          <div className="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-xl bg-white/12 border border-white/22 backdrop-blur-md mb-4 shadow-md">
             <a
-              href="https://sunstone.in/"
+              href="https://hiet.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white rounded px-2.5 py-1 flex items-center justify-center shadow-xs hover:scale-[1.03] transition-transform"
-              aria-label="Powered by Sunstone"
+              className="bg-white rounded-md px-2.5 py-1 flex items-center gap-1.5 shadow-xs hover:scale-[1.03] transition-transform"
+              aria-label="Hosted by Hi-Tech Institute of Engineering & Technology Ghaziabad"
             >
               <img
-                src="/sunstone.jpg"
-                alt="Sunstone"
-                className="h-3.5 sm:h-4 w-auto object-contain"
+                src="/hiet-logo.png"
+                alt="Hi-Tech Institute of Engineering & Technology Ghaziabad"
+                className="h-5 sm:h-6 w-auto object-contain"
               />
             </a>
+            <span className="h-5 w-px bg-white/25 hidden sm:inline-block" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2">
+              <span className="lc-font-heading text-[10px] sm:text-xs tracking-[0.16em] uppercase text-[#dec8a0] font-bold">
+                POWERED BY
+              </span>
+              <a
+                href="https://sunstone.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white rounded-md px-2.5 py-1 flex items-center justify-center shadow-xs hover:scale-[1.03] transition-transform"
+                aria-label="Powered by Sunstone"
+              >
+                <img
+                  src="/sunstone.jpg"
+                  alt="Sunstone"
+                  className="h-4 sm:h-5 w-auto object-contain"
+                />
+              </a>
+            </div>
           </div>
 
-          <p className="text-sm sm:text-base lg:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
-            Celebrate talent, rhythm, creativity, esports, and campus culture across two unforgettable
-            days culminating in our Grand Awards &amp; Celebrity Night.
+          <p className="text-sm sm:text-base lg:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed font-medium">
+            Where innovation, coding, robotics, live music, stage craft, and high-stakes E-Sports
+            collide — uniting 100+ campuses for two electric days culminating in Celebrity Night.
           </p>
         </Motion.div>
 
@@ -346,11 +356,11 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         >
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
             <Trophy size={13} className="text-[#dec8a0]" />
-            <span>₹1,00,000+ Prize Pool</span>
+            <span>Up to ₹3 Lakh in Cash Prizes</span>
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
             <Cpu size={13} className="text-[#70cbff]" />
-            <span>17 Annual Fest Events</span>
+            <span>17 Annual Events</span>
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
             <ShieldCheck size={13} className="text-[#dec8a0]" />
@@ -358,7 +368,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 border border-white/15 text-white/95 font-medium">
             <Users size={13} className="text-[#c88c32]" />
-            <span>50+ Colleges Joining</span>
+            <span>100+ Campuses Joining</span>
           </div>
         </Motion.div>
 
@@ -434,13 +444,13 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
 
           <div className="max-w-3xl -mt-12 relative">
             <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-[#dec8a0]/40 text-[#dec8a0] text-xs tracking-[0.22em] uppercase font-semibold mb-4">
-              — HIET GHAZIABAD // ANNUAL FEST
+              — CROSSROADS 2k27 // THE ANNUAL FEST
             </span>
             <h2 className="lc-font-display text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
-              CELEBRATING CULTURE. <span className="text-[#dec8a0]">IGNITING CAMPUS SPIRIT.</span>
+              INNOVATION MEETS CULTURE. <span className="text-[#dec8a0]">IGNITING CAMPUS SPIRIT.</span>
             </h2>
             <p className="mt-4 text-lg text-white/85 max-w-xl mx-auto">
-              Two days of music, dance, fine arts, drama, esports, innovation, and unforgettable memories.
+              Two days of coding, robotics, music, dance, E-Sports, drama, and unforgettable memories.
             </p>
           </div>
         </div>

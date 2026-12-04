@@ -30,10 +30,10 @@ const VAULT_PHASES = [
     code: '01',
     name: 'GRAND PRIZE POOL',
     leftPlaque: {
-      eyebrow: 'TOTAL REWARDS',
-      value: '₹1,00,000+',
+      eyebrow: 'UP TO ₹3 LAKH IN CASH PRIZES',
+      value: '₹3 LAKH+',
       title: 'Grand Prize Pool',
-      detail: 'Cash prizes & awards distributed across all 17 cultural, creative, esports, and innovation events.',
+      detail: 'Up to ₹3 Lakh in cash prizes & awards distributed across all 17 innovation, coding, E-Sports, and cultural events.',
     },
     rightPlaque: {
       eyebrow: 'CHAMPION HONORS',
@@ -47,15 +47,15 @@ const VAULT_PHASES = [
     name: 'OFFICIAL CREDENTIALS',
     leftPlaque: {
       eyebrow: 'VERIFIED RECOGNITION',
-      value: 'MERIT & PASS',
+      value: 'ACADEMIC EXCELLENCE',
       title: 'Official Certificates',
-      detail: 'Verifiable certificates for all attending participants and winning squads.',
+      detail: 'Honoring academic excellence with verifiable certificates for all attending participants and winning squads.',
     },
     rightPlaque: {
       eyebrow: '17 ANNUAL EVENTS',
-      value: 'ALL TRACKS',
+      value: 'TECH & CULTURAL',
       title: 'Campus-Wide Spotlight',
-      detail: 'Showcase your talent across dance, rock band, nukkad-natak, rangoli, fashion show, esports & innovation.',
+      detail: 'Showcase your talent across coding, robotics, E-Sports, dance, rock band, nukkad-natak, rangoli & fashion show.',
     },
   },
   {
@@ -165,7 +165,7 @@ export default function PrizeShowcase() {
 
   const rewards = [
     { icon: Award, label: 'Official Certificates' },
-    { icon: Trophy, label: 'Gold & Silver Trophies' },
+    { icon: Trophy, label: 'Trophies & Medals' },
     { icon: Gift, label: 'Goodies & Badges' },
   ];
 
@@ -215,8 +215,8 @@ export default function PrizeShowcase() {
               <h2 className="lc-font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d0d0d]">
                 GRAND <span className="text-[#c88c32]">PRIZE POOL</span>
               </h2>
-              <p className="lc-font-heading mt-2 text-xl font-extrabold tracking-[0.1em] text-[#223668]">
-                ₹1,00,000+ IN REWARDS
+              <p className="lc-font-heading mt-2 text-lg sm:text-xl font-extrabold tracking-[0.08em] text-[#223668]">
+                UP TO ₹3 LAKH+ IN CASH PRIZES
               </p>
               <TempleDivider className="my-3.5" />
             </div>
@@ -242,7 +242,7 @@ export default function PrizeShowcase() {
             </div>
 
             {/* Interactive Mobile Phase Tabs */}
-            <div className="flex items-center justify-center gap-2 overflow-x-auto lc-no-scrollbar pb-3 mb-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 pb-3 mb-3">
               {VAULT_PHASES.map((phase, idx) => (
                 <button
                   key={phase.code}
@@ -356,7 +356,7 @@ export default function PrizeShowcase() {
             </span>
             <h2 className="lc-font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0d0d0d]">
               WIN BIG AT CROSSROADS —{' '}
-              <span className="text-[#c88c32]">₹1,00,000+ PRIZE POOL</span>
+              <span className="text-[#c88c32]">UP TO ₹3 LAKH IN CASH PRIZES</span>
             </h2>
           </div>
 
@@ -430,10 +430,10 @@ export default function PrizeShowcase() {
                 return (
                   <div
                     key={reward.label}
-                    className="flex items-center justify-center gap-2 px-3 py-2.5 rounded bg-[#f5f6fa] border border-[#0d0d0d]/10 text-[#223668] text-xs font-bold"
+                    className="flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded bg-[#f5f6fa] border border-[#0d0d0d]/10 text-[#223668] text-[11px] font-bold text-center"
                   >
                     <Icon size={14} className="text-[#c88c32] shrink-0" />
-                    <span className="truncate">{reward.label}</span>
+                    <span className="whitespace-nowrap">{reward.label}</span>
                   </div>
                 );
               })}

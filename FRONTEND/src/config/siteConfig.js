@@ -7,7 +7,7 @@ export const SITE_TAGLINE = 'HIET GHAZIABAD ANNUAL FEST';
 export const OG_IMAGE_URL = `${SITE_URL}/og-banner.jpg`;
 
 export const INSTITUTE_INFO = {
-  name: 'Hi-Tech Institute of Engineering and Technology Ghaziabad',
+  name: 'Hi-Tech Institute of Engineering & Technology Ghaziabad',
   shortName: 'HIET Ghaziabad',
   organizerName: 'HIET Ghaziabad Annual Fest Committee',
   email: 'crossroads2k27@hietgroup.org',
@@ -19,6 +19,8 @@ export const INSTITUTE_INFO = {
   country: 'IN',
   latitude: 28.6863,
   longitude: 77.5037,
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad',
   sameAs: [
     'https://hiet.org/',
     'https://linkedin.com/company/hiet-techfusion',
@@ -67,7 +69,7 @@ export function buildOrganizationJsonLd() {
     name: `${INSTITUTE_INFO.name} (HIET)`,
     alternateName: ['HIET Ghaziabad', 'CROSSROADS HIET'],
     description:
-      'Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET) — host institution of CROSSROADS 2k27, the inter-college Annual Fest.',
+      'Hi-Tech Institute of Engineering & Technology Ghaziabad (HIET) — host institution of CROSSROADS 2k27, the inter-college Annual Fest.',
     url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
@@ -133,7 +135,7 @@ export function buildFestivalJsonLd() {
     '@id': `${SITE_URL}/#festival`,
     name: 'CROSSROADS 2k27 — HIET Ghaziabad Annual Fest',
     description:
-      'Annual inter-college cultural and campus festival hosted by HIET Ghaziabad featuring 17 annual fest events across dance, live rock band, fashion show, rangoli, reel making, youth parliament, ad-mad show, nukkad natak, culinary arts, innovation showcase, esports, treasure hunt, and Grand Celebrity Night.',
+      'Annual inter-college technical & cultural festival hosted by HIET Ghaziabad featuring 17 events across innovation, coding, robotics, E-Sports, dance, live rock band, fashion show, rangoli, reel making, youth parliament, ad-mad show, nukkad natak, culinary arts, treasure hunt, and Grand Celebrity Night.',
     startDate: '2027-02-05T10:00:00+05:30',
     endDate: '2027-02-06T20:00:00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',

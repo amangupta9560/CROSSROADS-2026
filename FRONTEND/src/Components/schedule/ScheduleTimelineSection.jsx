@@ -7,7 +7,6 @@ import {
   ChevronDown,
   Clock,
   FileText,
-  MapPin,
   Search,
   Sparkles,
   Users,
@@ -21,23 +20,25 @@ import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 const DAY_META = {
   'Day 1': {
     heading: 'DAY 1 • 05 FEBRUARY 2027 (FRIDAY)',
-    subtitle: 'Inauguration followed by Reel Making & Rangoli Competition, Project Exhibition, Dance Round 1, Academic Awards & Live Rock Band',
+    subtitle:
+      'Inauguration followed by Project Exhibition, Reel Making, Rangoli, Day 1 Dance Showcase, Academic Excellence Awards & Live Rock Band',
     span: '10:00 AM – 7:30 PM',
   },
   'Day 2': {
     heading: 'DAY 2 • 06 FEBRUARY 2027 (SATURDAY)',
-    subtitle: '11 Parallel Morning Events (10 AM – 1 PM), Dance Finals, Grand Award Ceremony & Celebrity Night',
+    subtitle:
+      'Coding, Robotics, Poster Making, E-Sports & 11 Morning Competitions (10 AM – 1 PM), Day 2 Dance Showcase, Awards & Celebrity Night',
     span: '10:00 AM – 8:00 PM+',
   },
 };
 
 const CATEGORIES = [
   'all',
-  'ceremony',
-  'cultural',
   'innovation',
+  'cultural',
   'entertainment',
   'adventure',
+  'ceremony',
   'general',
 ];
 
@@ -65,10 +66,6 @@ function ScheduleEventCard({ event, dayName, cardKey, isExpanded, onToggleExpand
               <div className={`flex items-center gap-2 lc-font-heading text-sm sm:text-base font-black ${styleTheme.accentText}`}>
                 <Clock className="w-4 h-4 shrink-0" />
                 <span>{event.time}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs text-[#6e6e6e] font-medium">
-                <MapPin className="w-3.5 h-3.5 text-[#c88c32] shrink-0" />
-                <span>{event.venue}</span>
               </div>
             </div>
 
@@ -180,10 +177,6 @@ function ScheduleEventCard({ event, dayName, cardKey, isExpanded, onToggleExpand
                     <span className="text-[#6e6e6e]">Time Slot</span>
                     <span className={`font-bold ${styleTheme.accentText}`}>{event.time}</span>
                   </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-[#6e6e6e]">Venue</span>
-                    <span className="font-semibold text-[#0d0d0d] text-right">{event.venue}</span>
-                  </div>
                   {event.teamSize && (
                     <div className="flex justify-between gap-2">
                       <span className="text-[#6e6e6e]">Team Size</span>
@@ -244,7 +237,7 @@ export default function ScheduleTimelineSection({
         if (!normalizedSearch) return true;
         return (
           item.title.toLowerCase().includes(normalizedSearch) ||
-          item.venue.toLowerCase().includes(normalizedSearch) ||
+          item.category.toLowerCase().includes(normalizedSearch) ||
           item.time.toLowerCase().includes(normalizedSearch) ||
           item.description.toLowerCase().includes(normalizedSearch)
         );
@@ -305,7 +298,7 @@ export default function ScheduleTimelineSection({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search event, time, or venue..."
+                placeholder="Search event, track, or time..."
                 aria-label="Search schedule events"
                 className="w-full pl-9 pr-8 py-2 rounded bg-white border border-[#9e9e9e] focus:border-[#223668] text-xs sm:text-sm text-[#0d0d0d] placeholder-[#929cb5] focus:outline-none focus:ring-2 focus:ring-[#223668]/15"
               />

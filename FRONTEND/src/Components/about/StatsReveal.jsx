@@ -84,20 +84,29 @@ export default function StatsReveal() {
               BY THE <span className="text-[#c88c32]">NUMBERS</span>
             </h2>
             <GhostTypeText
-              text="ANNUAL FEST METRICS // "
+              text="CROSSROADS 2027 METRICS // "
               completions={[
-                '5,000+ PARTICIPANTS EXPECTED',
-                '17 ANNUAL FEST EVENTS',
-                '₹1L+ TOTAL PRIZE POOL',
-                '50+ COLLEGES JOINING',
+                '5,000 CAMPUS FOOTFALL',
+                '17 ANNUAL EVENTS',
+                '₹3 LAKH+ PRIZE POOL',
+                '100+ CAMPUSES JOINING',
               ]}
               className="text-[11px] uppercase tracking-[0.16em] font-bold text-[#223668]"
               accentColor="#c88c32"
             />
           </div>
 
-          <p className="text-[#6e6e6e] text-sm sm:text-base max-w-md leading-relaxed">
-            Celebrated across 17 annual fest events hosted at Hi-Tech Institute of Engineering and Technology Ghaziabad on 05 &amp; 06 Feb 2027.
+          <p className="text-[#6e6e6e] text-sm sm:text-base max-w-lg leading-relaxed">
+            Celebrated across 17 CROSSROADS 2027 events hosted at{' '}
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#223668] text-base sm:text-lg font-extrabold hover:text-[#c88c32] underline decoration-[#c88c32]/50 transition-colors"
+            >
+              Hi-Tech Institute of Engineering &amp; Technology Ghaziabad
+            </a>{' '}
+            on 05 &amp; 06 Feb 2027.
           </p>
         </Motion.div>
 

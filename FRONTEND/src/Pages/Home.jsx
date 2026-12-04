@@ -127,8 +127,8 @@ const Home = () => {
   return (
     <main className="lc-root min-h-screen overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="CROSSROADS 2k27 — Annual Fest | Hi-Tech Institute of Engineering and Technology Ghaziabad"
-        description="Join CROSSROADS 2k27, the Annual Fest at Hi-Tech Institute of Engineering and Technology Ghaziabad on February 5–6, 2027. Culture, music, dance, fine arts, drama, gaming, innovation & Celebrity Night. Free registrations open Dec 15, 2026 – Jan 20, 2027."
+        title="CROSSROADS 2k27 — Annual Fest | Hi-Tech Institute of Engineering & Technology Ghaziabad"
+        description="Join CROSSROADS 2k27, the Annual Fest at Hi-Tech Institute of Engineering & Technology Ghaziabad on February 5–6, 2027. Innovation, coding, robotics, E-Sports, culture, music, dance, fine arts & Celebrity Night. Up to ₹3 Lakh+ in cash prizes. Free registrations open Dec 15, 2026 – Jan 20, 2027."
         path={ROUTE_PATHS.home}
         jsonLd={jsonLd}
       />

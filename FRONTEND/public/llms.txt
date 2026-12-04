@@ -1,44 +1,45 @@
 # CROSSROADS 2k27 — HIET Ghaziabad Annual Fest
 
-> Official inter-college Annual Fest hosted by Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET), taking place on February 05–06, 2027.
+> Official inter-college Annual Fest hosted by Hi-Tech Institute of Engineering & Technology Ghaziabad (HIET), taking place on February 05–06, 2027.
 
 - Canonical Site URL: https://crossroads-hiet.netlify.app/
-- Event Format: Two-Day Inter-College Annual Fest (5,000+ Campus Footfall)
-- Event Dates: February 05–06, 2027
+- Event Format: Two-Day Inter-College Fest (5,000 Campus Footfall, 100+ Campuses)
+- Event Dates: February 05–06, 2027 (Day 1 & Day 2)
 - Registration Window: December 15, 2026 – January 20, 2027 (Free Entry)
+- Eligibility: Technocrats, Undergraduate (UG), Postgraduate (PG), School Students & All-India Campuses
 - Participation Cap: Maximum 2 events per student (same student email or phone blocked after 2 events)
-- Prize Pool: ₹1,00,000+ across 17 annual fest events
-- Campus Location: Hi-Tech Institute of Engineering and Technology Ghaziabad (HIET), Plot No. 766, 26th KM Milestone, NH-9, Ghaziabad, Uttar Pradesh 201015, India
+- Prize Pool: Up to ₹3 Lakh in Cash Prizes (₹3 Lakh+ Prize Pool) across 17 annual fest events
+- Campus Location: Hi-Tech Institute of Engineering & Technology Ghaziabad (HIET), Plot No. 766, 26th KM Milestone, NH-9, Ghaziabad, Uttar Pradesh 201015, India
 - Contact Email: crossroads2k27@hietgroup.org
 - Official Helpline / WhatsApp: +91 8377916454
 - Official Participant Group: https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu
 
 ## Primary Navigation & Clean URLs
 
-- [Home](https://crossroads-hiet.netlify.app/): Annual Fest overview, live countdown to Feb 05, 2027, featured events, prizes, leadership council, and FAQs.
-- [About CROSSROADS 2k27](https://crossroads-hiet.netlify.app/about): Origins, vision and mission, eligibility rules, milestones, and HIET Ghaziabad annual fest heritage.
-- [Events & Competitions](https://crossroads-hiet.netlify.app/events): Full catalog of 17 cultural, music, dance, fine arts, drama, culinary, gaming, innovation, and adventure fest events with rulebook PDFs.
-- [Event Schedule](https://crossroads-hiet.netlify.app/schedule): Complete Day 1 (Feb 05, 2027 — starting with Inauguration followed by Reel Making & Rangoli Competition) and Day 2 (Feb 06, 2027) timetable including Grand Celebrity Night.
-- [Leadership & Team](https://crossroads-hiet.netlify.app/team): HIET Ghaziabad leadership council, advisory board, and faculty heads of department.
+- [Home](https://crossroads-hiet.netlify.app/): Annual Fest overview, live countdown to Feb 05, 2027, all 17 events, prizes, leadership council, and FAQs.
+- [About CROSSROADS 2k27](https://crossroads-hiet.netlify.app/about): Story, vision and mission, eligibility rules, milestones, and Hi-Tech Institute of Engineering & Technology Ghaziabad heritage.
+- [Events & Competitions](https://crossroads-hiet.netlify.app/events): Full catalog of 17 innovation, coding, robotics, E-Sports, cultural, music, dance, fine arts, drama, culinary, and adventure events with rulebook PDFs.
+- [Event Schedule](https://crossroads-hiet.netlify.app/schedule): Complete Day 1 (Feb 05, 2027) and Day 2 (Feb 06, 2027) timetable including Grand Celebrity Night.
+- [Leadership & Team](https://crossroads-hiet.netlify.app/team): Hi-Tech Institute of Engineering & Technology Ghaziabad leadership council, advisory board, Heads of Department, and Tech Fusion Club.
 - [Squad Registration](https://crossroads-hiet.netlify.app/register): Zero-fee online registration portal supporting team autosave, unique ID assignment, and instant email confirmation passes.
 - [Contact Us](https://crossroads-hiet.netlify.app/contact): Organizing committee inquiry form, WhatsApp/email channels, and campus directions.
 
-## Annual Fest Events (Clean Slugs)
+## Annual Fest Events (Unified Sequence)
 
-- [Project Exhibition](https://crossroads-hiet.netlify.app/events/project-exhibition): Working student hardware, software & innovation prototypes (1–4 members, Day I Feb 05 · 11:00 AM – 2:00 PM, Exhibition Ground).
-- [Reel Making Contest](https://crossroads-hiet.netlify.app/events/short-film-making): On-campus reel & short video sprint right after Inauguration (1–2 members, Day I Feb 05 · 11:00 AM Onwards & Day II Feb 06 · 10:00 AM – 1:00 PM, Block 1 Lab F).
-- [Rangoli Competition](https://crossroads-hiet.netlify.app/events/rangoli-competition): 5x5 ft themed rangoli right after Inauguration (1–3 members, Day I Feb 05 · 11:00 AM – 2:00 PM, Amphitheatre Courtyard).
-- [Dance Competition (Solo)](https://crossroads-hiet.netlify.app/events/dance-competition): Solo stage choreography (1 member, Round I Feb 05 2:00–4:00 PM · Round II Feb 06 1:00–3:00 PM, Amphitheatre).
-- [Cultural Event (Group Dance)](https://crossroads-hiet.netlify.app/events/cultural-events): Group dance championship (1–4 members, Round I Feb 05 2:00–4:00 PM · Round II Feb 06 1:00–3:00 PM, Amphitheatre).
-- [Live Rock Musical Band](https://crossroads-hiet.netlify.app/events/rock-band): Inter-college live band battle (1–6 members, Day I Feb 05 · 5:30 PM – 7:30 PM, Main Stage).
-- [Robot Competition](https://crossroads-hiet.netlify.app/events/robo-race): Obstacle-track robot racing, max 3 kg & 12V (1–4 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Block 3 Ground).
-- [Food Without Fire](https://crossroads-hiet.netlify.app/events/food-without-fire): Flameless culinary challenge (1–4 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Block 3 Corridor Area).
-- [Youth Parliament](https://crossroads-hiet.netlify.app/events/youth-parliament): Parliamentary policy debate (1 member, Day II Feb 06 · 10:00 AM – 1:00 PM, Seminar Hall / Auditorium).
-- [Poster Making](https://crossroads-hiet.netlify.app/events/technical-poster): Original handmade creative chart posters (1–4 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Block 3 304 / Stage).
-- [Coding Competition](https://crossroads-hiet.netlify.app/events/code-puzzle): Solo coding challenge (1 member, Day II Feb 06 · 10:00 AM – 1:00 PM, Block 1 Computer Lab).
-- [Online Game Competition](https://crossroads-hiet.netlify.app/events/online-game): Collegiate multiplayer esports showcase (1–4 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Block 1 Gaming Arena).
-- [Treasure Hunt](https://crossroads-hiet.netlify.app/events/treasure-hunt): Campus-wide cryptic clue expedition (5–8 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Block 3 Ground).
-- [Ad-Mad Show](https://crossroads-hiet.netlify.app/events/ad-mad-show): Comedy brand pitch stage showdown (1–5 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Block 2 Stage).
-- [Nukkad-Natak](https://crossroads-hiet.netlify.app/events/nukkad-natak): Campus street theatre & social-awareness drama (5–8 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Amphitheatre / Open Stage).
-- [Fashion Show](https://crossroads-hiet.netlify.app/events/fashion-show): Couture theme runway showcase (1–8 members, Day II Feb 06 · 10:00 AM – 1:00 PM, Main Runway).
-- [Awards & Celebrity Night](https://crossroads-hiet.netlify.app/events/closing-ceremony): Award Ceremony (4:00 PM), Celebrity Night (5:00–8:00 PM), and Dinner (Feb 06, Main Ground / Amphitheatre).
+- [Project Exhibition](https://crossroads-hiet.netlify.app/events/project-exhibition): Working student hardware, software & AI prototypes (1–4 members, Day 1 Feb 05 · 11:00 AM – 2:00 PM).
+- [Coding Competition](https://crossroads-hiet.netlify.app/events/code-puzzle): Solo coding challenge across C, C++, Java & Python (1 member, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Robot Competition](https://crossroads-hiet.netlify.app/events/robo-race): Obstacle-track robot racing, max 3 kg & 12V (1–4 members, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Poster Making](https://crossroads-hiet.netlify.app/events/technical-poster): Original handmade technical & sustainability concept posters (1–4 members, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Online Game Competition (E-Sports)](https://crossroads-hiet.netlify.app/events/online-game): Collegiate multiplayer E-Sports showcase (1–4 members, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Reel Making Contest](https://crossroads-hiet.netlify.app/events/short-film-making): On-campus reel & short video sprint (1–2 members, Day 1 Feb 05 · 11:00 AM Onwards & Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Rangoli Competition](https://crossroads-hiet.netlify.app/events/rangoli-competition): 5x5 ft themed floor art right after Inauguration (1–3 members, Day 1 Feb 05 · 11:00 AM – 2:00 PM).
+- [Dance Competition (Solo)](https://crossroads-hiet.netlify.app/events/dance-competition): Solo stage choreography (1 member, Day 1 Feb 05 2:00–4:00 PM & Day 2 Feb 06 1:00–3:00 PM).
+- [Cultural Event (Group Dance)](https://crossroads-hiet.netlify.app/events/cultural-events): Group dance championship (1–4 members, Day 1 Feb 05 2:00–4:00 PM & Day 2 Feb 06 1:00–3:00 PM).
+- [Live Rock Musical Band](https://crossroads-hiet.netlify.app/events/rock-band): Inter-college live band battle (1–6 members, Day 1 Feb 05 · 5:30 PM – 7:30 PM).
+- [Food Without Fire](https://crossroads-hiet.netlify.app/events/food-without-fire): Flameless culinary challenge (1–4 members, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Youth Parliament](https://crossroads-hiet.netlify.app/events/youth-parliament): Parliamentary policy debate (1 member, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Ad-Mad Show](https://crossroads-hiet.netlify.app/events/ad-mad-show): Comedy brand pitch stage showdown (1–5 members, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Nukkad-Natak](https://crossroads-hiet.netlify.app/events/nukkad-natak): Campus street theatre & social-awareness drama (5–8 members, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Fashion Show](https://crossroads-hiet.netlify.app/events/fashion-show): Couture theme runway showcase (1–8 members, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Treasure Hunt](https://crossroads-hiet.netlify.app/events/treasure-hunt): Campus-wide cryptic clue expedition (5–8 members, Day 2 Feb 06 · 10:00 AM – 1:00 PM).
+- [Awards & Celebrity Night](https://crossroads-hiet.netlify.app/events/closing-ceremony): Award Ceremony (4:00 PM), Celebrity Night (5:00–8:00 PM), and Dinner (Day 2 Feb 06).

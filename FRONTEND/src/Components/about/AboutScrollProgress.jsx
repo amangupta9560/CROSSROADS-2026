@@ -63,7 +63,7 @@ export default function AboutScrollProgress() {
       {/* Mobile / Tablet Bottom Hairline Progress */}
       <div
         aria-hidden="true"
-        className="fixed bottom-0 inset-x-0 h-[2px] bg-[#223668]/20 z-[98] pointer-events-none xl:hidden"
+        className="fixed bottom-0 inset-x-0 h-[2px] bg-[#223668]/20 z-[98] pointer-events-none 2xl:hidden"
       >
         <div
           className="h-full bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be] transition-[width] duration-100 ease-out"
@@ -74,7 +74,7 @@ export default function AboutScrollProgress() {
       {/* Desktop Left-Edge Progress Navigation */}
       <aside
         aria-label="About Page Chapter Navigation"
-        className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-[98] hidden xl:flex flex-col items-center gap-3 pointer-events-auto"
+        className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-[98] hidden 2xl:flex flex-col items-center gap-3 pointer-events-auto"
       >
         <div className="relative h-64 w-7 flex items-center justify-center">
           <div className="w-[2px] h-full bg-[#223668]/20 relative rounded-full">
@@ -126,24 +126,6 @@ export default function AboutScrollProgress() {
           {currentChapter.code} · {currentChapter.label}
         </span>
       </aside>
-
-      {/* Bottom Floating Chapter Pill */}
-      <div className="fixed bottom-3.5 left-3.5 sm:left-5 z-[98] flex items-center pointer-events-none">
-        <button
-          type="button"
-          onClick={() => {
-            const next = ABOUT_CHAPTERS[(activeIdx + 1) % ABOUT_CHAPTERS.length];
-            scrollToSection(next.id);
-          }}
-          className="xl:hidden pointer-events-auto inline-flex items-center gap-2 px-3 py-2 rounded bg-white/95 backdrop-blur-md border border-[#223668]/20 text-[#223668] text-[10px] font-bold tracking-[0.14em] uppercase shadow-lg cursor-pointer"
-          aria-label="Advance to next chapter"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#c88c32] animate-pulse" />
-          <span>
-            {currentChapter.code} / 0{ABOUT_CHAPTERS.length} · {currentChapter.label}
-          </span>
-        </button>
-      </div>
     </div>
   );
 }

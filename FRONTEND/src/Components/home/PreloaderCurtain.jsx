@@ -53,8 +53,8 @@ export default function PreloaderCurtain() {
           />
 
           <div className="relative z-10 max-w-xl w-full">
-            <p className="lc-font-heading text-[11px] uppercase tracking-[0.26em] text-[#dec8a0] font-bold mb-3">
-              HI-TECH INSTITUTE OF ENGINEERING AND TECHNOLOGY GHAZIABAD
+            <p className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.22em] text-[#dec8a0] font-bold mb-3">
+              HI-TECH INSTITUTE OF ENGINEERING &amp; TECHNOLOGY GHAZIABAD
             </p>
             <h2 className="lc-font-display text-4xl sm:text-6xl font-black tracking-tight text-white mb-2">
               CROSSROADS <span className="text-[#dec8a0]">2k27</span>

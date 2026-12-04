@@ -33,7 +33,7 @@ export default function ArenaShowcase() {
           <div>
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/12 border border-[#70cbff]/35 text-[#70cbff] text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold mb-3">
               <Compass size={12} className="text-[#dec8a0]" />
-              <span>Annual Fest Categories</span>
+              <span>Schedule-Aligned Categories</span>
             </span>
             <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
               EVENTS &amp; <span className="text-[#dec8a0]">TRACKS</span>

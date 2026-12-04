@@ -98,7 +98,7 @@ export default function WhyJoinSection() {
             Participant Value
           </span>
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-[#0d0d0d] tracking-tight">
-            WHY JOIN <span className="text-[#c88c32]">CROSSROADS 2k27?</span>
+            WHY JOIN <span className="text-[#c88c32]">CROSSROADS 2027?</span>
           </h2>
           <TempleDivider className="mt-4" />
         </Motion.div>

@@ -6,8 +6,8 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 4 Members',
     minSize: 1,
     maxSize: 4,
-    timing: 'Feb 05, 2027 (Day I) · 11:00 AM – 2:00 PM',
-    venue: 'Exhibition Ground',
+    timing: 'Feb 05, 2027 (Day 1) · 11:00 AM – 2:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Working hardware, software, and AI prototypes showcased before judges.'
   },
   'code-puzzle': {
@@ -17,8 +17,8 @@ const EVENT_CATALOG = {
     teamSizeRule: 'Individual (1 Member)',
     minSize: 1,
     maxSize: 1,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Block 1 Computer Lab',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Algorithmic coding & debugging challenge across Python, Java, C++, and C.'
   },
   'robo-race': {
@@ -28,8 +28,8 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 4 Members',
     minSize: 1,
     maxSize: 4,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Block 3 Ground',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Wired/wireless obstacle-course robots (max 3 kg, 12V) navigating ramps and pits.'
   },
   'technical-poster': {
@@ -39,53 +39,20 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 4 Members',
     minSize: 1,
     maxSize: 4,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Block 3 304 / Stage',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Handmade original posters presenting innovative technical & sustainability concepts.'
   },
   'online-game': {
     id: 'online-game',
-    name: 'Online Game Competition',
+    name: 'Online Game Competition (E-Sports)',
     category: 'Technical',
     teamSizeRule: '1 – 4 Members',
     minSize: 1,
     maxSize: 4,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Block 1 Lab Arena',
-    description: 'High-stakes collegiate esports & competitive multiplayer gaming tournament.'
-  },
-  'dance-competition': {
-    id: 'dance-competition',
-    name: 'Dance Competition (Solo)',
-    category: 'Cultural',
-    teamSizeRule: 'Solo (1 Member)',
-    minSize: 1,
-    maxSize: 1,
-    timing: 'Round I: Feb 05, 2:00–4:00 PM · Round II: Feb 06, 1:00–3:00 PM',
-    venue: 'Main Amphitheatre',
-    description: 'Two-round solo choreography showcase across classical, Bollywood, hip-hop & freestyle.'
-  },
-  'cultural-events': {
-    id: 'cultural-events',
-    name: 'Cultural Event (Group Dance)',
-    category: 'Cultural',
-    teamSizeRule: '1 – 4 Members',
-    minSize: 1,
-    maxSize: 4,
-    timing: 'Round I: Feb 05, 2:00–4:00 PM · Round II: Feb 06, 1:00–3:00 PM',
-    venue: 'Main Amphitheatre',
-    description: 'Two-round group dance championship featuring synchronized choreography, folk & fusion.'
-  },
-  'rock-band': {
-    id: 'rock-band',
-    name: 'Live Rock Musical Band',
-    category: 'Cultural',
-    teamSizeRule: '1 – 6 Members',
-    minSize: 1,
-    maxSize: 6,
-    timing: 'Feb 05, 2027 (Day I) · 5:30 PM – 7:30 PM',
-    venue: 'Main Stage / Amphitheatre',
-    description: 'Electrifying live rock musical band competition with vocals, guitars, keys & percussion.'
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
+    description: 'High-stakes collegiate E-Sports & competitive multiplayer gaming tournament.'
   },
   'short-film-maker': {
     id: 'short-film-maker',
@@ -94,9 +61,9 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 2 Members',
     minSize: 1,
     maxSize: 2,
-    timing: 'Day I: Feb 05, 11:00 AM Onwards · Day II: Feb 06, 10:00 AM – 1:00 PM',
-    venue: 'Entire Campus / Block 1 Lab F',
-    description: 'On-campus reel & short-video storytelling sprint shot and edited live across fest venues.'
+    timing: 'Day 1: Feb 05, 11:00 AM Onwards · Day 2: Feb 06, 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
+    description: 'On-campus reel & short-video storytelling sprint shot and edited live across both days.'
   },
   'rangoli-competition': {
     id: 'rangoli-competition',
@@ -105,9 +72,42 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 3 Members',
     minSize: 1,
     maxSize: 3,
-    timing: 'Feb 05, 2027 (Day I, Post-Inaugural) · 11:00 AM – 2:00 PM',
-    venue: 'Amphitheatre Courtyard',
+    timing: 'Feb 05, 2027 (Day 1, Post-Inaugural) · 11:00 AM – 2:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: '5x5 ft vibrant floor art crafted right after Inauguration (11:00 AM – 2:00 PM).'
+  },
+  'dance-competition': {
+    id: 'dance-competition',
+    name: 'Dance Competition (Solo)',
+    category: 'Cultural',
+    teamSizeRule: 'Solo (1 Member)',
+    minSize: 1,
+    maxSize: 1,
+    timing: 'Day 1: Feb 05, 2:00–4:00 PM & Day 2: Feb 06, 1:00–3:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
+    description: 'Solo choreography showcase across classical, Bollywood, hip-hop & freestyle on both Day 1 & Day 2.'
+  },
+  'cultural-events': {
+    id: 'cultural-events',
+    name: 'Cultural Event (Group Dance)',
+    category: 'Cultural',
+    teamSizeRule: '1 – 4 Members',
+    minSize: 1,
+    maxSize: 4,
+    timing: 'Day 1: Feb 05, 2:00–4:00 PM & Day 2: Feb 06, 1:00–3:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
+    description: 'Group dance championship featuring synchronized choreography, folk & fusion on both Day 1 & Day 2.'
+  },
+  'rock-band': {
+    id: 'rock-band',
+    name: 'Live Rock Musical Band',
+    category: 'Cultural',
+    teamSizeRule: '1 – 6 Members',
+    minSize: 1,
+    maxSize: 6,
+    timing: 'Feb 05, 2027 (Day 1) · 5:30 PM – 7:30 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
+    description: 'Electrifying live rock musical band competition with vocals, guitars, keys & percussion.'
   },
   'food-without-fire': {
     id: 'food-without-fire',
@@ -116,8 +116,8 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 4 Members',
     minSize: 1,
     maxSize: 4,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Block 3 Corridor Area',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Flameless gourmet dishes, salads, mocktails & creative culinary presentation.'
   },
   'youth-parliament': {
@@ -127,8 +127,8 @@ const EVENT_CATALOG = {
     teamSizeRule: 'Individual (1 Member)',
     minSize: 1,
     maxSize: 1,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Seminar Hall / Auditorium',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Structured parliamentary policy debate, governance simulation & rebuttal rounds.'
   },
   'ad-mad-show': {
@@ -138,8 +138,8 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 5 Members',
     minSize: 1,
     maxSize: 5,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Block 2 Stage',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Humorous, witty & high-energy conceptual brand advertisement pitch on stage.'
   },
   'nukkad-natak': {
@@ -149,8 +149,8 @@ const EVENT_CATALOG = {
     teamSizeRule: '5 – 8 Members',
     minSize: 5,
     maxSize: 8,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Amphitheatre / Open Stage',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Impactful street theatre & social-awareness live drama performed unamplified on campus.'
   },
   'fashion-show': {
@@ -160,8 +160,8 @@ const EVENT_CATALOG = {
     teamSizeRule: '1 – 8 Members',
     minSize: 1,
     maxSize: 8,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Main Runway / Amphitheatre',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Thematic couture, confidence, choreography & sustainable runway presentation.'
   },
   'treasure-hunt': {
@@ -171,8 +171,8 @@ const EVENT_CATALOG = {
     teamSizeRule: '5 – 8 Members',
     minSize: 5,
     maxSize: 8,
-    timing: 'Feb 06, 2027 (Day II) · 10:00 AM – 1:00 PM',
-    venue: 'Entire Campus / Block 3 Ground',
+    timing: 'Feb 06, 2027 (Day 2) · 10:00 AM – 1:00 PM',
+    venue: 'Campus Venue To Be Announced (HIET Ghaziabad)',
     description: 'Campus-wide cryptic clue expedition across timed outdoor checkpoints.'
   }
 };

@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
-import { ArrowUpRight, Calendar, FileText, MapPin, Trophy, Users, X } from 'lucide-react';
+import { ArrowUpRight, Calendar, FileText, Trophy, Users, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CATEGORY_BADGE_MAP } from './eventsData.js';
 import { CornerFiligree } from '../home/OrnamentDivider.jsx';
@@ -76,7 +76,7 @@ export default function EventDetailModal({ selectedEvent, onClose, siteSettings 
                 {selectedEvent.details.description}
               </p>
 
-              <div className="grid sm:grid-cols-2 gap-3.5 mb-8">
+              <div className="grid sm:grid-cols-3 gap-3.5 mb-8">
                 <div className="flex items-start gap-3 p-4 bg-[#f5f6fa] rounded-lg border border-[#0d0d0d]/10">
                   <Calendar className="w-5 h-5 text-[#c88c32] mt-0.5 shrink-0" />
                   <div>
@@ -85,18 +85,6 @@ export default function EventDetailModal({ selectedEvent, onClose, siteSettings 
                     </div>
                     <div className="text-xs sm:text-sm text-[#0d0d0d] font-medium">
                       {selectedEvent.details.timing}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 p-4 bg-[#f5f6fa] rounded-lg border border-[#0d0d0d]/10">
-                  <MapPin className="w-5 h-5 text-[#c88c32] mt-0.5 shrink-0" />
-                  <div>
-                    <div className="text-[10px] font-bold text-[#223668] uppercase tracking-[0.16em] mb-1">
-                      Location
-                    </div>
-                    <div className="text-xs sm:text-sm text-[#0d0d0d] font-medium">
-                      {selectedEvent.details.location}
                     </div>
                   </div>
                 </div>

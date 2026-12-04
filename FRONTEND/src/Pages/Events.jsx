@@ -130,7 +130,7 @@ const Events = () => {
           url: `${SITE_URL}/events/${selectedEvent.urlSlug}`,
           location: {
             '@type': 'Place',
-            name: `${selectedEvent.details.location}, ${INSTITUTE_INFO.name}`,
+            name: INSTITUTE_INFO.name,
             address: {
               '@type': 'PostalAddress',
               streetAddress: INSTITUTE_INFO.streetAddress,
@@ -200,8 +200,8 @@ const Events = () => {
         }
         description={
           selectedEvent
-            ? `${selectedEvent.details.description} Venue: ${selectedEvent.details.location}. Free registration for students at HIET Ghaziabad.`
-            : 'Explore all 17 Annual Fest events — dance, rock band, rangoli, reels, nukkad-natak, fashion show, youth parliament, coding, robotics, esports, treasure hunt, and Celebrity Night at CROSSROADS 2k27 (Feb 05–06, 2027) at HIET Ghaziabad.'
+            ? `${selectedEvent.details.description} Free registration for students at Hi-Tech Institute of Engineering & Technology Ghaziabad.`
+            : 'Explore all 17 Annual Fest events — coding, robotics, E-Sports, dance, rock band, rangoli, reels, nukkad-natak, fashion show, youth parliament, treasure hunt, and Celebrity Night at CROSSROADS 2k27 (Feb 05–06, 2027) at HIET Ghaziabad.'
         }
         path={selectedEvent ? `/events/${selectedEvent.urlSlug}` : ROUTE_PATHS.events}
         jsonLd={jsonLd}

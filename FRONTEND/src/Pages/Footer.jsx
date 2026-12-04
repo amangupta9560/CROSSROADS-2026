@@ -70,33 +70,6 @@ const Footer = () => {
     },
   ];
 
-  const partners = [
-    {
-      href: 'https://sunstone.in/',
-      logo: '/sunstone.jpg',
-      alt: 'Sunstone',
-      eyebrow: 'Powered By',
-      title: 'Sunstone',
-      subtitle: 'Higher Education & Careers',
-    },
-    {
-      href: 'https://hiet.org/',
-      logo: '/hiet.png',
-      alt: 'Hi-Tech Institute of Engineering and Technology Ghaziabad',
-      eyebrow: 'Host Institution',
-      title: 'HIET Ghaziabad',
-      subtitle: 'Campus & Higher Education',
-    },
-    {
-      href: 'https://linkedin.com/company/hiet-techfusion',
-      logo: '/techfusion.png',
-      alt: 'Team Tech Fusion',
-      eyebrow: 'Tech Club',
-      title: 'Team Tech Fusion',
-      subtitle: 'Campus Tech Club',
-    },
-  ];
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -111,7 +84,7 @@ const Footer = () => {
 
       <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-10">
         <div className="max-w-7xl mx-auto">
-          {/* Institutional Partners / Educational Partner & Host */}
+          {/* Tech Fusion Management Credit Block */}
           <Motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -119,46 +92,42 @@ const Footer = () => {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="border-b border-[#0d0d0d]/10 pb-9 mb-9"
           >
-            <div className="text-center mb-6">
+            <div className="text-center mb-5">
               <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#223668] font-bold px-3.5 py-1 rounded-full bg-white border border-[#223668]/15 shadow-xs mb-2.5">
                 <Compass size={12} className="text-[#c88c32]" />
-                <span>Hosted &amp; Presented By</span>
+                <span>Tech Club</span>
               </span>
               <h3 className="lc-font-heading text-base sm:text-xl font-bold text-[#0d0d0d] tracking-tight">
-                Host Institution, Powered By &amp; Tech Club
+                Website is Managed by Tech Fusion
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-              {partners.map((partner) => (
-                <a
-                  key={partner.title}
-                  href={partner.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-lg bg-white border border-[#0d0d0d]/10 hover:border-[#223668]/35 transition-all duration-300 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] hover:shadow-[0_10px_24px_rgba(34,54,104,0.1)] hover:-translate-y-0.5"
-                >
-                  <div className="bg-[#f5f6fa] border border-[#0d0d0d]/5 p-1.5 sm:p-2 rounded-md flex items-center justify-center shrink-0">
-                    <img
-                      src={partner.logo}
-                      alt={partner.alt}
-                      loading="lazy"
-                      className="h-9 sm:h-10 w-auto object-contain max-w-[115px]"
-                    />
-                  </div>
-                  <div className="text-left min-w-0">
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#c88c32] font-bold block">
-                      {partner.eyebrow}
-                    </span>
-                    <span className="lc-font-heading text-sm font-bold text-[#223668] group-hover:text-[#c88c32] transition-colors block truncate">
-                      {partner.title}
-                    </span>
-                    <span className="text-[11px] text-[#6e6e6e] block truncate">
-                      {partner.subtitle}
-                    </span>
-                  </div>
-                </a>
-              ))}
+            <div className="flex justify-center">
+              <Link
+                to="/team#techfusion"
+                onClick={scrollToTop}
+                className="group relative inline-flex items-center gap-4 px-5 sm:px-7 py-4 rounded-xl bg-white border border-[#223668]/15 hover:border-[#c88c32] transition-all duration-300 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] hover:shadow-[0_12px_28px_rgba(34,54,104,0.12)] hover:-translate-y-0.5 max-w-md w-full justify-center"
+              >
+                <div className="bg-[#f5f6fa] border border-[#0d0d0d]/5 p-2 rounded-lg flex items-center justify-center shrink-0">
+                  <img
+                    src="/techfusion.png"
+                    alt="Website is Managed by Team Tech Fusion"
+                    loading="lazy"
+                    className="h-11 sm:h-12 w-auto object-contain max-w-[130px]"
+                  />
+                </div>
+                <div className="text-left min-w-0">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#c88c32] font-bold block">
+                    Official Tech Club · Est. 2024
+                  </span>
+                  <span className="lc-font-heading text-sm sm:text-base font-bold text-[#223668] group-hover:text-[#c88c32] transition-colors block truncate">
+                    Team Tech Fusion
+                  </span>
+                  <span className="text-[11px] text-[#6e6e6e] block">
+                    Click to explore Club &amp; Team page →
+                  </span>
+                </div>
+              </Link>
             </div>
           </Motion.div>
 
@@ -294,7 +263,7 @@ const Footer = () => {
                         </p>
                       </div>
                       <p className="text-xs font-semibold text-[#0d0d0d]">
-                        Hi-Tech Institute of Engineering and Technology Ghaziabad
+                        Hi-Tech Institute of Engineering &amp; Technology Ghaziabad
                       </p>
                     </div>
 
@@ -335,8 +304,8 @@ const Footer = () => {
               <span className="text-[#c88c32] mx-1">2k27</span>
             </h2>
             <p className="text-[#6e6e6e] text-xs md:text-sm leading-relaxed">
-              CROSSROADS 2k27 is the Annual Fest of Hi-Tech Institute of Engineering and Technology
-              Ghaziabad, celebrating culture, performing arts, creativity, esports, innovation, and
+              CROSSROADS 2k27 is the Annual Fest of Hi-Tech Institute of Engineering &amp; Technology
+              Ghaziabad, celebrating innovation, E-Sports, performing arts, creativity, culture, and
               unforgettable campus spirit.
             </p>
           </div>
@@ -347,17 +316,16 @@ const Footer = () => {
       <div className="bg-[#151f38] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="space-y-0.5 text-xs text-white/75">
-            <p>© 2027 CROSSROADS 2k27 Annual Fest · Hi-Tech Institute of Engineering and Technology Ghaziabad. All rights reserved.</p>
+            <p>© 2027 CROSSROADS 2k27 Annual Fest · Hi-Tech Institute of Engineering &amp; Technology Ghaziabad. All rights reserved.</p>
             <p className="text-white/60">
-              Tech Club:{' '}
-              <a
-                href="https://linkedin.com/company/hiet-techfusion"
-                target="_blank"
-                rel="noopener noreferrer"
+              Website Managed by Tech Club:{' '}
+              <Link
+                to="/team#techfusion"
+                onClick={scrollToTop}
                 className="text-[#dec8a0] font-semibold hover:text-white hover:underline transition-colors"
               >
                 Team Tech Fusion
-              </a>
+              </Link>
             </p>
           </div>
 

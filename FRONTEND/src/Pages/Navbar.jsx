@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Compass, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import {
   AnimatePresence,
   motion as Motion,
@@ -102,48 +102,20 @@ const AnimatedNavLink = ({ item, isActive, reducedMotion }) => {
 const BrandEmblem = () => (
   <NavLink
     to="/"
-    className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32] rounded-lg pr-1"
+    aria-label="CROSSROADS 2k27 HIET Ghaziabad Home"
+    className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32] rounded-xl px-2.5 py-1 bg-white/95 border border-[#223668]/15 shadow-sm hover:border-[#c88c32]/60 transition-all"
   >
-    <div className="relative w-10 h-10 rounded-lg p-[1.5px] bg-gradient-to-br from-[#223668] via-[#2c4688] to-[#c88c32] shadow-[0_4px_14px_rgba(34,54,104,0.22)] group-hover:shadow-[0_6px_20px_rgba(200,140,50,0.32)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
-      <div className="w-full h-full bg-[#223668] rounded-[7px] flex items-center justify-center relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(222,200,160,0.28),transparent_65%)]"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute inset-1.5 border border-[#dec8a0]/40 rotate-45 group-hover:rotate-90 transition-transform duration-500"
-        />
-        <span className="relative lc-font-display font-black text-xs sm:text-sm tracking-tight text-[#dec8a0]">
-          CR
-        </span>
-      </div>
-    </div>
-
-    <div className="flex flex-col">
-      <div className="flex items-center gap-2">
-        <span className="lc-font-display text-base sm:text-lg md:text-xl font-black tracking-tight text-[#223668] group-hover:text-[#c88c32] transition-colors duration-300">
-          CROSSROADS
-        </span>
-        <span className="hidden lg:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f5f6fa] border border-[#223668]/15 text-[10px] font-mono font-semibold text-[#223668] tracking-wider">
-          <Compass size={10} className="text-[#c88c32]" />
-          <span>FEB 05–06</span>
-        </span>
-      </div>
-
-      <div className="flex items-center gap-1.5 sm:gap-2">
-        <span className="text-[10px] sm:text-xs font-mono font-bold text-[#c88c32]">
-          2k27
-        </span>
-        <span className="relative flex h-1.5 w-1.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-        </span>
-        <span className="text-[10px] font-mono text-[#6e6e6e] font-semibold uppercase tracking-wider hidden sm:inline-block">
-          HIET Annual Fest
-        </span>
-      </div>
-    </div>
+    <img
+      src="/hiet.png"
+      alt="Hi-Tech Institute of Engineering & Technology Ghaziabad Logo"
+      className="h-8 sm:h-9 w-auto object-contain"
+    />
+    <span className="h-5 w-px bg-[#223668]/20" aria-hidden="true" />
+    <img
+      src="/logo.png"
+      alt="CROSSROADS 2027 Official Logo"
+      className="h-9 sm:h-10 w-auto object-contain"
+    />
   </NavLink>
 );
 

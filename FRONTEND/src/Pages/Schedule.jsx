@@ -83,7 +83,7 @@ export default function Schedule() {
           (slot, idx) => ({
             '@type': 'ListItem',
             position: idx + 1,
-            name: `${slot.title} (${slot.time} — ${slot.venue})`,
+            name: `${slot.title} (${slot.time})`,
           })
         ),
       },
@@ -95,7 +95,7 @@ export default function Schedule() {
     <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
         title="Event Schedule (Feb 05–06, 2027) | CROSSROADS 2k27 — HIET Ghaziabad"
-        description="View the complete Day 1 (Feb 05, opening with Inauguration followed by Reel Making & Rangoli) and Day 2 (Feb 06) Annual Fest schedule for CROSSROADS 2k27 at HIET Ghaziabad."
+        description="View the complete Day 1 (Feb 05, opening with Inauguration, Project Exhibition, Reel Making & Rangoli) and Day 2 (Feb 06, Coding, Robotics, E-Sports & Celebrity Night) schedule for CROSSROADS 2k27 at Hi-Tech Institute of Engineering & Technology Ghaziabad."
         path={ROUTE_PATHS.schedule}
         jsonLd={jsonLd}
       />

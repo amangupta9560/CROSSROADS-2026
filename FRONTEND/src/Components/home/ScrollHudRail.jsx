@@ -61,10 +61,10 @@ export default function ScrollHudRail() {
 
   return (
     <div className="contents">
-      {/* Bottom Edge Progress Bar (All Viewports including Mobile) */}
+      {/* Bottom Edge Progress Bar (All Viewports below 2xl) */}
       <div
         aria-hidden="true"
-        className="fixed bottom-0 inset-x-0 h-[2px] bg-[#223668]/20 z-40 pointer-events-none xl:hidden"
+        className="fixed bottom-0 inset-x-0 h-[2px] bg-[#223668]/20 z-40 pointer-events-none 2xl:hidden"
       >
         <div
           className="h-full bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be] transition-[width] duration-100 ease-out"
@@ -72,10 +72,10 @@ export default function ScrollHudRail() {
         />
       </div>
 
-      {/* Left-Edge Sunstone Section Progress Rail (Desktop xl+) */}
+      {/* Left-Edge Sunstone Section Progress Rail (Wide Desktop 2xl+) */}
       <aside
         aria-label="Annual Fest Chapter Navigator"
-        className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-3 pointer-events-auto"
+        className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 hidden 2xl:flex flex-col items-center gap-3 pointer-events-auto"
       >
         <div className="relative h-56 w-7 flex items-center justify-center">
           <div className="w-[2px] h-full bg-[#223668]/20 relative rounded-full">
@@ -127,26 +127,6 @@ export default function ScrollHudRail() {
           {activeChapter.code} · {activeChapter.label}
         </span>
       </aside>
-
-      {/* Bottom Floating Chapter Pill (Appears on Scroll for Mobile/Tablet; Keeps Right Audio Clear) */}
-      {(activeIdx > 0 || progress > 0.04) && (
-        <div className="fixed bottom-4 left-3.5 sm:left-5 z-40 xl:hidden pointer-events-none">
-          <button
-            type="button"
-            onClick={() => {
-              const next = CHAPTERS[(activeIdx + 1) % CHAPTERS.length];
-              scrollToChapter(next.id);
-            }}
-            className="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white/95 backdrop-blur-md border border-[#223668]/20 text-[#223668] text-[10px] font-bold tracking-[0.14em] uppercase shadow-lg cursor-pointer"
-            aria-label="Jump to next section"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#c88c32] animate-pulse" />
-            <span>
-              {activeChapter.code} / 0{CHAPTERS.length} · {activeChapter.label}
-            </span>
-          </button>
-        </div>
-      )}
     </div>
   );
 }

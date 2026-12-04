@@ -53,7 +53,7 @@ export default function ScheduleScrollProgress() {
     <>
       <nav
         aria-label="Schedule navigation chapters"
-        className="hidden xl:flex fixed left-4 top-1/2 -translate-y-1/2 z-[98] flex-col items-start gap-4 pointer-events-auto"
+        className="hidden 2xl:flex fixed left-4 top-1/2 -translate-y-1/2 z-[98] flex-col items-start gap-4 pointer-events-auto"
       >
         <div className="relative flex flex-col gap-3.5 pl-4 py-2 pr-3 rounded-lg bg-white/90 border border-[#223668]/15 shadow-md backdrop-blur-sm border-l-2 border-l-[#223668]/25">
           <Motion.div
@@ -94,7 +94,7 @@ export default function ScheduleScrollProgress() {
 
       <div
         aria-hidden="true"
-        className="xl:hidden fixed bottom-0 left-0 right-0 h-[2px] bg-[#223668]/20 z-[98] pointer-events-none"
+        className="2xl:hidden fixed bottom-0 left-0 right-0 h-[2px] bg-[#223668]/20 z-[98] pointer-events-none"
       >
         <Motion.div
           className="h-full origin-left bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be]"
