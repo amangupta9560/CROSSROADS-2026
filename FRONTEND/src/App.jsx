@@ -73,11 +73,11 @@ const LegacyRegisterRedirect = () => {
   return <Navigate to={`/register${location.search || ''}`} replace />;
 };
 
-// Reusable layout with coordinated top Broadcast Banner + Navbar stack and Footer
+// Reusable layout with coordinated top Broadcast Banner + Navbar stack (scrolls naturally with page) and Footer
 const MainLayout = ({ children }) => {
   return (
     <div className="contents">
-      <div className="fixed top-0 left-0 right-0 z-[100] pointer-events-none">
+      <div className="absolute top-0 left-0 right-0 z-[100] pointer-events-none">
         <div className="pointer-events-auto">
           <BroadcastBanner />
         </div>

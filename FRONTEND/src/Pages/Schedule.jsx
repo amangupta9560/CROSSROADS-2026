@@ -9,7 +9,6 @@ import FloatingParticles from '../Components/home/FloatingParticles.jsx';
 import { TempleDivider } from '../Components/home/OrnamentDivider.jsx';
 import { AncientSunDisc } from '../Components/about/JungleCanopyVectors.jsx';
 import { SCHEDULE_DATA } from '../Components/schedule/scheduleData.js';
-import ScheduleScrollProgress from '../Components/schedule/ScheduleScrollProgress.jsx';
 import ScheduleHero from '../Components/schedule/ScheduleHero.jsx';
 import ScheduleTimelineSection from '../Components/schedule/ScheduleTimelineSection.jsx';
 import { ROUTE_PATHS, SITE_URL, buildBreadcrumbJsonLd } from '../config/siteConfig.js';
@@ -99,8 +98,6 @@ export default function Schedule() {
         path={ROUTE_PATHS.schedule}
         jsonLd={jsonLd}
       />
-      <ScheduleScrollProgress />
-
       {/* Hero with Quick Day Tabs & Detailed Schedule Image Link */}
       <ScheduleHero
         countdown={countdown}

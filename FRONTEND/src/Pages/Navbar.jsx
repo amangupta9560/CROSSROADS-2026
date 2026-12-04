@@ -6,7 +6,6 @@ import {
   motion as Motion,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
 } from 'framer-motion';
 import '../Components/home/lostCivilization.css';
@@ -121,29 +120,14 @@ const BrandEmblem = () => (
 
 export default function Navbar() {
   const [openPath, setOpenPath] = useState(null);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const prefersReduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll();
-  const scrollScaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   const open = openPath === location.pathname;
   const setOpen = (val) => {
     const next = typeof val === 'function' ? val(open) : val;
     setOpenPath(next ? location.pathname : null);
   };
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -179,11 +163,7 @@ export default function Navbar() {
         className="pointer-events-auto w-full px-3 sm:px-6 lg:px-8 pt-2.5"
       >
         <div
-          className={`relative max-w-7xl mx-auto rounded-xl backdrop-blur-xl border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${
-            scrolled
-              ? 'bg-white/98 border-[#223668]/18 shadow-[0_14px_38px_rgba(13,13,13,0.1)]'
-              : 'bg-white/95 border-[#223668]/12 shadow-[0_8px_26px_rgba(13,13,13,0.06)]'
-          }`}
+          className="relative max-w-7xl mx-auto rounded-xl backdrop-blur-xl border bg-white/95 border-[#223668]/15 shadow-[0_8px_26px_rgba(13,13,13,0.08)] overflow-hidden"
         >
           {/* Top Sunstone Navy & Ochre Accent Hairline */}
           <div
@@ -244,17 +224,6 @@ export default function Navbar() {
                 />
               </button>
             </div>
-          </div>
-
-          {/* Bottom Scroll Progress Sunstone Accent */}
-          <div
-            aria-hidden="true"
-            className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#223668]/10 pointer-events-none"
-          >
-            <Motion.div
-              className="h-full origin-left bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#0077be]"
-              style={{ scaleX: prefersReduced ? 1 : scrollScaleX }}
-            />
           </div>
         </div>
       </Motion.header>

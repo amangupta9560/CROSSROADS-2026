@@ -14,7 +14,6 @@ import EventsHero from '../Components/events/EventsHero.jsx';
 import EventsGridSection from '../Components/events/EventsGridSection.jsx';
 import HallOfFameSection from '../Components/events/HallOfFameSection.jsx';
 import EventDetailModal from '../Components/events/EventDetailModal.jsx';
-import EventsScrollProgress from '../Components/events/EventsScrollProgress.jsx';
 import NotFound from './NotFound.jsx';
 import {
   INSTITUTE_INFO,
@@ -206,8 +205,6 @@ const Events = () => {
         path={selectedEvent ? `/events/${selectedEvent.urlSlug}` : ROUTE_PATHS.events}
         jsonLd={jsonLd}
       />
-
-      <EventsScrollProgress />
 
       {/* Stacked Chapter 01: Events Hero & Countdown */}
       <StackingChapter anchorId="events-hero" zIndex={10} isFirst disableSticky>

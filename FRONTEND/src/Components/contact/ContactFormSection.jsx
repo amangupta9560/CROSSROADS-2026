@@ -176,11 +176,9 @@ export default function ContactFormSection({
     mass: 0.4,
   });
 
-  const textureY = useTransform(smoothScroll, [0, 1], [-24, 24]);
-  const watermarkX = useTransform(smoothScroll, [0, 1], ['-10%', '12%']);
-  const compassRotate = useTransform(smoothScroll, [0, 1], [0, 64]);
-  const formCardY = useTransform(smoothScroll, [0, 1], [10, -10]);
-  const mapCardY = useTransform(smoothScroll, [0, 1], [22, -18]);
+  const textureY = useTransform(smoothScroll, [0, 1], [-18, 18]);
+  const watermarkX = useTransform(smoothScroll, [0, 1], ['-9%', '9%']);
+  const compassRotate = useTransform(smoothScroll, [0, 1], [0, 56]);
   const accentScaleX = useTransform(smoothScroll, [0.05, 0.55], [0.15, 1]);
 
   return (
@@ -238,13 +236,12 @@ export default function ContactFormSection({
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
-        {/* Left: Message Form */}
+        {/* Left: Message Form (Split-Converge Reveal) */}
         <Motion.div
-          style={!prefersReduced ? { y: formCardY } : undefined}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={prefersReduced ? false : { opacity: 0, x: -20, y: 18 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-7 relative bg-white border border-[#223668]/15 shadow-[0_16px_44px_rgba(34,54,104,0.1)] rounded-xl p-5 sm:p-7 will-change-transform"
         >
           <CornerFiligree className="top-2.5 left-2.5 opacity-65" />
@@ -523,16 +520,13 @@ export default function ContactFormSection({
           </form>
         </Motion.div>
 
-        {/* Right: Visit Us Card + Campus Map */}
-        <Motion.div
-          style={!prefersReduced ? { y: mapCardY } : undefined}
-          className="lg:col-span-5 flex flex-col gap-4 will-change-transform"
-        >
+        {/* Right: Visit Us Card + Campus Map (Split-Converge Reveal) */}
+        <div className="lg:col-span-5 flex flex-col gap-4">
           <Motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            initial={prefersReduced ? false : { opacity: 0, x: 20, y: 16 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.18 }}
+            transition={{ duration: 0.56, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="relative bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-5"
           >
             <CornerFiligree className="top-2.5 right-2.5 rotate-90 opacity-60" />
@@ -588,10 +582,10 @@ export default function ContactFormSection({
           </Motion.div>
 
           <Motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            initial={prefersReduced ? false : { opacity: 0, x: 20, y: 20 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.18 }}
+            transition={{ duration: 0.62, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="relative bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-2.5 sm:p-3"
           >
             <div className="flex items-center justify-between px-1.5 pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[#223668] font-bold">
@@ -615,7 +609,7 @@ export default function ContactFormSection({
               />
             </div>
           </Motion.div>
-        </Motion.div>
+        </div>
       </div>
     </section>
   );

@@ -218,18 +218,16 @@ export default function ContactHero() {
     mass: 0.4,
   });
 
-  const bgScale = useTransform(smoothScroll, [0, 1], [1, 1.1]);
-  const bgY = useTransform(smoothScroll, [0, 1], [0, 48]);
-  const foliageY = useTransform(smoothScroll, [0, 1], [0, 36]);
+  const bgScale = useTransform(smoothScroll, [0, 1], [1, 1.08]);
+  const bgY = useTransform(smoothScroll, [0, 1], [0, 36]);
+  const foliageY = useTransform(smoothScroll, [0, 1], [0, 28]);
   const discRotate = useTransform(smoothScroll, [0, 1], [0, 36]);
-  const contentY = useTransform(smoothScroll, [0, 1], [0, 22]);
-  const contentOpacity = useTransform(smoothScroll, [0, 0.88, 1], [1, 1, 0.45]);
 
   return (
     <section
       ref={heroRef}
       aria-label="Contact Helpdesk and Convenors"
-      className="relative pt-22 sm:pt-24 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden ss-navy-hero text-white"
+      className="relative pt-26 sm:pt-28 pb-9 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden ss-navy-hero text-white"
     >
       {/* Distant campus backdrop with scroll zoom */}
       <Motion.div
@@ -286,8 +284,7 @@ export default function ContactHero() {
       <FloatingParticles density="sparse" />
 
       <Motion.div
-        style={!prefersReduced ? { y: contentY, opacity: contentOpacity } : undefined}
-        className="relative z-10 max-w-5xl mx-auto w-full text-center will-change-transform"
+        className="relative z-10 max-w-5xl mx-auto w-full text-center"
       >
         <div className="mb-2.5 flex justify-center">
           <Breadcrumbs

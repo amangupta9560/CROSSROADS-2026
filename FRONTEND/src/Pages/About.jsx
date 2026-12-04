@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../Components/home/lostCivilization.css';
 import SeoHead from '../Components/common/SeoHead.jsx';
-import AboutScrollProgress from '../Components/about/AboutScrollProgress.jsx';
 import StackingChapter from '../Components/about/StackingChapter.jsx';
 import AboutHero from '../Components/about/AboutHero.jsx';
 import ScrollJourney from '../Components/about/ScrollJourney.jsx';
@@ -61,8 +60,6 @@ const About = () => {
         path={ROUTE_PATHS.about}
         jsonLd={jsonLd}
       />
-
-      <AboutScrollProgress />
 
       {/* Chapter 01: Opening Hero (Stacks cleanly under ScrollJourney) */}
       <StackingChapter anchorId="about-beginning" zIndex={10} isFirst>

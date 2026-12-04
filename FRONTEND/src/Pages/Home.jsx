@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../Components/home/lostCivilization.css';
 import SeoHead from '../Components/common/SeoHead.jsx';
 import PreloaderCurtain from '../Components/home/PreloaderCurtain.jsx';
-import ScrollHudRail from '../Components/home/ScrollHudRail.jsx';
 import HeroSection from '../Components/home/HeroSection.jsx';
 import FeaturedArenas from '../Components/home/FeaturedArenas.jsx';
 import StatsSection from '../Components/home/StatsSection.jsx';
@@ -133,7 +132,6 @@ const Home = () => {
         jsonLd={jsonLd}
       />
       <PreloaderCurtain />
-      <ScrollHudRail />
       <HeroSection timeLeft={timeLeft} registrationOpen={registrationOpen} />
       <FeaturedArenas />
       <StatsSection />
