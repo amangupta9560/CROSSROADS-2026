@@ -33,6 +33,7 @@ import neenuMam from '../../Teams/neenu-mam.jpeg';
 import pradeepSir from '../../Teams/pradeep-sir.jpeg';
 import deepakSir from '../../Teams/deepak-sir.jpeg';
 import apoorvaMam from '../../Teams/apporva-mam.jpeg';
+import abhilashSir from '../../Teams/abhilash-sir.jpeg';
 
 import imgProject from '../../assets/ai-events/project-exhibition.jpg';
 import imgCoding from '../../assets/ai-events/coding-competition.jpg';
@@ -365,8 +366,8 @@ export const teamMembers = [
     featured: false,
   },
   {
-    name: 'Prof (Dr.) Neenu Gupta',
-    role: 'Professor & Head of Department of Applied Science & Humanities',
+    name: 'Dr. Neenu Gupta',
+    role: 'Head of Department of Applied Science & Humanities',
     dept: 'Applied Science & Humanities',
     image: neenuMam,
     category: 'Department Heads',
@@ -409,6 +410,14 @@ export const teamMembers = [
     role: 'Campus Program Manager',
     dept: 'Stride School of Business',
     image: apoorvaMam,
+    category: 'Department Heads',
+    featured: false,
+  },
+  {
+    name: 'Dr. Abhilash Karakoti',
+    role: 'Senior Program Manager',
+    dept: 'Hi-Tech Institute of Engineering & Technology Ghaziabad',
+    image: abhilashSir,
     category: 'Department Heads',
     featured: false,
   },
