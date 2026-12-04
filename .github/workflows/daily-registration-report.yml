@@ -2,9 +2,25 @@ name: Daily Registration Report Cron (3x IST)
 
 on:
   schedule:
-    # 04:30 UTC = 10:00 AM IST | 07:30 UTC = 01:00 PM IST | 10:30 UTC = 04:00 PM IST
+    # Primary: 04:30 UTC = 10:00 AM IST | 07:30 UTC = 01:00 PM IST | 10:30 UTC = 04:00 PM IST
     - cron: '30 4,7,10 * * *'
+    # Redundant backup 45 mins later (atomic MongoDB sentSlotHistory prevents duplicates; recovers GitHub cron drops)
+    - cron: '15 5,8,11 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force send immediately even outside slot window (true/false)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      slot:
+        description: 'Optional IST slot override (e.g. 10:00, 13:00, 16:00)'
+        required: false
+        default: ''
+        type: string
 
 jobs:
   dispatch-daily-report:
@@ -14,12 +30,37 @@ jobs:
         env:
           BACKEND_URL: ${{ secrets.BACKEND_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          INPUT_FORCE: ${{ inputs.force || 'false' }}
+          INPUT_SLOT: ${{ inputs.slot || '' }}
         run: |
-          if [ -z "$BACKEND_URL" ] || [ -z "$CRON_SECRET" ]; then
-            echo "BACKEND_URL or CRON_SECRET GitHub Secret not configured; skipping webhook trigger."
-            exit 0
+          TARGET_URL="${BACKEND_URL:-https://crossroads-2026.vercel.app}"
+          CLEAN_URL="${TARGET_URL%/}"
+
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::CRON_SECRET GitHub Actions secret is missing! Add CRON_SECRET to both Vercel Env Vars and GitHub Repository Secrets (Settings -> Secrets and variables -> Actions)."
+            exit 1
           fi
-          CLEAN_URL="${BACKEND_URL%/}"
-          curl --fail --silent --show-error \
+
+          QUERY=""
+          if [ "$INPUT_FORCE" = "true" ]; then
+            QUERY="?force=true"
+            if [ -n "$INPUT_SLOT" ]; then
+              QUERY="${QUERY}&slot=${INPUT_SLOT}"
+            fi
+          elif [ -n "$INPUT_SLOT" ]; then
+            QUERY="?slot=${INPUT_SLOT}"
+          fi
+
+          RESPONSE_FILE=$(mktemp)
+          HTTP_STATUS=$(curl -sS -o "$RESPONSE_FILE" -w "%{http_code}" \
             -H "Authorization: Bearer ${CRON_SECRET}" \
-            "${CLEAN_URL}/api/cron/daily-registration-report"
+            "${CLEAN_URL}/api/cron/daily-registration-report${QUERY}")
+
+          echo "HTTP Status: ${HTTP_STATUS}"
+          cat "$RESPONSE_FILE"
+          echo ""
+
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "::error::Cron webhook failed with HTTP ${HTTP_STATUS}. Check CRON_SECRET matches Vercel and inspect logs above."
+            exit 1
+          fi

@@ -201,6 +201,7 @@ const AdminDashboard = () => {
     attachmentFilename: '',
     viewport: 'desktop'
   });
+  const [cronStatus, setCronStatus] = useState(null);
 
   // Helper: Axios with session-scoped Admin Token
   const getAuthHeaders = () => {
@@ -224,7 +225,7 @@ const AdminDashboard = () => {
       setLoading(true);
       const backendUrl = (import.meta.env.VITE_BACKEND_URL || '').trim().replace(/\/+$/, '');
 
-      const [analyticsRes, teamsRes, settingsRes, broadcastsRes, smtpRes, emailLogsRes, failedRegsRes] = await Promise.all([
+      const [analyticsRes, teamsRes, settingsRes, broadcastsRes, smtpRes, emailLogsRes, failedRegsRes, schedStatusRes] = await Promise.all([
         axios.get(`${backendUrl}/api/admin/stats`, getAuthHeaders()).catch((err) => {
           if (err.response?.status === 404) {
             return axios.get(`${backendUrl}/api/admin/analytics`, getAuthHeaders());
@@ -236,12 +237,16 @@ const AdminDashboard = () => {
         axios.get(`${backendUrl}/api/admin/broadcasts`, getAuthHeaders()),
         axios.get(`${backendUrl}/api/admin/smtp-status`, getAuthHeaders()).catch(() => ({ data: { pool: [] } })),
         axios.get(`${backendUrl}/api/admin/email-logs`, getAuthHeaders()).catch(() => ({ data: { logs: [], stats: { total: 0, queued: 0, sending: 0, sent: 0, failed: 0 } } })),
-        axios.get(`${backendUrl}/api/admin/failed-registrations`, getAuthHeaders()).catch(() => ({ data: { logs: [], stats: { total: 0, pending: 0, contacted: 0, resolved: 0, serverErrors: 0, conflicts: 0 } } }))
+        axios.get(`${backendUrl}/api/admin/failed-registrations`, getAuthHeaders()).catch(() => ({ data: { logs: [], stats: { total: 0, pending: 0, contacted: 0, resolved: 0, serverErrors: 0, conflicts: 0 } } })),
+        axios.get(`${backendUrl}/api/admin/scheduled-report/status`, getAuthHeaders()).catch(() => ({ data: null }))
       ]);
 
       setAnalytics(analyticsRes.data);
       setTeams(teamsRes.data.teams || []);
       setSiteSettings(settingsRes.data);
+      if (schedStatusRes?.data) {
+        setCronStatus(schedStatusRes.data);
+      }
       if (settingsRes.data?.dailyReportSchedule?.primaryToEmail) {
         setReportForm((prev) => ({
           ...prev,
@@ -585,13 +590,43 @@ const AdminDashboard = () => {
       );
       toast.success(res.data.msg);
       fetchEmailLogs();
+      Promise.all([
+        axios.get(`${backendUrl}/api/admin/settings`, getAuthHeaders()).then((r) => setSiteSettings(r.data)),
+        axios.get(`${backendUrl}/api/admin/scheduled-report/status`, getAuthHeaders()).then((r) => setCronStatus(r.data))
+      ]).catch(() => {});
+    } catch (err) {
+      toast.error(err.response?.data?.msg || 'Failed to dispatch Meeting Report');
+      fetchEmailLogs();
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // Run due IST slot catch-up check manually
+  const handleRunDueSlotCheck = async () => {
+    try {
+      setActionLoading(true);
+      const backendUrl = (import.meta.env.VITE_BACKEND_URL || '').trim().replace(/\/+$/, '');
+      const res = await axios.post(
+        `${backendUrl}/api/admin/scheduled-report/run-now`,
+        { mode: 'due_check' },
+        getAuthHeaders()
+      );
+      toast.success(res.data.msg || 'Due slot check finished');
+      if (res.data?.environment) {
+        setCronStatus((prev) => ({
+          ...(prev || {}),
+          schedule: res.data.schedule || prev?.schedule,
+          environment: res.data.environment
+        }));
+      }
+      fetchEmailLogs();
       axios
         .get(`${backendUrl}/api/admin/settings`, getAuthHeaders())
         .then((r) => setSiteSettings(r.data))
         .catch(() => {});
     } catch (err) {
-      toast.error(err.response?.data?.msg || 'Failed to dispatch Meeting Report');
-      fetchEmailLogs();
+      toast.error(err.response?.data?.msg || 'Failed to run due slot check');
     } finally {
       setActionLoading(false);
     }
@@ -641,6 +676,10 @@ const AdminDashboard = () => {
         getAuthHeaders()
       );
       if (res.data?.settings) setSiteSettings(res.data.settings);
+      axios
+        .get(`${backendUrl}/api/admin/scheduled-report/status`, getAuthHeaders())
+        .then((r) => setCronStatus(r.data))
+        .catch(() => {});
       toast.success('3× Daily Auto-Report schedule & recipients saved');
     } catch (err) {
       toast.error(err.response?.data?.msg || 'Failed to save auto-report schedule');
@@ -3074,10 +3113,12 @@ const AdminDashboard = () => {
               siteSettings={siteSettings}
               setSiteSettings={setSiteSettings}
               analytics={analytics}
+              cronStatus={cronStatus}
               actionLoading={actionLoading}
               onSaveSchedule={handleSaveDailyReportSchedule}
               onSendNow={handleRunMeetingReportNow}
               onPreviewNow={handlePreviewMeetingReport}
+              onRunDueCheck={handleRunDueSlotCheck}
             />
 
             {/* 1-Click HOD Briefing Banner */}

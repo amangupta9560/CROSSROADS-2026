@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const SiteSetting = require('../models/SiteSetting');
 const EventTeam = require('../models/EventTeam');
-const { BRAND_NAME, IDENTITY } = require('./mailer');
+const { BRAND_NAME, IDENTITY, transporters } = require('./mailer');
 const { enqueueEmail } = require('./emailWorker');
 const {
   computeDetailedMeetingStats,
@@ -10,6 +10,7 @@ const {
 
 const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
 const DEFAULT_SLOTS_IST = ['10:00', '13:00', '16:00'];
+const DEFAULT_GRACE_MINUTES = 165;
 const DEFAULT_PRIMARY_TO = 'kksnehapal@gmail.com';
 const DEFAULT_CC_LIST = ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -207,6 +208,10 @@ const dispatchScheduledDailyReport = async ({
       attachmentFilename,
       to: resolvedRecipients.toEmails,
       cc: resolvedRecipients.ccEmails,
+      teamsCount: stats.totalTeams,
+      studentsCount: stats.totalStudents,
+      collegesCount: stats.totalColleges,
+      activeEventsCount: stats.activeEventsCount,
       stats
     };
   }
@@ -263,6 +268,53 @@ const dispatchScheduledDailyReport = async ({
   };
 };
 
+const rollbackFailedSlotClaim = async (slotKey, errorMsg = '') => {
+  await SiteSetting.findOneAndUpdate(
+    { key: 'global_settings' },
+    {
+      $pull: { 'dailyReportSchedule.sentSlotHistory': slotKey },
+      $set: {
+        'dailyReportSchedule.lastDispatchStatus': 'failed',
+        'dailyReportSchedule.lastDispatchError': String(errorMsg || 'Dispatch failed').slice(0, 500)
+      }
+    }
+  ).catch(() => {});
+  SiteSetting.invalidateCache();
+};
+
+/**
+ * Inspect scheduler environment readiness (without exposing secrets) for Admin Dashboard diagnostics.
+ */
+const getSchedulerEnvironmentStatus = (scheduleCfg = {}) => {
+  const istNow = getIstClockInfo();
+  const configuredSlots =
+    Array.isArray(scheduleCfg?.scheduleSlotsIst) && scheduleCfg.scheduleSlotsIst.length > 0
+      ? scheduleCfg.scheduleSlotsIst
+      : DEFAULT_SLOTS_IST;
+  const sentSet = new Set(Array.isArray(scheduleCfg?.sentSlotHistory) ? scheduleCfg.sentSlotHistory : []);
+  const sentTodaySlots = configuredSlots.filter((s) => sentSet.has(`${istNow.dateStr}_${s}`));
+  const dueUnsentSlots = configuredSlots.filter((s) => {
+    const mins = parseSlotMinutes(s);
+    if (mins === null) return false;
+    const diff = istNow.totalMinutes - mins;
+    return diff >= 0 && diff <= DEFAULT_GRACE_MINUTES && !sentSet.has(`${istNow.dateStr}_${s}`);
+  });
+
+  return {
+    isServerless: Boolean(process.env.VERCEL),
+    inProcessSchedulerActive: Boolean(schedulerInterval),
+    cronSecretConfigured: Boolean(String(process.env.CRON_SECRET || '').trim()),
+    smtpConfigured: transporters.length > 0,
+    smtpCount: transporters.length,
+    graceMinutes: DEFAULT_GRACE_MINUTES,
+    istDateStr: istNow.dateStr,
+    istDisplayDate: istNow.displayDate,
+    istTimeStr: istNow.timeStr,
+    sentTodaySlots,
+    dueUnsentSlots
+  };
+};
+
 /**
  * Check active IST time slots (default 10:00, 13:00, 16:00 IST) and atomically claim & dispatch
  * any due daily report once per day+slot across both in-process timers and serverless cron triggers.
@@ -270,7 +322,7 @@ const dispatchScheduledDailyReport = async ({
 const checkAndRunDueScheduledReports = async ({
   forcedSlot = null,
   force = false,
-  graceMinutes = 15,
+  graceMinutes = DEFAULT_GRACE_MINUTES,
   triggeredBy = 'cron_scheduler'
 } = {}) => {
   if (mongoose.connection.readyState !== 1) {
@@ -282,7 +334,7 @@ const checkAndRunDueScheduledReports = async ({
 
   isTickRunning = true;
   try {
-    const settings = await SiteSetting.getSettings({ bypassCache: Boolean(forcedSlot || force) });
+    const settings = await SiteSetting.getSettings({ bypassCache: true });
     const scheduleCfg = settings.dailyReportSchedule || {};
 
     if (!force && scheduleCfg.enabled === false) {
@@ -323,6 +375,7 @@ const checkAndRunDueScheduledReports = async ({
     for (const slot of dueSlots) {
       const slotKey = `${istNow.dateStr}_${slot}`;
       const slotLabel = formatIstSlotLabel(slot);
+      let claimedLock = false;
 
       if (!force) {
         const claimed = await SiteSetting.findOneAndUpdate(
@@ -353,14 +406,25 @@ const checkAndRunDueScheduledReports = async ({
           dispatches.push({ slotKey, skipped: true, reason: 'already_sent_for_slot' });
           continue;
         }
+        claimedLock = true;
       }
 
-      const result = await dispatchScheduledDailyReport({
-        slotKey,
-        slotLabel,
-        triggeredBy
-      });
-      dispatches.push({ slotKey, ...result });
+      try {
+        const result = await dispatchScheduledDailyReport({
+          slotKey,
+          slotLabel,
+          triggeredBy
+        });
+        if (claimedLock && !result.success && !String(result.error || '').includes('after DATA')) {
+          await rollbackFailedSlotClaim(slotKey, result.error);
+        }
+        dispatches.push({ slotKey, ...result });
+      } catch (dispatchErr) {
+        if (claimedLock && !String(dispatchErr.message || '').includes('after DATA')) {
+          await rollbackFailedSlotClaim(slotKey, dispatchErr.message);
+        }
+        dispatches.push({ slotKey, success: false, error: dispatchErr.message || 'Dispatch failed' });
+      }
     }
 
     return { ok: true, istTime: istNow.timeStr, dispatches };
@@ -411,6 +475,7 @@ const stopDailyReportScheduler = () => {
 
 module.exports = {
   DEFAULT_SLOTS_IST,
+  DEFAULT_GRACE_MINUTES,
   DEFAULT_PRIMARY_TO,
   DEFAULT_CC_LIST,
   getIstClockInfo,
@@ -418,6 +483,7 @@ module.exports = {
   parseSlotMinutes,
   resolveScheduledRecipients,
   getNextScheduledSlotInfo,
+  getSchedulerEnvironmentStatus,
   dispatchScheduledDailyReport,
   checkAndRunDueScheduledReports,
   startDailyReportScheduler,

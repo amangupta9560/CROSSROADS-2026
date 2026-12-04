@@ -33,9 +33,11 @@ const {
   DEFAULT_PRIMARY_TO,
   DEFAULT_CC_LIST,
   getNextScheduledSlotInfo,
+  getSchedulerEnvironmentStatus,
   parseSlotMinutes,
   resolveScheduledRecipients,
-  dispatchScheduledDailyReport
+  dispatchScheduledDailyReport,
+  checkAndRunDueScheduledReports
 } = require('../utils/reportScheduler');
 const {
   TECHNICAL_EVENTS,
@@ -1539,7 +1541,8 @@ const getScheduledReportStatus = async (_req, res) => {
     res.json({
       success: true,
       schedule: cfg,
-      nextSlot: getNextScheduledSlotInfo(cfg)
+      nextSlot: getNextScheduledSlotInfo(cfg),
+      environment: getSchedulerEnvironmentStatus(cfg)
     });
   } catch (err) {
     console.error('getScheduledReportStatus error:', err);
@@ -1550,6 +1553,7 @@ const getScheduledReportStatus = async (_req, res) => {
 const runScheduledReportNow = async (req, res) => {
   try {
     const {
+      mode = 'immediate',
       previewHtmlOnly = false,
       remarks = '',
       primaryToEmail,
@@ -1558,6 +1562,27 @@ const runScheduledReportNow = async (req, res) => {
       includeEventWiseDetails,
       includeAllEvents
     } = req.body || {};
+
+    if (mode === 'due_check') {
+      const checkResult = await checkAndRunDueScheduledReports({
+        triggeredBy: 'admin_due_check'
+      });
+      const latestSettings = await SiteSetting.getSettings({ bypassCache: true });
+      const sentItem = Array.isArray(checkResult?.dispatches)
+        ? checkResult.dispatches.find((d) => d.success)
+        : null;
+      return res.json({
+        success: true,
+        ...checkResult,
+        schedule: latestSettings.dailyReportSchedule || {},
+        environment: getSchedulerEnvironmentStatus(latestSettings.dailyReportSchedule || {}),
+        msg: sentItem
+          ? `Caught up & sent scheduled report (${sentItem.slotLabel}) to ${sentItem.to?.join(', ')}${sentItem.cc?.length ? ` (CC: ${sentItem.cc.join(', ')})` : ''}.`
+          : checkResult.reason === 'no_due_slot'
+            ? `No pending slot due right now (${checkResult.istTime} IST). Upcoming slots run at 10:00 AM, 01:00 PM & 04:00 PM IST.`
+            : `Scheduled check finished (${checkResult.reason || 'completed'}).`
+      });
+    }
 
     const hasOverrides =
       primaryToEmail !== undefined ||

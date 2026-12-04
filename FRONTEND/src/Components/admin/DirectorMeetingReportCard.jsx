@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import {
+  AlertTriangle,
   CalendarClock,
   CheckCircle2,
   Clock,
+  Copy,
   Eye,
   FileSpreadsheet,
   Mail,
   Plus,
+  RefreshCw,
   RotateCcw,
   SendHorizontal,
   Sparkles,
@@ -27,16 +30,18 @@ const SLOT_DISPLAY_MAP = {
 /**
  * Executive Director Meeting Report & 3x Daily IST Cron Scheduler Manager.
  * Allows instant 1-click email+Excel dispatch (one email TO primary + others in CC)
- * and configuration of automated 10 AM / 1 PM / 4 PM IST schedules.
+ * and configuration + live serverless diagnostics of 10 AM / 1 PM / 4 PM IST schedules.
  */
 export default function DirectorMeetingReportCard({
   siteSettings,
   setSiteSettings,
   analytics,
+  cronStatus,
   actionLoading,
   onSaveSchedule,
   onSendNow,
-  onPreviewNow
+  onPreviewNow,
+  onRunDueCheck
 }) {
   const [ccInput, setCcInput] = useState('');
 
@@ -123,6 +128,27 @@ export default function DirectorMeetingReportCard({
     ? analytics.eventWise.filter((ev) => (ev.teamsCount ?? ev.count ?? 0) > 0).length
     : 0;
 
+  const envInfo = cronStatus?.environment || null;
+  const isServerless = Boolean(envInfo?.isServerless);
+  const cronSecretReady = envInfo ? Boolean(envInfo.cronSecretConfigured) : true;
+  const needsWebhookSecretSetup = Boolean(envInfo && isServerless && !cronSecretReady);
+
+  const rawBackendBase = (import.meta.env.VITE_BACKEND_URL || '').trim().replace(/\/+$/, '');
+  const webhookUrl = `${
+    !rawBackendBase || /localhost|127\.0\.0\.1/i.test(rawBackendBase)
+      ? 'https://crossroads-2026.vercel.app'
+      : rawBackendBase
+  }/api/cron/daily-registration-report`;
+
+  const handleCopyWebhook = async () => {
+    try {
+      await navigator.clipboard.writeText(webhookUrl);
+      toast.success('Cron webhook URL copied');
+    } catch {
+      toast.error('Copy failed — please copy manually');
+    }
+  };
+
   return (
     <div className="bg-gradient-to-br from-slate-900/95 via-indigo-950/55 to-slate-900/95 border border-amber-500/35 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-6">
       {/* Header Row */}
@@ -134,17 +160,29 @@ export default function DirectorMeetingReportCard({
             </span>
             <span
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                schedule.enabled !== false
-                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
-                  : 'bg-red-500/15 text-red-300 border border-red-500/35'
+                schedule.enabled === false
+                  ? 'bg-red-500/15 text-red-300 border border-red-500/35'
+                  : needsWebhookSecretSetup
+                    ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40'
+                    : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
               }`}
             >
               <span
                 className={`w-2 h-2 rounded-full ${
-                  schedule.enabled !== false ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'
+                  schedule.enabled === false
+                    ? 'bg-red-400'
+                    : needsWebhookSecretSetup
+                      ? 'bg-amber-400 animate-pulse'
+                      : 'bg-emerald-400 animate-pulse'
                 }`}
               />
-              {schedule.enabled !== false ? 'Auto-Cron ACTIVE (10 AM • 1 PM • 4 PM IST)' : 'Auto-Cron PAUSED'}
+              {schedule.enabled === false
+                ? 'Auto-Cron PAUSED'
+                : needsWebhookSecretSetup
+                  ? 'Webhook Setup Needed (CRON_SECRET Missing)'
+                  : isServerless
+                    ? 'Webhook Ready (10 AM • 1 PM • 4 PM IST)'
+                    : 'Auto-Cron ACTIVE (10 AM • 1 PM • 4 PM IST)'}
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold text-white">
@@ -169,6 +207,19 @@ export default function DirectorMeetingReportCard({
             {schedule.enabled !== false ? 'Cron Enabled' : 'Cron Disabled'}
           </button>
 
+          {onRunDueCheck && (
+            <button
+              type="button"
+              onClick={onRunDueCheck}
+              disabled={actionLoading}
+              className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/35 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
+              title="Run IST slot due-check now (sends if today's 10 AM / 1 PM / 4 PM slot is pending)"
+            >
+              <RefreshCw size={14} />
+              <span>Run Due Check</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onPreviewNow}
@@ -190,6 +241,18 @@ export default function DirectorMeetingReportCard({
           </button>
         </div>
       </div>
+
+      {needsWebhookSecretSetup && (
+        <div className="p-4 rounded-xl bg-amber-950/45 border border-amber-500/45 text-xs text-amber-100 space-y-1.5">
+          <div className="flex items-center gap-2 font-bold text-amber-300">
+            <AlertTriangle size={15} className="shrink-0" />
+            <span>Serverless Auto-Cron Setup Required (`CRON_SECRET` not set on backend)</span>
+          </div>
+          <p className="text-amber-100/90 leading-relaxed">
+            This backend is running on <strong>Vercel Serverless</strong> where background timers sleep between HTTP requests. To trigger <strong>10:00 AM, 01:00 PM &amp; 04:00 PM IST</strong> automatically: add <code className="px-1 py-0.5 rounded bg-slate-900 text-amber-300">CRON_SECRET</code> in Vercel Environment Variables and add both <code className="px-1 py-0.5 rounded bg-slate-900 text-amber-300">BACKEND_URL</code> + <code className="px-1 py-0.5 rounded bg-slate-900 text-amber-300">CRON_SECRET</code> in GitHub Actions Secrets (or schedule <code className="px-1 py-0.5 rounded bg-slate-900 text-amber-300">cron-job.org</code> at 10:00, 13:00 &amp; 16:00 IST with header <code className="px-1 py-0.5 rounded bg-slate-900 text-amber-300">Authorization: Bearer &lt;CRON_SECRET&gt;</code>).
+          </p>
+        </div>
+      )}
 
       {/* Live Meeting Snapshot Numbers */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -337,7 +400,7 @@ export default function DirectorMeetingReportCard({
             </label>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-gray-300 space-y-1">
+          <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-gray-300 space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span>
                 <strong>Last Auto Dispatch:</strong> {lastDispatchedLabel}
@@ -361,8 +424,28 @@ export default function DirectorMeetingReportCard({
                 <strong>Slot:</strong> {schedule.lastDispatchedSlotLabel}
               </div>
             )}
-            <div className="text-gray-500">
-              Serverless Webhook: <code className="text-indigo-300">GET /api/cron/daily-registration-report</code>
+            {schedule.lastDispatchError && (
+              <div className="text-red-300 bg-red-950/40 border border-red-700/40 rounded px-2 py-1">
+                <strong>Last Error:</strong> {schedule.lastDispatchError}
+              </div>
+            )}
+            {cronStatus?.nextSlot && (
+              <div className="text-gray-400">
+                <strong>Next Scheduled Slot:</strong> {cronStatus.nextSlot.dayLabel} · {cronStatus.nextSlot.label}
+              </div>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-gray-400">
+              <span className="truncate">
+                Webhook:{' '}
+                <code className="text-indigo-300">{webhookUrl}</code>
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyWebhook}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 text-[10px] font-semibold cursor-pointer shrink-0"
+              >
+                <Copy size={11} /> Copy URL
+              </button>
             </div>
           </div>
 

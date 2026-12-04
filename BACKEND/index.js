@@ -173,17 +173,29 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/coordinator', coordinatorRoutes);
 
 const isCronAuthorized = (req) => {
-  const cronSecret = process.env.CRON_SECRET;
-  const authHeader = String(req.headers.authorization || '');
-  const expected = cronSecret ? `Bearer ${cronSecret}` : '';
-  return (
-    Boolean(cronSecret) &&
-    authHeader.length === expected.length &&
-    crypto.timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected))
-  );
+  const cronSecret = String(process.env.CRON_SECRET || '').trim();
+  if (!cronSecret) {
+    console.warn('[Cron] Rejected webhook trigger: CRON_SECRET env var is not configured on this server.');
+    return false;
+  }
+
+  const authHeader = String(req.headers.authorization || '').trim();
+  const customHeader = String(req.headers['x-cron-secret'] || '').trim();
+  const suppliedToken = authHeader.startsWith('Bearer ')
+    ? authHeader.slice(7).trim()
+    : customHeader;
+
+  const isValid =
+    suppliedToken.length === cronSecret.length &&
+    crypto.timingSafeEqual(Buffer.from(suppliedToken), Buffer.from(cronSecret));
+
+  if (!isValid) {
+    console.warn('[Cron] Rejected webhook trigger: invalid Bearer / x-cron-secret token.');
+  }
+  return isValid;
 };
 
-app.get('/api/cron/process-email-queue', async (req, res) => {
+const handleProcessEmailQueueCron = async (req, res) => {
   try {
     if (!isCronAuthorized(req)) {
       return res.status(401).json({ message: 'Unauthorized cron trigger' });
@@ -193,16 +205,27 @@ app.get('/api/cron/process-email-queue', async (req, res) => {
   } catch {
     return res.status(500).json({ ok: false, message: 'Queue processing failed' });
   }
-});
+};
 
 // Scheduled 3x daily IST (10:00 AM, 01:00 PM, 04:00 PM) executive registration + Excel dossier webhook
-app.get('/api/cron/daily-registration-report', async (req, res) => {
+const handleDailyRegistrationReportCron = async (req, res) => {
   try {
     if (!isCronAuthorized(req)) {
-      return res.status(401).json({ message: 'Unauthorized cron trigger' });
+      return res.status(401).json({
+        ok: false,
+        message: process.env.CRON_SECRET
+          ? 'Unauthorized cron trigger'
+          : 'CRON_SECRET environment variable is not configured on the backend server'
+      });
     }
-    const forcedSlot = typeof req.query?.slot === 'string' ? req.query.slot.trim() : null;
-    const force = String(req.query?.force || '').toLowerCase() === 'true';
+    const forcedSlot =
+      typeof req.query?.slot === 'string' && req.query.slot.trim()
+        ? req.query.slot.trim()
+        : typeof req.body?.slot === 'string' && req.body.slot.trim()
+          ? req.body.slot.trim()
+          : null;
+    const force =
+      String(req.query?.force || req.body?.force || '').toLowerCase() === 'true';
     const result = await checkAndRunDueScheduledReports({
       forcedSlot: forcedSlot || null,
       force,
@@ -212,7 +235,15 @@ app.get('/api/cron/daily-registration-report', async (req, res) => {
   } catch (err) {
     return res.status(500).json({ ok: false, message: err.message || 'Scheduled report failed' });
   }
-});
+};
+
+app.route('/api/cron/process-email-queue')
+  .get(handleProcessEmailQueueCron)
+  .post(handleProcessEmailQueueCron);
+
+app.route('/api/cron/daily-registration-report')
+  .get(handleDailyRegistrationReportCron)
+  .post(handleDailyRegistrationReportCron);
 
 // Readiness Probe (minimal non-sensitive health status)
 app.get('/api/health', async (_req, res) => {

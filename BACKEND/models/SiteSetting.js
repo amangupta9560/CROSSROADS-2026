@@ -145,7 +145,10 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
         settings.closedMessage = settings.closedMessage.replace(/techfusion@hietgroup\.org/gi, 'crossroads2k27@hietgroup.org');
         dirty = true;
       }
-      if (settings.broadcastBanner?.text === 'Welcome to CROSSROADS 2026! Check out the schedule and register for events.') {
+      if (
+        settings.broadcastBanner?.text === 'Welcome to CROSSROADS 2026! Check out the schedule and register for events.' ||
+        settings.broadcastBanner?.text === 'Welcome to CROSSROADS 2027! Check out the schedule and register for events.'
+      ) {
         settings.broadcastBanner.text = 'Welcome to CROSSROADS 2k27! Check out the schedule and register for events.';
         dirty = true;
       }
@@ -157,28 +160,30 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
           }
         }
       }
-      if (!settings.dailyReportSchedule || !settings.dailyReportSchedule.primaryToEmail) {
+      const rawDocObj = settings.toObject({ defaults: false, getters: false });
+      if (!rawDocObj.dailyReportSchedule || !rawDocObj.dailyReportSchedule.primaryToEmail) {
         settings.dailyReportSchedule = {
-          enabled: settings.dailyReportSchedule?.enabled ?? true,
-          primaryToEmail: settings.dailyReportSchedule?.primaryToEmail || 'kksnehapal@gmail.com',
+          enabled: rawDocObj.dailyReportSchedule?.enabled ?? true,
+          primaryToEmail: rawDocObj.dailyReportSchedule?.primaryToEmail || 'kksnehapal@gmail.com',
           ccEmails:
-            Array.isArray(settings.dailyReportSchedule?.ccEmails) && settings.dailyReportSchedule.ccEmails.length > 0
-              ? settings.dailyReportSchedule.ccEmails
+            Array.isArray(rawDocObj.dailyReportSchedule?.ccEmails) &&
+            rawDocObj.dailyReportSchedule.ccEmails.length > 0
+              ? rawDocObj.dailyReportSchedule.ccEmails
               : ['sharmakomal01712@gmail.com', 'ag0567688@gmail.com'],
           scheduleSlotsIst:
-            Array.isArray(settings.dailyReportSchedule?.scheduleSlotsIst) &&
-            settings.dailyReportSchedule.scheduleSlotsIst.length > 0
-              ? settings.dailyReportSchedule.scheduleSlotsIst
+            Array.isArray(rawDocObj.dailyReportSchedule?.scheduleSlotsIst) &&
+            rawDocObj.dailyReportSchedule.scheduleSlotsIst.length > 0
+              ? rawDocObj.dailyReportSchedule.scheduleSlotsIst
               : ['10:00', '13:00', '16:00'],
-          includeExcel: settings.dailyReportSchedule?.includeExcel ?? true,
-          includeEventWiseDetails: settings.dailyReportSchedule?.includeEventWiseDetails ?? true,
-          includeAllEvents: settings.dailyReportSchedule?.includeAllEvents ?? true,
-          sentSlotHistory: settings.dailyReportSchedule?.sentSlotHistory || [],
-          lastDispatchedSlotKey: settings.dailyReportSchedule?.lastDispatchedSlotKey || '',
-          lastDispatchedSlotLabel: settings.dailyReportSchedule?.lastDispatchedSlotLabel || '',
-          lastDispatchedAt: settings.dailyReportSchedule?.lastDispatchedAt || null,
-          lastDispatchStatus: settings.dailyReportSchedule?.lastDispatchStatus || '',
-          lastDispatchError: settings.dailyReportSchedule?.lastDispatchError || ''
+          includeExcel: rawDocObj.dailyReportSchedule?.includeExcel ?? true,
+          includeEventWiseDetails: rawDocObj.dailyReportSchedule?.includeEventWiseDetails ?? true,
+          includeAllEvents: rawDocObj.dailyReportSchedule?.includeAllEvents ?? true,
+          sentSlotHistory: rawDocObj.dailyReportSchedule?.sentSlotHistory || [],
+          lastDispatchedSlotKey: rawDocObj.dailyReportSchedule?.lastDispatchedSlotKey || '',
+          lastDispatchedSlotLabel: rawDocObj.dailyReportSchedule?.lastDispatchedSlotLabel || '',
+          lastDispatchedAt: rawDocObj.dailyReportSchedule?.lastDispatchedAt || null,
+          lastDispatchStatus: rawDocObj.dailyReportSchedule?.lastDispatchStatus || '',
+          lastDispatchError: rawDocObj.dailyReportSchedule?.lastDispatchError || ''
         };
         dirty = true;
       }
