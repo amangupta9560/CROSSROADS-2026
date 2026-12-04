@@ -12,6 +12,7 @@ import '../Components/home/lostCivilization.css';
 import SeoHead from '../Components/common/SeoHead.jsx';
 import FloatingParticles from '../Components/home/FloatingParticles.jsx';
 import { TempleDivider } from '../Components/home/OrnamentDivider.jsx';
+import { Magnet, ShinyText, SplitText } from '../Components/home/ReactBitsMotion.jsx';
 import { AncientSunDisc } from '../Components/about/JungleCanopyVectors.jsx';
 import ContactHero from '../Components/contact/ContactHero.jsx';
 import ContactFormSection from '../Components/contact/ContactFormSection.jsx';
@@ -221,7 +222,8 @@ export default function Contact() {
           </span>
 
           <h2 className="lc-font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
-            JOIN <span className="text-[#dec8a0]">CROSSROADS 2k27</span>
+            <SplitText text="JOIN" by="chars" stagger={0.03} wordClassName="text-white" />{' '}
+            <ShinyText className="text-[#dec8a0]">CROSSROADS 2k27</ShinyText>
           </h2>
 
           <TempleDivider className="my-2.5" />
@@ -232,24 +234,28 @@ export default function Contact() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md mx-auto">
-            <Link
-              to={ROUTE_PATHS.register}
-              className="lc-gold-btn flex-1 px-6 py-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all group"
-            >
-              <span>Register Your Squad</span>
-              <ArrowUpRight
-                size={16}
-                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-              />
-            </Link>
+            <Magnet strength={0.18} className="flex-1">
+              <Link
+                to={ROUTE_PATHS.register}
+                className="lc-gold-btn rb-specular-btn w-full px-6 py-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all group"
+              >
+                <span>Register Your Squad</span>
+                <ArrowUpRight
+                  size={16}
+                  className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                />
+              </Link>
+            </Magnet>
 
-            <Link
-              to="/events"
-              className="px-5 py-3 rounded-lg bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all"
-            >
-              <span>Explore Events</span>
-              <ArrowRight size={15} className="text-[#c88c32]" />
-            </Link>
+            <Magnet strength={0.18}>
+              <Link
+                to="/events"
+                className="w-full px-5 py-3 rounded-lg bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-lg transition-all"
+              >
+                <span>Explore Events</span>
+                <ArrowRight size={15} className="text-[#c88c32]" />
+              </Link>
+            </Magnet>
           </div>
         </Motion.div>
       </section>

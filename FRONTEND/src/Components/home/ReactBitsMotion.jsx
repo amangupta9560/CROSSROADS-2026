@@ -12,6 +12,8 @@ import {
 import {
   motion as Motion,
   useAnimationFrame,
+  useInView,
+  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -339,817 +341,6 @@ const rbSmoothstep = (edge0, edge1, x) => {
   const t = rbClamp01((x - edge0) / (edge1 - edge0 || 1e-6));
   return t * t * (3 - 2 * t);
 };
-
-/* ============================================================================
-   1. ParticleText
-   ============================================================================ */
-
-const PT_INHERIT = /^(currentcolor|inherit)$/i;
-const PT_TONES = 12;
-const PT_FADES = 8;
-const PT_HEAT_RANGE = 36;
-const PT_HEAT_DEADZONE = 3;
-const PT_TAU = Math.PI * 2;
-const PT_REST_ANGLE = -Math.PI / 4;
-const PT_BURST_SPRING = 18;
-const PT_BURST_DAMPING = 7.5;
-const PT_SCAN_FADE = [0, 0.12, 0.42, 0.78, 1, 0.78, 0.42, 0.12, 0];
-const PT_FADE_FLOOR = { gather: 0, rain: 0.55, spiral: 0.45, scan: 0.35 };
-
-const ptEaseOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-const ptEaseInFall = (t) => Math.pow(t, 1.7);
-const ptEaseInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const ptFadeAlpha = (level) => 0.35 + (0.65 * level) / (PT_FADES - 1);
-const ptWrapHalfTurn = (angle) => (((angle % Math.PI) + Math.PI * 1.5) % Math.PI) - Math.PI / 2;
-
-const ptResolveFontSize = (value, container, fontWeight, fontFamily) => {
-  if (typeof value === 'number') return value;
-
-  const probe = document.createElement('span');
-  probe.textContent = 'M';
-  probe.style.position = 'absolute';
-  probe.style.visibility = 'hidden';
-  probe.style.pointerEvents = 'none';
-  probe.style.fontSize = value;
-  probe.style.fontWeight = String(fontWeight);
-  probe.style.fontFamily = fontFamily;
-  container.appendChild(probe);
-  const size = parseFloat(window.getComputedStyle(probe).fontSize) || 96;
-  probe.remove();
-  return size;
-};
-
-const ptWaitForFonts = async (font) => {
-  if (!('fonts' in document)) return;
-
-  try {
-    await document.fonts.load(font);
-  } catch {
-    // Ignore optional custom font preload rejection
-  }
-
-  await document.fonts.ready;
-};
-
-export function ParticleText({
-  text = 'React Bits',
-  particleSize = 2,
-  density = 4,
-  color = 'currentColor',
-  highlightColor = '#ff5a36',
-  highlightMode = 'motion',
-  shape = 'circle',
-  intro = 'gather',
-  scatter = 180,
-  gatherDuration = 1600,
-  stagger = 420,
-  clickBurst = true,
-  burstStrength = 1,
-  pointerRepel = 40,
-  repelRadius = 120,
-  idleDrift = 0.7,
-  trigger = 'mount',
-  fontSize = 'clamp(3rem, 12vw, 8rem)',
-  fontWeight = 800,
-  fontFamily = 'inherit',
-  glow = true,
-  className = '',
-  style,
-}) {
-  const containerRef = useRef(null);
-  const canvasRef = useRef(null);
-  const settingsRef = useRef(null);
-  const wakeRef = useRef(() => {});
-
-  useEffect(() => {
-    settingsRef.current = {
-      text,
-      particleSize,
-      density,
-      color,
-      highlightColor,
-      highlightMode,
-      shape,
-      intro,
-      scatter,
-      gatherDuration,
-      stagger,
-      clickBurst,
-      burstStrength,
-      pointerRepel,
-      repelRadius,
-      idleDrift,
-      trigger,
-      fontSize,
-      fontWeight,
-      fontFamily,
-      glow,
-    };
-    wakeRef.current();
-  });
-
-  useEffect(() => {
-    const container = containerRef.current;
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    const layer = document.createElement('canvas');
-    const layerCtx = layer.getContext('2d');
-    const probe = document.createElement('canvas');
-    probe.width = 1;
-    probe.height = 1;
-    const probeCtx = probe.getContext('2d', { willReadFrequently: true });
-    if (!container || !canvas || !ctx || !layerCtx || !probeCtx) return undefined;
-
-    const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    let reducedMotion = !!motionQuery?.matches;
-    let particles = [];
-    let raf = 0;
-    let sampleFrame = 0;
-    let buildId = 0;
-    let introPending = true;
-    let sampledKey = '';
-    let sampledText = '';
-    let requestedSize = '';
-    let gathering = false;
-    let gatherStart = 0;
-    let introMode = 'gather';
-    let bursting = false;
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let last = 0;
-    let visible = true;
-    let alive = true;
-    let colorKey = '';
-    let palette = [];
-    let glowColor = '#000000';
-    let accent = { r: 0, g: 0, b: 0 };
-    const bounds = { left: 0, right: 0, top: 0, bottom: 0 };
-    const swirl = { x: 0, y: 0, aspect: 1 };
-    const scan = { from: 0, to: 0, top: 0, bottom: 0, duration: 1 };
-    const buckets = Array.from({ length: PT_TONES * PT_FADES }, () => []);
-    const pointer = { active: false, x: 0, y: 0, smoothX: 0, smoothY: 0 };
-
-    const family = (s) =>
-      !s.fontFamily || s.fontFamily === 'inherit'
-        ? window.getComputedStyle(container).fontFamily || 'sans-serif'
-        : s.fontFamily;
-    const layoutKey = (s) => [s.text, s.fontSize, s.fontWeight, family(s), s.density].join('|');
-    const sizeKey = () => {
-      const rect = container.getBoundingClientRect();
-      return `${Math.floor(rect.width)}x${Math.floor(rect.height)}@${Math.min(window.devicePixelRatio || 1, 2)}`;
-    };
-
-    const toRgb = (value) => {
-      probeCtx.clearRect(0, 0, 1, 1);
-      probeCtx.fillStyle = '#000000';
-      probeCtx.fillStyle = value;
-      probeCtx.fillRect(0, 0, 1, 1);
-      const [r, g, b] = probeCtx.getImageData(0, 0, 1, 1).data;
-      return { r, g, b };
-    };
-
-    const ensureColors = (s) => {
-      const current = window.getComputedStyle(container).color || '#000000';
-      const pick = (value) => (!value || PT_INHERIT.test(String(value).trim()) ? current : value);
-      const base = pick(s.color);
-      const highlight = pick(s.highlightColor);
-      const key = `${base}|${highlight}`;
-      if (key === colorKey) return;
-      colorKey = key;
-      const from = toRgb(base);
-      accent = toRgb(highlight);
-      glowColor = `rgb(${accent.r}, ${accent.g}, ${accent.b})`;
-      palette = Array.from({ length: PT_TONES }, (_, i) => {
-        const t = i / (PT_TONES - 1);
-        const r = Math.round(from.r + (accent.r - from.r) * t);
-        const g = Math.round(from.g + (accent.g - from.g) * t);
-        const b = Math.round(from.b + (accent.b - from.b) * t);
-        return `rgb(${r}, ${g}, ${b})`;
-      });
-    };
-
-    const travelTime = (s, particle) => {
-      if (reducedMotion) return 1;
-      if (introMode === 'scan') return s.gatherDuration * 0.4;
-      if (introMode === 'rain') return s.gatherDuration * (0.45 + particle.depth * 0.3);
-      return s.gatherDuration;
-    };
-
-    const startIntro = (initial) => {
-      const s = settingsRef.current;
-      if (!particles.length || !s) return;
-      introMode = s.intro;
-      const spread = reducedMotion ? 0 : s.scatter;
-      const tall = Math.max(1, bounds.bottom - bounds.top);
-      swirl.x = (bounds.left + bounds.right) / 2;
-      swirl.y = (bounds.top + bounds.bottom) / 2;
-      swirl.aspect = rbClamp(width / Math.max(1, height), 1, 2.5);
-      scan.from = bounds.left - 24;
-      scan.to = bounds.right + 24;
-      scan.top = bounds.top - tall * 0.3;
-      scan.bottom = bounds.bottom + tall * 0.3;
-      scan.duration = Math.max(200, s.gatherDuration * 0.8);
-      let reach = 1;
-
-      if (introMode === 'spiral') {
-        for (const particle of particles) {
-          const dx = particle.targetX - swirl.x;
-          const dy = (particle.targetY - swirl.y) * swirl.aspect;
-          particle.radius = Math.hypot(dx, dy);
-          particle.heading = Math.atan2(dy, dx);
-          reach = Math.max(reach, particle.radius);
-        }
-      }
-
-      for (const particle of particles) {
-        let delay = particle.seed * s.stagger;
-        let startX;
-        let startY;
-
-        if (introMode === 'rain') {
-          startX = particle.targetX + (particle.depth - 0.9) * 16;
-          startY = -12 - particle.depth * 30 - particle.seed * height * 0.22;
-          delay = particle.seed * s.stagger * 1.3;
-        } else if (introMode === 'spiral') {
-          particle.startRadius =
-            particle.radius * (1.04 + particle.depth * 0.22) + spread * 0.3 * particle.seed;
-          particle.swirl = (1.5 + 2.6 * (1 - particle.radius / reach)) * (0.85 + particle.seed * 0.3);
-          const angle = particle.heading + particle.swirl;
-          startX = swirl.x + Math.cos(angle) * particle.startRadius;
-          startY = swirl.y + (Math.sin(angle) * particle.startRadius) / swirl.aspect;
-          delay = particle.seed * s.stagger;
-        } else if (introMode === 'scan') {
-          const along = (particle.targetX - scan.from) / Math.max(1, scan.to - scan.from);
-          startX = particle.targetX + 3 + particle.seed * 8;
-          startY =
-            scan.top + ((particle.seed * 7.31 + particle.depth * 3.7) % 1) * (scan.bottom - scan.top);
-          delay = along * scan.duration + particle.seed * s.stagger * 0.15;
-        } else {
-          const angle = particle.seed * PT_TAU;
-          const distance = spread * (0.35 + particle.depth * 0.75);
-          startX = particle.targetX + Math.cos(angle) * distance + (particle.seed - 0.5) * spread * 0.45;
-          startY = particle.targetY + Math.sin(angle) * distance + (particle.depth - 0.9) * spread * 0.45;
-        }
-
-        particle.startX = startX;
-        particle.startY = startY;
-        particle.delay = reducedMotion ? 0 : delay;
-        if (initial) {
-          particle.x = startX;
-          particle.y = startY;
-        }
-      }
-
-      gatherStart = performance.now();
-      gathering = true;
-      wake();
-    };
-
-    const burst = (x, y) => {
-      const s = settingsRef.current;
-      if (!s || !particles.length) return;
-      const strength = Math.max(0, Number(s.burstStrength) || 0);
-      if (!strength) return;
-      const radius = 90 + 70 * Math.sqrt(strength) + s.repelRadius * 0.25;
-
-      for (const particle of particles) {
-        const dx = particle.x - x;
-        const dy = particle.y - y;
-        const distance = Math.hypot(dx, dy);
-        if (distance > radius) continue;
-        const falloff = 1 - distance / radius;
-        const power = 950 * strength * (0.2 + 0.8 * falloff * falloff) * (0.65 + particle.depth * 0.45);
-        const angle = Math.atan2(dy, dx) + (particle.seed - 0.5) * 0.9;
-        particle.vx += Math.cos(angle) * power;
-        particle.vy += Math.sin(angle) * power;
-      }
-
-      bursting = true;
-      wake();
-    };
-
-    const drawGroup = (target, group, base, shape) => {
-      target.beginPath();
-      if (shape === 'line') {
-        for (const particle of group) {
-          const dx = Math.cos(particle.angle) * particle.length * 0.5;
-          const dy = Math.sin(particle.angle) * particle.length * 0.5;
-          target.moveTo(particle.x - dx, particle.y - dy);
-          target.lineTo(particle.x + dx, particle.y + dy);
-        }
-        target.stroke();
-        return;
-      }
-
-      const square = shape === 'square';
-      for (const particle of group) {
-        const size = square ? base : Math.max(0.6, base * (0.75 + particle.weight * 0.45));
-        if (square || size <= 2.1) {
-          target.rect(particle.x - size / 2, particle.y - size / 2, size, size);
-        } else {
-          target.moveTo(particle.x + size / 2, particle.y);
-          target.arc(particle.x, particle.y, size / 2, 0, PT_TAU);
-        }
-      }
-      target.fill();
-    };
-
-    const drawScan = (now, s) => {
-      const progress = (now - gatherStart) / scan.duration;
-      if (introMode !== 'scan' || progress < 0 || progress > 1.3 || reducedMotion) return false;
-      const x = scan.from + (scan.to - scan.from) * rbClamp(progress, 0, 1);
-      const alpha = rbClamp(progress / 0.08, 0, 1) * rbClamp((1.3 - progress) / 0.3, 0, 1);
-      const gradient = ctx.createLinearGradient(0, scan.top, 0, scan.bottom);
-      PT_SCAN_FADE.forEach((level, i) => {
-        gradient.addColorStop(
-          i / (PT_SCAN_FADE.length - 1),
-          `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${level})`
-        );
-      });
-      ctx.globalAlpha = alpha * 0.85;
-      ctx.fillStyle = gradient;
-      if (s.glow) {
-        ctx.shadowColor = glowColor;
-        ctx.shadowBlur = 8 * dpr;
-      }
-      ctx.fillRect(x - 0.75, scan.top, 1.5, scan.bottom - scan.top);
-      ctx.shadowBlur = 0;
-      ctx.shadowColor = 'transparent';
-      ctx.globalAlpha = 1;
-      return true;
-    };
-
-    const step = (now) => {
-      const s = settingsRef.current;
-      if (!s) return false;
-      const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 1 / 60;
-      last = now;
-      ensureColors(s);
-
-      const frames = Math.max(dt * 60, 0.001);
-      const follow = reducedMotion ? 1 : 1 - Math.pow(0.78, frames);
-      const chase = 1 - Math.pow(0.82, frames);
-      const turn = 1 - Math.pow(0.72, frames);
-      pointer.smoothX += (pointer.x - pointer.smoothX) * chase;
-      pointer.smoothY += (pointer.y - pointer.smoothY) * chase;
-
-      const repel = pointer.active && !reducedMotion && s.pointerRepel > 0 && s.repelRadius > 0;
-      const drift = !reducedMotion && s.idleDrift > 0;
-      const motionHeat = s.highlightMode !== 'gradient';
-      const lines = s.shape === 'line';
-      const floor = gathering ? (PT_FADE_FLOOR[introMode] ?? 0) : 0;
-      const time = now * 0.001;
-      const sizeBase = Math.max(0.1, Number(s.particleSize) || 0);
-      const restLength = Math.max(
-        2,
-        sizeBase * 0.8 + Math.max(2, Math.floor(Number(s.density) || 0)) * 0.7
-      );
-      let complete = true;
-      let moving = false;
-      let settling = false;
-
-      for (const bucket of buckets) bucket.length = 0;
-
-      for (const particle of particles) {
-        let baseX = particle.targetX;
-        let baseY = particle.targetY;
-        let progress = 1;
-        let hidden = false;
-
-        if (gathering) {
-          const local = (now - gatherStart - particle.delay) / Math.max(1, travelTime(s, particle));
-          progress = rbClamp(local, 0, 1);
-          if (introMode === 'scan' && local < 0) hidden = true;
-          if (introMode === 'spiral') {
-            const eased = ptEaseInOutCubic(progress);
-            const radius = particle.startRadius + (particle.radius - particle.startRadius) * eased;
-            const angle = particle.heading + particle.swirl * (1 - eased);
-            baseX = swirl.x + Math.cos(angle) * radius;
-            baseY = swirl.y + (Math.sin(angle) * radius) / swirl.aspect;
-          } else {
-            const eased = introMode === 'rain' ? ptEaseInFall(progress) : ptEaseOutCubic(progress);
-            baseX = particle.startX + (particle.targetX - particle.startX) * eased;
-            baseY = particle.startY + (particle.targetY - particle.startY) * eased;
-          }
-          if (progress < 1) complete = false;
-        } else if (drift) {
-          baseX += Math.sin(time * 0.9 + particle.seed * 10) * s.idleDrift * particle.depth;
-          baseY += Math.cos(time * 0.75 + particle.depth * 10) * s.idleDrift * particle.depth;
-        }
-
-        if (bursting) {
-          particle.vx += (-PT_BURST_SPRING * particle.ox - PT_BURST_DAMPING * particle.vx) * dt;
-          particle.vy += (-PT_BURST_SPRING * particle.oy - PT_BURST_DAMPING * particle.vy) * dt;
-          particle.ox += particle.vx * dt;
-          particle.oy += particle.vy * dt;
-          if (
-            Math.abs(particle.ox) + Math.abs(particle.oy) > 0.05 ||
-            Math.abs(particle.vx) + Math.abs(particle.vy) > 1
-          ) {
-            settling = true;
-          } else {
-            particle.ox = 0;
-            particle.oy = 0;
-            particle.vx = 0;
-            particle.vy = 0;
-          }
-          baseX += particle.ox;
-          baseY += particle.oy;
-        }
-
-        if (repel) {
-          const dx = baseX - pointer.smoothX;
-          const dy = baseY - pointer.smoothY;
-          const distance = Math.hypot(dx, dy);
-          if (distance > 0 && distance < s.repelRadius) {
-            const force = Math.pow(1 - distance / s.repelRadius, 2) * s.pointerRepel;
-            baseX += (dx / distance) * force;
-            baseY += (dy / distance) * force;
-          }
-        }
-
-        const moveX = (baseX - particle.x) * follow;
-        const moveY = (baseY - particle.y) * follow;
-        particle.x += moveX;
-        particle.y += moveY;
-        if (Math.abs(moveX) + Math.abs(moveY) > 0.02) moving = true;
-
-        if (lines) {
-          const speed = Math.hypot(moveX, moveY) / frames;
-          const aim = speed > 0.3 ? Math.atan2(moveY, moveX) : PT_REST_ANGLE;
-          const offset = ptWrapHalfTurn(aim - particle.angle);
-          particle.angle += offset * turn;
-          if (Math.abs(offset) > 0.01) moving = true;
-          particle.length = restLength + Math.min(restLength * 4, speed * 1.6);
-        }
-
-        if (hidden) continue;
-
-        const heat = motionHeat
-          ? rbClamp(
-              (Math.hypot(particle.x - particle.targetX, particle.y - particle.targetY) -
-                PT_HEAT_DEADZONE) /
-                PT_HEAT_RANGE,
-              0,
-              1
-            )
-          : particle.tone;
-        const tone = Math.round(heat * (PT_TONES - 1));
-        const fade = Math.round((floor + (1 - floor) * progress) * (PT_FADES - 1));
-        buckets[fade * PT_TONES + tone].push(particle);
-      }
-
-      if (gathering && complete) gathering = false;
-      if (bursting && !settling) bursting = false;
-
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.globalAlpha = 1;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const strokeWidth = Math.max(1, sizeBase * 0.65);
-      if (lines) {
-        ctx.lineWidth = strokeWidth;
-        ctx.lineCap = 'round';
-      }
-
-      if (s.glow) {
-        layerCtx.setTransform(1, 0, 0, 1, 0, 0);
-        layerCtx.clearRect(0, 0, layer.width, layer.height);
-        layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        layerCtx.fillStyle = glowColor;
-        layerCtx.strokeStyle = glowColor;
-        layerCtx.lineWidth = strokeWidth;
-        layerCtx.lineCap = 'round';
-        let lit = false;
-        for (let fade = 0; fade < PT_FADES; fade++) {
-          for (let tone = 1; tone < PT_TONES; tone++) {
-            const group = buckets[fade * PT_TONES + tone];
-            if (!group.length) continue;
-            layerCtx.globalAlpha = (tone / (PT_TONES - 1)) * ptFadeAlpha(fade);
-            drawGroup(layerCtx, group, sizeBase, s.shape);
-            lit = true;
-          }
-        }
-        layerCtx.globalAlpha = 1;
-        if (lit) {
-          ctx.shadowColor = glowColor;
-          ctx.shadowBlur = (3 + sizeBase * 1.5) * dpr;
-          ctx.drawImage(layer, 0, 0, width, height);
-          ctx.shadowBlur = 0;
-          ctx.shadowColor = 'transparent';
-        }
-      }
-
-      for (let fade = 0; fade < PT_FADES; fade++) {
-        ctx.globalAlpha = ptFadeAlpha(fade);
-        for (let tone = 0; tone < PT_TONES; tone++) {
-          const group = buckets[fade * PT_TONES + tone];
-          if (!group.length) continue;
-          if (lines) ctx.strokeStyle = palette[tone];
-          else ctx.fillStyle = palette[tone];
-          drawGroup(ctx, group, sizeBase, s.shape);
-        }
-      }
-      ctx.globalAlpha = 1;
-
-      const scanning = drawScan(now, s);
-
-      return gathering || moving || repel || drift || bursting || scanning;
-    };
-
-    const frame = (now) => {
-      raf = 0;
-      if (!alive) return;
-      const s = settingsRef.current;
-      if (s) {
-        const key = layoutKey(s);
-        if (key !== sampledKey) {
-          queueSample(s.text !== sampledText);
-          sampledKey = key;
-          sampledText = s.text;
-        }
-      }
-      const busy = step(now);
-      if (busy && visible && alive) raf = requestAnimationFrame(frame);
-    };
-
-    function wake() {
-      if (raf || !visible || !alive) return;
-      last = 0;
-      raf = requestAnimationFrame(frame);
-    }
-
-    wakeRef.current = wake;
-
-    const sampleText = async () => {
-      const s = settingsRef.current;
-      if (!s) return;
-      const currentBuild = ++buildId;
-      const rect = container.getBoundingClientRect();
-      const nextWidth = Math.floor(rect.width);
-      const nextHeight = Math.floor(rect.height);
-      requestedSize = sizeKey();
-      sampledKey = layoutKey(s);
-      sampledText = s.text;
-
-      if (nextWidth <= 0 || nextHeight <= 0) return;
-
-      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-      const resolvedFamily = family(s);
-      let resolvedSize = ptResolveFontSize(s.fontSize, container, s.fontWeight, resolvedFamily);
-      let font = `${s.fontWeight} ${resolvedSize}px ${resolvedFamily}`;
-
-      await ptWaitForFonts(font);
-      if (currentBuild !== buildId || !alive) return;
-
-      const offscreen = document.createElement('canvas');
-      const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
-      if (!offCtx) return;
-
-      const content = String(s.text || ' ');
-      const maxTextWidth = nextWidth * 0.92;
-      offCtx.font = font;
-      let metrics = offCtx.measureText(content);
-      const measuredWidth = Math.max(1, metrics.width);
-      if (measuredWidth > maxTextWidth) {
-        resolvedSize = Math.max(18, resolvedSize * (maxTextWidth / measuredWidth));
-        font = `${s.fontWeight} ${resolvedSize}px ${resolvedFamily}`;
-        await ptWaitForFonts(font);
-        if (currentBuild !== buildId || !alive) return;
-        offCtx.font = font;
-        metrics = offCtx.measureText(content);
-      }
-
-      const left = Math.ceil(metrics.actualBoundingBoxLeft || 0);
-      const right = Math.ceil(metrics.actualBoundingBoxRight || metrics.width);
-      const ascent = Math.ceil(metrics.actualBoundingBoxAscent || resolvedSize * 0.78);
-      const descent = Math.ceil(metrics.actualBoundingBoxDescent || resolvedSize * 0.22);
-      const padding = Math.max(12, Math.ceil(resolvedSize * 0.08));
-      const textWidth = Math.max(1, left + right);
-      const textHeight = Math.max(1, ascent + descent);
-
-      offscreen.width = textWidth + padding * 2;
-      offscreen.height = textHeight + padding * 2;
-      offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
-      offCtx.font = font;
-      offCtx.textAlign = 'left';
-      offCtx.textBaseline = 'alphabetic';
-      offCtx.fillStyle = '#ffffff';
-      offCtx.fillText(content, padding - left, padding + ascent);
-
-      const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
-      const targets = [];
-      const sampleStep = Math.max(2, Math.floor(s.density));
-
-      for (let y = 0; y < offscreen.height; y += sampleStep) {
-        for (let x = 0; x < offscreen.width; x += sampleStep) {
-          const alpha = imageData.data[(y * offscreen.width + x) * 4 + 3];
-          if (alpha > 40) {
-            targets.push({
-              x: nextWidth / 2 - offscreen.width / 2 + x,
-              y: nextHeight / 2 - offscreen.height / 2 + y,
-              alpha: alpha / 255,
-            });
-          }
-        }
-      }
-
-      const maxParticles = Math.max(900, Math.min(5200, Math.floor((nextWidth * nextHeight) / 90)));
-      const stride = Math.max(1, Math.ceil(targets.length / maxParticles));
-      const selected = targets.filter((_, index) => index % stride === 0);
-      const introFlag = introPending && !reducedMotion;
-      introPending = false;
-
-      width = nextWidth;
-      height = nextHeight;
-      dpr = nextDpr;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      layer.width = canvas.width;
-      layer.height = canvas.height;
-
-      bounds.left = Infinity;
-      bounds.right = -Infinity;
-      bounds.top = Infinity;
-      bounds.bottom = -Infinity;
-      for (const target of selected) {
-        bounds.left = Math.min(bounds.left, target.x);
-        bounds.right = Math.max(bounds.right, target.x);
-        bounds.top = Math.min(bounds.top, target.y);
-        bounds.bottom = Math.max(bounds.bottom, target.y);
-      }
-      if (!selected.length) {
-        bounds.left = bounds.right = width / 2;
-        bounds.top = bounds.bottom = height / 2;
-      }
-
-      particles = selected.map((target, index) => {
-        const seed = ((index * 9301 + 49297) % 233280) / 233280;
-        const depth = 0.45 + (((index * 233 + 97) % 1000) / 1000) * 0.9;
-
-        return {
-          x: target.x,
-          y: target.y,
-          startX: target.x,
-          startY: target.y,
-          targetX: target.x,
-          targetY: target.y,
-          weight: target.alpha,
-          tone: rbClamp(target.x / Math.max(1, width) + (seed - 0.5) * 0.35, 0, 1),
-          seed,
-          depth,
-          delay: 0,
-          ox: 0,
-          oy: 0,
-          vx: 0,
-          vy: 0,
-          angle: PT_REST_ANGLE,
-          length: 0,
-          radius: 0,
-          heading: 0,
-          startRadius: 0,
-          swirl: 0,
-        };
-      });
-      bursting = false;
-
-      if (!pointer.active) {
-        pointer.x = width / 2;
-        pointer.y = height / 2;
-        pointer.smoothX = pointer.x;
-        pointer.smoothY = pointer.y;
-      }
-
-      if (introFlag) {
-        startIntro(true);
-      } else {
-        gathering = false;
-      }
-
-      step(performance.now());
-      wake();
-    };
-
-    function queueSample(introFlag) {
-      if (introFlag) introPending = true;
-      if (sampleFrame) cancelAnimationFrame(sampleFrame);
-      sampleFrame = requestAnimationFrame(() => {
-        sampleFrame = 0;
-        sampleText();
-      });
-    }
-
-    const locate = (event) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-    };
-
-    const handlePointerMove = (event) => {
-      locate(event);
-      if (!pointer.active) {
-        pointer.smoothX = pointer.x;
-        pointer.smoothY = pointer.y;
-      }
-      pointer.active = true;
-      wake();
-    };
-
-    const handlePointerLeave = () => {
-      pointer.active = false;
-      wake();
-    };
-
-    const handlePointerEnter = (event) => {
-      handlePointerMove(event);
-      if (settingsRef.current?.trigger === 'hover') startIntro(false);
-    };
-
-    const handlePointerDown = (event) => {
-      const s = settingsRef.current;
-      if (!s || s.trigger === 'click' || !s.clickBurst || reducedMotion) return;
-      const rect = canvas.getBoundingClientRect();
-      burst(event.clientX - rect.left, event.clientY - rect.top);
-    };
-
-    const handleClick = () => {
-      if (settingsRef.current?.trigger === 'click') startIntro(false);
-    };
-
-    const handleReduceMotionChange = (event) => {
-      reducedMotion = event.matches;
-      if (reducedMotion) {
-        gathering = false;
-        bursting = false;
-        particles.forEach((particle) => {
-          particle.x = particle.targetX;
-          particle.y = particle.targetY;
-          particle.ox = 0;
-          particle.oy = 0;
-          particle.vx = 0;
-          particle.vy = 0;
-        });
-      }
-      wake();
-    };
-
-    motionQuery?.addEventListener?.('change', handleReduceMotionChange);
-    canvas.addEventListener('pointerenter', handlePointerEnter);
-    canvas.addEventListener('pointermove', handlePointerMove);
-    canvas.addEventListener('pointerleave', handlePointerLeave);
-    canvas.addEventListener('pointerdown', handlePointerDown);
-    canvas.addEventListener('click', handleClick);
-
-    const resizeObserver = new ResizeObserver(() => {
-      if (sizeKey() !== requestedSize) queueSample(false);
-    });
-    resizeObserver.observe(container);
-
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      wake();
-    });
-    intersectionObserver.observe(container);
-
-    const themeObserver = new MutationObserver(wake);
-    for (const node of [document.documentElement, document.body]) {
-      if (node) {
-        themeObserver.observe(node, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
-      }
-    }
-    const schemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
-    schemeQuery?.addEventListener?.('change', wake);
-
-    sampleText();
-
-    return () => {
-      alive = false;
-      buildId += 1;
-      wakeRef.current = () => {};
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-      themeObserver.disconnect();
-      schemeQuery?.removeEventListener?.('change', wake);
-      motionQuery?.removeEventListener?.('change', handleReduceMotionChange);
-      canvas.removeEventListener('pointerenter', handlePointerEnter);
-      canvas.removeEventListener('pointermove', handlePointerMove);
-      canvas.removeEventListener('pointerleave', handlePointerLeave);
-      canvas.removeEventListener('pointerdown', handlePointerDown);
-      canvas.removeEventListener('click', handleClick);
-      if (raf) cancelAnimationFrame(raf);
-      if (sampleFrame) cancelAnimationFrame(sampleFrame);
-    };
-  }, []);
-
-  return (
-    <div ref={containerRef} className={`particle-text ${className}`.trim()} style={style}>
-      <canvas ref={canvasRef} className="particle-text__canvas" aria-hidden="true" />
-      <span className="particle-text__sr">{text}</span>
-    </div>
-  );
-}
 
 /* ============================================================================
    2. ScrollExpand
@@ -2448,1026 +1639,6 @@ export function Cubes({
   return (
     <div ref={containerRef} className={`cubes-container${className ? ` ${className}` : ''}`} {...rest}>
       <canvas ref={canvasRef} className="cubes-canvas" aria-hidden="true" />
-    </div>
-  );
-}
-
-/* ============================================================================
-   5. SplashCursor
-   ============================================================================ */
-
-const SPLASH_QUALITY = {
-  low: { sim: 64, dye: 512, iterations: 10 },
-  medium: { sim: 96, dye: 1024, iterations: 16 },
-  high: { sim: 128, dye: 1440, iterations: 20 },
-};
-const SPLASH_BLOOM_RES = 256;
-const SPLASH_BLOOM_ITERS = 4;
-const SPLASH_BLOOM_THRESH = 0.3;
-const SPLASH_BLOOM_KNEE = 0.7;
-
-const SPLASH_VERTEX = `#version 300 es
-precision highp float;
-in vec2 aPosition;
-uniform vec2 texelSize;
-out vec2 vUv;
-out vec2 vL;
-out vec2 vR;
-out vec2 vT;
-out vec2 vB;
-void main() {
-  vUv = aPosition * 0.5 + 0.5;
-  vL = vUv - vec2(texelSize.x, 0.0);
-  vR = vUv + vec2(texelSize.x, 0.0);
-  vT = vUv + vec2(0.0, texelSize.y);
-  vB = vUv - vec2(0.0, texelSize.y);
-  gl_Position = vec4(aPosition, 0.0, 1.0);
-}`;
-
-const SPLASH_HEADER = `#version 300 es
-precision highp float;
-precision highp sampler2D;
-in vec2 vUv;
-in vec2 vL;
-in vec2 vR;
-in vec2 vT;
-in vec2 vB;
-out vec4 outColor;
-`;
-
-const SPLASH_SHADERS = {
-  copy: `uniform sampler2D uTexture;
-void main() {
-  outColor = texture(uTexture, vUv);
-}`,
-  clear: `uniform sampler2D uTexture;
-uniform float value;
-void main() {
-  outColor = value * texture(uTexture, vUv);
-}`,
-  splat: `uniform sampler2D uTarget;
-uniform float aspectRatio;
-uniform vec3 color;
-uniform vec2 pointA;
-uniform vec2 pointB;
-uniform float radius;
-void main() {
-  vec2 scale = vec2(aspectRatio, 1.0);
-  vec2 pa = (vUv - pointA) * scale;
-  vec2 ba = (pointB - pointA) * scale;
-  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-9), 0.0, 1.0);
-  vec2 d = pa - ba * h;
-  vec3 base = texture(uTarget, vUv).xyz;
-  outColor = vec4(base + exp(-dot(d, d) / radius) * color, 1.0);
-}`,
-  burst: `uniform sampler2D uTarget;
-uniform float aspectRatio;
-uniform vec2 point;
-uniform float radius;
-uniform float strength;
-uniform float seed;
-void main() {
-  vec2 d = (vUv - point) * vec2(aspectRatio, 1.0);
-  float distance = length(d);
-  vec2 direction = d / max(distance, 0.00001);
-  float angle = atan(d.y, d.x);
-  float petals = 0.78 + 0.22 * sin(angle * 5.0 + seed) * sin(angle * 3.0 - seed * 1.7);
-  vec2 twist = vec2(-direction.y, direction.x) * 0.3 * sin(angle * 4.0 + seed * 2.3);
-  float falloff = exp(-dot(d, d) / radius) * distance / sqrt(radius);
-  outColor = vec4(texture(uTarget, vUv).xy + (direction * petals + twist) * falloff * strength, 0.0, 1.0);
-}`,
-  crown: `uniform sampler2D uTarget;
-uniform float aspectRatio;
-uniform vec2 point;
-uniform float radius;
-uniform vec3 colorA;
-uniform vec3 colorB;
-uniform float seed;
-void main() {
-  vec2 d = (vUv - point) * vec2(aspectRatio, 1.0);
-  vec3 ink = exp(-dot(d, d) / (radius * 0.45)) * colorA;
-  for (int i = 0; i < 7; i++) {
-    float index = float(i);
-    float angle = seed + index * 0.8975979 + sin(seed * 3.0 + index * 1.9) * 0.35;
-    float reach = sqrt(radius) * (0.75 + 0.45 * fract(sin(seed * 7.1 + index * 3.7) * 43.7));
-    float drop = radius * (0.08 + 0.12 * fract(sin(seed * 2.9 + index * 5.3) * 31.9));
-    vec2 q = d - vec2(cos(angle), sin(angle)) * reach;
-    ink += exp(-dot(q, q) / drop) * mix(colorA, colorB, fract(index * 0.37 + 0.2));
-  }
-  outColor = vec4(texture(uTarget, vUv).xyz + ink, 1.0);
-}`,
-  advection: `uniform sampler2D uVelocity;
-uniform sampler2D uSource;
-uniform vec2 texelSize;
-uniform float dt;
-uniform float dissipation;
-void main() {
-  vec2 coord = vUv - dt * texture(uVelocity, vUv).xy * texelSize;
-  outColor = texture(uSource, coord) / (1.0 + dissipation * dt);
-}`,
-  divergence: `uniform sampler2D uVelocity;
-void main() {
-  float L = texture(uVelocity, vL).x;
-  float R = texture(uVelocity, vR).x;
-  float T = texture(uVelocity, vT).y;
-  float B = texture(uVelocity, vB).y;
-  vec2 C = texture(uVelocity, vUv).xy;
-  if (vL.x < 0.0) L = -C.x;
-  if (vR.x > 1.0) R = -C.x;
-  if (vT.y > 1.0) T = -C.y;
-  if (vB.y < 0.0) B = -C.y;
-  outColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0);
-}`,
-  curl: `uniform sampler2D uVelocity;
-void main() {
-  float L = texture(uVelocity, vL).y;
-  float R = texture(uVelocity, vR).y;
-  float T = texture(uVelocity, vT).x;
-  float B = texture(uVelocity, vB).x;
-  outColor = vec4(0.5 * (R - L - T + B), 0.0, 0.0, 1.0);
-}`,
-  vorticity: `uniform sampler2D uVelocity;
-uniform sampler2D uCurl;
-uniform float curl;
-uniform float dt;
-void main() {
-  float L = texture(uCurl, vL).x;
-  float R = texture(uCurl, vR).x;
-  float T = texture(uCurl, vT).x;
-  float B = texture(uCurl, vB).x;
-  float C = texture(uCurl, vUv).x;
-  vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
-  force /= length(force) + 0.0001;
-  force *= curl * C;
-  force.y *= -1.0;
-  vec2 velocity = texture(uVelocity, vUv).xy + force * dt;
-  outColor = vec4(clamp(velocity, -1000.0, 1000.0), 0.0, 1.0);
-}`,
-  pressure: `uniform sampler2D uPressure;
-uniform sampler2D uDivergence;
-void main() {
-  float L = texture(uPressure, vL).x;
-  float R = texture(uPressure, vR).x;
-  float T = texture(uPressure, vT).x;
-  float B = texture(uPressure, vB).x;
-  float divergence = texture(uDivergence, vUv).x;
-  outColor = vec4((L + R + B + T - divergence) * 0.25, 0.0, 0.0, 1.0);
-}`,
-  gradient: `uniform sampler2D uPressure;
-uniform sampler2D uVelocity;
-void main() {
-  float L = texture(uPressure, vL).x;
-  float R = texture(uPressure, vR).x;
-  float T = texture(uPressure, vT).x;
-  float B = texture(uPressure, vB).x;
-  vec2 velocity = texture(uVelocity, vUv).xy - vec2(R - L, T - B);
-  outColor = vec4(velocity, 0.0, 1.0);
-}`,
-  prefilter: `uniform sampler2D uTexture;
-uniform vec3 curve;
-uniform float threshold;
-void main() {
-  vec3 c = texture(uTexture, vUv).rgb;
-  float br = max(c.r, max(c.g, c.b));
-  float rq = clamp(br - curve.x, 0.0, curve.y);
-  rq = curve.z * rq * rq;
-  c *= max(rq, br - threshold) / max(br, 0.0001);
-  outColor = vec4(c, 0.0);
-}`,
-  blur: `uniform sampler2D uTexture;
-uniform float intensity;
-void main() {
-  vec4 sum = texture(uTexture, vL) + texture(uTexture, vR) + texture(uTexture, vT) + texture(uTexture, vB);
-  outColor = sum * 0.25 * intensity;
-}`,
-  display: `uniform sampler2D uTexture;
-uniform sampler2D uBloom;
-uniform vec2 texelSize;
-uniform float shading;
-uniform float bloom;
-uniform float light;
-float hash(vec2 p) {
-  vec3 q = fract(vec3(p.xyx) * 0.1031);
-  q += dot(q, q.yzx + 33.33);
-  return fract((q.x + q.y) * q.z);
-}
-void main() {
-  vec3 c = texture(uTexture, vUv).rgb;
-  if (shading > 0.0) {
-    float dx = length(texture(uTexture, vR).rgb) - length(texture(uTexture, vL).rgb);
-    float dy = length(texture(uTexture, vT).rgb) - length(texture(uTexture, vB).rgb);
-    vec3 n = normalize(vec3(dx, dy, length(texelSize)));
-    c *= mix(1.0, clamp(n.z + 0.7, 0.7, 1.0), shading);
-  }
-  if (bloom > 0.0) {
-    c += max(texture(uBloom, vUv).rgb, 0.0) * bloom;
-  }
-  c = max(c, 0.0);
-  float peak = max(c.r, max(c.g, c.b));
-  float grain = (hash(gl_FragCoord.xy) - 0.5) / 255.0 * smoothstep(0.0, 0.03, peak);
-  if (light > 0.5) {
-    vec3 transmit = exp(-2.4 * c);
-    float low = min(transmit.r, min(transmit.g, transmit.b));
-    float alpha = clamp(1.0 - low + grain, 0.0, 1.0);
-    outColor = vec4(min(transmit - low, vec3(alpha)), alpha);
-  } else {
-    c = max(c + grain, 0.0);
-    float alpha = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
-    outColor = vec4(min(c, vec3(alpha)), alpha);
-  }
-}`,
-};
-
-const scParseColor = (value) => {
-  let hex = String(value).replace('#', '').trim();
-  if (hex.length === 3) hex = [...hex].map((char) => char + char).join('');
-  const number = parseInt(hex.slice(0, 6), 16);
-  if (Number.isNaN(number)) return [1, 1, 1];
-  return [((number >> 16) & 255) / 255, ((number >> 8) & 255) / 255, (number & 255) / 255];
-};
-
-const scHsv = (h, s, v) => {
-  const i = Math.floor(h * 6);
-  const f = h * 6 - i;
-  const p = v * (1 - s);
-  const q = v * (1 - f * s);
-  const t = v * (1 - (1 - f) * s);
-  const sector = ((i % 6) + 6) % 6;
-  if (sector === 0) return [v, t, p];
-  if (sector === 1) return [q, v, p];
-  if (sector === 2) return [p, v, t];
-  if (sector === 3) return [p, q, v];
-  if (sector === 4) return [t, p, v];
-  return [v, p, q];
-};
-
-export function SplashCursor({
-  colors = ['#4f8cff', '#2dd4bf', '#ffd166'],
-  rainbow = true,
-  colorSpeed = 1,
-  intensity = 1,
-  size = 1,
-  force = 1,
-  swirl = 3,
-  trail = 1,
-  momentum = 1,
-  shading = 1,
-  glow = 0,
-  quality = 'high',
-  clickSplash = true,
-  intro = true,
-  contained = false,
-  theme = 'dark',
-  zIndex = 50,
-  className = '',
-  style,
-}) {
-  const rootRef = useRef(null);
-  const canvasRef = useRef(null);
-  const releaseRef = useRef(0);
-  const [generation, setGeneration] = useState(0);
-
-  const settings = {
-    palette: (Array.isArray(colors) && colors.length ? colors : ['#ffffff']).map(scParseColor),
-    rainbow,
-    colorSpeed: Math.max(0, colorSpeed),
-    intensity: Math.max(0, intensity),
-    size: Math.max(0.05, size),
-    force: Math.max(0, force),
-    swirl: Math.max(0, swirl),
-    trail: Math.max(0.05, trail),
-    momentum: Math.max(0.05, momentum),
-    shading: rbClamp(shading, 0, 1),
-    glow: rbClamp(glow, 0, 1),
-    quality: SPLASH_QUALITY[quality] ? quality : 'high',
-    clickSplash,
-    contained,
-    light: theme === 'light',
-  };
-  const settingsRef = useRef(settings);
-  const introRef = useRef(intro);
-
-  useEffect(() => {
-    settingsRef.current = settings;
-    introRef.current = intro;
-  });
-
-  useEffect(() => {
-    const parent = rootRef.current?.parentElement;
-    if (!contained || !parent || getComputedStyle(parent).position !== 'static') return undefined;
-    const previous = parent.style.position;
-    parent.style.position = 'relative';
-    return () => {
-      parent.style.position = previous;
-    };
-  }, [contained]);
-
-  useEffect(() => {
-    window.clearTimeout(releaseRef.current);
-    const canvas = canvasRef.current;
-    if (!canvas) return undefined;
-    const gl = canvas.getContext('webgl2', {
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      preserveDrawingBuffer: false,
-    });
-    if (!gl) return undefined;
-    gl.getExtension('EXT_color_buffer_float');
-    gl.getExtension('EXT_color_buffer_half_float');
-    const parallel = gl.getExtension('KHR_parallel_shader_compile');
-
-    const renderable = (internal, format) => {
-      const texture = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, internal, 4, 4, 0, format, gl.HALF_FLOAT, null);
-      const fbo = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
-      const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.deleteFramebuffer(fbo);
-      gl.deleteTexture(texture);
-      return complete;
-    };
-    const rgba = { internal: gl.RGBA16F, format: gl.RGBA };
-    if (!renderable(rgba.internal, rgba.format)) return undefined;
-    const rg = renderable(gl.RG16F, gl.RG) ? { internal: gl.RG16F, format: gl.RG } : rgba;
-    const r = renderable(gl.R16F, gl.RED) ? { internal: gl.R16F, format: gl.RED } : rg;
-
-    const compile = (type, source) => {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      return shader;
-    };
-    const vertex = compile(gl.VERTEX_SHADER, SPLASH_VERTEX);
-    const programs = {};
-    Object.entries(SPLASH_SHADERS).forEach(([name, body]) => {
-      const fragment = compile(gl.FRAGMENT_SHADER, SPLASH_HEADER + body);
-      const program = gl.createProgram();
-      gl.attachShader(program, vertex);
-      gl.attachShader(program, fragment);
-      gl.bindAttribLocation(program, 0, 'aPosition');
-      gl.linkProgram(program);
-      gl.deleteShader(fragment);
-      programs[name] = { program, uniforms: {} };
-    });
-    gl.deleteShader(vertex);
-
-    let ready = false;
-    let broken = false;
-
-    const complete = () =>
-      !parallel ||
-      Object.values(programs).every((item) => gl.getProgramParameter(item.program, parallel.COMPLETION_STATUS_KHR));
-
-    const finish = () => {
-      if (!complete()) return false;
-      Object.values(programs).forEach((item) => {
-        if (!gl.getProgramParameter(item.program, gl.LINK_STATUS)) broken = true;
-        const count = gl.getProgramParameter(item.program, gl.ACTIVE_UNIFORMS);
-        for (let i = 0; i < count; i++) {
-          const info = gl.getActiveUniform(item.program, i);
-          if (info) item.uniforms[info.name] = gl.getUniformLocation(item.program, info.name);
-        }
-      });
-      ready = true;
-      return true;
-    };
-
-    const buffer = gl.createBuffer();
-    const vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-    const targets = new Set();
-    let disposed = false;
-    let lost = false;
-
-    const retire = () => {
-      if (gl.isContextLost()) return;
-      if (!ready && !complete()) {
-        requestAnimationFrame(retire);
-        return;
-      }
-      Object.values(programs).forEach((item) => gl.deleteProgram(item.program));
-    };
-
-    const release = () => {
-      if (gl.isContextLost()) return;
-      targets.forEach((target) => {
-        gl.deleteFramebuffer(target.fbo);
-        gl.deleteTexture(target.texture);
-      });
-      targets.clear();
-      retire();
-      gl.deleteBuffer(buffer);
-      gl.deleteVertexArray(vao);
-    };
-
-    if (!parallel) finish();
-    if (broken) {
-      release();
-      return undefined;
-    }
-
-    const bindShader = (name) => {
-      const item = programs[name];
-      gl.useProgram(item.program);
-      return item.uniforms;
-    };
-
-    const blit = (target) => {
-      if (target) {
-        gl.viewport(0, 0, target.width, target.height);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
-      } else {
-        gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      }
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-
-    const createTarget = (width, height, format, filter) => {
-      gl.activeTexture(gl.TEXTURE0);
-      const texture = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, format.internal, width, height, 0, format.format, gl.HALF_FLOAT, null);
-      const fbo = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
-      gl.viewport(0, 0, width, height);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      const target = {
-        texture,
-        fbo,
-        width,
-        height,
-        texelX: 1 / width,
-        texelY: 1 / height,
-        attach: (unit) => {
-          gl.activeTexture(gl.TEXTURE0 + unit);
-          gl.bindTexture(gl.TEXTURE_2D, texture);
-          return unit;
-        },
-      };
-      targets.add(target);
-      return target;
-    };
-
-    const destroyTarget = (target) => {
-      if (!target) return;
-      gl.deleteFramebuffer(target.fbo);
-      gl.deleteTexture(target.texture);
-      targets.delete(target);
-    };
-
-    const reshape = (target, width, height, format) => {
-      gl.bindTexture(gl.TEXTURE_2D, target.texture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, format.internal, width, height, 0, format.format, gl.HALF_FLOAT, null);
-      target.width = width;
-      target.height = height;
-      target.texelX = 1 / width;
-      target.texelY = 1 / height;
-    };
-
-    const createDouble = (width, height, format, filter) => {
-      const pair = {
-        read: createTarget(width, height, format, filter),
-        write: createTarget(width, height, format, filter),
-        width,
-        height,
-        texelX: 1 / width,
-        texelY: 1 / height,
-        swap: () => {
-          const current = pair.read;
-          pair.read = pair.write;
-          pair.write = current;
-        },
-      };
-      return pair;
-    };
-
-    const resizeDouble = (pair, width, height, format, filter, keep) => {
-      if (keep) {
-        const next = createTarget(width, height, format, filter);
-        const u = bindShader('copy');
-        gl.uniform1i(u.uTexture, pair.read.attach(0));
-        blit(next);
-        destroyTarget(pair.read);
-        pair.read = next;
-      } else {
-        reshape(pair.read, width, height, format);
-      }
-      reshape(pair.write, width, height, format);
-      pair.width = width;
-      pair.height = height;
-      pair.texelX = 1 / width;
-      pair.texelY = 1 / height;
-    };
-
-    const resolution = (base) => {
-      const width = gl.drawingBufferWidth;
-      const height = gl.drawingBufferHeight;
-      const aspect = Math.max(width, height) / Math.max(1, Math.min(width, height));
-      const short = Math.round(base);
-      const long = Math.round(base * aspect);
-      return width > height ? { width: long, height: short } : { width: short, height: long };
-    };
-
-    const fit = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const width = Math.max(1, Math.floor(canvas.clientWidth * ratio));
-      const height = Math.max(1, Math.floor(canvas.clientHeight * ratio));
-      if (canvas.width === width && canvas.height === height) return;
-      canvas.width = width;
-      canvas.height = height;
-    };
-
-    const sizes = () => {
-      const q = SPLASH_QUALITY[settingsRef.current.quality];
-      const shortSide = Math.min(gl.drawingBufferWidth, gl.drawingBufferHeight);
-      return { sim: resolution(q.sim), ink: resolution(Math.max(q.sim, Math.min(q.dye, shortSide))) };
-    };
-
-    fit();
-    const initial = sizes();
-    const dye = createDouble(initial.ink.width, initial.ink.height, rgba, gl.LINEAR);
-    const velocity = createDouble(initial.sim.width, initial.sim.height, rg, gl.LINEAR);
-    const pressure = createDouble(initial.sim.width, initial.sim.height, r, gl.NEAREST);
-    const divergence = createTarget(initial.sim.width, initial.sim.height, r, gl.NEAREST);
-    const curl = createTarget(initial.sim.width, initial.sim.height, r, gl.NEAREST);
-    let bloom = null;
-    let bloomChain = [];
-
-    const dropBloom = () => {
-      destroyTarget(bloom);
-      bloomChain.forEach(destroyTarget);
-      bloom = null;
-      bloomChain = [];
-    };
-
-    const ensureBloom = () => {
-      if (bloom) return bloom;
-      const size = resolution(SPLASH_BLOOM_RES);
-      const created = createTarget(size.width, size.height, rgba, gl.LINEAR);
-      for (let i = 0; i < SPLASH_BLOOM_ITERS; i++) {
-        const width = size.width >> (i + 1);
-        const height = size.height >> (i + 1);
-        if (width < 2 || height < 2) break;
-        bloomChain.push(createTarget(width, height, rgba, gl.LINEAR));
-      }
-      bloom = created;
-      return created;
-    };
-
-    const resize = () => {
-      fit();
-      const next = sizes();
-      if (dye.width !== next.ink.width || dye.height !== next.ink.height) {
-        resizeDouble(dye, next.ink.width, next.ink.height, rgba, gl.LINEAR, true);
-      }
-      if (velocity.width !== next.sim.width || velocity.height !== next.sim.height) {
-        resizeDouble(velocity, next.sim.width, next.sim.height, rg, gl.LINEAR, true);
-        resizeDouble(pressure, next.sim.width, next.sim.height, r, gl.NEAREST, false);
-        reshape(divergence, next.sim.width, next.sim.height, r);
-        reshape(curl, next.sim.width, next.sim.height, r);
-      }
-      const glowSize = resolution(SPLASH_BLOOM_RES);
-      if (bloom && (bloom.width !== glowSize.width || bloom.height !== glowSize.height)) dropBloom();
-    };
-
-    const radiusFor = (scale) => {
-      const aspect = canvas.width / canvas.height;
-      return ((0.2 * settingsRef.current.size * scale) / 100) * (aspect > 1 ? aspect : 1);
-    };
-
-    const splat = (ax, ay, bx, by, vx, vy, color, radius) => {
-      const u = bindShader('splat');
-      gl.uniform1i(u.uTarget, velocity.read.attach(0));
-      gl.uniform1f(u.aspectRatio, canvas.width / canvas.height);
-      gl.uniform2f(u.pointA, ax, ay);
-      gl.uniform2f(u.pointB, bx, by);
-      gl.uniform3f(u.color, vx, vy, 0);
-      gl.uniform1f(u.radius, radius);
-      blit(velocity.write);
-      velocity.swap();
-      gl.uniform1i(u.uTarget, dye.read.attach(0));
-      gl.uniform3f(u.color, color[0], color[1], color[2]);
-      blit(dye.write);
-      dye.swap();
-    };
-
-    const colorAt = (offset, now) => {
-      const s = settingsRef.current;
-      const phase = (((offset + (now / 1000) * s.colorSpeed * 0.6) % 1) + 1) % 1;
-      if (s.rainbow) return scHsv(phase, 1, 1);
-      const palette = s.palette;
-      if (palette.length === 1) return palette[0];
-      const position = phase * palette.length;
-      const from = palette[Math.floor(position) % palette.length];
-      const to = palette[(Math.floor(position) + 1) % palette.length];
-      const t = position - Math.floor(position);
-      const blend = t * t * (3 - 2 * t);
-      return [
-        from[0] + (to[0] - from[0]) * blend,
-        from[1] + (to[1] - from[1]) * blend,
-        from[2] + (to[2] - from[2]) * blend,
-      ];
-    };
-
-    const inkFor = (color, amount) =>
-      color.map((channel) => (settingsRef.current.light ? 1 - channel : channel) * amount);
-
-    const flush = (pointer, dt, now) => {
-      const s = settingsRef.current;
-      const aspect = canvas.width / canvas.height;
-      const length = Math.hypot((pointer.x - pointer.px) * aspect, pointer.y - pointer.py);
-      if (length > 0.35) {
-        pointer.px = pointer.x;
-        pointer.py = pointer.y;
-        return;
-      }
-      let dx = pointer.x - pointer.px;
-      let dy = pointer.y - pointer.py;
-      if (aspect < 1) dx *= aspect;
-      else dy /= aspect;
-      const radius = radiusFor(1);
-      const spread = 1 + length / (1.77 * Math.sqrt(radius));
-      const push = (6000 * s.force) / Math.sqrt(spread);
-      const amount = (0.15 * s.intensity * Math.min(dt * 60, 1)) / Math.sqrt(spread);
-      const color = inkFor(colorAt(pointer.offset, now), amount);
-      splat(pointer.px, pointer.py, pointer.x, pointer.y, dx * push, dy * push, color, radius);
-      pointer.px = pointer.x;
-      pointer.py = pointer.y;
-    };
-
-    const burst = (x, y, now) => {
-      const s = settingsRef.current;
-      const seed = Math.random() * Math.PI * 2;
-      const aspect = canvas.width / canvas.height;
-      let u = bindShader('burst');
-      gl.uniform1i(u.uTarget, velocity.read.attach(0));
-      gl.uniform1f(u.aspectRatio, aspect);
-      gl.uniform2f(u.point, x, y);
-      gl.uniform1f(u.radius, radiusFor(3));
-      gl.uniform1f(u.strength, 1100 * s.force);
-      gl.uniform1f(u.seed, seed);
-      blit(velocity.write);
-      velocity.swap();
-      const offset = Math.random();
-      const amount = 1.6 * s.intensity;
-      const first = inkFor(colorAt(offset, now), amount);
-      const second = inkFor(colorAt(offset + 0.3, now), amount);
-      u = bindShader('crown');
-      gl.uniform1i(u.uTarget, dye.read.attach(0));
-      gl.uniform1f(u.aspectRatio, aspect);
-      gl.uniform2f(u.point, x, y);
-      gl.uniform1f(u.radius, radiusFor(1.6));
-      gl.uniform3f(u.colorA, first[0], first[1], first[2]);
-      gl.uniform3f(u.colorB, second[0], second[1], second[2]);
-      gl.uniform1f(u.seed, seed);
-      blit(dye.write);
-      dye.swap();
-    };
-
-    const step = (dt) => {
-      const s = settingsRef.current;
-      const iterations = SPLASH_QUALITY[s.quality].iterations;
-      gl.disable(gl.BLEND);
-
-      let u = bindShader('curl');
-      gl.uniform2f(u.texelSize, velocity.texelX, velocity.texelY);
-      gl.uniform1i(u.uVelocity, velocity.read.attach(0));
-      blit(curl);
-
-      u = bindShader('vorticity');
-      gl.uniform2f(u.texelSize, velocity.texelX, velocity.texelY);
-      gl.uniform1i(u.uVelocity, velocity.read.attach(0));
-      gl.uniform1i(u.uCurl, curl.attach(1));
-      gl.uniform1f(u.curl, s.swirl);
-      gl.uniform1f(u.dt, dt);
-      blit(velocity.write);
-      velocity.swap();
-
-      u = bindShader('divergence');
-      gl.uniform2f(u.texelSize, velocity.texelX, velocity.texelY);
-      gl.uniform1i(u.uVelocity, velocity.read.attach(0));
-      blit(divergence);
-
-      u = bindShader('clear');
-      gl.uniform1i(u.uTexture, pressure.read.attach(0));
-      gl.uniform1f(u.value, 0.1);
-      blit(pressure.write);
-      pressure.swap();
-
-      u = bindShader('pressure');
-      gl.uniform2f(u.texelSize, velocity.texelX, velocity.texelY);
-      gl.uniform1i(u.uDivergence, divergence.attach(0));
-      for (let i = 0; i < iterations; i++) {
-        gl.uniform1i(u.uPressure, pressure.read.attach(1));
-        blit(pressure.write);
-        pressure.swap();
-      }
-
-      u = bindShader('gradient');
-      gl.uniform2f(u.texelSize, velocity.texelX, velocity.texelY);
-      gl.uniform1i(u.uPressure, pressure.read.attach(0));
-      gl.uniform1i(u.uVelocity, velocity.read.attach(1));
-      blit(velocity.write);
-      velocity.swap();
-
-      u = bindShader('advection');
-      gl.uniform2f(u.texelSize, velocity.texelX, velocity.texelY);
-      gl.uniform1i(u.uVelocity, velocity.read.attach(0));
-      gl.uniform1i(u.uSource, velocity.read.attach(0));
-      gl.uniform1f(u.dt, dt);
-      gl.uniform1f(u.dissipation, 2 / s.momentum);
-      blit(velocity.write);
-      velocity.swap();
-
-      gl.uniform1i(u.uVelocity, velocity.read.attach(0));
-      gl.uniform1i(u.uSource, dye.read.attach(1));
-      gl.uniform1f(u.dissipation, 3.5 / s.trail);
-      blit(dye.write);
-      dye.swap();
-    };
-
-    const applyBloom = (amount) => {
-      const base = ensureBloom();
-      if (!bloomChain.length) return;
-      gl.disable(gl.BLEND);
-      let u = bindShader('prefilter');
-      const knee = SPLASH_BLOOM_THRESH * SPLASH_BLOOM_KNEE + 0.0001;
-      gl.uniform3f(u.curve, SPLASH_BLOOM_THRESH - knee, knee * 2, 0.25 / knee);
-      gl.uniform1f(u.threshold, SPLASH_BLOOM_THRESH);
-      gl.uniform1i(u.uTexture, dye.read.attach(0));
-      blit(base);
-      u = bindShader('blur');
-      gl.uniform1f(u.intensity, 1);
-      let last = base;
-      bloomChain.forEach((target) => {
-        gl.uniform2f(u.texelSize, last.texelX, last.texelY);
-        gl.uniform1i(u.uTexture, last.attach(0));
-        blit(target);
-        last = target;
-      });
-      gl.blendFunc(gl.ONE, gl.ONE);
-      gl.enable(gl.BLEND);
-      for (let i = bloomChain.length - 2; i >= 0; i--) {
-        const target = bloomChain[i];
-        gl.uniform2f(u.texelSize, last.texelX, last.texelY);
-        gl.uniform1i(u.uTexture, last.attach(0));
-        blit(target);
-        last = target;
-      }
-      gl.disable(gl.BLEND);
-      gl.uniform1f(u.intensity, amount);
-      gl.uniform2f(u.texelSize, last.texelX, last.texelY);
-      gl.uniform1i(u.uTexture, last.attach(0));
-      blit(base);
-    };
-
-    const render = () => {
-      const s = settingsRef.current;
-      if (s.glow > 0) applyBloom(2 * s.glow);
-      gl.disable(gl.BLEND);
-      const u = bindShader('display');
-      gl.uniform2f(u.texelSize, 1 / gl.drawingBufferWidth, 1 / gl.drawingBufferHeight);
-      gl.uniform1i(u.uTexture, dye.read.attach(0));
-      gl.uniform1i(u.uBloom, (bloom ?? dye.read).attach(1));
-      gl.uniform1f(u.shading, s.shading);
-      gl.uniform1f(u.bloom, s.glow > 0 ? 1 : 0);
-      gl.uniform1f(u.light, s.light ? 1 : 0);
-      blit(null);
-    };
-
-    const clearScreen = () => {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-    };
-
-    const pointers = new Map();
-    const bursts = [];
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const introPointer = { x: 0, y: 0, px: 0, py: 0, ready: false, moved: false, offset: Math.random() };
-    let introStart = introRef.current && !reduced ? performance.now() + 150 : -1;
-    let raf = 0;
-    let last = 0;
-    let lastActivity = performance.now();
-
-    const advanceIntro = (now) => {
-      if (introStart < 0) return;
-      const progress = (now - introStart) / 1100;
-      if (progress < 0) return;
-      const t = Math.min(progress, 1);
-      const eased = t * t * (3 - 2 * t);
-      const x = 0.2 + 0.6 * eased;
-      const y = 0.5 + 0.12 * Math.sin(eased * Math.PI * 2);
-      if (!introPointer.ready) {
-        introPointer.x = introPointer.px = x;
-        introPointer.y = introPointer.py = y;
-        introPointer.ready = true;
-      } else {
-        introPointer.x = x;
-        introPointer.y = y;
-        introPointer.moved = true;
-      }
-      if (t >= 1) introStart = -1;
-      lastActivity = now;
-    };
-
-    const hold = () => {
-      const now = performance.now();
-      if (introStart >= 0) introStart = now + 150;
-      last = now;
-      lastActivity = now;
-      pointers.forEach((pointer) => {
-        pointer.px = pointer.x;
-        pointer.py = pointer.y;
-        pointer.moved = false;
-      });
-    };
-
-    const frame = (now) => {
-      raf = 0;
-      if (disposed || lost) return;
-      if (!ready) {
-        if (gl.isContextLost()) return;
-        if (!finish()) {
-          hold();
-          raf = requestAnimationFrame(frame);
-          return;
-        }
-        if (broken) {
-          dispose();
-          return;
-        }
-      }
-      const s = settingsRef.current;
-      const dt = rbClamp((now - last) / 1000, 0, 1 / 60);
-      last = now;
-      resize();
-      advanceIntro(now);
-      if (introPointer.moved) {
-        introPointer.moved = false;
-        flush(introPointer, dt, now);
-      }
-      pointers.forEach((pointer) => {
-        if (!pointer.moved) return;
-        pointer.moved = false;
-        flush(pointer, dt, now);
-      });
-      bursts.splice(0).forEach((point) => burst(point.x, point.y, now));
-      step(dt);
-      render();
-      const quiet = (2.2 * s.trail + 0.4) * 1000;
-      if (introStart >= 0 || now - lastActivity < quiet) raf = requestAnimationFrame(frame);
-      else clearScreen();
-    };
-
-    const wake = () => {
-      lastActivity = performance.now();
-      if (raf || disposed || lost) return;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    };
-
-    const locate = (clientX, clientY) => {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      const x = (clientX - rect.left) / rect.width;
-      const y = 1 - (clientY - rect.top) / rect.height;
-      if (settingsRef.current.contained && (x < 0 || x > 1 || y < 0 || y > 1)) return null;
-      return { x, y };
-    };
-
-    const track = (id, clientX, clientY) => {
-      const point = locate(clientX, clientY);
-      let pointer = pointers.get(id);
-      if (!point) {
-        if (pointer) pointer.ready = false;
-        return;
-      }
-      if (!pointer) {
-        pointer = { x: 0, y: 0, px: 0, py: 0, ready: false, moved: false, offset: Math.random() };
-        pointers.set(id, pointer);
-      }
-      if (!pointer.ready) {
-        pointer.x = pointer.px = point.x;
-        pointer.y = pointer.py = point.y;
-        pointer.ready = true;
-        return;
-      }
-      pointer.x = point.x;
-      pointer.y = point.y;
-      pointer.moved = true;
-      wake();
-    };
-
-    const press = (clientX, clientY) => {
-      if (!settingsRef.current.clickSplash) return;
-      const point = locate(clientX, clientY);
-      if (!point) return;
-      bursts.push(point);
-      wake();
-    };
-
-    const onPointerMove = (event) => {
-      if (event.pointerType !== 'touch') track(`p${event.pointerId}`, event.clientX, event.clientY);
-    };
-    const onPointerDown = (event) => {
-      if (event.pointerType !== 'touch') press(event.clientX, event.clientY);
-    };
-    const onTouchStart = (event) => {
-      Array.from(event.changedTouches).forEach((touch) => {
-        pointers.delete(`t${touch.identifier}`);
-        track(`t${touch.identifier}`, touch.clientX, touch.clientY);
-        press(touch.clientX, touch.clientY);
-      });
-    };
-    const onTouchMove = (event) => {
-      Array.from(event.changedTouches).forEach((touch) =>
-        track(`t${touch.identifier}`, touch.clientX, touch.clientY)
-      );
-    };
-    const onTouchEnd = (event) => {
-      Array.from(event.changedTouches).forEach((touch) => pointers.delete(`t${touch.identifier}`));
-    };
-    const onLeave = () => {
-      pointers.forEach((pointer) => {
-        pointer.ready = false;
-      });
-    };
-    const onLost = (event) => {
-      event.preventDefault();
-      lost = true;
-      cancelAnimationFrame(raf);
-      raf = 0;
-    };
-    const onRestored = () => setGeneration((value) => value + 1);
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    window.addEventListener('touchstart', onTouchStart, { passive: true });
-    window.addEventListener('touchmove', onTouchMove, { passive: true });
-    window.addEventListener('touchend', onTouchEnd, { passive: true });
-    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onLeave);
-    canvas.addEventListener('webglcontextlost', onLost);
-    canvas.addEventListener('webglcontextrestored', onRestored);
-
-    const dispose = () => {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchmove', onTouchMove);
-      window.removeEventListener('touchend', onTouchEnd);
-      window.removeEventListener('touchcancel', onTouchEnd);
-      document.documentElement.removeEventListener('pointerleave', onLeave);
-      canvas.removeEventListener('webglcontextlost', onLost);
-      canvas.removeEventListener('webglcontextrestored', onRestored);
-      release();
-    };
-
-    if (ready) resize();
-    if (introStart >= 0) wake();
-
-    return () => {
-      dispose();
-      releaseRef.current = window.setTimeout(() => {
-        if (!canvas.isConnected && !gl.isContextLost()) {
-          gl.getExtension('WEBGL_lose_context')?.loseContext();
-        }
-      }, 0);
-    };
-  }, [generation]);
-
-  return (
-    <div
-      ref={rootRef}
-      className={['splash-cursor', className].filter(Boolean).join(' ')}
-      style={{ zIndex, ...style }}
-      data-contained={contained ? '' : undefined}
-      aria-hidden="true"
-    >
-      <canvas ref={canvasRef} className="splash-cursor__canvas" />
     </div>
   );
 }
@@ -5549,5 +3720,420 @@ export function CircularGallery({
       aria-label="Hall of Fame 3D Circular Gallery"
       tabIndex={0}
     />
+  );
+}
+
+/* ============================================================================
+   9. SplitText (React Bits crisp staggered character/word reveal)
+   ============================================================================ */
+
+export function SplitText({
+  text = '',
+  className = '',
+  wordClassName = '',
+  delay = 0,
+  stagger = 0.035,
+  by = 'chars',
+  immediate = false,
+  as = 'span',
+}) {
+  const prefersReduced = useReducedMotion();
+  const Tag = as;
+
+  if (prefersReduced) {
+    return <Tag className={className}>{text}</Tag>;
+  }
+
+  const words = String(text).split(' ');
+  let charIndex = 0;
+
+  return (
+    <Tag className={`inline-flex flex-wrap justify-center gap-x-[0.26em] ${className}`}>
+      {words.map((word, wIdx) => {
+        if (by === 'words') {
+          return (
+            <span key={`${word}-${wIdx}`} className="inline-block overflow-hidden">
+              <Motion.span
+                initial={{ y: '105%', opacity: 0 }}
+                animate={immediate ? { y: '0%', opacity: 1 } : undefined}
+                whileInView={immediate ? undefined : { y: '0%', opacity: 1 }}
+                viewport={immediate ? undefined : { once: true, amount: 0.3 }}
+                transition={{
+                  duration: 0.52,
+                  delay: delay + wIdx * Math.max(stagger, 0.06),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`inline-block will-change-transform ${wordClassName}`}
+              >
+                {word}
+              </Motion.span>
+            </span>
+          );
+        }
+
+        const chars = word.split('');
+        return (
+          <span key={`${word}-${wIdx}`} className={`inline-flex whitespace-nowrap ${wordClassName}`}>
+            {chars.map((char, cIdx) => {
+              const currentIdx = charIndex++;
+              return (
+                <Motion.span
+                  key={`${wIdx}-${cIdx}-${char}`}
+                  initial={{ y: 26, opacity: 0, rotateX: -40 }}
+                  animate={immediate ? { y: 0, opacity: 1, rotateX: 0 } : undefined}
+                  whileInView={immediate ? undefined : { y: 0, opacity: 1, rotateX: 0 }}
+                  viewport={immediate ? undefined : { once: true, amount: 0.25 }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 240,
+                    damping: 22,
+                    delay: delay + currentIdx * stagger,
+                  }}
+                  className="inline-block will-change-transform"
+                  style={{ transformPerspective: 600 }}
+                >
+                  {char}
+                </Motion.span>
+              );
+            })}
+          </span>
+        );
+      })}
+    </Tag>
+  );
+}
+
+/* ============================================================================
+   10. CountUp & InstrumentDial (Stat / Number Card Animations)
+   ============================================================================ */
+
+export function CountUp({
+  to = 0,
+  from = 0,
+  prefix = '',
+  suffix = '',
+  formatComma = false,
+  duration = 1.25,
+  fallback = '',
+  className = '',
+}) {
+  const prefersReduced = useReducedMotion();
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const [display, setDisplay] = useState(() =>
+    prefersReduced ? fallback || `${prefix}${to}${suffix}` : `${prefix}${from}${suffix}`
+  );
+
+  useEffect(() => {
+    if (prefersReduced || !inView) return undefined;
+
+    let raf = 0;
+    const start = performance.now();
+    const ms = Math.max(250, duration * 1000);
+
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / ms);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(from + (to - from) * eased);
+      const numText = formatComma ? val.toLocaleString('en-US') : String(val);
+      setDisplay(`${prefix}${numText}${suffix}`);
+      if (t < 1) {
+        raf = requestAnimationFrame(step);
+      } else if (fallback) {
+        setDisplay(fallback);
+      }
+    };
+
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, to, from, prefix, suffix, formatComma, duration, fallback, prefersReduced]);
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`}>
+      {prefersReduced ? fallback || `${prefix}${to}${suffix}` : display}
+    </span>
+  );
+}
+
+export function InstrumentDial({
+  children,
+  progress = 0.86,
+  sizeClass = 'w-14 h-14 sm:w-16 sm:h-16',
+  strokeColor = '#c88c32',
+  trackColor = 'rgba(34,54,104,0.14)',
+  className = '',
+}) {
+  const prefersReduced = useReducedMotion();
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+
+  return (
+    <div ref={ref} className={`relative inline-flex items-center justify-center ${sizeClass} ${className}`}>
+      <svg
+        viewBox="0 0 64 64"
+        className="w-full h-full -rotate-90 pointer-events-none"
+        aria-hidden="true"
+      >
+        <circle cx="32" cy="32" r="27" fill="none" stroke={trackColor} strokeWidth="2.5" strokeDasharray="3 4" />
+        <Motion.circle
+          cx="32"
+          cy="32"
+          r="27"
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="2.75"
+          strokeLinecap="round"
+          initial={prefersReduced ? { pathLength: progress } : { pathLength: 0 }}
+          animate={inView || prefersReduced ? { pathLength: progress } : { pathLength: 0 }}
+          transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </svg>
+      <div className="relative z-10 flex items-center justify-center">{children}</div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   11. ProfileCard & SpotlightCard (3D Tilt, Foil Glare, Spotlight Border)
+   ============================================================================ */
+
+export function ProfileCard({
+  children,
+  className = '',
+  glowColor = 'rgba(200, 140, 50, 0.2)',
+  maxTilt = 6.5,
+  delay = 0,
+}) {
+  const prefersReduced = useReducedMotion();
+  const ref = useRef(null);
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const active = useMotionValue(0);
+
+  const smoothX = useSpring(mx, { stiffness: 220, damping: 24 });
+  const smoothY = useSpring(my, { stiffness: 220, damping: 24 });
+  const smoothActive = useSpring(active, { stiffness: 200, damping: 25 });
+
+  const rotateX = useTransform(smoothY, [0, 1], [maxTilt, -maxTilt]);
+  const rotateY = useTransform(smoothX, [0, 1], [-maxTilt, maxTilt]);
+  const gx = useTransform(smoothX, (v) => `${v * 100}%`);
+  const gy = useTransform(smoothY, (v) => `${v * 100}%`);
+  const spot = useMotionTemplate`radial-gradient(280px circle at ${gx} ${gy}, ${glowColor}, transparent 72%)`;
+
+  const onMove = (e) => {
+    if (prefersReduced || !ref.current || window.innerWidth < 768) return;
+    const rect = ref.current.getBoundingClientRect();
+    mx.set(rbClamp01((e.clientX - rect.left) / rect.width));
+    my.set(rbClamp01((e.clientY - rect.top) / rect.height));
+    active.set(1);
+  };
+
+  const onLeave = () => {
+    mx.set(0.5);
+    my.set(0.5);
+    active.set(0);
+  };
+
+  return (
+    <Motion.div
+      ref={ref}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      whileHover={prefersReduced ? undefined : { y: -6 }}
+      transition={{
+        type: 'spring',
+        stiffness: 170,
+        damping: 20,
+        delay,
+      }}
+      style={
+        prefersReduced
+          ? undefined
+          : { transformPerspective: 1000, rotateX, rotateY }
+      }
+      className={`group relative will-change-transform ${className}`}
+    >
+      <Motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px rounded-[inherit] z-20"
+        style={{
+          opacity: prefersReduced ? 0 : smoothActive,
+          background: spot,
+        }}
+      />
+      {children}
+    </Motion.div>
+  );
+}
+
+export function SpotlightCard({
+  children,
+  className = '',
+  glowColor = 'rgba(200, 140, 50, 0.16)',
+  delay = 0,
+}) {
+  const prefersReduced = useReducedMotion();
+  const ref = useRef(null);
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const active = useMotionValue(0);
+
+  const smoothX = useSpring(mx, { stiffness: 250, damping: 26 });
+  const smoothY = useSpring(my, { stiffness: 250, damping: 26 });
+  const smoothActive = useSpring(active, { stiffness: 220, damping: 26 });
+  const gx = useTransform(smoothX, (v) => `${v * 100}%`);
+  const gy = useTransform(smoothY, (v) => `${v * 100}%`);
+  const bg = useMotionTemplate`radial-gradient(260px circle at ${gx} ${gy}, ${glowColor}, transparent 72%)`;
+
+  const onMove = (e) => {
+    if (prefersReduced || !ref.current || window.innerWidth < 768) return;
+    const rect = ref.current.getBoundingClientRect();
+    mx.set(rbClamp01((e.clientX - rect.left) / rect.width));
+    my.set(rbClamp01((e.clientY - rect.top) / rect.height));
+    active.set(1);
+  };
+
+  const onLeave = () => {
+    active.set(0);
+  };
+
+  return (
+    <Motion.div
+      ref={ref}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative overflow-hidden ${className}`}
+    >
+      <Motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px rounded-[inherit] z-20"
+        style={{
+          opacity: prefersReduced ? 0 : smoothActive,
+          background: bg,
+        }}
+      />
+      {children}
+    </Motion.div>
+  );
+}
+
+/* ============================================================================
+   12. Magnet & SpecularButton & LogoLoop
+   ============================================================================ */
+
+export function Magnet({ children, strength = 0.24, className = '' }) {
+  const prefersReduced = useReducedMotion();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 240, damping: 18 });
+  const springY = useSpring(y, { stiffness: 240, damping: 18 });
+
+  const handleMove = (e) => {
+    if (prefersReduced || window.innerWidth < 768) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
+    y.set((e.clientY - (rect.top + rect.height / 2)) * strength);
+  };
+
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <Motion.div
+      onMouseMove={handleMove}
+      onMouseLeave={reset}
+      style={prefersReduced ? undefined : { x: springX, y: springY }}
+      className={`inline-block ${className}`}
+    >
+      {children}
+    </Motion.div>
+  );
+}
+
+export function SpecularButton({
+  children,
+  className = '',
+  onClick,
+  type = 'button',
+  disabled = false,
+  ref: externalRef,
+  ...rest
+}) {
+  const prefersReduced = useReducedMotion();
+  const localRef = useRef(null);
+
+  const assignRef = (node) => {
+    localRef.current = node;
+    if (typeof externalRef === 'function') {
+      externalRef(node);
+    } else if (externalRef && typeof externalRef === 'object') {
+      externalRef.current = node;
+    }
+  };
+
+  const onMove = (e) => {
+    if (prefersReduced || !localRef.current || window.innerWidth < 768) return;
+    const rect = localRef.current.getBoundingClientRect();
+    localRef.current.style.setProperty('--sx', `${e.clientX - rect.left}px`);
+    localRef.current.style.setProperty('--sy', `${e.clientY - rect.top}px`);
+  };
+
+  return (
+    <Motion.button
+      ref={assignRef}
+      type={type}
+      disabled={disabled}
+      onClick={onClick}
+      onPointerMove={onMove}
+      whileHover={!disabled && !prefersReduced ? { scale: 1.015 } : undefined}
+      whileTap={!disabled && !prefersReduced ? { scale: 0.98 } : undefined}
+      className={`rb-specular-btn ${className}`.trim()}
+      {...rest}
+    >
+      <span className="relative z-10 inline-flex items-center justify-center gap-2 w-full">
+        {children}
+      </span>
+    </Motion.button>
+  );
+}
+
+export function LogoLoop({
+  items = [],
+  speedSeconds = 30,
+  pauseOnHover = true,
+  className = '',
+  itemClassName = '',
+}) {
+  const repeated = [...items, ...items];
+
+  return (
+    <div
+      className={`rb-logo-loop relative w-full overflow-hidden select-none ${className}`}
+      style={{ '--rb-loop-duration': `${speedSeconds}s` }}
+    >
+      <div
+        className="rb-logo-loop-track items-center gap-6"
+        data-pause-on-hover={pauseOnHover ? 'true' : 'false'}
+      >
+        {repeated.map((label, idx) => (
+          <span
+            key={`${label}-${idx}`}
+            className={`inline-flex items-center gap-4 whitespace-nowrap ${itemClassName}`}
+          >
+            <span>{label}</span>
+            <span className="w-1.5 h-1.5 rotate-45 bg-[#c88c32] shrink-0" aria-hidden="true" />
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }

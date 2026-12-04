@@ -36,10 +36,10 @@ export function StoneInputField({
 
       <input
         {...props}
-        className={`w-full px-3.5 py-2.5 rounded border transition-all duration-200 outline-none font-medium text-xs sm:text-sm bg-white ${
+        className={`w-full px-3.5 py-2.5 rounded border transition-all duration-200 outline-none font-medium text-xs sm:text-sm bg-white focus:-translate-y-px ${
           touched && error
             ? 'border-red-500 bg-red-50/40 text-red-900 focus:border-red-600 focus:ring-2 focus:ring-red-200'
-            : 'border-[#9e9e9e] text-[#0d0d0d] placeholder-[#929cb5] focus:border-[#223668] focus:ring-2 focus:ring-[#223668]/20 hover:border-[#223668]/65'
+            : 'border-[#9e9e9e] text-[#0d0d0d] placeholder-[#929cb5] focus:border-[#223668] focus:ring-2 focus:ring-[#223668]/20 focus:shadow-[0_6px_16px_rgba(34,54,104,0.08)] hover:border-[#223668]/65'
         }`}
       />
 

@@ -15,7 +15,7 @@ import {
 import { Link } from 'react-router-dom';
 import { CATEGORY_THEME } from './scheduleData.js';
 import { CornerFiligree } from '../home/OrnamentDivider.jsx';
-import { FadeContent } from '../home/ReactBitsMotion.jsx';
+import { FadeContent, SpotlightCard } from '../home/ReactBitsMotion.jsx';
 import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 
 const DAY_META = {
@@ -49,13 +49,15 @@ function ScheduleEventCard({ event, dayName, cardKey, isExpanded, onToggleExpand
   const styleTheme = CATEGORY_THEME[event.category] || CATEGORY_THEME.general;
 
   return (
-    <article
-      className={`group relative rounded-xl bg-white border transition-all duration-200 overflow-hidden flex flex-col justify-between ${
+    <SpotlightCard
+      glowColor="rgba(200, 140, 50, 0.16)"
+      className={`rounded-xl bg-white border transition-all duration-300 flex flex-col justify-between ${
         isExpanded
           ? 'border-[#223668]/45 shadow-[0_14px_36px_rgba(34,54,104,0.14)]'
-          : 'border-[#0d0d0d]/10 hover:border-[#223668]/30 shadow-[4px_4px_12px_rgba(13,13,13,0.05)]'
+          : 'border-[#0d0d0d]/10 hover:border-[#223668]/35 hover:-translate-y-1 shadow-[4px_4px_12px_rgba(13,13,13,0.05)]'
       }`}
     >
+      <article className="relative flex-1 flex flex-col justify-between">
       <CornerFiligree className="top-2 left-2 opacity-50 group-hover:opacity-100 transition-opacity" />
       <CornerFiligree className="bottom-2 right-2 rotate-180 opacity-45 group-hover:opacity-90 transition-opacity" />
 
@@ -204,6 +206,7 @@ function ScheduleEventCard({ event, dayName, cardKey, isExpanded, onToggleExpand
         )}
       </AnimatePresence>
     </article>
+    </SpotlightCard>
   );
 }
 
@@ -285,13 +288,20 @@ export default function ScheduleTimelineSection({
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => onSelectDay(btn.key)}
-                    className={`px-4 py-2 rounded lc-font-heading text-xs font-bold uppercase tracking-[0.1em] transition-all cursor-pointer ${
+                    className={`relative overflow-hidden px-4 py-2 rounded lc-font-heading text-xs font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#223668] text-white shadow-sm'
+                        ? 'text-white shadow-sm'
                         : 'bg-[#f5f6fa] text-[#22366a] hover:text-[#223668] border border-[#0d0d0d]/10'
                     }`}
                   >
-                    {btn.label}
+                    {isActive && (
+                      <Motion.span
+                        layoutId="scheduleTimelineDayPill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        className="absolute inset-0 bg-[#223668]"
+                      />
+                    )}
+                    <span className="relative z-10">{btn.label}</span>
                   </button>
                 );
               })}
@@ -332,13 +342,20 @@ export default function ScheduleTimelineSection({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                    className={`relative overflow-hidden px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#c88c32] text-white border-[#c88c32]'
+                        ? 'text-white border-[#c88c32]'
                         : 'bg-[#f5f6fa] text-[#22366a] border-[#0d0d0d]/10 hover:border-[#223668]/35'
                     }`}
                   >
-                    {cat}
+                    {active && (
+                      <Motion.span
+                        layoutId="scheduleCategoryPill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        className="absolute inset-0 bg-[#c88c32]"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
                   </button>
                 );
               })}

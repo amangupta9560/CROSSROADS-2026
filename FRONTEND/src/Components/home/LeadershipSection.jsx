@@ -1,31 +1,17 @@
-import { useRef } from 'react';
 import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { institutionalPartners, teamMembers } from './homeData.js';
 import { CornerFiligree, TempleDivider } from './OrnamentDivider.jsx';
-import { BlurText, ShinyText } from './ReactBitsMotion.jsx';
+import {
+  BlurText,
+  Magnet,
+  ProfileCard,
+  ShinyText,
+} from './ReactBitsMotion.jsx';
 
 function GuardianCard({ member, idx }) {
-  const cardRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
-
-  const onMove = (e) => {
-    if (prefersReducedMotion || !cardRef.current || window.innerWidth < 768) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const ry = (px - 0.5) * 7;
-    const rx = (0.5 - py) * 7;
-    cardRef.current.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    cardRef.current.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    cardRef.current.style.transform = `perspective(850px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
-  };
-
-  const onLeave = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = 'perspective(850px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-  };
 
   return (
     <Motion.article
@@ -46,27 +32,23 @@ function GuardianCard({ member, idx }) {
       }}
       className="h-full"
     >
-      <div
-        ref={cardRef}
-        onPointerMove={onMove}
-        onPointerLeave={onLeave}
-        className="group relative h-full rounded-lg overflow-hidden bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] hover:border-[#223668]/35 hover:shadow-[0_14px_32px_rgba(34,54,104,0.12)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col will-change-transform"
+      <ProfileCard
+        maxTilt={7}
+        delay={0}
+        glowColor="rgba(200, 140, 50, 0.22)"
+        className="h-full rounded-xl overflow-hidden bg-white border border-[#223668]/12 shadow-[4px_6px_16px_rgba(13,13,13,0.06)] hover:border-[#c88c32]/55 hover:shadow-[0_18px_38px_rgba(34,54,104,0.16)] transition-colors duration-300 flex flex-col"
       >
-        <div
+        <span
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"
-          style={{
-            background:
-              'radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 140, 50, 0.14), transparent 65%)',
-          }}
+          className="absolute top-0 inset-x-0 h-[3px] z-30 bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#223668] opacity-35 group-hover:opacity-100 transition-opacity duration-300"
         />
 
-        <CornerFiligree className="absolute top-2 left-2 z-20 opacity-60 group-hover:opacity-100 transition-opacity" />
+        <CornerFiligree className="top-2 left-2 z-20 opacity-60 group-hover:opacity-100 transition-opacity" />
 
         {member.featured && (
-          <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-[#223668] shadow-md">
+          <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-[#223668] border border-[#dec8a0]/35 shadow-md group-hover:bg-[#16254b] transition-colors">
             <span className="text-[10px] font-bold text-[#dec8a0] flex items-center gap-1 uppercase tracking-[0.12em]">
-              <Sparkles size={11} />
+              <Sparkles size={11} className="animate-pulse" />
               Leadership
             </span>
           </div>
@@ -77,9 +59,13 @@ function GuardianCard({ member, idx }) {
             src={member.image}
             alt={member.name}
             loading="lazy"
-            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:contrast-[1.04]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-50" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-55" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-[#223668]/10 via-transparent to-[#dec8a0]/20"
+          />
         </div>
 
         <div className="relative -mt-4 bg-white border-t border-[#223668]/12 p-5 text-center flex-1 flex flex-col justify-between">
@@ -87,7 +73,7 @@ function GuardianCard({ member, idx }) {
             <h3 className="lc-font-heading text-base sm:text-lg font-bold text-[#223668] group-hover:text-[#c88c32] transition-colors leading-snug">
               {member.name}
             </h3>
-            <div className="inline-block px-3 py-1 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 my-2.5">
+            <div className="inline-block px-3 py-1 rounded-xl bg-[#f5f6fa] group-hover:bg-[#f2e8d9]/65 border border-[#223668]/15 group-hover:border-[#c88c32]/45 my-2.5 transition-colors">
               <span className="text-[#c88c32] font-bold text-[11px] sm:text-xs tracking-[0.06em] uppercase leading-snug block">
                 {member.role}
               </span>
@@ -95,7 +81,7 @@ function GuardianCard({ member, idx }) {
           </div>
           <p className="text-[#6e6e6e] text-xs mt-1">{member.dept}</p>
         </div>
-      </div>
+      </ProfileCard>
     </Motion.article>
   );
 }
@@ -207,13 +193,15 @@ export default function LeadershipSection({ teamCategory, setTeamCategory }) {
         </Motion.div>
 
         <div className="mt-10 text-center">
-          <Link
-            to="/team"
-            className="lc-stone-btn lc-font-heading inline-flex items-center gap-2 px-6 py-3 rounded font-bold text-xs uppercase tracking-[0.14em]"
-          >
-            <span>View Full Leadership Council Page</span>
-            <ArrowRight size={14} className="text-[#c88c32]" />
-          </Link>
+          <Magnet strength={0.18}>
+            <Link
+              to="/team"
+              className="lc-stone-btn lc-font-heading rb-specular-btn inline-flex items-center gap-2 px-6 py-3 rounded font-bold text-xs uppercase tracking-[0.14em]"
+            >
+              <span>View Full Leadership Council Page</span>
+              <ArrowRight size={14} className="text-[#c88c32]" />
+            </Link>
+          </Magnet>
         </div>
       </div>
     </section>

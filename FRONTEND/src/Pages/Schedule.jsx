@@ -7,7 +7,7 @@ import SeoHead from '../Components/common/SeoHead.jsx';
 import SchedulePosterActions from '../Components/common/SchedulePosterActions.jsx';
 import FloatingParticles from '../Components/home/FloatingParticles.jsx';
 import { TempleDivider } from '../Components/home/OrnamentDivider.jsx';
-import { FadeContent } from '../Components/home/ReactBitsMotion.jsx';
+import { FadeContent, ShinyText, SplitText } from '../Components/home/ReactBitsMotion.jsx';
 import { AncientSunDisc } from '../Components/about/JungleCanopyVectors.jsx';
 import { SCHEDULE_DATA } from '../Components/schedule/scheduleData.js';
 import ScheduleHero from '../Components/schedule/ScheduleHero.jsx';
@@ -161,7 +161,8 @@ export default function Schedule() {
           </div>
 
           <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
-            RESERVE YOUR <span className="text-[#dec8a0]">FEST PASS</span>
+            <SplitText text="RESERVE YOUR" by="chars" stagger={0.03} wordClassName="text-white" />{' '}
+            <ShinyText className="text-[#dec8a0]">FEST PASS</ShinyText>
           </h2>
 
           <TempleDivider className="my-4" />

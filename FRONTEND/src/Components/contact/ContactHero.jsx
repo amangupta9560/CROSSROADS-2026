@@ -24,6 +24,7 @@ import WhatsAppIcon from '../common/WhatsAppIcon.jsx';
 import Breadcrumbs from '../common/Breadcrumbs.jsx';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
 import FloatingParticles from '../home/FloatingParticles.jsx';
+import { ShinyText, SplitText } from '../home/ReactBitsMotion.jsx';
 import GhostTypeText from '../about/GhostTypeText.jsx';
 import {
   AncientSunDisc,
@@ -305,14 +306,10 @@ export default function ContactHero() {
           <span>CROSSROADS 2k27 • 05 FEB &amp; 06 FEB 2027</span>
         </Motion.div>
 
-        <Motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.06 }}
-          className="lc-font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white mb-2 leading-[1.08]"
-        >
-          Contact <span className="text-[#dec8a0]">Us</span>
-        </Motion.h1>
+        <h1 className="lc-font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white mb-2 leading-[1.08]">
+          <SplitText text="Contact" immediate by="chars" stagger={0.03} wordClassName="text-white" />{' '}
+          <ShinyText className="text-[#dec8a0]">Us</ShinyText>
+        </h1>
 
         <TempleDivider className="my-2.5" />
 
@@ -521,7 +518,7 @@ export default function ContactHero() {
                   <div className="flex flex-wrap items-center gap-2">
                     <a
                       href="mailto:crossroads2k27@hietgroup.org?subject=CROSSROADS%202k27%20%E2%80%94%20Fest%20Inquiry"
-                      className="flex-1 min-w-[125px] py-2 px-3 rounded bg-[#223668] hover:bg-[#16254b] text-white lc-font-heading text-[11px] font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="rb-specular-btn flex-1 min-w-[125px] py-2 px-3 rounded bg-[#223668] hover:bg-[#16254b] text-white lc-font-heading text-[11px] font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <span>Send Email</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#dec8a0]" />

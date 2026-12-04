@@ -1,56 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion as Motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { aboutStats } from './aboutData.js';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
+import { CountUp, InstrumentDial, ProfileCard } from '../home/ReactBitsMotion.jsx';
 import GhostTypeText from './GhostTypeText.jsx';
 
-function StatCounter({ target, prefix = '', suffix = '', formatComma = false, fallback }) {
-  const prefersReducedMotion = useReducedMotion();
-  const [val, setVal] = useState(() => (prefersReducedMotion ? fallback : `${prefix}0${suffix}`));
-  const ref = useRef(null);
-  const doneRef = useRef(false);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return undefined;
-    const node = ref.current;
-    if (!node) return undefined;
-
-    let rafId = 0;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting || doneRef.current) return;
-        doneRef.current = true;
-        obs.disconnect();
-
-        const start = performance.now();
-        const duration = 1200;
-        const step = (now) => {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const current = Math.round(target * eased);
-          const text = formatComma ? current.toLocaleString('en-US') : String(current);
-          setVal(`${prefix}${text}${suffix}`);
-          if (p < 1) rafId = window.requestAnimationFrame(step);
-          else setVal(fallback);
-        };
-        rafId = window.requestAnimationFrame(step);
-      },
-      { threshold: 0.25 }
-    );
-
-    obs.observe(node);
-    return () => {
-      obs.disconnect();
-      window.cancelAnimationFrame(rafId);
-    };
-  }, [target, prefix, suffix, formatComma, fallback, prefersReducedMotion]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {prefersReducedMotion ? fallback : val}
-    </span>
-  );
-}
+const ABOUT_DIAL_PROGRESS = [0.94, 0.88, 0.96, 0.82];
 
 export default function StatsReveal() {
   const prefersReducedMotion = useReducedMotion();
@@ -119,35 +74,44 @@ export default function StatsReveal() {
               <Motion.div
                 key={stat.label}
                 style={!prefersReducedMotion ? { y: idx % 2 === 0 ? evenY : oddY } : undefined}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] p-5 sm:p-7 overflow-hidden hover:border-[#223668]/35 hover:-translate-y-1 transition-all duration-300 will-change-transform"
+                className="will-change-transform"
               >
-                <CornerFiligree className="absolute top-1.5 left-1.5 opacity-55 group-hover:opacity-95 transition-opacity" />
-                <CornerFiligree className="absolute bottom-1.5 right-1.5 rotate-180 opacity-55 group-hover:opacity-95 transition-opacity" />
+                <ProfileCard
+                  maxTilt={7}
+                  delay={idx * 0.08}
+                  glowColor="rgba(200, 140, 50, 0.22)"
+                  className="h-full rounded-xl bg-white border border-[#223668]/12 shadow-[4px_6px_18px_rgba(13,13,13,0.06)] p-5 sm:p-7 overflow-hidden hover:border-[#c88c32]/55 hover:shadow-[0_18px_38px_rgba(34,54,104,0.14)] transition-colors duration-300"
+                >
+                  <CornerFiligree className="top-1.5 left-1.5 opacity-55 group-hover:opacity-100 transition-opacity" />
+                  <CornerFiligree className="bottom-1.5 right-1.5 rotate-180 opacity-55 group-hover:opacity-100 transition-opacity" />
 
-                <div className="flex items-center justify-between gap-2 mb-5">
-                  <div className="w-11 h-11 rounded-md bg-[#223668] flex items-center justify-center text-[#dec8a0] group-hover:scale-105 transition-transform">
-                    <Icon size={20} />
+                  <div className="flex items-center justify-between gap-2 mb-5">
+                    <InstrumentDial
+                      progress={ABOUT_DIAL_PROGRESS[idx % ABOUT_DIAL_PROGRESS.length]}
+                      sizeClass="w-12 h-12 sm:w-14 sm:h-14"
+                      strokeColor="#c88c32"
+                    >
+                      <div className="w-9 h-9 rounded-full bg-[#223668] flex items-center justify-center text-[#dec8a0] group-hover:scale-105 transition-transform">
+                        <Icon size={17} />
+                      </div>
+                    </InstrumentDial>
+                    <span className="text-[10px] tracking-[0.18em] font-bold text-[#c88c32] uppercase">
+                      {stat.tag}
+                    </span>
                   </div>
-                  <span className="text-[10px] tracking-[0.18em] font-bold text-[#c88c32] uppercase">
-                    {stat.tag}
-                  </span>
-                </div>
 
-                <div className="lc-font-display text-[#223668] text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-none mb-2">
-                  <StatCounter
-                    target={stat.numericTarget}
-                    prefix={stat.prefix}
-                    suffix={stat.suffix}
-                    formatComma={stat.formatComma}
-                    fallback={stat.value}
-                  />
-                </div>
+                  <div className="lc-font-display text-[#223668] text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-none mb-2">
+                    <CountUp
+                      to={stat.numericTarget}
+                      prefix={stat.prefix}
+                      suffix={stat.suffix}
+                      formatComma={stat.formatComma}
+                      fallback={stat.value}
+                    />
+                  </div>
 
-                <p className="text-xs sm:text-sm text-[#6e6e6e] font-semibold">{stat.label}</p>
+                  <p className="text-xs sm:text-sm text-[#6e6e6e] font-semibold">{stat.label}</p>
+                </ProfileCard>
               </Motion.div>
             );
           })}

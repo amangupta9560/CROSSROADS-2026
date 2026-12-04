@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
   motion as Motion,
   useReducedMotion,
@@ -9,125 +9,41 @@ import {
 import { Compass, MapPin } from 'lucide-react';
 import { expeditionStats } from './homeData.js';
 import { CornerFiligree, TempleDivider } from './OrnamentDivider.jsx';
-import { BlurText, ShinyText } from './ReactBitsMotion.jsx';
+import {
+  BlurText,
+  CountUp,
+  InstrumentDial,
+  ProfileCard,
+  ShinyText,
+} from './ReactBitsMotion.jsx';
 
-function AnimatedCounter({ target, prefix = '', suffix = '', formatComma = false, fallbackValue }) {
-  const prefersReducedMotion = useReducedMotion();
-  const [display, setDisplay] = useState(() =>
-    prefersReducedMotion ? fallbackValue : `${prefix}0${suffix}`
-  );
-  const ref = useRef(null);
-  const startedRef = useRef(false);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return undefined;
-
-    const node = ref.current;
-    if (!node) return undefined;
-
-    let rafId = 0;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting || startedRef.current) return;
-        startedRef.current = true;
-        observer.disconnect();
-
-        const duration = 1250;
-        const start = performance.now();
-
-        const step = (now) => {
-          const progress = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const current = Math.max(0, Math.round(target * eased));
-          const formatted = formatComma ? current.toLocaleString('en-US') : String(current);
-          setDisplay(`${prefix}${formatted}${suffix}`);
-          if (progress < 1) {
-            rafId = window.requestAnimationFrame(step);
-          } else {
-            setDisplay(fallbackValue);
-          }
-        };
-
-        rafId = window.requestAnimationFrame(step);
-      },
-      { threshold: 0.3 }
-    );
-
-    observer.observe(node);
-
-    return () => {
-      observer.disconnect();
-      window.cancelAnimationFrame(rafId);
-    };
-  }, [target, prefix, suffix, formatComma, fallbackValue, prefersReducedMotion]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {prefersReducedMotion ? fallbackValue : display}
-    </span>
-  );
-}
-
-const DECK_OFFSETS = [
-  { x: 34, rotate: -6 },
-  { x: 12, rotate: -2.5 },
-  { x: -12, rotate: 2.5 },
-  { x: -34, rotate: 6 },
-];
+const DIAL_PROGRESS = [0.92, 0.84, 0.96, 0.78];
 
 function StatMonolith({ stat, idx }) {
-  const cardRef = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
   const Icon = stat.icon;
-  const deckStart = DECK_OFFSETS[idx] || { x: 0, rotate: 0 };
-
-  const handleMove = (e) => {
-    if (prefersReducedMotion || !cardRef.current || window.innerWidth < 768) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    cardRef.current.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    cardRef.current.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
+  const progress = DIAL_PROGRESS[idx % DIAL_PROGRESS.length];
 
   return (
-    <Motion.div
-      ref={cardRef}
-      onPointerMove={handleMove}
-      initial={
-        prefersReducedMotion
-          ? false
-          : {
-              opacity: 0,
-              y: 28,
-              x: deckStart.x,
-              rotate: deckStart.rotate,
-              scale: 0.9,
-            }
-      }
-      whileInView={{ opacity: 1, y: 0, x: 0, rotate: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        type: 'spring',
-        stiffness: 150,
-        damping: 18,
-        delay: idx * 0.07,
-      }}
-      className="group relative rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] p-4 sm:p-7 text-center overflow-hidden hover:border-[#223668]/35 hover:shadow-[0_14px_30px_rgba(34,54,104,0.1)] hover:-translate-y-1.5 transition-all duration-300 will-change-transform"
+    <ProfileCard
+      delay={idx * 0.08}
+      maxTilt={7}
+      glowColor="rgba(200, 140, 50, 0.22)"
+      className="rounded-xl bg-white border border-[#0d0d0d]/10 shadow-[4px_6px_18px_rgba(13,13,13,0.05)] p-4 sm:p-7 text-center overflow-hidden hover:border-[#223668]/35 hover:shadow-[0_18px_36px_rgba(34,54,104,0.12)] transition-[border-color,box-shadow] duration-300"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{
-          background:
-            'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 140, 50, 0.16), transparent 65%)',
-        }}
+        className="pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#223668] opacity-55 group-hover:opacity-100 transition-opacity duration-300"
       />
 
       <CornerFiligree className="absolute top-1.5 left-1.5 opacity-55 group-hover:opacity-100 transition-opacity" />
       <CornerFiligree className="absolute bottom-1.5 right-1.5 rotate-180 opacity-55 group-hover:opacity-100 transition-opacity" />
 
-      <div className="relative w-12 h-12 rounded-md bg-[#f5f6fa] border border-[#223668]/15 flex items-center justify-center mx-auto mb-3.5 text-[#c88c32] group-hover:scale-105 group-hover:bg-[#223668] group-hover:text-white transition-all duration-300">
-        <Icon size={22} />
+      <div className="relative flex justify-center mx-auto mb-3.5">
+        <InstrumentDial progress={progress} sizeClass="w-14 h-14 sm:w-16 sm:h-16">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#f5f6fa] border border-[#223668]/15 flex items-center justify-center text-[#c88c32] group-hover:scale-105 group-hover:bg-[#223668] group-hover:text-white transition-all duration-300 shadow-xs">
+            <Icon size={20} />
+          </div>
+        </InstrumentDial>
       </div>
 
       <span className="relative block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#c88c32] font-bold mb-1.5">
@@ -135,17 +51,17 @@ function StatMonolith({ stat, idx }) {
       </span>
 
       <div className="relative lc-font-heading text-[#223668] text-2xl sm:text-5xl font-black tracking-tight leading-none mb-2">
-        <AnimatedCounter
-          target={stat.numericTarget}
+        <CountUp
+          to={stat.numericTarget}
           prefix={stat.prefix || ''}
           suffix={stat.suffix || ''}
-          formatComma={stat.formatComma}
-          fallbackValue={stat.value}
+          formatComma={Boolean(stat.formatComma)}
+          fallback={stat.value}
         />
       </div>
 
       <p className="relative text-[11px] sm:text-sm text-[#6e6e6e] font-semibold">{stat.label}</p>
-    </Motion.div>
+    </ProfileCard>
   );
 }
 

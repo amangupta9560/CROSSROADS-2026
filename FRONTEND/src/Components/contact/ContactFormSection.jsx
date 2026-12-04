@@ -22,6 +22,12 @@ import {
 } from 'lucide-react';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
 import FloatingParticles from '../home/FloatingParticles.jsx';
+import {
+  ProfileCard,
+  SpecularButton,
+  SplitText,
+  SpotlightCard,
+} from '../home/ReactBitsMotion.jsx';
 import { AncientSunDisc } from '../about/JungleCanopyVectors.jsx';
 
 const BRANCH_OPTIONS = [
@@ -236,13 +242,10 @@ export default function ContactFormSection({
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
-        {/* Left: Message Form (Split-Converge Reveal) */}
-        <Motion.div
-          initial={prefersReduced ? false : { opacity: 0, x: -20, y: 18 }}
-          whileInView={{ opacity: 1, x: 0, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7 relative bg-white border border-[#223668]/15 shadow-[0_16px_44px_rgba(34,54,104,0.1)] rounded-xl p-5 sm:p-7 will-change-transform"
+        {/* Left: Message Form (Interactive SpotlightCard) */}
+        <SpotlightCard
+          glowColor="rgba(200, 140, 50, 0.14)"
+          className="lg:col-span-7 relative bg-white border border-[#223668]/15 shadow-[0_16px_44px_rgba(34,54,104,0.1)] rounded-xl p-5 sm:p-7"
         >
           <CornerFiligree className="top-2.5 left-2.5 opacity-65" />
           <CornerFiligree className="top-2.5 right-2.5 rotate-90 opacity-65" />
@@ -263,7 +266,8 @@ export default function ContactFormSection({
                 <span>Fest Inquiry Desk</span>
               </div>
               <h2 className="lc-font-display text-2xl sm:text-3xl font-extrabold text-[#0d0d0d] tracking-tight">
-                Send us a <span className="text-[#c88c32]">Message</span>
+                <SplitText text="Send us a" by="words" wordClassName="text-[#0d0d0d]" />{' '}
+                <span className="text-[#c88c32]">Message</span>
               </h2>
               <p className="text-xs sm:text-sm text-[#6e6e6e] mt-1">
                 Fill out the form below and Team Tech Fusion will get back to you soon.
@@ -470,15 +474,21 @@ export default function ContactFormSection({
                   <Sparkles className="w-3 h-3" />
                   Quick fill:
                 </span>
-                {QUICK_INQUIRY_CHIPS.map((chip) => (
-                  <button
+                {QUICK_INQUIRY_CHIPS.map((chip, idx) => (
+                  <Motion.button
                     key={chip.label}
                     type="button"
+                    whileHover={!prefersReduced ? { y: -2, scale: 1.03 } : undefined}
+                    whileTap={!prefersReduced ? { scale: 0.96 } : undefined}
+                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.3, delay: idx * 0.04 }}
                     onClick={() => handleApplyChip(chip.template)}
-                    className="px-2 py-0.5 rounded-full bg-[#f5f6fa] hover:bg-[#f2e8d9] border border-[#223668]/15 hover:border-[#c88c32]/50 text-[10px] font-semibold text-[#223668] transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-full bg-[#f5f6fa] hover:bg-[#f2e8d9] border border-[#223668]/15 hover:border-[#c88c32]/50 text-[10px] font-semibold text-[#223668] transition-colors cursor-pointer"
                   >
                     + {chip.label}
-                  </button>
+                  </Motion.button>
                 ))}
               </div>
 
@@ -497,12 +507,10 @@ export default function ContactFormSection({
               />
             </div>
 
-            <Motion.button
+            <SpecularButton
               type="submit"
               disabled={isSubmitting}
-              whileHover={!isSubmitting && !prefersReduced ? { scale: 1.012 } : undefined}
-              whileTap={!isSubmitting && !prefersReduced ? { scale: 0.988 } : undefined}
-              className="lc-gold-btn w-full py-3.5 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer shadow-md transition-colors"
+              className="lc-gold-btn w-full py-3.5 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer shadow-md transition-colors"
               style={{ backgroundColor: '#c88c32' }}
             >
               {isSubmitting ? (
@@ -516,17 +524,16 @@ export default function ContactFormSection({
                   <span>SUBMIT CONTACT FORM</span>
                 </>
               )}
-            </Motion.button>
+            </SpecularButton>
           </form>
-        </Motion.div>
+        </SpotlightCard>
 
-        {/* Right: Visit Us Card + Campus Map (Split-Converge Reveal) */}
+        {/* Right: Visit Us Card + Campus Map (TiltedCard + SpotlightCard) */}
         <div className="lg:col-span-5 flex flex-col gap-4">
-          <Motion.div
-            initial={prefersReduced ? false : { opacity: 0, x: 20, y: 16 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.56, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          <ProfileCard
+            maxTilt={5.5}
+            delay={0.08}
+            glowColor="rgba(34, 54, 104, 0.14)"
             className="relative bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-5"
           >
             <CornerFiligree className="top-2.5 right-2.5 rotate-90 opacity-60" />
@@ -579,13 +586,11 @@ export default function ContactFormSection({
                 </div>
               </div>
             </div>
-          </Motion.div>
+          </ProfileCard>
 
-          <Motion.div
-            initial={prefersReduced ? false : { opacity: 0, x: 20, y: 20 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.62, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          <SpotlightCard
+            delay={0.14}
+            glowColor="rgba(200, 140, 50, 0.14)"
             className="relative bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-2.5 sm:p-3"
           >
             <div className="flex items-center justify-between px-1.5 pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[#223668] font-bold">
@@ -608,7 +613,7 @@ export default function ContactFormSection({
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-          </Motion.div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

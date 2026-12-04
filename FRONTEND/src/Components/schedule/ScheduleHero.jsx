@@ -1,6 +1,7 @@
+import { motion as Motion } from 'framer-motion';
 import { Calendar, Clock, Sparkles, Zap } from 'lucide-react';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
-import { ParticleText } from '../home/ReactBitsMotion.jsx';
+import { ShinyText, SplitText } from '../home/ReactBitsMotion.jsx';
 import Breadcrumbs from '../common/Breadcrumbs.jsx';
 import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 import { AncientSunDisc } from '../about/JungleCanopyVectors.jsx';
@@ -64,35 +65,12 @@ export default function ScheduleHero({
           <Sparkles className="w-3.5 h-3.5 text-[#dec8a0]" />
         </div>
 
-        <div className="relative w-full max-w-3xl mx-auto mb-1">
-          <h1 className="sr-only">CROSSROADS 2k27</h1>
-          <div className="w-full h-[92px] sm:h-[118px]">
-            <ParticleText
-              text="CROSSROADS 2k27"
-              particleSize={2}
-              density={3}
-              color="#ffffff"
-              highlightColor="#c88c32"
-              highlightMode="motion"
-              shape="circle"
-              intro="scan"
-              scatter={120}
-              gatherDuration={1400}
-              stagger={280}
-              clickBurst
-              burstStrength={0.9}
-              pointerRepel={34}
-              repelRadius={100}
-              idleDrift={0.55}
-              trigger="hover"
-              fontSize="clamp(2.2rem, 5.8vw, 4.3rem)"
-              fontWeight={800}
-              fontFamily="'Public Sans', sans-serif"
-              glow
-              className="min-h-[92px] sm:min-h-[118px]"
-            />
-          </div>
-        </div>
+        <h1 className="lc-font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-2 drop-shadow-[0_10px_28px_rgba(10,16,32,0.5)]">
+          <SplitText text="CROSSROADS" immediate by="chars" stagger={0.03} wordClassName="text-white" />{' '}
+          <ShinyText className="text-[#dec8a0]" shimmerColor="rgba(255,244,214,0.95)">
+            2k27
+          </ShinyText>
+        </h1>
 
         <TempleDivider className="my-3.5" />
 
@@ -132,15 +110,22 @@ export default function ScheduleHero({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => onSelectDay(tab.key, { scrollToTimeline: true })}
-                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.12em] transition-all cursor-pointer inline-flex items-center gap-2 ${
+                className={`relative overflow-hidden px-4 sm:px-6 py-2.5 sm:py-3 rounded lc-font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.12em] transition-colors cursor-pointer inline-flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-[#c88c32] text-white shadow-lg border border-[#c88c32]'
+                    ? 'text-white shadow-lg border border-[#c88c32]'
                     : 'bg-white text-[#223668] hover:bg-[#f2e8d9] border border-white/80'
                 }`}
               >
-                <Zap className={`w-3.5 h-3.5 shrink-0 pointer-events-none ${isSelected ? 'text-[#f2e8d9]' : 'text-[#c88c32]'}`} />
-                <span>{tab.label}</span>
-                <span className="font-mono text-[11px] opacity-85">({tab.count})</span>
+                {isSelected && (
+                  <Motion.span
+                    layoutId="scheduleHeroDayPill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 bg-[#c88c32]"
+                  />
+                )}
+                <Zap className={`relative z-10 w-3.5 h-3.5 shrink-0 pointer-events-none ${isSelected ? 'text-[#f2e8d9]' : 'text-[#c88c32]'}`} />
+                <span className="relative z-10">{tab.label}</span>
+                <span className="relative z-10 font-mono text-[11px] opacity-85">({tab.count})</span>
               </button>
             );
           })}

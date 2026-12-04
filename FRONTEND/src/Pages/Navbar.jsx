@@ -9,6 +9,7 @@ import {
   useSpring,
 } from 'framer-motion';
 import '../Components/home/lostCivilization.css';
+import { ShinyText } from '../Components/home/ReactBitsMotion.jsx';
 
 const navItems = [
   { name: 'Home', path: '/' },
@@ -102,19 +103,19 @@ const BrandEmblem = () => (
   <NavLink
     to="/"
     aria-label="CROSSROADS 2k27 HIET Ghaziabad Home"
-    className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32] rounded-xl px-2.5 py-1 bg-white/95 border border-[#223668]/15 shadow-sm hover:border-[#c88c32]/60 transition-all"
+    className="group inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32] rounded-lg px-2 py-1 transition-all"
   >
-    <img
-      src="/hiet.png"
-      alt="Hi-Tech Institute of Engineering & Technology Ghaziabad Logo"
-      className="h-8 sm:h-9 w-auto object-contain"
-    />
-    <span className="h-5 w-px bg-[#223668]/20" aria-hidden="true" />
-    <img
-      src="/logo.png"
-      alt="CROSSROADS 2k27 Official Logo"
-      className="h-9 sm:h-10 w-auto object-contain"
-    />
+    <span className="lc-font-display text-lg sm:text-xl lg:text-2xl font-black tracking-tight leading-none flex items-center gap-1.5">
+      <span className="text-[#223668] group-hover:text-[#16254b] transition-colors">
+        CROSSROADS
+      </span>
+      <ShinyText
+        className="text-[#c88c32]"
+        shimmerColor="rgba(255, 240, 200, 0.9)"
+      >
+        2K27
+      </ShinyText>
+    </span>
   </NavLink>
 );
 
@@ -256,18 +257,14 @@ export default function Navbar() {
 
               <div className="relative z-10">
                 <div className="flex justify-between items-center mb-6 pb-4 border-b border-[#0d0d0d]/10">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-[#223668] flex items-center justify-center lc-font-display font-black text-[#dec8a0] text-xs shadow-md">
-                      CR
-                    </div>
-                    <div>
-                      <h2 className="lc-font-display text-sm font-black text-[#223668] leading-none">
-                        CROSSROADS 2k27
-                      </h2>
-                      <span className="text-[10px] font-mono font-semibold text-[#c88c32] tracking-wider">
-                        HIET GHAZIABAD
-                      </span>
-                    </div>
+                  <div>
+                    <h2 className="lc-font-display text-base font-black tracking-tight leading-none">
+                      <span className="text-[#223668]">CROSSROADS</span>{' '}
+                      <span className="text-[#c88c32]">2K27</span>
+                    </h2>
+                    <span className="text-[10px] font-mono font-semibold text-[#6e6e6e] tracking-wider block mt-1">
+                      HIET GHAZIABAD
+                    </span>
                   </div>
                   <button
                     type="button"

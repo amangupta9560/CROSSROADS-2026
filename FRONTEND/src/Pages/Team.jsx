@@ -7,22 +7,16 @@ import SeoHead from '../Components/common/SeoHead.jsx';
 import Breadcrumbs from '../Components/common/Breadcrumbs.jsx';
 import FloatingParticles from '../Components/home/FloatingParticles.jsx';
 import { CornerFiligree, TempleDivider } from '../Components/home/OrnamentDivider.jsx';
+import {
+  Magnet,
+  ProfileCard,
+  ShinyText,
+  SplitText,
+  SpotlightCard,
+} from '../Components/home/ReactBitsMotion.jsx';
 import { AncientSunDisc } from '../Components/about/JungleCanopyVectors.jsx';
 import { institutionalPartners, teamMembers } from '../Components/home/homeData.js';
 import { ROUTE_PATHS, SITE_URL, buildBreadcrumbJsonLd } from '../config/siteConfig.js';
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 36 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: Math.min(i * 0.06, 0.35),
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  }),
-};
 
 const Team = () => {
   const { hash } = useLocation();
@@ -106,14 +100,10 @@ const Team = () => {
             </span>
           </Motion.div>
 
-          <Motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="lc-font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0d0d0d] mb-3"
-          >
-            COUNCIL &amp; <span className="text-[#c88c32]">LEADERSHIP TEAM</span>
-          </Motion.h1>
+          <h1 className="lc-font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0d0d0d] mb-3">
+            <SplitText text="COUNCIL &" immediate by="chars" stagger={0.025} wordClassName="text-[#0d0d0d]" />{' '}
+            <ShinyText className="text-[#c88c32]">LEADERSHIP TEAM</ShinyText>
+          </h1>
 
           <TempleDivider className="my-4" />
 
@@ -160,23 +150,23 @@ const Team = () => {
         {/* Leadership Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
           {teamMembers.map((member, index) => (
-            <Motion.article
+            <ProfileCard
               key={member.name}
-              custom={index}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
-              variants={cardVariants}
-              whileHover={{ y: -8 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-              className="group relative rounded-lg overflow-hidden bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.05)] hover:border-[#223668]/35 hover:shadow-[0_14px_32px_rgba(34,54,104,0.12)] transition-all duration-400 flex flex-col"
+              maxTilt={7}
+              delay={Math.min((index % 4) * 0.06, 0.24)}
+              glowColor="rgba(200, 140, 50, 0.22)"
+              className="rounded-xl overflow-hidden bg-white border border-[#223668]/12 shadow-[4px_6px_16px_rgba(13,13,13,0.06)] hover:border-[#c88c32]/55 hover:shadow-[0_18px_38px_rgba(34,54,104,0.16)] transition-colors duration-300 flex flex-col"
             >
+              <span
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[3px] z-30 bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#223668] opacity-35 group-hover:opacity-100 transition-opacity duration-300"
+              />
               <CornerFiligree className="top-2 left-2 z-20 opacity-65 group-hover:opacity-100 transition-opacity" />
 
               {member.featured && (
-                <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-[#223668] shadow-md">
+                <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-[#223668] border border-[#dec8a0]/35 shadow-md">
                   <span className="text-[10px] font-bold text-[#dec8a0] flex items-center gap-1 uppercase tracking-[0.12em]">
-                    <Sparkles className="w-3 h-3" />
+                    <Sparkles className="w-3 h-3 animate-pulse" />
                     Leadership
                   </span>
                 </div>
@@ -187,9 +177,9 @@ const Team = () => {
                   src={member.image}
                   alt={`${member.name} — ${member.role}, ${member.dept}`}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-108 group-hover:contrast-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-white/50 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-white/55 via-transparent to-transparent" />
               </div>
 
               <div className="relative p-5 text-center border-t border-[#223668]/10 flex-1 flex flex-col justify-between bg-white">
@@ -197,7 +187,7 @@ const Team = () => {
                   <h2 className="lc-font-heading text-lg font-bold text-[#223668] mb-2 group-hover:text-[#c88c32] transition-colors leading-snug">
                     {member.name}
                   </h2>
-                  <div className="inline-block px-3 py-1 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 mb-2">
+                  <div className="inline-block px-3 py-1 rounded-xl bg-[#f5f6fa] group-hover:bg-[#f2e8d9]/65 border border-[#223668]/15 group-hover:border-[#c88c32]/45 mb-2 transition-colors">
                     <span className="text-[#c88c32] font-bold text-[11px] sm:text-xs uppercase tracking-[0.06em] leading-snug block">
                       {member.role}
                     </span>
@@ -205,59 +195,68 @@ const Team = () => {
                 </div>
                 <p className="text-[#6e6e6e] text-xs mt-1 leading-relaxed">{member.dept}</p>
               </div>
-            </Motion.article>
+            </ProfileCard>
           ))}
         </div>
 
         {/* Team Tech Fusion Official Club Spotlight */}
-        <section
-          id="techfusion"
-          aria-label="Team Tech Fusion — Official Tech Club"
-          className="mt-14 scroll-mt-28 rounded-xl bg-white border border-[#223668]/20 shadow-[4px_4px_20px_rgba(34,54,104,0.08)] p-6 sm:p-8 max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6"
+        <SpotlightCard
+          glowColor="rgba(34, 54, 104, 0.14)"
+          className="mt-14 scroll-mt-28 rounded-xl bg-white border border-[#223668]/20 shadow-[4px_4px_20px_rgba(34,54,104,0.08)] p-6 sm:p-8 max-w-4xl mx-auto"
         >
-          <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-            <div className="p-3 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 shrink-0">
-              <img
-                src="/techfusion.png"
-                alt="Team Tech Fusion Official Emblem"
-                className="h-16 sm:h-20 w-auto object-contain"
-              />
+          <section
+            id="techfusion"
+            aria-label="Team Tech Fusion — Official Tech Club"
+            className="flex flex-col sm:flex-row items-center justify-between gap-6"
+          >
+            <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+              <div className="p-3 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 shrink-0">
+                <img
+                  src="/techfusion.png"
+                  alt="Team Tech Fusion Official Emblem"
+                  className="h-16 sm:h-20 w-auto object-contain"
+                />
+              </div>
+              <div>
+                <span className="inline-block px-3 py-0.5 rounded-full bg-[#f2e8d9] border border-[#c88c32]/40 text-[#9c691b] text-[10px] font-bold uppercase tracking-[0.16em] mb-2">
+                  Tech Club · Est. 2024
+                </span>
+                <h2 className="lc-font-display text-xl sm:text-2xl font-extrabold text-[#223668]">
+                  Team Tech Fusion
+                </h2>
+                <p className="text-xs sm:text-sm text-[#6e6e6e] mt-1 max-w-lg leading-relaxed">
+                  Official Tech Club of Hi-Tech Institute of Engineering &amp; Technology Ghaziabad —
+                  designing, engineering, and managing the CROSSROADS 2k27 digital web experience.
+                </p>
+              </div>
             </div>
-            <div>
-              <span className="inline-block px-3 py-0.5 rounded-full bg-[#f2e8d9] border border-[#c88c32]/40 text-[#9c691b] text-[10px] font-bold uppercase tracking-[0.16em] mb-2">
-                Tech Club · Est. 2024
-              </span>
-              <h2 className="lc-font-display text-xl sm:text-2xl font-extrabold text-[#223668]">
-                Team Tech Fusion
-              </h2>
-              <p className="text-xs sm:text-sm text-[#6e6e6e] mt-1 max-w-lg leading-relaxed">
-                Official Tech Club of Hi-Tech Institute of Engineering &amp; Technology Ghaziabad —
-                designing, engineering, and managing the CROSSROADS 2k27 digital web experience.
-              </p>
-            </div>
-          </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
-            <a
-              href="https://linkedin.com/company/hiet-techfusion"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-lg bg-[#223668] hover:bg-[#16254b] text-white lc-font-heading text-xs font-bold uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors shadow-sm"
-            >
-              <span>LinkedIn</span>
-              <ExternalLink size={13} />
-            </a>
-            <a
-              href="https://www.instagram.com/hiet.techfusion"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-lg bg-[#f5f6fa] hover:bg-[#eef1f8] text-[#223668] border border-[#223668]/20 lc-font-heading text-xs font-bold uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors"
-            >
-              <span>Instagram</span>
-              <ExternalLink size={13} className="text-[#c88c32]" />
-            </a>
-          </div>
-        </section>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+              <Magnet strength={0.18}>
+                <a
+                  href="https://linkedin.com/company/hiet-techfusion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rb-specular-btn px-4 py-2.5 rounded-lg bg-[#223668] hover:bg-[#16254b] text-white lc-font-heading text-xs font-bold uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors shadow-sm"
+                >
+                  <span>LinkedIn</span>
+                  <ExternalLink size={13} />
+                </a>
+              </Magnet>
+              <Magnet strength={0.18}>
+                <a
+                  href="https://www.instagram.com/hiet.techfusion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-lg bg-[#f5f6fa] hover:bg-[#eef1f8] text-[#223668] border border-[#223668]/20 lc-font-heading text-xs font-bold uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>Instagram</span>
+                  <ExternalLink size={13} className="text-[#c88c32]" />
+                </a>
+              </Magnet>
+            </div>
+          </section>
+        </SpotlightCard>
 
         {/* Internal Cross-Links Band */}
         <div className="mt-10 text-center bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-7 sm:p-9 max-w-4xl mx-auto">

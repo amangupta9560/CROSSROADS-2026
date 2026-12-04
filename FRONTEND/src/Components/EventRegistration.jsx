@@ -40,6 +40,11 @@ import Breadcrumbs from './common/Breadcrumbs.jsx';
 import FloatingParticles from './home/FloatingParticles.jsx';
 import { CornerFiligree } from './home/OrnamentDivider.jsx';
 import {
+  ShinyText,
+  SpecularButton,
+  SplitText,
+} from './home/ReactBitsMotion.jsx';
+import {
   ROUTE_PATHS,
   SITE_URL,
   buildBreadcrumbJsonLd,
@@ -899,7 +904,8 @@ const EventRegistration = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 mb-3.5 sm:mb-4">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
             <h1 className="text-xl sm:text-3xl font-extrabold text-[#223668] tracking-tight">
-              EVENT <span className="text-[#c88c32]">REGISTRATION</span>
+              <SplitText text="EVENT" immediate by="chars" stagger={0.03} wordClassName="text-[#223668]" />{' '}
+              <ShinyText className="text-[#c88c32]">REGISTRATION</ShinyText>
             </h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#a6e3d8]/45 border border-[#006064]/25 text-[#006064] font-mono text-[10px] font-bold whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-[#006064] animate-ping" />
@@ -961,47 +967,64 @@ const EventRegistration = () => {
           <CornerFiligree className="top-2 left-2 opacity-25" />
           <CornerFiligree className="top-2 right-2 rotate-90 opacity-25" />
 
-          {/* Ultra-Compact Stepper Strip */}
+          {/* Ultra-Compact Gliding Stepper Strip */}
           <div className="px-3 sm:px-6 py-2.5 sm:py-3 border-b border-[#223668]/12 bg-[#f5f6fa] flex items-center justify-center gap-2 overflow-x-auto lc-no-scrollbar">
-            <div className="flex items-center justify-center gap-2.5 sm:gap-5 w-full sm:w-auto">
-              {STEPS.map((label, i) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => {
-                    if (i < step) setStep(i);
-                  }}
-                  disabled={i > step}
-                  className={`flex items-center gap-1.5 sm:gap-2 shrink-0 ${
-                    i < step ? 'cursor-pointer hover:opacity-90' : 'cursor-default'
-                  }`}
-                >
-                  <div
-                    className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md flex items-center justify-center font-black text-xs border transition-all ${
-                      step > i
-                        ? 'bg-[#006064] border-[#006064] text-white'
-                        : step === i
-                        ? 'bg-[#223668] border-[#223668] text-white'
-                        : 'bg-white border-[#9e9e9e] text-[#64748b]'
+            <div className="flex items-center justify-center gap-2 sm:gap-4 w-full sm:w-auto">
+              {STEPS.map((label, i) => {
+                const isActive = step === i;
+                const isDone = step > i;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => {
+                      if (i < step) setStep(i);
+                    }}
+                    disabled={i > step}
+                    className={`relative flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-lg shrink-0 transition-colors ${
+                      i < step ? 'cursor-pointer hover:bg-white/60' : 'cursor-default'
                     }`}
                   >
-                    {step > i ? <Check size={14} /> : i + 1}
-                  </div>
-                  <span
-                    className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap ${
-                      step >= i ? 'text-[#223668]' : 'text-[#64748b]'
-                    }`}
-                  >
-                    <span className="sm:hidden">
-                      {i === 0 ? 'Info' : i === 1 ? 'Team' : 'Review'}
+                    {isActive && (
+                      <Motion.span
+                        layoutId="regActiveStepBg"
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        className="absolute inset-0 rounded-lg bg-white border border-[#223668]/15 shadow-xs"
+                      />
+                    )}
+                    <Motion.div
+                      animate={isActive && !prefersReduced ? { scale: [1, 1.08, 1] } : undefined}
+                      transition={{ duration: 0.35 }}
+                      className={`relative z-10 w-6 h-6 sm:w-7 sm:h-7 rounded-md flex items-center justify-center font-black text-xs border transition-all ${
+                        isDone
+                          ? 'bg-[#006064] border-[#006064] text-white'
+                          : isActive
+                          ? 'bg-[#223668] border-[#223668] text-white shadow-sm'
+                          : 'bg-white border-[#9e9e9e] text-[#64748b]'
+                      }`}
+                    >
+                      {isDone ? <Check size={14} /> : i + 1}
+                    </Motion.div>
+                    <span
+                      className={`relative z-10 text-[10px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap ${
+                        step >= i ? 'text-[#223668]' : 'text-[#64748b]'
+                      }`}
+                    >
+                      <span className="sm:hidden">
+                        {i === 0 ? 'Info' : i === 1 ? 'Team' : 'Review'}
+                      </span>
+                      <span className="hidden sm:inline">{label}</span>
                     </span>
-                    <span className="hidden sm:inline">{label}</span>
-                  </span>
-                  {i < STEPS.length - 1 && (
-                    <span className="w-3 sm:w-6 h-[1px] bg-[#223668]/20 ml-0.5 sm:ml-1" />
-                  )}
-                </button>
-              ))}
+                    {i < STEPS.length - 1 && (
+                      <span
+                        className={`relative z-10 w-4 sm:w-8 h-[2px] rounded-full ml-1 transition-colors duration-300 ${
+                          isDone ? 'bg-[#006064]' : 'bg-[#223668]/18'
+                        }`}
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1331,9 +1354,12 @@ const EventRegistration = () => {
                     ) : (
                       <div className="space-y-3 max-h-[46dvh] overflow-y-auto pr-1">
                         {formData.members.map((member, idx) => (
-                          <div
+                          <Motion.div
                             key={idx}
-                            className="p-3.5 sm:p-4 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 space-y-3"
+                            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.28, delay: idx * 0.05 }}
+                            className="p-3.5 sm:p-4 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 hover:border-[#223668]/35 transition-colors space-y-3"
                           >
                             <div className="flex items-center gap-2 text-[#223668] font-bold text-xs uppercase tracking-wider font-mono">
                               <span className="w-5 h-5 rounded bg-[#223668] text-white flex items-center justify-center text-[11px]">
@@ -1387,7 +1413,7 @@ const EventRegistration = () => {
                                 icon={Phone}
                               />
                             </div>
-                          </div>
+                          </Motion.div>
                         ))}
                       </div>
                     )}
@@ -1528,10 +1554,10 @@ const EventRegistration = () => {
               )}
 
               {step < STEPS.length - 1 ? (
-                <button
+                <SpecularButton
                   type="submit"
                   disabled={checkingStep}
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-2.5 sm:py-3 rounded-lg bg-[#223668] hover:bg-[#16203a] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full sm:w-auto px-8 py-2.5 sm:py-3 rounded-lg bg-[#223668] hover:bg-[#16203a] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {checkingStep ? (
                     <>
@@ -1544,13 +1570,13 @@ const EventRegistration = () => {
                       <ChevronRight size={16} />
                     </>
                   )}
-                </button>
+                </SpecularButton>
               ) : (
-                <button
+                <SpecularButton
                   ref={submitBtnRef}
                   type="submit"
                   disabled={loading || !siteSettings.registrationOpen}
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-9 py-2.5 sm:py-3 rounded-lg bg-[#006064] hover:bg-[#004c4f] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full sm:w-auto px-9 py-2.5 sm:py-3 rounded-lg bg-[#006064] hover:bg-[#004c4f] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -1563,7 +1589,7 @@ const EventRegistration = () => {
                       <Check size={16} />
                     </>
                   )}
-                </button>
+                </SpecularButton>
               )}
             </div>
           </form>
