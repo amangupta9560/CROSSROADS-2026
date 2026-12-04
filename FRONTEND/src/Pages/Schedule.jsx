@@ -7,6 +7,7 @@ import SeoHead from '../Components/common/SeoHead.jsx';
 import SchedulePosterActions from '../Components/common/SchedulePosterActions.jsx';
 import FloatingParticles from '../Components/home/FloatingParticles.jsx';
 import { TempleDivider } from '../Components/home/OrnamentDivider.jsx';
+import { FadeContent } from '../Components/home/ReactBitsMotion.jsx';
 import { AncientSunDisc } from '../Components/about/JungleCanopyVectors.jsx';
 import { SCHEDULE_DATA } from '../Components/schedule/scheduleData.js';
 import ScheduleHero from '../Components/schedule/ScheduleHero.jsx';
@@ -150,7 +151,7 @@ export default function Schedule() {
 
         <FloatingParticles density="sparse" />
 
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <FadeContent effect="focus" duration={0.9} stagger={0.08} threshold={0.12} className="relative z-10 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/12 border border-[#dec8a0]/40 mb-5 shadow-md">
             <Trophy className="w-4 h-4 text-[#dec8a0]" />
             <span className="lc-font-heading text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-[#dec8a0]">
@@ -192,7 +193,7 @@ export default function Schedule() {
 
             <SchedulePosterActions size="lg" showDownload={false} />
           </div>
-        </div>
+        </FadeContent>
       </section>
     </main>
   );

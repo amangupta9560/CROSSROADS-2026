@@ -11,9 +11,21 @@ import { ArrowRight, Calendar, ChevronLeft, ChevronRight, Compass, Users } from 
 import { Link } from 'react-router-dom';
 import { featuredEvents } from './homeData.js';
 import { CornerFiligree, TempleDivider } from './OrnamentDivider.jsx';
-import { BlurText, ScrollVelocityMarquee, ShinyText } from './ReactBitsMotion.jsx';
+import {
+  BlurText,
+  Cubes,
+  FlexCarousel,
+  ScrollVelocityMarquee,
+  ShinyText,
+} from './ReactBitsMotion.jsx';
 
 const MARQUEE_EVENT_NAMES = featuredEvents.map((e) => e.title);
+const CAROUSEL_EVENT_ITEMS = featuredEvents.map((e) => ({
+  src: e.image,
+  alt: e.title,
+  title: e.title,
+  subtitle: `${e.category} • ${e.tag}`,
+}));
 
 export default function FeaturedArenas() {
   const prefersReducedMotion = useReducedMotion();
@@ -62,6 +74,29 @@ export default function FeaturedArenas() {
         aria-hidden="true"
         className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[56rem] h-[22rem] bg-[radial-gradient(ellipse_at_center,rgba(34,54,104,0.06),transparent_70%)]"
       />
+
+      {/* Interactive 3D Cubes Mesh Field behind Events Spotlight Header */}
+      {!prefersReducedMotion && (
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute top-14 inset-x-0 h-[340px] z-[1] opacity-40 pointer-events-auto"
+        >
+          <Cubes
+            gridSize={14}
+            faceColor="#f5f6fa"
+            edgeColor="#223668"
+            rippleColor="#c88c32"
+            faceOpacity={0.88}
+            shading={0.55}
+            maxAngle={34}
+            radius={3.2}
+            perspective={0.35}
+            autoAnimate
+            rippleOnClick
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f5f6fa]/65 via-transparent to-[#f5f6fa]" />
+        </div>
+      )}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -233,6 +268,36 @@ export default function FeaturedArenas() {
             </div>
           </div>
         </Motion.div>
+
+        {/* Liquid Lens Visual Carousel for All 17 Events */}
+        <div className="relative rounded-2xl bg-[#151f38] text-white border border-[#223668]/45 shadow-[0_22px_54px_rgba(21,31,56,0.22)] overflow-hidden mb-10">
+          <div className="px-4 sm:px-6 pt-3.5 pb-1 flex flex-wrap items-center justify-between gap-2 border-b border-white/10">
+            <span className="lc-font-heading text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#dec8a0]">
+              Interactive Event Reel • Liquid Lens Stage
+            </span>
+            <span className="text-[10px] sm:text-xs font-mono text-white/70">
+              Drag, scroll horizontally, or click a card to sync spotlight
+            </span>
+          </div>
+          <div className="h-[340px] sm:h-[420px] w-full">
+            <FlexCarousel
+              items={CAROUSEL_EVENT_ITEMS}
+              preset="liquid"
+              intro="rise"
+              fit="landscape"
+              cardHeight={0.58}
+              gap={16}
+              radius={14}
+              squeeze={0.22}
+              focusOnClick={false}
+              autoplay
+              interval={4.5}
+              captions
+              onChange={(idx) => setActiveIdx(idx)}
+              onSelect={(idx) => setActiveIdx(idx)}
+            />
+          </div>
+        </div>
 
         {/* All 17 Event Cards with 3D Perspective Flip-Up Cascade */}
         <div

@@ -18,7 +18,13 @@ import CountdownPanel from './CountdownPanel.jsx';
 import FloatingParticles from './FloatingParticles.jsx';
 import { TempleDivider } from './OrnamentDivider.jsx';
 import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
-import { BlurText, CircularTextRing, DecryptedText, ShinyText } from './ReactBitsMotion.jsx';
+import {
+  CircularTextRing,
+  DecryptedText,
+  ParticleText,
+  ShinyText,
+  SplashCursor,
+} from './ReactBitsMotion.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -263,7 +269,26 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-b from-[#16203a]/70 via-transparent to-[#151f38]/92"
       />
 
-      {/* LAYER 3: GPU Floating Bokeh Sparks & Circular Astrolabe Ring */}
+      {/* LAYER 3: GPU Floating Bokeh Sparks, Splash Fluid & Circular Astrolabe Ring */}
+      {!prefersReducedMotion && (
+        <SplashCursor
+          contained
+          theme="dark"
+          colors={['#c88c32', '#dec8a0', '#70cbff', '#405791']}
+          rainbow={false}
+          intensity={0.7}
+          size={0.85}
+          force={0.95}
+          swirl={3}
+          trail={0.95}
+          glow={0.28}
+          quality="medium"
+          clickSplash
+          intro={isDesktop}
+          zIndex={4}
+        />
+      )}
+
       <div className="absolute inset-0 z-[3] pointer-events-none flex items-center justify-center overflow-hidden">
         <FloatingParticles density={isPhone ? 'sparse' : 'normal'} />
         <div ref={heroRingRef} className="opacity-[0.14] will-change-transform hidden sm:block">
@@ -316,12 +341,35 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
           transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-5xl mx-auto mb-5"
         >
-          <h1 className="lc-font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-extrabold tracking-tight leading-[1.03] drop-shadow-[0_12px_36px_rgba(10,16,32,0.55)]">
-            <BlurText text="CROSSROADS" immediate wordClassName="text-white" stagger={0.08} />{' '}
-            <ShinyText className="text-[#dec8a0]" shimmerColor="rgba(255,244,214,0.95)">
-              2k27
-            </ShinyText>
-          </h1>
+          <div className="relative w-full max-w-4xl mx-auto">
+            <h1 className="sr-only">CROSSROADS 2k27</h1>
+            <div className="w-full h-[108px] sm:h-[138px] md:h-[156px]">
+              <ParticleText
+                text="CROSSROADS 2k27"
+                particleSize={2.1}
+                density={3}
+                color="#ffffff"
+                highlightColor="#dec8a0"
+                highlightMode="motion"
+                shape="circle"
+                intro="gather"
+                scatter={165}
+                gatherDuration={1450}
+                stagger={380}
+                clickBurst
+                burstStrength={1.05}
+                pointerRepel={38}
+                repelRadius={115}
+                idleDrift={0.65}
+                trigger="hover"
+                fontSize="clamp(2.4rem, 6.4vw, 5.1rem)"
+                fontWeight={800}
+                fontFamily="'Public Sans', sans-serif"
+                glow
+                className="min-h-[108px] sm:min-h-[138px]"
+              />
+            </div>
+          </div>
 
           <p className="lc-font-heading mt-3 text-sm sm:text-lg md:text-xl tracking-[0.24em] uppercase text-[#dec8a0] font-bold">
             <ShinyText>THE ANNUAL FEST</ShinyText>

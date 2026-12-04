@@ -1,5 +1,6 @@
 import { Calendar, Clock, Sparkles, Zap } from 'lucide-react';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
+import { ParticleText } from '../home/ReactBitsMotion.jsx';
 import Breadcrumbs from '../common/Breadcrumbs.jsx';
 import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 import { AncientSunDisc } from '../about/JungleCanopyVectors.jsx';
@@ -63,9 +64,35 @@ export default function ScheduleHero({
           <Sparkles className="w-3.5 h-3.5 text-[#dec8a0]" />
         </div>
 
-        <h1 className="lc-font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-2">
-          CROSSROADS <span className="text-[#dec8a0]">2k27</span>
-        </h1>
+        <div className="relative w-full max-w-3xl mx-auto mb-1">
+          <h1 className="sr-only">CROSSROADS 2k27</h1>
+          <div className="w-full h-[92px] sm:h-[118px]">
+            <ParticleText
+              text="CROSSROADS 2k27"
+              particleSize={2}
+              density={3}
+              color="#ffffff"
+              highlightColor="#c88c32"
+              highlightMode="motion"
+              shape="circle"
+              intro="scan"
+              scatter={120}
+              gatherDuration={1400}
+              stagger={280}
+              clickBurst
+              burstStrength={0.9}
+              pointerRepel={34}
+              repelRadius={100}
+              idleDrift={0.55}
+              trigger="hover"
+              fontSize="clamp(2.2rem, 5.8vw, 4.3rem)"
+              fontWeight={800}
+              fontFamily="'Public Sans', sans-serif"
+              glow
+              className="min-h-[92px] sm:min-h-[118px]"
+            />
+          </div>
+        </div>
 
         <TempleDivider className="my-3.5" />
 

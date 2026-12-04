@@ -10,6 +10,7 @@ import VisionMission from '../Components/about/VisionMission.jsx';
 import StatsReveal from '../Components/about/StatsReveal.jsx';
 import FeatureChambers from '../Components/about/FeatureChambers.jsx';
 import ArenaShowcase from '../Components/about/ArenaShowcase.jsx';
+import { ScrollExpand } from '../Components/home/ReactBitsMotion.jsx';
 import EligibilitySection from '../Components/about/EligibilitySection.jsx';
 import WhyJoinSection from '../Components/about/WhyJoinSection.jsx';
 import ExpeditionTimeline from '../Components/about/ExpeditionTimeline.jsx';
@@ -83,6 +84,38 @@ const About = () => {
       {/* Chapter 05: Pinned Horizontal Feature Chambers (Slides over Numbers) */}
       <span id="about-features" aria-hidden="true" className="block h-0 w-0 pointer-events-none" />
       <FeatureChambers />
+
+      {/* Chapter 05b: Expandable Campus Spotlight */}
+      <section aria-label="HIET Ghaziabad Campus Fest Arena" className="relative z-[55] bg-[#151f38] border-y border-white/15">
+        <ScrollExpand
+          src="/assets/sunstone-fest/hero-campus.jpg"
+          alt="Hi-Tech Institute of Engineering and Technology Campus Amphitheatre"
+          title="HIET GHAZIABAD"
+          scrollHint="Scroll to expand campus spotlight"
+          startWidth={46}
+          startHeight={60}
+          startRadius={24}
+          endRadius={0}
+          mediaZoom={1.3}
+          scrollDistance={0.9}
+          holdDistance={0.22}
+          overlayScrim={0.55}
+          useWindowScroll
+        >
+          <div className="max-w-3xl mx-auto text-white space-y-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 border border-[#dec8a0]/45 text-[#dec8a0] lc-font-heading text-[11px] font-bold uppercase tracking-[0.2em]">
+              Annual Fest Destination
+            </span>
+            <h2 className="lc-font-display text-3xl sm:text-5xl font-extrabold tracking-tight drop-shadow-lg">
+              BUILT FOR <span className="text-[#dec8a0]">INNOVATORS &amp; PERFORMERS</span>
+            </h2>
+            <p className="text-sm sm:text-lg text-white/90 max-w-xl mx-auto leading-relaxed">
+              Hi-Tech Institute of Engineering &amp; Technology turns into a multi-arena festival hub
+              hosting 100+ college delegations across Feb 05–06, 2027.
+            </p>
+          </div>
+        </ScrollExpand>
+      </section>
 
       {/* Chapter 06: Arenas & Domains */}
       <StackingChapter anchorId="about-arenas" zIndex={60}>

@@ -1,31 +1,13 @@
-import { useRef } from 'react';
-import {
-  AnimatePresence,
-  motion as Motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from 'framer-motion';
+import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, ScrollText } from 'lucide-react';
 import { faqs } from './homeData.js';
 import { CornerFiligree, TempleDivider } from './OrnamentDivider.jsx';
-import { BlurText, ShinyText } from './ReactBitsMotion.jsx';
+import { BlurText, ScrollStack, ScrollStackItem, ShinyText } from './ReactBitsMotion.jsx';
 
 const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
 export default function FAQSection({ openFAQ, toggleFAQ }) {
   const prefersReduced = useReducedMotion();
-  const listRef = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ['start 80%', 'end 60%'],
-  });
-  const spineScaleY = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   return (
     <section
@@ -38,7 +20,7 @@ export default function FAQSection({ openFAQ, toggleFAQ }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-10 sm:mb-14"
+          className="text-center mb-8 sm:mb-10"
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f5f6fa] border border-[#223668]/15 text-[#223668] text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-bold mb-4">
             <ScrollText size={13} className="text-[#c88c32]" />
@@ -54,42 +36,32 @@ export default function FAQSection({ openFAQ, toggleFAQ }) {
           </p>
         </Motion.div>
 
-        <div ref={listRef} className="relative pl-0 sm:pl-7">
-          {/* Scroll-Driven Vertical Reading Spine */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:block absolute left-2 top-2 bottom-2 w-[2px] rounded-full bg-[#223668]/12 overflow-hidden"
-          >
-            <Motion.div
-              className="w-full h-full origin-top bg-gradient-to-b from-[#223668] via-[#c88c32] to-[#0077be]"
-              style={{ scaleY: prefersReduced ? 1 : spineScaleY }}
-            />
-          </div>
+        <div className="mb-3 flex items-center justify-between px-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#223668]/75">
+          <span>Scroll card stack to browse FAQ &amp; guidelines</span>
+          <span>Tap any card to expand</span>
+        </div>
 
-          <div className="space-y-3.5 sm:space-y-4">
+        <div className="h-[520px] sm:h-[580px] rounded-2xl bg-[#f5f6fa] border border-[#223668]/15 shadow-inner overflow-hidden">
+          <ScrollStack
+            useWindowScroll={false}
+            itemDistance={42}
+            itemStackDistance={16}
+            stackPosition="8%"
+            itemScale={0.035}
+            baseScale={0.86}
+            dimAmount={0.14}
+            holdDistance={120}
+            smoothScroll
+          >
             {faqs.map((faq, idx) => {
               const isOpen = openFAQ === idx;
-              const fromLeft = idx % 2 === 0;
               return (
-                <Motion.div
+                <ScrollStackItem
                   key={faq.question}
-                  initial={
-                    prefersReduced
-                      ? false
-                      : { opacity: 0, x: fromLeft ? -22 : 22, y: 12 }
-                  }
-                  whileInView={{ opacity: 1, x: 0, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 155,
-                    damping: 20,
-                    delay: idx * 0.04,
-                  }}
-                  className={`relative rounded-lg border transition-all duration-300 overflow-hidden ${
+                  itemClassName={`!p-0 !rounded-xl border transition-colors duration-300 overflow-hidden ${
                     isOpen
-                      ? 'bg-white border-[#223668]/35 shadow-[0_14px_32px_-12px_rgba(34,54,104,0.14)]'
-                      : 'bg-[#f5f6fa]/75 border-[#0d0d0d]/10 hover:border-[#223668]/30 hover:bg-white'
+                      ? 'bg-white border-[#223668]/45'
+                      : 'bg-white border-[#0d0d0d]/10 hover:border-[#223668]/35'
                   }`}
                 >
                   <span
@@ -112,19 +84,15 @@ export default function FAQSection({ openFAQ, toggleFAQ }) {
                     className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 cursor-pointer"
                   >
                     <div className="flex items-center gap-3 sm:gap-4 pl-2">
-                      <Motion.span
-                        initial={prefersReduced ? false : { rotate: -90, scale: 0.7 }}
-                        whileInView={{ rotate: 0, scale: 1 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.4, delay: idx * 0.04 }}
+                      <span
                         className={`lc-font-heading shrink-0 w-8 h-8 rounded border flex items-center justify-center text-xs font-bold transition-colors ${
                           isOpen
                             ? 'bg-[#223668] border-[#223668] text-white'
-                            : 'bg-white border-[#223668]/20 text-[#223668]'
+                            : 'bg-[#f5f6fa] border-[#223668]/20 text-[#223668]'
                         }`}
                       >
                         {ROMAN_NUMERALS[idx] || idx + 1}
-                      </Motion.span>
+                      </span>
                       <span className="lc-font-heading text-sm sm:text-lg font-bold text-[#0d0d0d] tracking-tight">
                         {faq.question}
                       </span>
@@ -143,24 +111,19 @@ export default function FAQSection({ openFAQ, toggleFAQ }) {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <Motion.div
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.25, delay: 0.05 }}
-                          className="px-5 sm:px-8 pb-5 sm:pb-6 pt-3 border-t border-[#0d0d0d]/10 text-sm sm:text-base text-[#222222]/85 leading-relaxed"
-                        >
+                        <div className="px-5 sm:px-8 pb-5 sm:pb-6 pt-3 border-t border-[#0d0d0d]/10 text-sm sm:text-base text-[#222222]/85 leading-relaxed bg-[#f5f6fa]/45">
                           {faq.answer}
-                        </Motion.div>
+                        </div>
                       </Motion.div>
                     )}
                   </AnimatePresence>
-                </Motion.div>
+                </ScrollStackItem>
               );
             })}
-          </div>
+          </ScrollStack>
         </div>
       </div>
     </section>

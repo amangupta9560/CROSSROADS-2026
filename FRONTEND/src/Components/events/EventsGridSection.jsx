@@ -3,6 +3,7 @@ import { motion as Motion, useReducedMotion, useScroll, useTransform } from 'fra
 import { Calendar, ChevronRight, FileText } from 'lucide-react';
 import { CATEGORY_BADGE_MAP } from './eventsData.js';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
+import { Cubes, FlexCarousel } from '../home/ReactBitsMotion.jsx';
 import FloatingParticles from '../home/FloatingParticles.jsx';
 
 function EventChamberCard({ event, onClick, index }) {
@@ -134,6 +135,14 @@ export default function EventsGridSection({
   const watermarkX = useTransform(scrollYProgress, [0, 1], ['8%', '-22%']);
   const textureParallaxY = useTransform(scrollYProgress, [0, 1], [-40, 40]);
 
+  const carouselItems = filteredEvents.map((ev) => ({
+    src: ev.imageSrc,
+    alt: ev.name,
+    title: ev.name,
+    subtitle: `${ev.category} • ${ev.dayBadge}`,
+    _raw: ev,
+  }));
+
   return (
     <section
       ref={sectionRef}
@@ -161,6 +170,29 @@ export default function EventsGridSection({
       />
 
       <FloatingParticles density="sparse" />
+
+      {/* Interactive 3D Cubes Grid Backdrop behind Header */}
+      {!prefersReducedMotion && (
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute top-0 inset-x-0 h-[360px] z-[1] opacity-45 pointer-events-auto"
+        >
+          <Cubes
+            gridSize={14}
+            faceColor="#f5f6fa"
+            edgeColor="#223668"
+            rippleColor="#c88c32"
+            faceOpacity={0.9}
+            shading={0.55}
+            maxAngle={32}
+            radius={3.2}
+            perspective={0.38}
+            autoAnimate
+            rippleOnClick
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-[#f5f6fa]" />
+        </div>
+      )}
 
       {/* Scrubbed Background Watermark */}
       <Motion.div
@@ -212,6 +244,35 @@ export default function EventsGridSection({
             {filteredEvents.length} {filteredEvents.length === 1 ? 'Event' : 'Events'}
           </span>
         </div>
+
+        {/* Liquid Lens Category Reel for Quick Event Preview */}
+        {carouselItems.length > 0 && (
+          <div className="relative rounded-2xl bg-[#151f38] text-white border border-[#223668]/45 shadow-[0_20px_50px_rgba(21,31,56,0.2)] overflow-hidden mb-10">
+            <div className="px-4 sm:px-6 pt-3.5 pb-1 flex flex-wrap items-center justify-between gap-2 border-b border-white/10">
+              <span className="lc-font-heading text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#dec8a0]">
+                Event Spotlight Ribbon • Liquid Glass Lens
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono text-white/70">
+                Swipe, drag, or click centered event card for full rules
+              </span>
+            </div>
+            <div className="h-[320px] sm:h-[400px] w-full">
+              <FlexCarousel
+                items={carouselItems}
+                preset="ribbon"
+                intro="bloom"
+                fit="landscape"
+                cardHeight={0.56}
+                gap={16}
+                radius={14}
+                squeeze={0.2}
+                focusOnClick={false}
+                captions
+                onSelect={(_idx, item) => item?._raw && onSelectEvent(item._raw)}
+              />
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredEvents.map((event, i) => (

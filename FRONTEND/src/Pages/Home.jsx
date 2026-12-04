@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../Components/home/lostCivilization.css';
@@ -11,6 +12,7 @@ import StatsSection from '../Components/home/StatsSection.jsx';
 import PrizeShowcase from '../Components/home/PrizeShowcase.jsx';
 import LeadershipSection from '../Components/home/LeadershipSection.jsx';
 import EducationalPartnersSection from '../Components/home/EducationalPartnersSection.jsx';
+import { ScrollExpand } from '../Components/home/ReactBitsMotion.jsx';
 import FAQSection from '../Components/home/FAQSection.jsx';
 import FinalGateway from '../Components/home/FinalGateway.jsx';
 import { faqs } from '../Components/home/homeData.js';
@@ -156,6 +158,52 @@ const Home = () => {
           <EducationalPartnersSection />
         </StackingChapter>
       </div>
+
+      {/* Scroll-Expand Fullscreen Stage Reveal */}
+      <section aria-label="CROSSROADS 2k27 Grand Stage Reveal" className="relative z-10 bg-[#151f38] border-t border-white/15">
+        <ScrollExpand
+          src="/assets/sunstone-fest/gateway-celebration.jpg"
+          alt="CROSSROADS 2k27 Celebrity Night and Amphitheatre Stage at HIET Ghaziabad"
+          title="THE GRAND STAGE"
+          scrollHint="Scroll to expand stage view"
+          startWidth={44}
+          startHeight={58}
+          startRadius={26}
+          endRadius={0}
+          mediaZoom={1.32}
+          scrollDistance={0.95}
+          holdDistance={0.25}
+          overlayScrim={0.58}
+          useWindowScroll
+        >
+          <div className="max-w-3xl mx-auto text-white space-y-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#c88c32] text-white lc-font-heading text-[11px] font-bold uppercase tracking-[0.2em] shadow-md">
+              Feb 05–06, 2027 • HIET Ghaziabad
+            </span>
+            <h2 className="lc-font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight drop-shadow-lg">
+              ONE CAMPUS. <span className="text-[#dec8a0]">17 COMPETITIONS.</span>
+            </h2>
+            <p className="text-sm sm:text-lg text-white/90 max-w-xl mx-auto leading-relaxed">
+              From Robo Races and Code Puzzles to Live Rock Bands, Fashion Runway &amp;
+              Celebrity Night — compete alongside 100+ participating campuses.
+            </p>
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/events"
+                className="px-6 py-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white lc-font-heading text-xs font-bold uppercase tracking-[0.14em] shadow-lg transition-colors"
+              >
+                Browse All 17 Events
+              </Link>
+              <Link
+                to="/schedule"
+                className="px-6 py-3 rounded-lg bg-white text-[#223668] hover:bg-[#f2e8d9] lc-font-heading text-xs font-bold uppercase tracking-[0.14em] shadow-lg transition-colors"
+              >
+                View 2-Day Schedule
+              </Link>
+            </div>
+          </div>
+        </ScrollExpand>
+      </section>
 
       <FAQSection openFAQ={openFAQ} toggleFAQ={toggleFAQ} />
       <FinalGateway registrationOpen={registrationOpen} />

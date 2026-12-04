@@ -3,6 +3,7 @@ import { motion as Motion, useReducedMotion, useScroll, useTransform } from 'fra
 import { ShieldCheck } from 'lucide-react';
 import { participantCategories } from './aboutData.js';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
+import { ScrollStack, ScrollStackItem } from '../home/ReactBitsMotion.jsx';
 import { AncientSunDisc } from './JungleCanopyVectors.jsx';
 
 export default function EligibilitySection() {
@@ -68,25 +69,38 @@ export default function EligibilitySection() {
               sprints to Celebrity Night.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {participantCategories.map((item, idx) => (
-                <Motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 14, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                  className="p-4 rounded-lg bg-[#f5f6fa] border border-[#0d0d0d]/10 hover:border-[#223668]/35 hover:-translate-y-0.5 transition-all duration-300"
-                >
-                  <div className="flex items-center gap-2.5 text-[#223668] text-sm font-extrabold mb-1.5">
-                    <span className="w-2 h-2 rotate-45 bg-[#c88c32] shrink-0" />
-                    <span>{item.label}</span>
-                  </div>
-                  <p className="text-xs text-[#6e6e6e] leading-relaxed pl-4">
-                    {item.desc}
-                  </p>
-                </Motion.div>
-              ))}
+            <div className="h-[380px] sm:h-[420px] rounded-2xl bg-[#f5f6fa] border border-[#223668]/12 shadow-inner overflow-hidden">
+              <ScrollStack
+                useWindowScroll={false}
+                itemDistance={36}
+                itemStackDistance={14}
+                stackPosition="12%"
+                itemScale={0.04}
+                baseScale={0.85}
+                dimAmount={0.12}
+                holdDistance={90}
+                smoothScroll
+              >
+                {participantCategories.map((item, idx) => (
+                  <ScrollStackItem
+                    key={item.label}
+                    itemClassName="!p-5 sm:!p-6 !rounded-xl bg-white border border-[#223668]/15"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="flex items-center gap-2.5 text-[#223668] text-base sm:text-lg font-extrabold">
+                        <span className="w-2.5 h-2.5 rotate-45 bg-[#c88c32] shrink-0" />
+                        <span>{item.label}</span>
+                      </div>
+                      <span className="font-mono text-[11px] font-bold text-[#c88c32] bg-[#f5f6fa] px-2.5 py-0.5 rounded border border-[#223668]/10">
+                        0{idx + 1} / 0{participantCategories.length}
+                      </span>
+                    </div>
+                    <p className="text-sm text-[#6e6e6e] leading-relaxed pl-5">
+                      {item.desc}
+                    </p>
+                  </ScrollStackItem>
+                ))}
+              </ScrollStack>
             </div>
           </div>
         </Motion.div>

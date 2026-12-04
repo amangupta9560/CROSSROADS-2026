@@ -3,6 +3,7 @@ import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useTran
 import { Calendar, Clock, Compass, Sparkles } from 'lucide-react';
 import FloatingParticles from '../home/FloatingParticles.jsx';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
+import { ParticleText } from '../home/ReactBitsMotion.jsx';
 import Breadcrumbs from '../common/Breadcrumbs.jsx';
 import { AncientSunDisc, JungleFoliageLeft, JungleFoliageRight } from '../about/JungleCanopyVectors.jsx';
 import GhostTypeText from '../about/GhostTypeText.jsx';
@@ -168,14 +169,35 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           <span>17 ANNUAL FEST COMPETITIONS • 05–06 FEB 2027</span>
         </Motion.div>
 
-        <Motion.h1
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(10,16,32,0.55)]"
-        >
-          CROSSROADS <span className="text-[#dec8a0]">2k27</span>
-        </Motion.h1>
+        <div className="relative w-full max-w-4xl mx-auto">
+          <h1 className="sr-only">CROSSROADS 2k27</h1>
+          <div className="w-full h-[96px] sm:h-[126px]">
+            <ParticleText
+              text="CROSSROADS 2k27"
+              particleSize={2.1}
+              density={3}
+              color="#ffffff"
+              highlightColor="#dec8a0"
+              highlightMode="motion"
+              shape="circle"
+              intro="spiral"
+              scatter={140}
+              gatherDuration={1450}
+              stagger={320}
+              clickBurst
+              burstStrength={0.95}
+              pointerRepel={36}
+              repelRadius={105}
+              idleDrift={0.6}
+              trigger="hover"
+              fontSize="clamp(2.3rem, 6vw, 4.6rem)"
+              fontWeight={800}
+              fontFamily="'Public Sans', sans-serif"
+              glow
+              className="min-h-[96px] sm:min-h-[126px]"
+            />
+          </div>
+        </div>
 
         <TempleDivider className="my-4" />
 

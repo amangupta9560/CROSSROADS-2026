@@ -15,6 +15,7 @@ import {
 import { Link } from 'react-router-dom';
 import { CATEGORY_THEME } from './scheduleData.js';
 import { CornerFiligree } from '../home/OrnamentDivider.jsx';
+import { FadeContent } from '../home/ReactBitsMotion.jsx';
 import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 
 const DAY_META = {
@@ -260,7 +261,12 @@ export default function ScheduleTimelineSection({
     >
       <div className="max-w-6xl mx-auto space-y-8 sm:space-y-10">
         {/* Control Bar: Day Switcher, Search & Category Filters */}
-        <div className="rounded-xl bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.07)] p-4 sm:p-6 space-y-4">
+        <FadeContent
+          effect="focus"
+          duration={0.75}
+          trigger="mount"
+          className="rounded-xl bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.07)] p-4 sm:p-6 space-y-4"
+        >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* Day View Switcher */}
             <div className="flex flex-wrap items-center gap-2">
@@ -345,7 +351,7 @@ export default function ScheduleTimelineSection({
               <SchedulePosterActions size="compact" />
             </div>
           </div>
-        </div>
+        </FadeContent>
 
         {/* Day-Wise Schedule Sections */}
         {totalVisible === 0 ? (
@@ -378,7 +384,12 @@ export default function ScheduleTimelineSection({
               return (
                 <div key={dayName} id={`schedule-${dayName.toLowerCase().replace(/\s+/g, '-')}`} className="space-y-5">
                   {/* Day Banner Header */}
-                  <div className="rounded-xl ss-navy-section text-white border border-[#223668] p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <FadeContent
+                    effect="develop"
+                    duration={0.85}
+                    threshold={0.08}
+                    className="rounded-xl ss-navy-section text-white border border-[#223668] p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  >
                     <div>
                       <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#dec8a0] font-bold mb-1">
                         <Calendar className="w-3.5 h-3.5 text-[#c88c32]" />
@@ -401,10 +412,18 @@ export default function ScheduleTimelineSection({
                         Focus {dayName} Only
                       </button>
                     )}
-                  </div>
+                  </FadeContent>
 
                   {/* Two-Column Clean Card Grid */}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+                  <FadeContent
+                    key={`${dayName}-${activeDay}-${selectedCategory}-${normalizedSearch}`}
+                    effect="focus"
+                    duration={0.7}
+                    ease="power2.out"
+                    stagger={0.04}
+                    trigger="mount"
+                    className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"
+                  >
                     {items.map((event, idx) => {
                       const cardKey = `${dayName}-${event.title}-${idx}`;
                       return (
@@ -418,7 +437,7 @@ export default function ScheduleTimelineSection({
                         />
                       );
                     })}
-                  </div>
+                  </FadeContent>
                 </div>
               );
             })}
@@ -426,7 +445,13 @@ export default function ScheduleTimelineSection({
         )}
 
         {/* Prominent Official Schedule PDF Banner Card */}
-        <div className="rounded-xl bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <FadeContent
+          effect="blur"
+          blur={8}
+          duration={0.85}
+          threshold={0.08}
+          className="rounded-xl bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5"
+        >
           <div className="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
             <a
               href="/SCHEDULE.pdf"
@@ -452,7 +477,7 @@ export default function ScheduleTimelineSection({
           </div>
 
           <SchedulePosterActions size="md" variant="gold" />
-        </div>
+        </FadeContent>
       </div>
     </section>
   );

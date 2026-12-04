@@ -1,46 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Trophy, X } from 'lucide-react';
 import { winnersList } from './eventsData.js';
-import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
+import { TempleDivider } from '../home/OrnamentDivider.jsx';
+import { CircularGallery } from '../home/ReactBitsMotion.jsx';
 import FloatingParticles from '../home/FloatingParticles.jsx';
-
-function WinnerRelicCard({ winner, index, onSelect }) {
-  const [loaded, setLoaded] = useState(false);
-
-  return (
-    <Motion.button
-      type="button"
-      onClick={() => onSelect(winner)}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.5, delay: Math.min(index * 0.035, 0.25), ease: [0.22, 1, 0.36, 1] }}
-      className="group relative rounded-lg bg-white border border-[#0d0d0d]/10 shadow-[4px_4px_12px_rgba(13,13,13,0.06)] p-1.5 hover:border-[#223668]/40 hover:shadow-[0_14px_30px_rgba(34,54,104,0.14)] transition-all duration-300 hover:-translate-y-1 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32]"
-      aria-label={`View ${winner.name} full photo`}
-    >
-      <div className="relative h-64 sm:h-72 rounded-md overflow-hidden bg-[#f5f6fa]">
-        {!loaded && <div className="absolute inset-0 bg-[#f5f6fa] animate-pulse" />}
-        <img
-          className={`w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 ${
-            loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
-          }`}
-          src={winner.imageSrc}
-          alt={winner.name}
-          loading="lazy"
-          onLoad={() => setLoaded(true)}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#151f38]/55 via-transparent to-transparent" />
-        <CornerFiligree className="absolute top-1.5 left-1.5 opacity-60 group-hover:opacity-100 transition-opacity" />
-        <div className="absolute top-3 right-3">
-          <div className="bg-[#c88c32] p-2 rounded-full shadow-lg">
-            <Trophy className="w-4 h-4 text-white" />
-          </div>
-        </div>
-      </div>
-    </Motion.button>
-  );
-}
 
 export default function HallOfFameSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -53,8 +17,17 @@ export default function HallOfFameSection() {
   });
   const mapParallaxY = useTransform(scrollYProgress, [0, 1], [-28, 28]);
   const watermarkX = useTransform(scrollYProgress, [0, 1], ['-12%', '16%']);
-  const evenColumnY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
-  const oddColumnY = useTransform(scrollYProgress, [0, 1], [14, -14]);
+
+  const galleryItems = useMemo(
+    () =>
+      winnersList.map((w) => ({
+        image: w.imageSrc,
+        text: w.edition || w.name,
+        description: w.name,
+        alt: w.name,
+      })),
+    []
+  );
 
   useEffect(() => {
     if (!activeWinner) return undefined;
@@ -120,24 +93,30 @@ export default function HallOfFameSection() {
           </p>
         </Motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
-          {winnersList.map((winner, i) => (
-            <Motion.div
-              key={winner.id}
-              style={
-                !prefersReducedMotion
-                  ? { y: i % 2 === 0 ? evenColumnY : oddColumnY }
-                  : undefined
-              }
-              className="will-change-transform"
-            >
-              <WinnerRelicCard
-                winner={winner}
-                index={i}
-                onSelect={setActiveWinner}
-              />
-            </Motion.div>
-          ))}
+        <div className="relative h-[430px] sm:h-[520px] rounded-2xl bg-[#151f38] border border-[#223668]/30 shadow-[0_24px_60px_rgba(21,31,56,0.22)] overflow-hidden">
+          <CircularGallery
+            items={galleryItems}
+            bend={2.8}
+            itemSize={1}
+            itemAspect={0.82}
+            gap={0.28}
+            borderRadius={0.06}
+            wave={1}
+            fadeEdges={0.12}
+            textColor="#dec8a0"
+            font="bold 22px Public Sans, sans-serif"
+            showTitles
+            scrollSpeed={2}
+            scrollEase={0.05}
+            autoScroll={!prefersReducedMotion}
+            onItemClick={(_item, idx) => {
+              const target = winnersList[idx];
+              if (target) setActiveWinner(target);
+            }}
+          />
+          <div className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#151f38]/85 border border-[#dec8a0]/35 text-[10px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#dec8a0] backdrop-blur-sm shadow-md whitespace-nowrap">
+            Drag, Scroll, or Click Any Champion Photo
+          </div>
         </div>
       </div>
 
