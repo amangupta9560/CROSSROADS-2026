@@ -88,8 +88,9 @@ export default function StudentTeamManagement({
         course: editForm.course,
         year: editForm.year
       };
+      const memberIdentifier = editingMember.memberId || editingMember._id;
       const res = await studentApi.patch(
-        `/api/student/registrations/${registrationId}/members/${editingMember.memberId}`,
+        `/api/student/registrations/${registrationId}/members/${memberIdentifier}`,
         payload
       );
       toast.success(res.data?.msg || 'Team member details updated.');
@@ -106,8 +107,9 @@ export default function StudentTeamManagement({
     if (!removingMember) return;
     setRemoveLoading(true);
     try {
+      const memberIdentifier = removingMember.memberId || removingMember._id;
       const res = await studentApi.delete(
-        `/api/student/registrations/${registrationId}/members/${removingMember.memberId}`
+        `/api/student/registrations/${registrationId}/members/${memberIdentifier}`
       );
       toast.success(res.data?.msg || 'Team member removed.');
       setRemovingMember(null);

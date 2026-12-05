@@ -309,40 +309,40 @@ export default function StudentDashboard() {
 
       {/* Sticky Branded Header */}
       <header className="sticky top-0 z-30 bg-[#151f38] text-white border-b-2 border-[#c88c32] shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"
+              className="lg:hidden shrink-0 p-2 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"
             >
               <Menu size={18} />
             </button>
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="lc-font-display font-black tracking-tight text-base sm:text-lg text-white">
+                <span className="lc-font-display font-black tracking-tight text-sm sm:text-lg text-white whitespace-nowrap">
                   CROSSROADS <span className="text-[#dec8a0]">2k27</span>
                 </span>
-                <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-[#c88c32]/25 border border-[#dec8a0]/40 text-[#dec8a0] font-mono text-[10px] font-bold uppercase">
+                <span className="hidden sm:inline-block shrink-0 px-2 py-0.5 rounded bg-[#c88c32]/25 border border-[#dec8a0]/40 text-[#dec8a0] font-mono text-[10px] font-bold uppercase">
                   Leader Portal
                 </span>
               </div>
-              <div className="text-[11px] text-white/75 flex flex-wrap items-center gap-x-2">
-                <span className="font-semibold text-white">{leaderName}</span>
+              <div className="text-[11px] text-white/75 flex flex-wrap items-center gap-x-1.5 min-w-0">
+                <span className="font-semibold text-white truncate max-w-[140px] sm:max-w-none">{leaderName}</span>
                 {activeSummary && (
                   <>
                     <span>&bull;</span>
-                    <span className="font-mono text-[#dec8a0]">{activeSummary.teamId}</span>
-                    <span>&bull;</span>
-                    <span>{activeSummary.eventName}</span>
+                    <span className="font-mono text-[#dec8a0] whitespace-nowrap">{activeSummary.teamId}</span>
+                    <span className="hidden sm:inline">&bull;</span>
+                    <span className="hidden sm:inline truncate max-w-[200px] xl:max-w-none">{activeSummary.eventName}</span>
                   </>
                 )}
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Multi-Event Switcher */}
             {registrations.length > 1 && (
               <select
@@ -477,7 +477,7 @@ export default function StudentDashboard() {
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-                className="w-72 bg-white h-full p-4 flex flex-col justify-between shadow-2xl"
+                className="w-72 max-w-[85vw] bg-white h-[100dvh] max-h-[100dvh] p-4 flex flex-col justify-between gap-4 shadow-2xl overflow-y-auto overscroll-contain"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between pb-3 border-b border-[#223668]/12">

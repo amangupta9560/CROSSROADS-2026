@@ -27,7 +27,7 @@ const eventTeamSchema = new mongoose.Schema({
   event: { type: String, required: true },
   teamSize: { type: Number, required: true, min: 1, max: 8 },
   members: [{
-    memberId: { type: String, default: generateMemberId },
+    memberId: { type: String, default: '' },
     name: { type: String, required: true },
     email: { type: String, required: true },
     mobile: { type: String, default: '' },
@@ -92,8 +92,8 @@ eventTeamSchema.index({ 'members.mobile': 1 }, { name: 'member_mobile_lookup_idx
 eventTeamSchema.pre('validate', function ensureMemberIds() {
   if (Array.isArray(this.members)) {
     this.members.forEach((m) => {
-      if (m && !m.memberId) {
-        m.memberId = generateMemberId();
+      if (m && !String(m.memberId || '').trim()) {
+        m.memberId = m._id ? `MBR-${String(m._id).slice(-12).toUpperCase()}` : generateMemberId();
       }
     });
   }

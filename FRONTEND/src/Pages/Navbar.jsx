@@ -58,7 +58,7 @@ const AnimatedNavLink = ({ item, isActive, reducedMotion }) => {
           style={reducedMotion ? undefined : { x: xSpring, y: ySpring }}
           onMouseMove={handleMouse}
           onMouseLeave={reset}
-          className="relative px-3.5 py-2 lg:px-4 rounded-lg transition-colors duration-300"
+          className="relative px-2.5 xl:px-3.5 py-2 rounded-lg transition-colors duration-300 whitespace-nowrap"
         >
           {isActive && (
             <Motion.div
@@ -78,7 +78,7 @@ const AnimatedNavLink = ({ item, isActive, reducedMotion }) => {
           />
 
           <span
-            className={`relative z-10 lc-font-heading text-xs lg:text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-300 ${
+            className={`relative z-10 lc-font-heading text-[11px] xl:text-[13px] font-bold uppercase tracking-[0.05em] xl:tracking-[0.08em] whitespace-nowrap transition-colors duration-300 ${
               isActive
                 ? 'text-[#223668]'
                 : 'text-[#223668]/85 group-hover:text-[#c88c32]'
@@ -104,9 +104,9 @@ const BrandEmblem = () => (
   <NavLink
     to="/"
     aria-label="CROSSROADS 2k27 HIET Ghaziabad Home"
-    className="group inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32] rounded-lg px-2 py-1 transition-all"
+    className="group shrink-0 inline-flex items-center gap-1.5 sm:gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32] rounded-lg px-1.5 sm:px-2 py-1 transition-all"
   >
-    <span className="lc-font-display text-lg sm:text-xl lg:text-2xl font-black tracking-tight leading-none flex items-center gap-1.5">
+    <span className="lc-font-display text-base sm:text-xl xl:text-2xl font-black tracking-tight leading-none whitespace-nowrap flex items-center gap-1 sm:gap-1.5">
       <span className="text-[#223668] group-hover:text-[#16254b] transition-colors">
         CROSSROADS
       </span>
@@ -176,12 +176,12 @@ export default function Navbar() {
             className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#223668] pointer-events-none"
           />
 
-          <div className="relative flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px]">
+          <div className="relative flex items-center justify-between gap-2 px-3 sm:px-5 xl:px-8 h-14 sm:h-[68px]">
             <BrandEmblem />
 
-            {/* Desktop Navigation Links & Annual Fest Register CTA */}
-            <div className="hidden md:flex items-center gap-3 lg:gap-4">
-              <ul className="flex items-center gap-1 lg:gap-1.5 bg-[#f5f6fa] border border-[#0d0d0d]/10 rounded-xl p-1">
+            {/* Desktop Navigation Links & Annual Fest Register CTA (>= 1024px so tablet never clips/wraps) */}
+            <div className="hidden lg:flex items-center gap-2 xl:gap-4 min-w-0">
+              <ul className="flex items-center gap-0.5 xl:gap-1 bg-[#f5f6fa] border border-[#0d0d0d]/10 rounded-xl p-1 min-w-0">
                 {navItems.map((item) => (
                   <AnimatedNavLink
                     key={item.name}
@@ -194,7 +194,7 @@ export default function Navbar() {
 
               <NavLink
                 to="/register"
-                className={`lc-gold-btn lc-font-heading group relative inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded font-bold text-xs uppercase tracking-[0.12em] transition-all duration-300 ${
+                className={`lc-gold-btn lc-font-heading shrink-0 group relative inline-flex items-center gap-2 xl:gap-2.5 pl-3 xl:pl-4 pr-1.5 py-1.5 rounded font-bold text-[11px] xl:text-xs uppercase tracking-[0.1em] xl:tracking-[0.12em] whitespace-nowrap transition-all duration-300 ${
                   isRegistrationPage
                     ? 'ring-2 ring-[#c88c32] shadow-[0_8px_22px_rgba(34,54,104,0.3)]'
                     : 'shadow-[0_6px_18px_rgba(34,54,104,0.2)]'
@@ -202,20 +202,27 @@ export default function Navbar() {
               >
                 <Sparkles size={13} className="shrink-0 text-[#dec8a0]" />
                 <span>Register</span>
-                <span className="w-7 h-7 rounded bg-white/15 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105 transition-transform duration-300">
+                <span className="w-6 h-6 xl:w-7 xl:h-7 rounded bg-white/15 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105 transition-transform duration-300">
                   <ArrowUpRight size={14} />
                 </span>
               </NavLink>
             </div>
 
-            {/* Mobile Hamburger Control */}
-            <div className="md:hidden flex items-center gap-2">
+            {/* Mobile & Tablet Controls (< 1024px) */}
+            <div className="lg:hidden flex items-center gap-2 shrink-0">
+              <NavLink
+                to="/register"
+                className="hidden sm:inline-flex lc-gold-btn lc-font-heading items-center gap-1.5 px-3 py-2 rounded-lg font-bold text-[11px] uppercase tracking-[0.1em] whitespace-nowrap"
+              >
+                <Sparkles size={12} className="text-[#dec8a0]" />
+                <span>Register</span>
+              </NavLink>
               <button
                 type="button"
                 onClick={() => setOpen((prev) => !prev)}
                 aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={open}
-                className="relative w-11 h-11 rounded-lg bg-[#f5f6fa] hover:bg-[#eef1f8] border border-[#223668]/20 hover:border-[#223668] flex flex-col items-center justify-center gap-1.5 transition-colors duration-300 cursor-pointer"
+                className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#f5f6fa] hover:bg-[#eef1f8] border border-[#223668]/20 hover:border-[#223668] flex flex-col items-center justify-center gap-1.5 transition-colors duration-300 cursor-pointer"
               >
                 <span
                   className={`block w-5 h-0.5 bg-[#223668] rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -233,7 +240,7 @@ export default function Navbar() {
         </div>
       </Motion.header>
 
-      {/* Mobile Sunstone Slide Drawer */}
+      {/* Mobile & Tablet Sunstone Slide Drawer */}
       <AnimatePresence>
         {open && (
           <>
@@ -252,7 +259,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 280 }}
-              className="pointer-events-auto fixed top-0 right-0 z-[999] min-h-[100dvh] w-[82vw] max-w-sm bg-white p-6 flex flex-col justify-between border-l border-[#223668]/15 shadow-[-20px_0_60px_rgba(21,31,56,0.2)] overflow-hidden"
+              className="pointer-events-auto fixed top-0 right-0 z-[999] h-[100dvh] max-h-[100dvh] w-[86vw] max-w-[360px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-6 border-l border-[#223668]/15 shadow-[-20px_0_60px_rgba(21,31,56,0.2)] overflow-y-auto overscroll-contain"
             >
               <div
                 aria-hidden="true"
@@ -260,7 +267,7 @@ export default function Navbar() {
               />
 
               <div className="relative z-10">
-                <div className="flex justify-between items-center mb-6 pb-4 border-b border-[#0d0d0d]/10">
+                <div className="flex justify-between items-center mb-5 pb-4 border-b border-[#0d0d0d]/10">
                   <div>
                     <h2 className="lc-font-display text-base font-black tracking-tight leading-none">
                       <span className="text-[#223668]">CROSSROADS</span>{' '}
@@ -283,14 +290,14 @@ export default function Navbar() {
                   </button>
                 </div>
 
-                <nav className="space-y-2">
+                <nav className="space-y-1.5">
                   {navItems.map((item, idx) => (
                     <Motion.div
                       key={item.name}
                       initial={prefersReduced ? false : { opacity: 0, x: 24 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
-                        delay: 0.04 + idx * 0.05,
+                        delay: 0.04 + idx * 0.04,
                         duration: 0.35,
                         ease: [0.22, 1, 0.36, 1],
                       }}
@@ -299,10 +306,10 @@ export default function Navbar() {
                         to={item.path}
                         onClick={() => setOpen(false)}
                         className={({ isActive }) =>
-                          `flex items-center justify-between px-4 py-3.5 rounded-lg lc-font-heading text-xs uppercase tracking-[0.12em] font-bold transition-all duration-300 ${
+                          `flex items-center justify-between px-4 py-3 rounded-lg lc-font-heading text-xs uppercase tracking-[0.12em] font-bold transition-all duration-300 ${
                             isActive
                               ? 'bg-[#223668] text-white border border-[#223668] shadow-sm'
-                              : 'text-[#22366a] hover:text-[#223668] hover:bg-[#f5f6fa] border border-transparent'
+                              : 'text-[#223668] hover:text-[#223668] hover:bg-[#f5f6fa] border border-transparent'
                           }`
                         }
                       >

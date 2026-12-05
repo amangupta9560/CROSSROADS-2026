@@ -834,7 +834,8 @@ const getStudentRegistrationDetails = async (req, res) => {
         branch: team.branch,
         year: team.year,
         members: (team.members || []).map((m) => ({
-          memberId: m.memberId || m._id?.toString?.(),
+          _id: m._id?.toString?.() || '',
+          memberId: m.memberId || m._id?.toString?.() || '',
           name: m.name,
           email: m.email,
           mobile: m.mobile,
@@ -905,7 +906,8 @@ const getStudentTeamMembers = async (req, res) => {
       teamModificationDeadline: deadlines.teamModificationDeadline,
       leader: team.leader,
       members: (team.members || []).map((m) => ({
-        memberId: m.memberId || m._id?.toString?.(),
+        _id: m._id?.toString?.() || '',
+        memberId: m.memberId || m._id?.toString?.() || '',
         name: m.name,
         email: m.email,
         mobile: m.mobile,
@@ -950,9 +952,15 @@ const updateStudentTeamMember = async (req, res) => {
       return res.status(403).json({ msg: 'Team leader profile cannot be modified from team member management.' });
     }
 
-    const memberIndex = team.members.findIndex(
-      (m) => m.memberId === targetId || (m._id && m._id.toString() === targetId)
-    );
+    const memberIndex = team.members.findIndex((m) => {
+      if (!m) return false;
+      if (m.memberId && String(m.memberId).trim() === targetId) return true;
+      if (m._id && m._id.toString() === targetId) return true;
+      if (m._id && `MBR-${m._id.toString().slice(-12).toUpperCase()}` === targetId.toUpperCase()) {
+        return true;
+      }
+      return false;
+    });
     if (memberIndex === -1) {
       return res.status(404).json({ msg: 'Team member record not found' });
     }
@@ -1079,9 +1087,15 @@ const removeStudentTeamMember = async (req, res) => {
       return res.status(403).json({ msg: 'Team leader cannot be removed.' });
     }
 
-    const memberIndex = team.members.findIndex(
-      (m) => m.memberId === targetId || (m._id && m._id.toString() === targetId)
-    );
+    const memberIndex = team.members.findIndex((m) => {
+      if (!m) return false;
+      if (m.memberId && String(m.memberId).trim() === targetId) return true;
+      if (m._id && m._id.toString() === targetId) return true;
+      if (m._id && `MBR-${m._id.toString().slice(-12).toUpperCase()}` === targetId.toUpperCase()) {
+        return true;
+      }
+      return false;
+    });
     if (memberIndex === -1) {
       return res.status(404).json({ msg: 'Team member not found' });
     }

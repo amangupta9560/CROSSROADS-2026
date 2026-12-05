@@ -473,3 +473,46 @@ test('All required Student, Admin RSVP, and Coordinator RSVP routes are mounted 
   });
 });
 
+test('Legacy EventTeam member subdocuments preserve persistent deterministic memberIds', async () => {
+  const EventTeam = require('../models/EventTeam');
+  const { ensureTeamMembersHaveStableIds } = require('../utils/studentProvisioning');
+  const mongoose = require('mongoose');
+
+  const rawId = new mongoose.Types.ObjectId('6b0e965904634ae2c895173d');
+  const legacyHydrated = EventTeam.hydrate({
+    _id: new mongoose.Types.ObjectId('6b0e965904634ae2c895173c'),
+    teamId: 'HIET/CR/2027/010',
+    teamName: 'RESEARCH RADIANCE',
+    event: 'project-exhibition',
+    teamSize: 2,
+    college: 'HIET Ghaziabad',
+    branch: 'CSE',
+    year: '4th Year',
+    leader: { name: 'Leader', email: 'l@hiet.org', mobile: '9651585712', whatsapp: '9651585712' },
+    members: [{ _id: rawId, name: 'Anshu', email: 'ranianshuu2021@gmail.com', mobile: '9953928896' }]
+  });
+
+  // Hydrated legacy document without persisted memberId must NOT fabricate ephemeral random IDs
+  assert.equal(legacyHydrated.members[0].memberId, '');
+
+  // Pass mock save() + existing unsubmitted RSVPRecord to verify deterministic assignment & sync
+  let saveCalled = false;
+  legacyHydrated.save = async () => {
+    saveCalled = true;
+    return legacyHydrated;
+  };
+  const changed = await ensureTeamMembersHaveStableIds(legacyHydrated, {
+    participantResponses: [
+      {
+        participantId: 'MBR-4B7996028E4C',
+        participantRole: 'member',
+        currentMemberSnapshot: { email: 'ranianshuu2021@gmail.com' }
+      }
+    ]
+  });
+
+  assert.equal(changed, true);
+  assert.equal(saveCalled, true);
+  assert.equal(legacyHydrated.members[0].memberId, 'MBR-4B7996028E4C');
+});
+

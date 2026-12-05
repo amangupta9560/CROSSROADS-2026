@@ -1,22 +1,70 @@
 const EventTeam = require('../models/EventTeam');
 const StudentAccount = require('../models/StudentAccount');
 const RSVPRecord = require('../models/RSVPRecord');
-const { buildInitialParticipantResponses } = require('./rsvpDomain');
+const { buildInitialParticipantResponses, syncRsvpRosterWithTeam } = require('./rsvpDomain');
 
 /**
- * Normalize legacy member subdocuments so every teammate always carries a deterministic memberId.
+ * Normalize legacy member subdocuments so every teammate always carries a persisted deterministic memberId.
  */
-async function ensureTeamMembersHaveStableIds(teamDoc) {
-  if (!teamDoc || !Array.isArray(teamDoc.members)) return false;
-  let dirty = false;
-  teamDoc.members.forEach((m) => {
-    if (m && !m.memberId) {
-      m.memberId = EventTeam.generateMemberId();
-      dirty = true;
+async function ensureTeamMembersHaveStableIds(teamDoc, existingRsvp = null) {
+  if (!teamDoc || !Array.isArray(teamDoc.members) || teamDoc.members.length === 0) return false;
+  const needsAssignment = teamDoc.members.some((m) => m && !String(m.memberId || '').trim());
+  if (!needsAssignment) return false;
+
+  let rsvpDoc = existingRsvp;
+  if (!rsvpDoc && teamDoc._id && typeof RSVPRecord.findOne === 'function') {
+    try {
+      rsvpDoc = await RSVPRecord.findOne({ registrationId: teamDoc._id }).lean();
+    } catch {
+      rsvpDoc = null;
     }
+  }
+
+  const rsvpMembers = Array.isArray(rsvpDoc?.participantResponses)
+    ? rsvpDoc.participantResponses.filter((p) => p && p.participantRole === 'member' && p.participantId)
+    : [];
+  const usedIds = new Set(
+    teamDoc.members.map((m) => String(m?.memberId || '').trim()).filter(Boolean)
+  );
+
+  let dirty = false;
+  teamDoc.members.forEach((m, idx) => {
+    if (!m || String(m.memberId || '').trim()) return;
+
+    const mEmail = String(m.email || '').trim().toLowerCase();
+    const matchedRsvp =
+      rsvpMembers.find(
+        (p) =>
+          p.participantId &&
+          !usedIds.has(p.participantId) &&
+          String(p.currentMemberSnapshot?.email || '').trim().toLowerCase() === mEmail &&
+          mEmail
+      ) ||
+      (rsvpMembers[idx] && !usedIds.has(rsvpMembers[idx].participantId) ? rsvpMembers[idx] : null);
+
+    let assignedId = '';
+    if (matchedRsvp?.participantId && /^MBR-/i.test(matchedRsvp.participantId)) {
+      assignedId = matchedRsvp.participantId;
+    } else if (m._id) {
+      assignedId = `MBR-${String(m._id).slice(-12).toUpperCase()}`;
+    } else {
+      assignedId = EventTeam.generateMemberId();
+    }
+
+    m.memberId = assignedId;
+    usedIds.add(assignedId);
+    dirty = true;
   });
-  if (dirty && typeof teamDoc.save === 'function') {
-    await teamDoc.save();
+
+  if (dirty) {
+    if (typeof teamDoc.markModified === 'function') {
+      teamDoc.markModified('members');
+    }
+    if (typeof teamDoc.save === 'function') {
+      await teamDoc.save();
+    } else if (teamDoc._id) {
+      await EventTeam.updateOne({ _id: teamDoc._id }, { $set: { members: teamDoc.members } });
+    }
   }
   return dirty;
 }
@@ -86,8 +134,15 @@ async function ensureRsvpRecordForTeam(teamDoc, studentAccountId = null) {
 
   const existing = await RSVPRecord.findOne({ registrationId: teamDoc._id });
   if (existing) {
+    let dirty = false;
     if (studentAccountId && !existing.studentAccountId) {
       existing.studentAccountId = studentAccountId;
+      dirty = true;
+    }
+    if (!existing.initialSubmittedAt && syncRsvpRosterWithTeam(existing, teamDoc)) {
+      dirty = true;
+    }
+    if (dirty) {
       await existing.save();
     }
     return existing;
