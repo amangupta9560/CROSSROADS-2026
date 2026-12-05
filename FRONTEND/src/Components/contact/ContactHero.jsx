@@ -43,8 +43,8 @@ const CONVENORS = [
     id: 'bhaskar-sharma',
     name: 'Mr. Bhaskar Sharma',
     role: 'Convenor',
-    whatsappDisplay: '+91 9911368061',
-    waNumber: '919911368061',
+    whatsappDisplay: '+91 79820 80814',
+    waNumber: '917982080814',
   },
   {
     id: 'tripti-choudhary',

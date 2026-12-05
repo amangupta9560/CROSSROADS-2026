@@ -3,10 +3,10 @@ import { NavLink, useLocation } from 'react-router-dom';
 import {
   ArrowUpRight,
   ChevronDown,
-  GraduationCap,
   ShieldCheck,
   Sparkles,
-  UserCheck,
+  User,
+  Users,
 } from 'lucide-react';
 import {
   AnimatePresence,
@@ -26,26 +26,23 @@ const navItems = [
   { name: 'Contact', path: '/contact' },
 ];
 
-const loginItems = [
+const loginPortalItems = [
   {
     name: 'Student Login',
-    subtitle: 'Team Leader & RSVP Portal',
+    subtitle: 'Team Leader Dashboard & RSVP',
     path: '/student/login',
-    prefix: '/student',
-    icon: GraduationCap,
+    icon: User,
   },
   {
     name: 'Coordinator Login',
-    subtitle: 'Event Desk & Attendance',
+    subtitle: 'Event-Wise Registration & RSVP',
     path: '/coordinator/login',
-    prefix: '/coordinator',
-    icon: UserCheck,
+    icon: Users,
   },
   {
     name: 'Admin Login',
-    subtitle: 'Fest Control Console',
+    subtitle: 'Central Command & Controls',
     path: '/admin/login',
-    prefix: '/admin',
     icon: ShieldCheck,
   },
 ];
@@ -87,7 +84,7 @@ const AnimatedNavLink = ({ item, isActive, reducedMotion }) => {
           style={reducedMotion ? undefined : { x: xSpring, y: ySpring }}
           onMouseMove={handleMouse}
           onMouseLeave={reset}
-          className="relative px-2.5 xl:px-3.5 py-2 rounded-lg transition-colors duration-300 whitespace-nowrap"
+          className="relative px-3 xl:px-4 py-2 rounded-lg transition-colors duration-300 whitespace-nowrap"
         >
           {isActive && (
             <Motion.div
@@ -107,7 +104,7 @@ const AnimatedNavLink = ({ item, isActive, reducedMotion }) => {
           />
 
           <span
-            className={`relative z-10 lc-font-heading text-[11px] xl:text-[13px] font-bold uppercase tracking-[0.05em] xl:tracking-[0.08em] whitespace-nowrap transition-colors duration-300 ${
+            className={`relative z-10 lc-font-heading text-xs xl:text-[13px] font-bold uppercase tracking-[0.06em] xl:tracking-[0.08em] whitespace-nowrap transition-colors duration-300 ${
               isActive
                 ? 'text-[#223668]'
                 : 'text-[#223668]/85 group-hover:text-[#c88c32]'
@@ -151,9 +148,10 @@ const BrandEmblem = () => (
 
 export default function Navbar() {
   const [openPath, setOpenPath] = useState(null);
-  const [loginMenuPath, setLoginMenuPath] = useState(null);
+  const [desktopLoginPath, setDesktopLoginPath] = useState(null);
   const [mobileLoginExpanded, setMobileLoginExpanded] = useState(false);
   const loginDropdownRef = useRef(null);
+  const hoverTimerRef = useRef(null);
   const location = useLocation();
   const prefersReduced = useReducedMotion();
 
@@ -161,15 +159,12 @@ export default function Navbar() {
   const setOpen = (val) => {
     const next = typeof val === 'function' ? val(open) : val;
     setOpenPath(next ? location.pathname : null);
-    if (!next) {
-      setMobileLoginExpanded(false);
-    }
   };
 
-  const loginMenuOpen = loginMenuPath === location.pathname;
-  const setLoginMenuOpen = (val) => {
-    const next = typeof val === 'function' ? val(loginMenuOpen) : val;
-    setLoginMenuPath(next ? location.pathname : null);
+  const desktopLoginOpen = desktopLoginPath === location.pathname;
+  const setDesktopLoginOpen = (val) => {
+    const next = typeof val === 'function' ? val(desktopLoginOpen) : val;
+    setDesktopLoginPath(next ? location.pathname : null);
   };
 
   useEffect(() => {
@@ -187,29 +182,48 @@ export default function Navbar() {
   }, [open]);
 
   useEffect(() => {
-    if (!loginMenuOpen) return undefined;
-    const onPointerDown = (e) => {
+    if (!desktopLoginOpen) return undefined;
+    const handleOutsideClick = (e) => {
       if (loginDropdownRef.current && !loginDropdownRef.current.contains(e.target)) {
-        setLoginMenuPath(null);
+        setDesktopLoginPath(null);
       }
     };
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setLoginMenuPath(null);
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setDesktopLoginPath(null);
     };
-    document.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', handleOutsideClick);
+    window.addEventListener('keydown', handleEscape);
     return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', handleOutsideClick);
+      window.removeEventListener('keydown', handleEscape);
     };
-  }, [loginMenuOpen]);
+  }, [desktopLoginOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    };
+  }, []);
+
+  const openLoginMenuHover = () => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    setDesktopLoginOpen(true);
+  };
+
+  const closeLoginMenuHover = () => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = setTimeout(() => {
+      setDesktopLoginPath(null);
+    }, 120);
+  };
 
   const isRegistrationPage =
     location.pathname === '/register' || location.pathname === '/event-registration';
 
-  const isLoginActive = loginItems.some((entry) =>
-    location.pathname.startsWith(entry.prefix)
-  );
+  const isLoginPortalActive =
+    location.pathname.startsWith('/student') ||
+    location.pathname.startsWith('/coordinator') ||
+    location.pathname.startsWith('/admin');
 
   const isNavItemActive = (itemPath) => {
     if (itemPath === '/') return location.pathname === '/';
@@ -224,9 +238,7 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-auto w-full px-3 sm:px-6 lg:px-8 pt-2.5"
       >
-        <div
-          className="relative max-w-7xl mx-auto rounded-xl backdrop-blur-xl border bg-white/95 border-[#223668]/15 shadow-[0_8px_26px_rgba(13,13,13,0.08)] overflow-visible"
-        >
+        <div className="relative max-w-7xl mx-auto rounded-xl backdrop-blur-xl border bg-white/95 border-[#223668]/15 shadow-[0_8px_26px_rgba(13,13,13,0.08)]">
           {/* Top Sunstone Navy & Ochre Accent Hairline */}
           <div
             aria-hidden="true"
@@ -237,7 +249,7 @@ export default function Navbar() {
             <BrandEmblem />
 
             {/* Desktop Navigation Links & Annual Fest Register CTA (>= 1024px) */}
-            <div className="hidden lg:flex items-center gap-2 xl:gap-4 min-w-0">
+            <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 min-w-0">
               <ul className="flex items-center gap-0.5 xl:gap-1 bg-[#f5f6fa] border border-[#0d0d0d]/10 rounded-xl p-1 min-w-0">
                 {navItems.map((item) => (
                   <AnimatedNavLink
@@ -248,122 +260,94 @@ export default function Navbar() {
                   />
                 ))}
 
-                {/* Login Dropdown (after Contact) */}
+                {/* Consolidated Portal Login Dropdown (after Contact) */}
                 <li
                   ref={loginDropdownRef}
                   className="relative"
-                  onMouseEnter={() => setLoginMenuOpen(true)}
-                  onMouseLeave={() => setLoginMenuOpen(false)}
+                  onMouseEnter={openLoginMenuHover}
+                  onMouseLeave={closeLoginMenuHover}
                 >
                   <button
                     type="button"
-                    onClick={() => setLoginMenuOpen((prev) => !prev)}
                     aria-haspopup="menu"
-                    aria-expanded={loginMenuOpen}
-                    className="relative block group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32]/80 rounded-lg cursor-pointer"
+                    aria-expanded={desktopLoginOpen}
+                    onClick={() => setDesktopLoginOpen((prev) => !prev)}
+                    className={`relative group flex items-center gap-1.5 px-3 xl:px-4 py-2 rounded-lg lc-font-heading text-xs xl:text-[13px] font-bold uppercase tracking-[0.06em] xl:tracking-[0.08em] whitespace-nowrap transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c88c32]/80 ${
+                      isLoginPortalActive || desktopLoginOpen
+                        ? 'text-[#223668]'
+                        : 'text-[#223668]/85 hover:text-[#c88c32]'
+                    }`}
                   >
-                    <div className="relative px-2.5 xl:px-3.5 py-2 rounded-lg transition-colors duration-300 whitespace-nowrap flex items-center gap-1.5">
-                      {isLoginActive && (
-                        <Motion.div
-                          layoutId="navActivePill"
-                          transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                          className="absolute inset-0 rounded-lg bg-[#223668]/[0.08] border border-[#223668]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"
-                        />
-                      )}
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                        style={{
-                          background:
-                            'radial-gradient(circle at center, rgba(200, 140, 50, 0.12), transparent 72%)',
-                        }}
+                    {(isLoginPortalActive || desktopLoginOpen) && (
+                      <Motion.div
+                        layoutId={isLoginPortalActive ? 'navActivePill' : undefined}
+                        transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-[#223668]/[0.08] border border-[#223668]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"
                       />
-                      <span
-                        className={`relative z-10 lc-font-heading text-[11px] xl:text-[13px] font-bold uppercase tracking-[0.05em] xl:tracking-[0.08em] whitespace-nowrap transition-colors duration-300 ${
-                          isLoginActive || loginMenuOpen
-                            ? 'text-[#223668]'
-                            : 'text-[#223668]/85 group-hover:text-[#c88c32]'
-                        }`}
-                      >
-                        Login
-                      </span>
-                      <ChevronDown
-                        size={14}
-                        className={`relative z-10 transition-transform duration-200 ${
-                          loginMenuOpen
-                            ? 'rotate-180 text-[#c88c32]'
-                            : isLoginActive
-                              ? 'text-[#223668]'
-                              : 'text-[#223668]/75 group-hover:text-[#c88c32]'
-                        }`}
-                      />
-                      {isLoginActive && (
-                        <Motion.span
-                          layoutId="navActiveBeam"
-                          transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                          className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-2/3 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#c88c32] to-transparent"
-                        />
-                      )}
-                    </div>
+                    )}
+                    <span className="relative z-10">Login</span>
+                    <ChevronDown
+                      size={14}
+                      className={`relative z-10 transition-transform duration-200 ${
+                        desktopLoginOpen ? 'rotate-180 text-[#c88c32]' : ''
+                      }`}
+                    />
                   </button>
 
                   <AnimatePresence>
-                    {loginMenuOpen && (
+                    {desktopLoginOpen && (
                       <Motion.div
-                        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
+                        role="menu"
+                        aria-label="Portal Login Options"
+                        initial={prefersReduced ? false : { opacity: 0, y: 8, scale: 0.97 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.97 }}
                         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute right-0 top-full pt-2.5 w-64 z-[130]"
+                        className="absolute right-0 top-full mt-2.5 w-64 rounded-xl bg-white border border-[#223668]/15 shadow-[0_18px_40px_rgba(21,31,56,0.16)] p-2 z-[140]"
                       >
-                        <div
-                          role="menu"
-                          aria-label="Portal Login Options"
-                          className="rounded-xl bg-white border border-[#223668]/15 shadow-[0_18px_42px_rgba(21,31,56,0.16)] p-1.5 overflow-hidden"
-                        >
-                          <div className="h-[2px] -mx-1.5 -mt-1.5 mb-1.5 bg-gradient-to-r from-[#223668] via-[#c88c32] to-[#223668]" />
-                          {loginItems.map((entry) => {
-                            const Icon = entry.icon;
-                            const entryActive = location.pathname.startsWith(entry.prefix);
+                        <div className="px-2.5 py-1.5 mb-1 border-b border-[#223668]/10">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#64748b]">
+                            Select Access Portal
+                          </span>
+                        </div>
+                        <div className="space-y-1">
+                          {loginPortalItems.map((portal) => {
+                            const PortalIcon = portal.icon;
+                            const portalBase = portal.path.replace('/login', '');
+                            const isSubActive = location.pathname.startsWith(portalBase);
                             return (
                               <NavLink
-                                key={entry.path}
-                                to={entry.path}
+                                key={portal.path}
+                                to={portal.path}
                                 role="menuitem"
-                                onClick={() => setLoginMenuOpen(false)}
-                                className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-lg transition-colors duration-200 ${
-                                  entryActive
-                                    ? 'bg-[#223668] text-white'
+                                onClick={() => setDesktopLoginPath(null)}
+                                className={`flex items-start gap-2.5 px-3 py-2.5 rounded-lg transition-all duration-200 group ${
+                                  isSubActive
+                                    ? 'bg-[#223668] text-white shadow-sm'
                                     : 'text-[#223668] hover:bg-[#f5f6fa]'
                                 }`}
                               >
-                                <div className="flex items-center gap-2.5 min-w-0">
+                                <span
+                                  className={`mt-0.5 w-7 h-7 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                                    isSubActive
+                                      ? 'bg-white/15 text-[#dec8a0]'
+                                      : 'bg-[#223668]/[0.07] text-[#c88c32] group-hover:bg-[#223668] group-hover:text-[#dec8a0]'
+                                  }`}
+                                >
+                                  <PortalIcon size={14} />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="block lc-font-heading text-xs font-bold uppercase tracking-[0.06em]">
+                                    {portal.name}
+                                  </span>
                                   <span
-                                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                                      entryActive
-                                        ? 'bg-white/15 text-[#dec8a0]'
-                                        : 'bg-[#223668]/[0.07] text-[#c88c32]'
+                                    className={`block text-[11px] leading-snug mt-0.5 ${
+                                      isSubActive ? 'text-white/75' : 'text-[#64748b]'
                                     }`}
                                   >
-                                    <Icon size={16} />
+                                    {portal.subtitle}
                                   </span>
-                                  <div className="min-w-0">
-                                    <div className="lc-font-heading text-xs font-bold uppercase tracking-[0.06em] truncate">
-                                      {entry.name}
-                                    </div>
-                                    <div
-                                      className={`text-[10.5px] truncate ${
-                                        entryActive ? 'text-white/75' : 'text-[#64748b]'
-                                      }`}
-                                    >
-                                      {entry.subtitle}
-                                    </div>
-                                  </div>
-                                </div>
-                                <ArrowUpRight
-                                  size={14}
-                                  className={entryActive ? 'text-[#dec8a0]' : 'text-[#c88c32]'}
-                                />
+                                </span>
                               </NavLink>
                             );
                           })}
@@ -501,76 +485,60 @@ export default function Navbar() {
                     </Motion.div>
                   ))}
 
-                  {/* Mobile / Tablet Login Dropdown Accordion */}
-                  <Motion.div
-                    initial={prefersReduced ? false : { opacity: 0, x: 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: 0.04 + navItems.length * 0.04,
-                      duration: 0.35,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="pt-1"
-                  >
+                  {/* Expandable Login Dropdown inside Mobile & Tablet Drawer */}
+                  <div className="pt-1">
                     <button
                       type="button"
+                      aria-expanded={mobileLoginExpanded || isLoginPortalActive}
                       onClick={() => setMobileLoginExpanded((prev) => !prev)}
-                      aria-expanded={mobileLoginExpanded || isLoginActive}
                       className={`w-full flex items-center justify-between px-4 py-3 rounded-lg lc-font-heading text-xs uppercase tracking-[0.12em] font-bold transition-all duration-300 cursor-pointer ${
-                        isLoginActive
-                          ? 'bg-[#223668] text-white border border-[#223668] shadow-sm'
-                          : 'bg-[#f5f6fa] text-[#223668] border border-[#223668]/15 hover:border-[#223668]/35'
+                        isLoginPortalActive
+                          ? 'bg-[#223668]/10 text-[#223668] border border-[#223668]/20'
+                          : 'text-[#223668] hover:bg-[#f5f6fa] border border-transparent'
                       }`}
                     >
                       <span>Login</span>
                       <ChevronDown
                         size={16}
-                        className={`transition-transform duration-200 ${
-                          mobileLoginExpanded ? 'rotate-180' : ''
-                        } ${isLoginActive ? 'text-[#dec8a0]' : 'text-[#c88c32]'}`}
+                        className={`text-[#c88c32] transition-transform duration-200 ${
+                          mobileLoginExpanded || isLoginPortalActive ? 'rotate-180' : ''
+                        }`}
                       />
                     </button>
 
                     <AnimatePresence initial={false}>
-                      {(mobileLoginExpanded || isLoginActive) && (
+                      {(mobileLoginExpanded || isLoginPortalActive) && (
                         <Motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden"
+                          initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="overflow-hidden pl-3 pr-1 pt-1.5 space-y-1"
                         >
-                          <div className="mt-1.5 ml-2 pl-2.5 border-l-2 border-[#c88c32]/40 space-y-1">
-                            {loginItems.map((entry) => {
-                              const Icon = entry.icon;
-                              return (
-                                <NavLink
-                                  key={entry.path}
-                                  to={entry.path}
-                                  onClick={() => setOpen(false)}
-                                  className={({ isActive }) =>
-                                    `flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors duration-200 ${
-                                      isActive
-                                        ? 'bg-[#223668]/10 text-[#223668] font-bold'
-                                        : 'text-[#334155] hover:bg-[#f5f6fa] hover:text-[#223668]'
-                                    }`
-                                  }
-                                >
-                                  <span className="flex items-center gap-2.5">
-                                    <Icon size={15} className="text-[#c88c32] shrink-0" />
-                                    <span className="lc-font-heading text-[11px] font-bold uppercase tracking-[0.08em]">
-                                      {entry.name}
-                                    </span>
-                                  </span>
-                                  <ArrowUpRight size={14} className="text-[#c88c32] shrink-0" />
-                                </NavLink>
-                              );
-                            })}
-                          </div>
+                          {loginPortalItems.map((portal) => {
+                            const PortalIcon = portal.icon;
+                            return (
+                              <NavLink
+                                key={portal.path}
+                                to={portal.path}
+                                onClick={() => setOpen(false)}
+                                className={({ isActive }) =>
+                                  `flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-bold transition-all ${
+                                    isActive
+                                      ? 'bg-[#223668] text-white shadow-sm'
+                                      : 'bg-[#f5f6fa] text-[#223668] hover:bg-[#eef1f8] border border-[#223668]/10'
+                                  }`
+                                }
+                              >
+                                <PortalIcon size={14} className="text-[#c88c32] shrink-0" />
+                                <span className="truncate">{portal.name}</span>
+                              </NavLink>
+                            );
+                          })}
                         </Motion.div>
                       )}
                     </AnimatePresence>
-                  </Motion.div>
+                  </div>
                 </nav>
               </div>
 
