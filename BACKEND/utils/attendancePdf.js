@@ -78,6 +78,15 @@ const isSoloParticipantEvent = (eventId) => {
  * Flatten team leader and additional members into deterministic participant rows.
  */
 const buildTeamParticipants = (team) => {
+  if (Array.isArray(team?.confirmedParticipants) && team.confirmedParticipants.length > 0) {
+    return team.confirmedParticipants.map((p) => ({
+      name: cleanText(p.name, 'Participant'),
+      roleTag: p.isLeader ? '(Leader)' : p.replacementStatus === 'replaced' ? '(Replaced)' : '',
+      isLeader: Boolean(p.isLeader),
+      mobile: cleanText(p.mobile, '-')
+    }));
+  }
+
   const list = [];
   const leaderName = cleanText(team?.leader?.name, 'Participant');
   const leaderMobile = cleanText(team?.leader?.mobile || team?.leader?.whatsapp, '-');
@@ -179,9 +188,10 @@ const renderSoloRows = ({ doc, teams, colPositions, colByKey, startY, startNextP
   let hasDrawnRowsOnPage = false;
 
   const measureSoloRow = (entry) => {
-    const nameText = cleanText(entry?.leader?.name, 'Participant');
-    const collegeText = cleanText(entry?.college, '-');
-    const mobileText = cleanText(entry?.leader?.mobile || entry?.leader?.whatsapp, '-');
+    const soloConfirmed = Array.isArray(entry?.confirmedParticipants) ? entry.confirmedParticipants[0] : null;
+    const nameText = cleanText(soloConfirmed?.name || entry?.leader?.name, 'Participant');
+    const collegeText = cleanText(soloConfirmed?.college || entry?.college, '-');
+    const mobileText = cleanText(soloConfirmed?.mobile || entry?.leader?.mobile || entry?.leader?.whatsapp, '-');
 
     doc.font('Helvetica-Bold').fontSize(8.2);
     const nameH = doc.heightOfString(nameText, { width: colByKey.participant.width - 10 });
@@ -437,7 +447,10 @@ const buildAttendanceSheetPdf = ({
   teams = [],
   eventId,
   coordinatorName = '',
-  filterSummary = ''
+  filterSummary = '',
+  datasetMode = 'complete',
+  snapshotVersion = null,
+  generatedAt = new Date()
 }) =>
   new Promise((resolve, reject) => {
     try {
@@ -447,11 +460,15 @@ const buildAttendanceSheetPdf = ({
       const eventUpper = eventDisplay.toUpperCase();
       const eventMeta = EVENT_CATALOG[eventId] || {};
       const isSoloEvent = isSoloParticipantEvent(eventId);
+      const isRsvpConfirmed = datasetMode === 'rsvp_confirmed';
       const scheduleTiming = cleanText(eventMeta.timing, IDENTITY.festDates || '05-06 Feb 2027');
       const venueText = cleanText(eventMeta.venue, 'HIET Ghaziabad Campus');
       const teamSizeRule = cleanText(eventMeta.teamSizeRule, isSoloEvent ? 'Individual (1 Member)' : 'As per Rules');
       const safeCoordName = cleanText(coordinatorName, 'Event Coordinator');
       const safeFilterSummary = cleanText(filterSummary);
+      const generatedIstStr = cleanText(
+        new Date(generatedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
+      );
 
       const totalTeams = teams.length;
       const totalParticipants = isSoloEvent
@@ -521,14 +538,21 @@ const buildAttendanceSheetPdf = ({
           .fillColor('#1E293B')
           .font('Helvetica-Bold')
           .fontSize(8.8)
-          .text('PARTICIPANT ATTENDANCE & VERIFICATION SHEET', MARGIN_X, y, {
-            width: CONTENT_WIDTH,
-            align: 'center',
-            lineBreak: false
-          });
+          .text(
+            isRsvpConfirmed
+              ? `ATTENDANCE DATASET: RSVP CONFIRMED${snapshotVersion ? ` (SNAPSHOT v${snapshotVersion})` : ''}  |  PARTICIPANT ATTENDANCE SHEET`
+              : 'PARTICIPANT ATTENDANCE & VERIFICATION SHEET',
+            MARGIN_X,
+            y,
+            {
+              width: CONTENT_WIDTH,
+              align: 'center',
+              lineBreak: false
+            }
+          );
         y += 13;
 
-        const boxHeight = 40;
+        const boxHeight = isRsvpConfirmed ? 48 : 40;
         const leftBoxW = Math.round(CONTENT_WIDTH * 0.68);
         const rightBoxW = CONTENT_WIDTH - leftBoxW;
         const dividerX = MARGIN_X + leftBoxW;
@@ -580,6 +604,23 @@ const buildAttendanceSheetPdf = ({
               lineBreak: false
             }
           );
+
+        if (isRsvpConfirmed) {
+          doc
+            .fillColor('#0F172A')
+            .font('Helvetica-Bold')
+            .fontSize(7)
+            .text(
+              `Attendance Dataset: RSVP Confirmed  |  Confirmed Count: ${totalParticipants}  |  Generated: ${generatedIstStr}${snapshotVersion ? `  |  Snapshot v${snapshotVersion}` : ''}`,
+              MARGIN_X + 8,
+              y + 38,
+              {
+                width: leftBoxW - 16,
+                ellipsis: true,
+                lineBreak: false
+              }
+            );
+        }
 
         if (isSoloEvent) {
           doc

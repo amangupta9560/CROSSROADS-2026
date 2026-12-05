@@ -744,15 +744,25 @@ const EventRegistration = () => {
         leaderMobile: formData.leaderMobile.trim(),
         leaderWhatsapp: formData.leaderWhatsapp.trim(),
         college: finalCollege,
+        course: formData.course,
         branch: formData.branch,
         year: formData.year,
         event: formData.event,
         teamSize: teamSizeNum,
-        members: formData.members.map((m) => ({
-          name: m.name.trim(),
-          email: m.email.trim().toLowerCase(),
-          mobile: String(m.mobile || '').trim(),
-        })),
+        members: formData.members.map((m) => {
+          const memberCollege =
+            m.college === 'OTHER'
+              ? m.customCollege?.trim() || finalCollege
+              : m.college?.trim() || finalCollege;
+          return {
+            name: m.name.trim(),
+            email: m.email.trim().toLowerCase(),
+            mobile: String(m.mobile || '').trim(),
+            college: memberCollege,
+            course: m.course || formData.course,
+            year: m.year || formData.year
+          };
+        }),
       };
 
       const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
@@ -762,13 +772,17 @@ const EventRegistration = () => {
 
       if (res.status === 201 || res.data?.teamId) {
         localStorage.removeItem(LS_KEY);
+        const soloFormat =
+          activeEventObj?.allowedSizes?.length === 1 && activeEventObj.allowedSizes[0] === 1;
         setRegisteredDetails({
           teamId: res.data.teamId,
           teamName: formData.teamName,
           leaderName: formData.leaderName,
-          leaderEmail: formData.leaderEmail,
+          leaderEmail: res.data.studentLoginEmail || formData.leaderEmail.trim().toLowerCase(),
           eventLabel: activeEventObj?.label || formData.event,
           teamSize: teamSizeNum,
+          isSolo: soloFormat,
+          isNewStudentAccount: Boolean(res.data?.isNewStudentAccount),
         });
       }
     } catch (err) {
@@ -1413,6 +1427,57 @@ const EventRegistration = () => {
                                 icon={Phone}
                               />
                             </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                              <StoneSelectField
+                                label="College / Institution"
+                                name={`members.${idx}.college`}
+                                value={member.college || formData.college || ''}
+                                onChange={(e) =>
+                                  handleMemberChange(idx, 'college', e.target.value)
+                                }
+                                icon={Globe}
+                              >
+                                <option value="">Same as Team Leader</option>
+                                {COLLEGES.map((c) => (
+                                  <option key={c} value={c}>
+                                    {c}
+                                  </option>
+                                ))}
+                              </StoneSelectField>
+                              <StoneSelectField
+                                label="Course"
+                                name={`members.${idx}.course`}
+                                value={member.course || formData.course || ''}
+                                onChange={(e) =>
+                                  handleMemberChange(idx, 'course', e.target.value)
+                                }
+                                icon={GraduationCap}
+                              >
+                                <option value="">Same as Team Leader</option>
+                                {COURSES.map((c) => (
+                                  <option key={c} value={c}>
+                                    {c}
+                                  </option>
+                                ))}
+                              </StoneSelectField>
+                              <StoneSelectField
+                                label="Academic Year"
+                                name={`members.${idx}.year`}
+                                value={member.year || formData.year || ''}
+                                onChange={(e) =>
+                                  handleMemberChange(idx, 'year', e.target.value)
+                                }
+                                icon={Target}
+                              >
+                                <option value="">Same as Team Leader</option>
+                                {YEARS.map((y) => (
+                                  <option key={y} value={y}>
+                                    {y}
+                                  </option>
+                                ))}
+                              </StoneSelectField>
+                            </div>
                           </Motion.div>
                         ))}
                       </div>
@@ -1630,6 +1695,7 @@ const EventRegistration = () => {
         copiedField={copiedField}
         onCopy={handleCopy}
         onNavigateEvents={() => navigate('/events')}
+        onNavigateDashboard={() => navigate('/student/login')}
       />
 
       <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />

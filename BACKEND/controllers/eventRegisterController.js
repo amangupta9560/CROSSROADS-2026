@@ -2,6 +2,11 @@ const EventTeam = require('../models/EventTeam');
 const Counter = require('../models/Counter');
 const SiteSetting = require('../models/SiteSetting');
 const FailedRegistration = require('../models/FailedRegistration');
+const StudentAccount = require('../models/StudentAccount');
+const {
+  ensureStudentAccountForTeam,
+  ensureRsvpRecordForTeam
+} = require('../utils/studentProvisioning');
 const {
   EVENT_DISPLAY_NAMES,
   EVENT_SIZE_LIMITS,
@@ -126,7 +131,8 @@ const validateSquadUniquenessAndCaps = async ({
   leaderMobile,
   leaderWhatsapp,
   event,
-  members = []
+  members = [],
+  excludeRegistrationId = null
 }) => {
   const cleanTeamName = String(teamName || '').trim();
   const normLeaderEmail = String(leaderEmail || '').trim().toLowerCase();
@@ -169,9 +175,13 @@ const validateSquadUniquenessAndCaps = async ({
 
   // 2. Globally unique teamName (case-insensitive)
   if (cleanTeamName) {
-    const existingTeamName = await EventTeam.findOne({
+    const teamNameQuery = {
       teamName: new RegExp(`^${escapeRegex(cleanTeamName)}$`, 'i')
-    })
+    };
+    if (excludeRegistrationId) {
+      teamNameQuery._id = { $ne: excludeRegistrationId };
+    }
+    const existingTeamName = await EventTeam.findOne(teamNameQuery)
       .select('teamId teamName')
       .lean();
 
@@ -206,7 +216,11 @@ const validateSquadUniquenessAndCaps = async ({
     orConditions.push({ 'members.mobile': { $in: allMobiles } });
   }
 
-  const relatedDocs = await EventTeam.find({ $or: orConditions })
+  const relatedQuery = excludeRegistrationId
+    ? { _id: { $ne: excludeRegistrationId }, $or: orConditions }
+    : { $or: orConditions };
+
+  const relatedDocs = await EventTeam.find(relatedQuery)
     .select('teamId teamName event leader members')
     .lean();
 
@@ -464,6 +478,7 @@ const registerEventTeam = async (req, res) => {
       leaderMobile,
       leaderWhatsapp,
       college,
+      course,
       branch,
       year,
       event,
@@ -610,7 +625,15 @@ const registerEventTeam = async (req, res) => {
             message: `Valid 10-digit mobile number is required for Teammate #${i + 2}`
           });
         }
-        sanitizedMembers.push({ name: mName, email: mEmail, mobile: mMobile });
+        sanitizedMembers.push({
+          memberId: EventTeam.generateMemberId(),
+          name: mName,
+          email: mEmail,
+          mobile: mMobile,
+          college: String(m?.college || college || '').trim().slice(0, 180),
+          course: String(m?.course || course || '').trim().slice(0, 80),
+          year: String(m?.year || year || '').trim().slice(0, 40)
+        });
       }
     }
 
@@ -675,6 +698,7 @@ const registerEventTeam = async (req, res) => {
             whatsapp: cleanLeaderWhatsapp
           },
           college: college.trim(),
+          course: typeof course === 'string' ? course.trim().slice(0, 80) : '',
           branch: branch.trim(),
           year: year.trim(),
           event,
@@ -691,6 +715,16 @@ const registerEventTeam = async (req, res) => {
         }
         throw createErr;
       }
+    }
+
+    // Provision/link Team Leader StudentAccount (preserves existing password if already registered) & base RSVPRecord
+    let isNewStudentAccount = false;
+    try {
+      const provisioned = await ensureStudentAccountForTeam(newTeam);
+      isNewStudentAccount = Boolean(provisioned?.isNewAccount);
+      await ensureRsvpRecordForTeam(newTeam, provisioned?.account?._id || null);
+    } catch (provErr) {
+      console.warn('[Student Account Provisioning Warning]', provErr.message);
     }
 
     // Mark any prior pending failed attempt by this leader/event as auto-resolved so coordinators know!
@@ -710,7 +744,10 @@ const registerEventTeam = async (req, res) => {
 
     // Strictly single idempotent email enqueue & dispatch
     try {
-      const payload = buildTeamConfirmationEmailPayload(newTeam, false);
+      const payload = buildTeamConfirmationEmailPayload(newTeam, false, {
+        isNewStudentAccount,
+        tempPassword: isNewStudentAccount ? StudentAccount.DEFAULT_TEMP_PASSWORD : ''
+      });
       const queuedResult = await enqueueEmail(payload, {
         sendImmediately: false,
         isManual: false
@@ -730,7 +767,9 @@ const registerEventTeam = async (req, res) => {
 
     return res.status(201).json({
       message: 'Team registered successfully',
-      teamId: finalTeamId
+      teamId: finalTeamId,
+      isNewStudentAccount,
+      studentLoginEmail: normalizedLeaderEmail
     });
   } catch (err) {
     console.error('[Event Registration Error]', err);

@@ -10,6 +10,7 @@ require('dotenv').config();
 const eventRoutes = require('./routes/event');
 const adminRoutes = require('./routes/adminRoutes');
 const coordinatorRoutes = require('./routes/coordinatorRoutes');
+const studentRoutes = require('./routes/studentRoutes');
 const EmailLog = require('./models/EmailLog');
 const { createRateLimiter } = require('./middleware/rateLimit');
 const {
@@ -22,6 +23,11 @@ const {
   stopDailyReportScheduler,
   checkAndRunDueScheduledReports
 } = require('./utils/reportScheduler');
+const {
+  startRsvpCampaignScheduler,
+  stopRsvpCampaignScheduler,
+  checkAndRunDueRsvpCampaigns
+} = require('./utils/rsvpScheduler');
 
 // Singleton DB connection & in-flight promise coalescing prevent cold-start storms under bursts
 let cachedDb = null;
@@ -52,11 +58,18 @@ async function connectToDatabase() {
       Promise.all([
         require('./models/EventTeam').createIndexes().catch(() => {}),
         require('./models/Coordinator').createIndexes().catch(() => {}),
+        require('./models/StudentAccount').createIndexes().catch(() => {}),
+        require('./models/RSVPRecord').createIndexes().catch(() => {}),
+        require('./models/RSVPCampaign').createIndexes().catch(() => {}),
+        require('./models/RSVPDeliveryLog').createIndexes().catch(() => {}),
+        require('./models/EventAttendanceSnapshot').createIndexes().catch(() => {}),
+        require('./models/Announcement').createIndexes().catch(() => {}),
         EmailLog.createIndexes().catch(() => {}),
         require('./utils/seedAdmin').ensureInitialAdminExists().catch(() => {})
       ]).catch(() => {});
       startEmailWorker();
       startDailyReportScheduler();
+      startRsvpCampaignScheduler();
       return db;
     })
     .catch((err) => {
@@ -171,6 +184,7 @@ app.use(async (req, res, next) => {
 app.use('/api', eventRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/coordinator', coordinatorRoutes);
+app.use('/api/student', studentRoutes);
 
 const isCronAuthorized = (req) => {
   const cronSecret = String(process.env.CRON_SECRET || '').trim();
@@ -244,6 +258,22 @@ app.route('/api/cron/process-email-queue')
 app.route('/api/cron/daily-registration-report')
   .get(handleDailyRegistrationReportCron)
   .post(handleDailyRegistrationReportCron);
+
+const handleRsvpCampaignCron = async (req, res) => {
+  try {
+    if (!isCronAuthorized(req)) {
+      return res.status(401).json({ ok: false, message: 'Unauthorized cron trigger' });
+    }
+    const result = await checkAndRunDueRsvpCampaigns();
+    return res.status(200).json({ ok: true, ...result });
+  } catch (err) {
+    return res.status(500).json({ ok: false, message: err.message || 'RSVP campaign cron failed' });
+  }
+};
+
+app.route('/api/cron/rsvp-campaigns')
+  .get(handleRsvpCampaignCron)
+  .post(handleRsvpCampaignCron);
 
 // Readiness Probe (minimal non-sensitive health status)
 app.get('/api/health', async (_req, res) => {
@@ -320,10 +350,12 @@ if (!process.env.VERCEL && require.main === module) {
     console.log(`Server listening on port ${PORT}`);
     startEmailWorker();
     startDailyReportScheduler();
+    startRsvpCampaignScheduler();
   });
 
   const gracefulShutdown = (signal) => {
     console.log(`[Shutdown] Received ${signal}, draining connections...`);
+    stopRsvpCampaignScheduler();
     stopDailyReportScheduler();
     stopEmailWorker();
     if (server) {

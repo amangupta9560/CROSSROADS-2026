@@ -1,4 +1,7 @@
 const mongoose = require('mongoose');
+const crypto = require('crypto');
+
+const generateMemberId = () => `MBR-${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
 
 const eventTeamSchema = new mongoose.Schema({
   teamId: {
@@ -18,15 +21,26 @@ const eventTeamSchema = new mongoose.Schema({
     whatsapp: { type: String, required: true }
   },
   college: { type: String, required: true },
+  course: { type: String, default: '', trim: true },
   branch: { type: String, required: true },
   year: { type: String, required: true },
   event: { type: String, required: true },
   teamSize: { type: Number, required: true, min: 1, max: 8 },
   members: [{
+    memberId: { type: String, default: generateMemberId },
     name: { type: String, required: true },
     email: { type: String, required: true },
-    mobile: { type: String, default: '' }
+    mobile: { type: String, default: '' },
+    college: { type: String, default: '' },
+    course: { type: String, default: '' },
+    year: { type: String, default: '' }
   }],
+  studentAccountId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'StudentAccount',
+    default: null,
+    index: true
+  },
   appliedAt: { type: Date, default: Date.now },
   status: {
     type: String,
@@ -74,5 +88,17 @@ eventTeamSchema.index({ 'leader.mobile': 1 }, { name: 'leader_mobile_lookup_idx'
 eventTeamSchema.index({ 'leader.whatsapp': 1 }, { name: 'leader_whatsapp_lookup_idx' });
 eventTeamSchema.index({ 'members.email': 1 }, { name: 'member_email_lookup_idx' });
 eventTeamSchema.index({ 'members.mobile': 1 }, { name: 'member_mobile_lookup_idx' });
+
+eventTeamSchema.pre('validate', function ensureMemberIds() {
+  if (Array.isArray(this.members)) {
+    this.members.forEach((m) => {
+      if (m && !m.memberId) {
+        m.memberId = generateMemberId();
+      }
+    });
+  }
+});
+
+eventTeamSchema.statics.generateMemberId = generateMemberId;
 
 module.exports = mongoose.model('EventTeam', eventTeamSchema);

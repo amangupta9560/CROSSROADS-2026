@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
   motion as Motion,
@@ -9,6 +10,8 @@ import {
   CheckCircle2,
   ChevronRight,
   Copy,
+  KeyRound,
+  LogIn,
   ShieldCheck,
   Sparkles,
   X,
@@ -306,6 +309,7 @@ export function RegistrationSuccessModal({
   copiedField,
   onCopy,
   onNavigateEvents,
+  onNavigateDashboard,
 }) {
   const prefersReduced = useReducedMotion();
 
@@ -481,16 +485,24 @@ export function RegistrationSuccessModal({
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-[#f5f6fa] border border-[#223668]/12 space-y-2 text-xs">
+                  {!registeredDetails.isSolo && registeredDetails.teamName && (
+                    <div className="flex justify-between gap-3">
+                      <span className="text-[#64748b]">Team Name:</span>
+                      <span className="text-[#223668] font-bold truncate">
+                        {registeredDetails.teamName}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#64748b]">Team Name:</span>
-                    <span className="text-[#223668] font-bold truncate">
-                      {registeredDetails.teamName}
+                    <span className="text-[#64748b]">Registered Event:</span>
+                    <span className="text-[#176b9b] font-bold truncate">
+                      {registeredDetails.eventLabel}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#64748b]">Annual Fest Event:</span>
-                    <span className="text-[#176b9b] font-bold truncate">
-                      {registeredDetails.eventLabel}
+                    <span className="text-[#64748b]">Team Leader:</span>
+                    <span className="text-[#223668] font-bold truncate">
+                      {registeredDetails.leaderName}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
@@ -499,14 +511,102 @@ export function RegistrationSuccessModal({
                       {registeredDetails.teamSize} Member(s)
                     </span>
                   </div>
-                  <div className="flex justify-between gap-3">
-                    <span className="text-[#64748b]">Confirmation To:</span>
-                    <span className="text-[#006064] font-mono font-semibold truncate">
-                      {registeredDetails.leaderEmail}
+                </div>
+
+                {/* Student Dashboard Credentials Card */}
+                <div className="p-3.5 rounded-xl bg-[#eff6ff] border border-[#223668]/25 space-y-2.5 text-left">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#223668]">
+                      <KeyRound size={13} className="text-[#c88c32]" />
+                      Student Dashboard Access
                     </span>
+                    <Link
+                      to="/student/login"
+                      className="text-[11px] font-mono font-bold text-[#176b9b] underline hover:text-[#223668]"
+                    >
+                      /student/login
+                    </Link>
                   </div>
+
+                  {/* Copy Email Row */}
+                  <div className="flex items-center gap-2 bg-white border border-[#223668]/15 px-3 py-2 rounded-lg text-xs">
+                    <div className="flex-1 min-w-0">
+                      <span className="text-[10px] uppercase tracking-wider text-[#64748b] block font-bold">
+                        Registered Email
+                      </span>
+                      <span className="font-mono font-bold text-[#223668] truncate block">
+                        {registeredDetails.leaderEmail}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onCopy(registeredDetails.leaderEmail, 'leaderEmail')}
+                      className="px-2.5 py-1 rounded bg-[#223668] text-white hover:bg-[#c88c32] transition-all text-xs flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      {copiedField === 'leaderEmail' ? (
+                        <>
+                          <Check size={12} />
+                          <span className="text-[10px] font-bold">Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={12} />
+                          <span className="text-[10px] font-bold">Copy Email</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {registeredDetails.isNewStudentAccount ? (
+                    <>
+                      <div className="flex items-center gap-2 bg-white border border-[#c88c32]/40 px-3 py-2 rounded-lg text-xs">
+                        <div className="flex-1 min-w-0">
+                          <span className="text-[10px] uppercase tracking-wider text-[#b45309] block font-bold">
+                            Temporary Default Password
+                          </span>
+                          <span className="font-mono font-black text-[#b45309] text-sm">
+                            Crossroads@2027
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onCopy('Crossroads@2027', 'tempPassword')}
+                          className="px-2.5 py-1 rounded bg-[#c88c32] text-white hover:bg-[#b57b28] transition-all text-xs flex items-center gap-1 shrink-0 cursor-pointer"
+                        >
+                          {copiedField === 'tempPassword' ? (
+                            <>
+                              <Check size={12} />
+                              <span className="text-[10px] font-bold">Copied!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy size={12} />
+                              <span className="text-[10px] font-bold">Copy Password</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+
+                      <p className="text-[11px] leading-relaxed text-[#78350f] bg-[#fef3c7] border border-[#f59e0b]/45 rounded-lg p-2.5 font-medium">
+                        Your temporary password must be changed upon your first successful login. Email verification is required to protect your account.
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-[11px] leading-relaxed text-[#1e3a8a] bg-white/80 border border-[#223668]/15 rounded-lg p-2.5 font-medium">
+                      Your existing Student Dashboard account is linked to this event. Sign in with your current password (or Team ID + Email OTP) without any password reset.
+                    </p>
+                  )}
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={onNavigateDashboard}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md transition-all mb-2.5 cursor-pointer"
+              >
+                <LogIn size={16} />
+                <span>Login to Student Dashboard</span>
+              </button>
 
               <a
                 href={WHATSAPP_COMMUNITY_URL}

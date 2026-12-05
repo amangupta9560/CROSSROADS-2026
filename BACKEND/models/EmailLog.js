@@ -10,11 +10,23 @@ const emailLogSchema = new mongoose.Schema({
       'stakeholder_report',
       'registration_report',
       'daily_scheduled_report',
-      'manual_resend'
+      'manual_resend',
+      'student_portal_onboarding',
+      'student_otp',
+      'student_password_changed',
+      'student_password_reset',
+      'rsvp_campaign_round_1',
+      'rsvp_campaign_round_2',
+      'rsvp_campaign_round_3',
+      'rsvp_confirmation',
+      'rsvp_acknowledgment',
+      'rsvp_admin_correction'
     ],
     default: 'registration_confirmation',
     index: true
   },
+  campaignId: { type: mongoose.Schema.Types.ObjectId, ref: 'RSVPCampaign', default: null },
+  roundNumber: { type: Number, default: null },
   status: {
     type: String,
     enum: ['queued', 'sending', 'sent', 'failed'],

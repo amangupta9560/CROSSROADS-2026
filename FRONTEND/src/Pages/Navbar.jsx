@@ -16,6 +16,7 @@ const navItems = [
   { name: 'About', path: '/about' },
   { name: 'Events', path: '/events' },
   { name: 'Schedule', path: '/schedule' },
+  { name: 'Student', path: '/student/login' },
   { name: 'Coordinator', path: '/coordinator/login' },
   { name: 'Contact', path: '/contact' },
 ];
@@ -149,6 +150,9 @@ export default function Navbar() {
 
   const isNavItemActive = (itemPath) => {
     if (itemPath === '/') return location.pathname === '/';
+    if (itemPath === '/student/login') {
+      return location.pathname.startsWith('/student');
+    }
     if (itemPath === '/coordinator/login') {
       return location.pathname.startsWith('/coordinator');
     }

@@ -18,6 +18,11 @@ const AdminLogin = lazy(() => import('./Components/AdminLogin.jsx'));
 const AdminDashboard = lazy(() => import('./Components/AdminDashboard.jsx'));
 const CoordinatorLogin = lazy(() => import('./Components/coordinator/CoordinatorLogin.jsx'));
 const CoordinatorDashboard = lazy(() => import('./Components/coordinator/CoordinatorDashboard.jsx'));
+const StudentLogin = lazy(() => import('./Components/student/StudentLogin.jsx'));
+const StudentChangePassword = lazy(() => import('./Components/student/StudentChangePassword.jsx'));
+const StudentForgotPassword = lazy(() => import('./Components/student/StudentForgotPassword.jsx'));
+const StudentResetPassword = lazy(() => import('./Components/student/StudentResetPassword.jsx'));
+const StudentDashboard = lazy(() => import('./Components/student/StudentDashboard.jsx'));
 const Attendance = lazy(() => import('./Pages/Attendence.jsx'));
 const NotFound = lazy(() => import('./Pages/NotFound.jsx'));
 
@@ -112,6 +117,14 @@ const App = () => {
               {/* Admin Pages — Dedicated workspace without public Navbar or Footer */}
               <Route path="/admin/login" element={<AdminLogin />} />
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/rsvp" element={<AdminDashboard initialTab="rsvp" />} />
+
+              {/* Student Leader Portal — Exclusive Team Leader Dashboard & RSVP */}
+              <Route path="/student/login" element={<StudentLogin />} />
+              <Route path="/student/change-password" element={<StudentChangePassword />} />
+              <Route path="/student/forgot-password" element={<StudentForgotPassword />} />
+              <Route path="/student/reset-password" element={<StudentResetPassword />} />
+              <Route path="/student/dashboard" element={<StudentDashboard />} />
 
               {/* Event Coordinator Portal — Read-only event-scoped workspace */}
               <Route path="/coordinator/login" element={<CoordinatorLogin />} />

@@ -80,6 +80,44 @@ const siteSettingSchema = new mongoose.Schema({
     lastDispatchedAt: { type: Date, default: null },
     lastDispatchStatus: { type: String, default: '' },
     lastDispatchError: { type: String, default: '' }
+  },
+  socialLinks: {
+    websiteUrl: { type: String, default: 'https://crossroads-hiet.netlify.app', trim: true },
+    instagramUrl: { type: String, default: 'https://www.instagram.com/hiet.techfusion', trim: true },
+    linkedinUrl: { type: String, default: 'https://linkedin.com/company/hiet-techfusion', trim: true },
+    whatsappGroupUrl: { type: String, default: 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu', trim: true },
+    officialEmail: { type: String, default: 'crossroads2k27@hietgroup.org', trim: true },
+    helplinePhone: { type: String, default: '+91 8377916454', trim: true }
+  },
+  rsvpConfig: {
+    campaignStartIst: { type: String, default: '2027-01-25T00:00:00+05:30', trim: true },
+    campaignEndIst: { type: String, default: '2027-02-02T23:59:59+05:30', trim: true },
+    submissionDeadlineIst: { type: String, default: '2027-02-02T23:59:59+05:30', trim: true },
+    teamModificationDeadlineIst: { type: String, default: '2027-01-24T23:59:59+05:30', trim: true },
+    coordinatorAccessCutoffIst: { type: String, default: '2027-02-06T23:59:59+05:30', trim: true },
+    round1DateIst: { type: String, default: '2027-01-25', trim: true },
+    round2DateIst: { type: String, default: '2027-01-29', trim: true },
+    round3DateIst: { type: String, default: '2027-02-02', trim: true },
+    eventInfoOverrides: {
+      type: Map,
+      of: new mongoose.Schema(
+        {
+          venue: { type: String, default: '' },
+          reportingTime: { type: String, default: '' },
+          startTime: { type: String, default: '' },
+          endTime: { type: String, default: '' },
+          rulesSummary: { type: String, default: '' },
+          reportingInstructions: { type: String, default: '' },
+          whatsappGroupUrl: { type: String, default: '' },
+          coordinatorContactName: { type: String, default: '' },
+          coordinatorContactPhone: { type: String, default: '' },
+          coordinatorContactEmail: { type: String, default: '' },
+          coordinatorContactApproved: { type: Boolean, default: false }
+        },
+        { _id: false }
+      ),
+      default: {}
+    }
   }
 }, { timestamps: true });
 
@@ -184,6 +222,31 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
           lastDispatchedAt: rawDocObj.dailyReportSchedule?.lastDispatchedAt || null,
           lastDispatchStatus: rawDocObj.dailyReportSchedule?.lastDispatchStatus || '',
           lastDispatchError: rawDocObj.dailyReportSchedule?.lastDispatchError || ''
+        };
+        dirty = true;
+      }
+      if (!rawDocObj.socialLinks || !rawDocObj.socialLinks.officialEmail) {
+        settings.socialLinks = {
+          websiteUrl: rawDocObj.socialLinks?.websiteUrl || 'https://crossroads-hiet.netlify.app',
+          instagramUrl: rawDocObj.socialLinks?.instagramUrl || 'https://www.instagram.com/hiet.techfusion',
+          linkedinUrl: rawDocObj.socialLinks?.linkedinUrl || 'https://linkedin.com/company/hiet-techfusion',
+          whatsappGroupUrl: rawDocObj.socialLinks?.whatsappGroupUrl || 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu',
+          officialEmail: rawDocObj.socialLinks?.officialEmail || 'crossroads2k27@hietgroup.org',
+          helplinePhone: rawDocObj.socialLinks?.helplinePhone || '+91 8377916454'
+        };
+        dirty = true;
+      }
+      if (!rawDocObj.rsvpConfig || !rawDocObj.rsvpConfig.campaignStartIst) {
+        settings.rsvpConfig = {
+          campaignStartIst: rawDocObj.rsvpConfig?.campaignStartIst || '2027-01-25T00:00:00+05:30',
+          campaignEndIst: rawDocObj.rsvpConfig?.campaignEndIst || '2027-02-02T23:59:59+05:30',
+          submissionDeadlineIst: rawDocObj.rsvpConfig?.submissionDeadlineIst || '2027-02-02T23:59:59+05:30',
+          teamModificationDeadlineIst: rawDocObj.rsvpConfig?.teamModificationDeadlineIst || '2027-01-24T23:59:59+05:30',
+          coordinatorAccessCutoffIst: rawDocObj.rsvpConfig?.coordinatorAccessCutoffIst || '2027-02-06T23:59:59+05:30',
+          round1DateIst: rawDocObj.rsvpConfig?.round1DateIst || '2027-01-25',
+          round2DateIst: rawDocObj.rsvpConfig?.round2DateIst || '2027-01-29',
+          round3DateIst: rawDocObj.rsvpConfig?.round3DateIst || '2027-02-02',
+          eventInfoOverrides: rawDocObj.rsvpConfig?.eventInfoOverrides || {}
         };
         dirty = true;
       }

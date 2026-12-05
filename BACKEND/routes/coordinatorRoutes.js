@@ -18,6 +18,14 @@ const {
   previewCoordinatorEventEmail,
   sendCoordinatorEventEmail
 } = require('../controllers/coordinatorController');
+const {
+  getCoordinatorRsvpDashboard,
+  getCoordinatorRsvpRegistrations,
+  getCoordinatorRsvpRegistrationById,
+  exportCoordinatorRsvpExcel,
+  exportCoordinatorRsvpAttendancePdf,
+  exportCoordinatorRsvpAttendanceExcel
+} = require('../controllers/rsvpController');
 
 const coordinatorLoginLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
@@ -41,5 +49,13 @@ router.get('/attendance-sheet', protectCoordinator, requireCoordinatorPasswordCh
 router.get('/email-logs', protectCoordinator, requireCoordinatorPasswordChanged, getCoordinatorEmailLogs);
 router.post('/email/preview', protectCoordinator, requireCoordinatorPasswordChanged, previewCoordinatorEventEmail);
 router.post('/email/send', protectCoordinator, requireCoordinatorPasswordChanged, sendCoordinatorEventEmail);
+
+// Strict Read-Only Event-Scoped RSVP & Confirmed Attendance Routes
+router.get('/rsvp/dashboard', protectCoordinator, requireCoordinatorPasswordChanged, getCoordinatorRsvpDashboard);
+router.get('/rsvp/registrations', protectCoordinator, requireCoordinatorPasswordChanged, getCoordinatorRsvpRegistrations);
+router.get('/rsvp/registrations/:id', protectCoordinator, requireCoordinatorPasswordChanged, getCoordinatorRsvpRegistrationById);
+router.get('/rsvp/export', protectCoordinator, requireCoordinatorPasswordChanged, exportCoordinatorRsvpExcel);
+router.get('/rsvp/attendance-sheet', protectCoordinator, requireCoordinatorPasswordChanged, exportCoordinatorRsvpAttendancePdf);
+router.get('/rsvp/attendance-excel', protectCoordinator, requireCoordinatorPasswordChanged, exportCoordinatorRsvpAttendanceExcel);
 
 module.exports = router;

@@ -1,0 +1,39 @@
+name: RSVP Scheduled Campaign Runner
+
+on:
+  schedule:
+    # Runs every 30 minutes daily between Jan 24 and Feb 3 UTC (covers full Jan 25 - Feb 2 IST window cleanly)
+    - cron: '0,30 * 24-31 1 *'
+    - cron: '0,30 * 1-3 2 *'
+  workflow_dispatch:
+
+jobs:
+  run-scheduled-rsvp-campaigns:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger backend due RSVP campaigns cron endpoint
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          TARGET_URL="${BACKEND_URL:-https://crossroads-2026.vercel.app}"
+          CLEAN_URL="${TARGET_URL%/}"
+
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::CRON_SECRET GitHub Actions secret is missing!"
+            exit 1
+          fi
+
+          RESPONSE_FILE=$(mktemp)
+          HTTP_STATUS=$(curl -sS -o "$RESPONSE_FILE" -w "%{http_code}" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${CLEAN_URL}/api/cron/rsvp-campaigns")
+
+          echo "HTTP Status: ${HTTP_STATUS}"
+          cat "$RESPONSE_FILE"
+          echo ""
+
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "::error::RSVP cron webhook failed with HTTP ${HTTP_STATUS}"
+            exit 1
+          fi

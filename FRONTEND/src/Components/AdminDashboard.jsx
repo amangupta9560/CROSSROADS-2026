@@ -8,9 +8,10 @@ import SeoHead from './common/SeoHead.jsx';
 import FailedRegistrationsPanel from './admin/FailedRegistrationsPanel.jsx';
 import CoordinatorsAdminPanel from './admin/CoordinatorsAdminPanel.jsx';
 import DirectorMeetingReportCard from './admin/DirectorMeetingReportCard.jsx';
+import AdminRsvpPanel from './admin/AdminRsvpPanel.jsx';
 import { SITE_URL } from '../config/siteConfig.js';
 import {
-  Users, User, Mail, Phone, Trophy, Download, Upload, LogOut, Search, Home,
+  Users, User, UserCheck, Mail, Phone, Trophy, Download, Upload, LogOut, Search, Home,
   Calendar, ChevronRight, Check, X, AlertTriangle, Info, Bell, Filter,
   RefreshCw, Eye, Trash2, Copy, ExternalLink, Shield, Sliders,
   FileSpreadsheet, SendHorizontal, Building, Briefcase, Sparkles,
@@ -60,12 +61,16 @@ const getEventDisplay = (ev) => {
   return EVENT_DISPLAY_NAMES[ev] || ev.toUpperCase().replace(/-/g, ' ');
 };
 
-const AdminDashboard = () => {
+const AdminDashboard = ({ initialTab = 'overview' }) => {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
 
-  // Active Tab: 'overview' | 'teams' | 'excel' | 'broadcast' | 'conditionalEmail' | 'authority' | 'settings'
-  const [activeTab, setActiveTab] = useState('overview');
+  // Active Tab: 'overview' | 'teams' | 'rsvp' | 'excel' | 'broadcast' | 'conditionalEmail' | 'authority' | 'settings'
+  const [activeTab, setActiveTab] = useState(initialTab);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
 
   // Loading & Global States
   const [loading, setLoading] = useState(true);
@@ -204,10 +209,10 @@ const AdminDashboard = () => {
   const [cronStatus, setCronStatus] = useState(null);
 
   // Helper: Axios with session-scoped Admin Token
-  const getAuthHeaders = () => {
+  const getAuthHeaders = useCallback(() => {
     const token = sessionStorage.getItem('adminToken') || localStorage.getItem('adminToken');
     return { headers: { 'x-auth-token': token } };
-  };
+  }, []);
 
   // Initial Data Fetch
   const fetchAllData = useCallback(async () => {
@@ -276,7 +281,7 @@ const AdminDashboard = () => {
     } finally {
       setLoading(false);
     }
-  }, [navigate]);
+  }, [navigate, getAuthHeaders]);
 
   const fetchEmailLogs = useCallback(async (override = {}) => {
     try {
@@ -293,7 +298,7 @@ const AdminDashboard = () => {
     } catch {
       toast.error('Failed to refresh email delivery logs');
     }
-  }, [emailLogFilterStatus, emailLogFilterCategory, emailLogSearch]);
+  }, [emailLogFilterStatus, emailLogFilterCategory, emailLogSearch, getAuthHeaders]);
 
   const fetchFailedRegistrations = useCallback(async (override = {}) => {
     try {
@@ -310,7 +315,7 @@ const AdminDashboard = () => {
     } catch {
       toast.error('Failed to load failed registration logs');
     }
-  }, [failedFilterStatus, failedFilterType, failedSearch]);
+  }, [failedFilterStatus, failedFilterType, failedSearch, getAuthHeaders]);
 
   const handleUpdateFailedIssue = async (id, payload) => {
     try {
@@ -1286,6 +1291,7 @@ const AdminDashboard = () => {
   const tabs = [
     { id: 'overview', label: 'Overview', icon: <Trophy size={18} /> },
     { id: 'teams', label: 'Teams & Data', icon: <Users size={18} />, badge: teams.length },
+    { id: 'rsvp', label: 'RSVP Management', icon: <UserCheck size={18} /> },
     {
       id: 'failedIssues',
       label: 'Failed / Issues',
@@ -3917,6 +3923,14 @@ const AdminDashboard = () => {
             eventDisplayNames={EVENT_DISPLAY_NAMES}
             getEventDisplay={getEventDisplay}
             getAuthHeaders={getAuthHeaders}
+          />
+        )}
+
+        {activeTab === 'rsvp' && (
+          <AdminRsvpPanel
+            backendUrl={(import.meta.env.VITE_BACKEND_URL || '').trim().replace(/\/+$/, '')}
+            getAuthHeaders={getAuthHeaders}
+            eventNamesMap={EVENT_DISPLAY_NAMES}
           />
         )}
 

@@ -1,8 +1,18 @@
 const nodemailer = require('nodemailer');
 
+const resolvePublicFrontendUrl = () => {
+  const raw = process.env.FRONTEND_PUBLIC_URL || 'https://crossroads-hiet.netlify.app';
+  const candidates = String(raw)
+    .split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  const nonLocal = candidates.find((u) => !/localhost|127\.0\.0\.1/i.test(u));
+  return nonLocal || candidates[0] || 'https://crossroads-hiet.netlify.app';
+};
+
 const BRAND_NAME = 'CROSSROADS 2k27';
 const THEME_TAGLINE = 'HIET GHAZIABAD ANNUAL FEST';
-const FRONTEND_URL = (process.env.FRONTEND_PUBLIC_URL || 'https://crossroads-hiet.netlify.app').replace(/\/+$/, '');
+const FRONTEND_URL = resolvePublicFrontendUrl();
 const EMAIL_BANNER_URL = process.env.EMAIL_BANNER_URL || `${FRONTEND_URL}/email%20banner.png`;
 const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu';
 
@@ -459,8 +469,81 @@ const buildUnifiedTeamTablesHtml = (team) => {
   `;
 };
 
-const generateRegistrationConfirmationHtml = (team) => {
+const formatIstDisplay = (dateInput) => {
+  if (!dateInput) return 'TBA';
+  const d = new Date(dateInput);
+  if (Number.isNaN(d.getTime())) return String(dateInput);
+  return (
+    d.toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    }) + ' IST'
+  );
+};
+
+const generateRegistrationConfirmationHtml = (team, options = {}) => {
   const eventName = escapeHtml(getEventDisplay(team.event));
+  const studentLoginUrl = `${FRONTEND_URL}/student/login`;
+  const showTempCredentials = Boolean(options?.isNewStudentAccount && options?.tempPassword);
+  const tempPasswordEscaped = escapeHtml(options?.tempPassword || '');
+
+  const credentialsBlockHtml = showTempCredentials
+    ? `
+    <!-- Student Dashboard Credentials Box (New Account Only) -->
+    <div style="margin:16px 0; padding:16px; background-color:#eff6ff; border:1.5px solid #223668; border-radius:8px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        Student Dashboard Portal Access (Team Leader Only)
+      </div>
+      <p style="margin:0 0 10px; font-size:12.5px; line-height:1.55; color:#1e293b;">
+        Manage team details, view announcements, and complete mandatory RSVP attendance confirmation using your new Student Dashboard account:
+      </p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff; margin-bottom:12px;">
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; width:38%; background:#f8fafc;">Registered Login Email</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#223668; font-size:12.5px; font-weight:700; font-family:monospace; word-break:break-all;">${escapeHtml(team.leader?.email)}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Temporary Password</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#b45309; font-size:13px; font-weight:800; font-family:monospace;">${tempPasswordEscaped}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Portal URL</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; font-size:12px; word-break:break-all;">
+            <a href="${escapeHtml(studentLoginUrl)}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${escapeHtml(studentLoginUrl)}</a>
+          </td>
+        </tr>
+      </table>
+      <div style="padding:10px 12px; background-color:#fef3c7; border:1px solid #f59e0b; border-radius:6px; font-size:12px; line-height:1.5; color:#78350f; margin-bottom:12px;">
+        <strong>Mandatory First-Login Security Notice:</strong> Your temporary password must be changed upon your first successful login. Email ownership verification (OTP) is required to protect your account before setting a personal password.
+      </div>
+      <div style="text-align:center;">
+        <a href="${escapeHtml(studentLoginUrl)}" target="_blank" style="display:inline-block; padding:11px 24px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:5px; font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:0.6px;">
+          Login to Student Dashboard &rarr;
+        </a>
+      </div>
+    </div>
+  `
+    : `
+    <!-- Existing Student Dashboard Access Link -->
+    <div style="margin:16px 0; padding:14px 16px; background-color:#f5f6fa; border:1px solid #223668; border-radius:8px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Student Dashboard Portal Access
+      </div>
+      <p style="margin:0 0 10px; font-size:12.5px; line-height:1.55; color:#334155;">
+        Sign in to the Student Dashboard with your registered email (<strong>${escapeHtml(team.leader?.email)}</strong>) and existing password (or use Team ID + Email OTP) to view your registrations, updates, and RSVP portal.
+      </p>
+      <div style="text-align:center;">
+        <a href="${escapeHtml(studentLoginUrl)}" target="_blank" style="display:inline-block; padding:10px 22px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:5px; font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:0.6px;">
+          Open Student Dashboard &rarr;
+        </a>
+      </div>
+    </div>
+  `;
 
   const bodyHtml = `
     <!-- 2. Salutation -->
@@ -490,12 +573,388 @@ const generateRegistrationConfirmationHtml = (team) => {
     </div>
 
     ${buildUnifiedTeamTablesHtml(team)}
+    ${credentialsBlockHtml}
   `;
 
   return buildResponsiveEmailDocument({
     badgeText: 'REGISTRATION CONFIRMED',
     title: `${BRAND_NAME} — ${team.teamName}`,
     accentColor: '#c88c32',
+    bodyHtml
+  });
+};
+
+const generateStudentOtpEmailHtml = ({ leaderName = 'Participant', teamId = '', email = '', otp = '', purposeLabel = 'Student Dashboard Verification', expiresMinutes = 10 }) => {
+  const bodyHtml = `
+    <p style="margin:0 0 12px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${escapeHtml(leaderName)}</strong>,
+    </p>
+    <p style="margin:0 0 14px; font-size:13.5px; line-height:1.6; color:#334155;">
+      A verification request was initiated for <strong>${escapeHtml(purposeLabel)}</strong> on the ${BRAND_NAME} Student Dashboard${teamId ? ` for Team ID <strong>${escapeHtml(teamId)}</strong>` : ''}.
+    </p>
+    <div style="margin:18px 0; padding:18px; background-color:#f5f6fa; border:1.5px solid #223668; border-radius:8px; text-align:center;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#64748b; margin-bottom:8px;">
+        One-Time Verification Code
+      </div>
+      <div style="font-size:30px; font-weight:900; letter-spacing:8px; color:#223668; font-family:monospace;">
+        ${escapeHtml(otp)}
+      </div>
+      <div style="font-size:12px; color:#b45309; font-weight:700; margin-top:8px;">
+        Valid for ${expiresMinutes} minutes only &bull; Single-use
+      </div>
+    </div>
+    <p style="margin:0 0 10px; font-size:12.5px; line-height:1.6; color:#475569;">
+      Account Email: <strong>${escapeHtml(email)}</strong><br/>
+      If you did not initiate this request, you can safely ignore this email. Never share this OTP with anyone.
+    </p>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: 'SECURITY VERIFICATION OTP',
+    title: `${BRAND_NAME} — Verification Code`,
+    accentColor: '#223668',
+    bodyHtml
+  });
+};
+
+const generateStudentPasswordResetEmailHtml = ({ email = '', resetUrl = '', otp = '', expiresMinutes = 15 }) => {
+  const bodyHtml = `
+    <p style="margin:0 0 12px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear Team Leader,
+    </p>
+    <p style="margin:0 0 14px; font-size:13.5px; line-height:1.6; color:#334155;">
+      We received a request to reset the Student Dashboard password associated with <strong>${escapeHtml(email)}</strong>.
+    </p>
+    <div style="margin:16px 0; padding:16px; background-color:#f5f6fa; border:1.5px solid #223668; border-radius:8px; text-align:center;">
+      <a href="${escapeHtml(resetUrl)}" target="_blank" style="display:inline-block; padding:12px 26px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:14px;">
+        Reset Student Password &rarr;
+      </a>
+      <div style="font-size:11.5px; color:#475569; margin-bottom:6px;">
+        Or enter this 6-digit verification code on the Reset Password page:
+      </div>
+      <div style="font-size:24px; font-weight:900; letter-spacing:6px; color:#c88c32; font-family:monospace;">
+        ${escapeHtml(otp)}
+      </div>
+      <div style="font-size:11.5px; color:#b45309; font-weight:700; margin-top:8px;">
+        Link and code expire in ${expiresMinutes} minutes (single use).
+      </div>
+    </div>
+    <p style="margin:0; font-size:12px; line-height:1.6; color:#64748b;">
+      For security, existing passwords are never transmitted via email. If you did not request a reset, ignore this message.
+    </p>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: 'PASSWORD RECOVERY',
+    title: `${BRAND_NAME} — Password Reset`,
+    accentColor: '#c88c32',
+    bodyHtml
+  });
+};
+
+const generateStudentPasswordChangedEmailHtml = ({ email = '', changedAtIst = '' }) => {
+  const loginUrl = `${FRONTEND_URL}/student/login`;
+  const bodyHtml = `
+    <p style="margin:0 0 12px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear Team Leader,
+    </p>
+    <div style="margin:0 0 16px; padding:14px; background-color:#ecfdf5; border:1px solid #10b981; border-radius:6px;">
+      <h2 style="margin:0 0 6px; font-size:15.5px; color:#065f46; font-weight:800;">
+        Student Dashboard Password Updated Successfully
+      </h2>
+      <p style="margin:0; font-size:13px; line-height:1.6; color:#064e3b;">
+        The password for your Team Leader account (<strong>${escapeHtml(email)}</strong>) was updated on <strong>${escapeHtml(changedAtIst || formatIstDisplay(new Date()))}</strong>. Previous sessions have been invalidated.
+      </p>
+    </div>
+    <p style="margin:0 0 14px; font-size:12.5px; line-height:1.6; color:#475569;">
+      For your security, your new password is never included in emails. If you did not authorize this change, please contact technical support immediately at <strong>${IDENTITY.email}</strong>.
+    </p>
+    <div style="text-align:center;">
+      <a href="${escapeHtml(loginUrl)}" target="_blank" style="display:inline-block; padding:10px 22px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:5px; font-weight:800; font-size:12px; text-transform:uppercase;">
+        Open Student Dashboard &rarr;
+      </a>
+    </div>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: 'SECURITY CONFIRMATION',
+    title: `${BRAND_NAME} — Password Updated`,
+    accentColor: '#10b981',
+    bodyHtml
+  });
+};
+
+const generateRsvpCampaignEmailHtml = ({
+  team,
+  rsvpRecord,
+  roundNumber = 1,
+  deadlineIst = '02 Feb 2027, 11:59 PM IST',
+  participantActionLinks = {},
+  dashboardUrl = `${FRONTEND_URL}/student/dashboard?tab=rsvp`
+}) => {
+  const eventName = escapeHtml(getEventDisplay(team.event));
+  const alreadyCompleted = Boolean(rsvpRecord?.initialSubmittedAt);
+  const participants = Array.isArray(rsvpRecord?.participantResponses) ? rsvpRecord.participantResponses : [];
+  const roundLabel =
+    roundNumber === 1
+      ? 'ROUND 1 — INITIAL ATTENDANCE CONFIRMATION'
+      : roundNumber === 2
+        ? alreadyCompleted
+          ? 'ROUND 2 — VERIFICATION & ACKNOWLEDGMENT'
+          : 'ROUND 2 — ATTENDANCE CONFIRMATION REMINDER'
+        : alreadyCompleted
+          ? 'ROUND 3 — FINAL VERIFICATION & ACKNOWLEDGMENT'
+          : 'ROUND 3 — FINAL ATTENDANCE CONFIRMATION DEADLINE';
+
+  const participantRowsHtml = participants
+    .map((p) => {
+      const snap = p.currentMemberSnapshot || {};
+      const roleLabel =
+        p.participantRole === 'solo'
+          ? 'Solo Participant'
+          : p.participantRole === 'leader'
+            ? 'Team Leader'
+            : 'Team Member';
+      const isLeaderOrSolo = p.participantRole === 'leader' || p.participantRole === 'solo';
+      const links = participantActionLinks[p.participantId] || {};
+
+      let optionsHtml = '';
+      if (alreadyCompleted) {
+        const badgeBg =
+          p.attendanceStatus === 'will_attend'
+            ? '#dcfce7; color:#166534; border:1px solid #86efac'
+            : '#fee2e2; color:#991b1b; border:1px solid #fca5a5';
+        const statusText = p.attendanceStatus === 'will_attend' ? 'Confirmed Attending' : 'Not Attending';
+        optionsHtml = `<span style="display:inline-block; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:800; background:${badgeBg};">${statusText}${p.replacementStatus === 'replaced' ? ' (Replaced)' : ''}</span>`;
+      } else {
+        const attendUrl = escapeHtml(links.willAttendUrl || dashboardUrl);
+        const notAttendUrl = escapeHtml(links.willNotAttendUrl || dashboardUrl);
+        const replaceUrl = escapeHtml(links.replaceUrl || dashboardUrl);
+        optionsHtml = `
+          <div style="margin-top:6px;">
+            <a href="${attendUrl}" target="_blank" style="display:inline-block; margin:2px 4px 2px 0; padding:6px 10px; background:#047857; color:#ffffff; text-decoration:none; border-radius:4px; font-size:11px; font-weight:700;">1. I Will Attend</a>
+            <a href="${notAttendUrl}" target="_blank" style="display:inline-block; margin:2px 4px 2px 0; padding:6px 10px; background:#b91c1c; color:#ffffff; text-decoration:none; border-radius:4px; font-size:11px; font-weight:700;">2. I Will Not Attend</a>
+            ${
+              !isLeaderOrSolo
+                ? `<a href="${replaceUrl}" target="_blank" style="display:inline-block; margin:2px 0; padding:6px 10px; background:#1d4ed8; color:#ffffff; text-decoration:none; border-radius:4px; font-size:11px; font-weight:700;">3. Replace Member</a>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      return `
+        <tr>
+          <td style="padding:10px; border:1px solid #d9dee9; vertical-align:top;">
+            <div style="font-size:13px; font-weight:800; color:#223668;">${escapeHtml(snap.name || 'Participant')}</div>
+            <div style="font-size:11.5px; color:#475569; word-break:break-all;">${escapeHtml(snap.email || '')}</div>
+            <div style="font-size:11px; font-weight:700; color:#c88c32; text-transform:uppercase; margin-top:2px;">${roleLabel}</div>
+          </td>
+          <td style="padding:10px; border:1px solid #d9dee9; vertical-align:middle;">
+            ${optionsHtml}
+          </td>
+        </tr>
+      `;
+    })
+    .join('');
+
+  const mainCtaText = alreadyCompleted ? 'Verify & Acknowledge Final Details' : 'Confirm Attendance Now';
+  const bodyHtml = `
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${escapeHtml(team.leader?.name)}</strong>,
+    </p>
+    <div style="margin:0 0 14px; padding:12px 14px; background-color:${alreadyCompleted ? '#eff6ff' : '#fef3c7'}; border-left:4px solid ${alreadyCompleted ? '#223668' : '#c88c32'}; border-radius:4px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.2px; color:#223668; text-transform:uppercase;">
+        ${roundLabel}
+      </div>
+      <p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:#1e293b;">
+        ${
+          alreadyCompleted
+            ? 'Your initial RSVP response is already recorded and locked. Please review your confirmed participant details below and click Verify & Acknowledge to complete this verification round.'
+            : 'Mandatory pre-event attendance confirmation is now open. Every participant (including Team Leader) must have their final attendance status confirmed in the authenticated Student Dashboard before final attendance sheets are locked.'
+        }
+      </p>
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+      <tr>
+        <td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700; color:#475569; width:38%;">Team ID</td>
+        <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:13px; font-weight:800; color:#223668; font-family:monospace;">${escapeHtml(team.teamId)}</td>
+      </tr>
+      ${
+        participants.length > 1
+          ? `<tr><td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700; color:#475569;">Team Name</td><td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12.5px; font-weight:700; color:#0f172a;">${escapeHtml(team.teamName)}</td></tr>`
+          : ''
+      }
+      <tr>
+        <td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700; color:#475569;">Event Name</td>
+        <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12.5px; font-weight:800; color:#c88c32;">${eventName}</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700; color:#475569;">Event Dates</td>
+        <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12.5px; color:#0f172a;">${IDENTITY.festDates}</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700; color:#475569;">RSVP Deadline</td>
+        <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12.5px; font-weight:800; color:#b91c1c;">${escapeHtml(deadlineIst)}</td>
+      </tr>
+    </table>
+
+    <div style="font-size:11px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+      Participant-Wise Attendance Selection (Authenticated Confirmation Required)
+    </div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+      <thead>
+        <tr style="background:#223668; color:#ffffff;">
+          <th style="padding:9px 10px; border:1px solid #223668; text-align:left; font-size:11.5px; text-transform:uppercase;">Participant & Role</th>
+          <th style="padding:9px 10px; border:1px solid #223668; text-align:left; font-size:11.5px; text-transform:uppercase;">${alreadyCompleted ? 'Confirmed Status' : 'Preselect Action'}</th>
+        </tr>
+      </thead>
+      <tbody>${participantRowsHtml}</tbody>
+    </table>
+
+    <div style="text-align:center; margin:18px 0 8px;">
+      <a href="${escapeHtml(dashboardUrl)}" target="_blank" style="display:inline-block; padding:12px 26px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:0.6px;">
+        ${mainCtaText} &rarr;
+      </a>
+    </div>
+    <p style="margin:6px 0 0; font-size:11.5px; text-align:center; color:#64748b;">
+      Clicking any option securely opens the Student Dashboard where you review and explicitly submit your confirmation. Attendance is never changed automatically from email links.
+    </p>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: `RSVP ROUND ${roundNumber} NOTICE`,
+    title: `${BRAND_NAME} — RSVP Round ${roundNumber} (${team.teamId})`,
+    accentColor: '#c88c32',
+    bodyHtml
+  });
+};
+
+const generateRsvpConfirmationEmailHtml = ({
+  team,
+  rsvpRecord,
+  isAcknowledgmentOnly = false,
+  isCorrectionUpdate = false,
+  correctionReason = '',
+  dashboardUrl = `${FRONTEND_URL}/student/dashboard?tab=rsvp`
+}) => {
+  const eventName = escapeHtml(getEventDisplay(team.event));
+  const responses = Array.isArray(rsvpRecord?.participantResponses) ? rsvpRecord.participantResponses : [];
+  const confirmedList = responses.filter((p) => p.attendanceStatus === 'will_attend');
+  const notAttendingList = responses.filter((p) => p.attendanceStatus === 'will_not_attend');
+  const replacedList = responses.filter((p) => p.replacementStatus === 'replaced');
+
+  const renderRows = (items, emptyMsg) =>
+    items.length > 0
+      ? items
+          .map((p) => {
+            const snap = p.currentMemberSnapshot || {};
+            const roleLabel =
+              p.participantRole === 'solo' ? 'Solo' : p.participantRole === 'leader' ? 'Team Leader' : 'Member';
+            const repNote =
+              p.replacementStatus === 'replaced' && p.previousMemberSnapshot?.name
+                ? ` <span style="color:#1d4ed8; font-weight:700;">(Replaced ${escapeHtml(p.previousMemberSnapshot.name)})</span>`
+                : '';
+            return `<tr>
+              <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12.5px; font-weight:700; color:#0f172a;">${escapeHtml(snap.name)}${repNote}</td>
+              <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12px; color:#475569;">${roleLabel}</td>
+              <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12px; color:#475569; word-break:break-all;">${escapeHtml(snap.email)}</td>
+            </tr>`;
+          })
+          .join('')
+      : `<tr><td colspan="3" style="padding:9px; border:1px solid #d9dee9; text-align:center; color:#64748b; font-size:12px;">${emptyMsg}</td></tr>`;
+
+  const requiresReviewBanner =
+    rsvpRecord?.eligibilityStatus === 'requires_admin_review'
+      ? `
+      <div style="margin:14px 0; padding:12px 14px; background-color:#fef3c7; border:1px solid #f59e0b; border-radius:6px; font-size:12.5px; color:#78350f; line-height:1.55;">
+        <strong>Administrative Eligibility Review Required:</strong> ${(rsvpRecord.adminReviewReasons || []).map((r) => escapeHtml(r)).join(' ') || 'Your team composition requires Administrative Review before inclusion on final official attendance sheets.'}
+      </div>
+    `
+      : '';
+
+  const headline = isCorrectionUpdate
+    ? 'Administrative RSVP Correction Applied'
+    : isAcknowledgmentOnly
+      ? `Round ${rsvpRecord?.currentRound || 2} Verification Acknowledged`
+      : 'RSVP Confirmation Successful';
+
+  const bodyHtml = `
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${escapeHtml(team.leader?.name)}</strong>,
+    </p>
+    <div style="margin:0 0 14px; padding:14px; background-color:#ecfdf5; border:1px solid #10b981; border-radius:6px;">
+      <h2 style="margin:0 0 6px; font-size:16px; color:#065f46; font-weight:800;">${headline}</h2>
+      <p style="margin:0; font-size:13px; line-height:1.6; color:#064e3b;">
+        Your RSVP response has been successfully recorded. Confirmed participants will be included in the event attendance preparation process. Further changes require administrative approval.
+      </p>
+    </div>
+    ${
+      isCorrectionUpdate && correctionReason
+        ? `<div style="margin:0 0 14px; padding:11px 13px; background:#eff6ff; border:1px solid #3b82f6; border-radius:6px; font-size:12.5px; color:#1e3a8a;"><strong>Correction Reason:</strong> ${escapeHtml(correctionReason)}</div>`
+        : ''
+    }
+    ${requiresReviewBanner}
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+      <tr><td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700; width:38%;">Team ID</td><td style="padding:8px 10px; border:1px solid #d9dee9; font-family:monospace; font-weight:800; color:#223668;">${escapeHtml(team.teamId)}</td></tr>
+      <tr><td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700;">Team Name</td><td style="padding:8px 10px; border:1px solid #d9dee9; font-weight:700;">${escapeHtml(team.teamName)}</td></tr>
+      <tr><td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700;">Event Name</td><td style="padding:8px 10px; border:1px solid #d9dee9; font-weight:800; color:#c88c32;">${eventName}</td></tr>
+      <tr><td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700;">Total Confirmed Attending</td><td style="padding:8px 10px; border:1px solid #d9dee9; font-weight:800; color:#047857;">${confirmedList.length} Participant(s)</td></tr>
+      <tr><td style="padding:8px 10px; border:1px solid #d9dee9; background:#f5f6fa; font-size:12px; font-weight:700;">Recorded Timestamp</td><td style="padding:8px 10px; border:1px solid #d9dee9;">${escapeHtml(formatIstDisplay(rsvpRecord?.submittedAt || rsvpRecord?.lastResponseAt || new Date()))}</td></tr>
+    </table>
+
+    <div style="font-size:11px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase; color:#047857; margin:12px 0 6px;">
+      Confirmed Attending Participants (${confirmedList.length})
+    </div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+      <thead><tr style="background:#065f46; color:#ffffff;"><th style="padding:8px 10px; text-align:left; font-size:11px;">Name</th><th style="padding:8px 10px; text-align:left; font-size:11px;">Role</th><th style="padding:8px 10px; text-align:left; font-size:11px;">Email</th></tr></thead>
+      <tbody>${renderRows(confirmedList, 'No participants confirmed attending')}</tbody>
+    </table>
+
+    ${
+      notAttendingList.length > 0
+        ? `<div style="font-size:11px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase; color:#b91c1c; margin:12px 0 6px;">
+            Participants Not Attending (${notAttendingList.length})
+          </div>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+            <thead><tr style="background:#991b1b; color:#ffffff;"><th style="padding:8px 10px; text-align:left; font-size:11px;">Name</th><th style="padding:8px 10px; text-align:left; font-size:11px;">Role</th><th style="padding:8px 10px; text-align:left; font-size:11px;">Email</th></tr></thead>
+            <tbody>${renderRows(notAttendingList, 'None')}</tbody>
+          </table>`
+        : ''
+    }
+
+    ${
+      replacedList.length > 0
+        ? `<div style="margin:10px 0 14px; padding:10px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; font-size:12px; color:#1e3a8a;">
+            <strong>Updated Team Replacements:</strong> ${replacedList
+              .map(
+                (r) =>
+                  `${escapeHtml(r.previousMemberSnapshot?.name || 'Previous Member')} &rarr; <strong>${escapeHtml(
+                    r.currentMemberSnapshot?.name
+                  )}</strong> (${escapeHtml(r.currentMemberSnapshot?.email)})`
+              )
+              .join('; ')}
+          </div>`
+        : ''
+    }
+
+    <div style="margin:12px 0; padding:12px; background:#f5f6fa; border-left:3px solid #223668; font-size:12px; color:#334155; line-height:1.55;">
+      <strong>Event Reporting Instructions:</strong> Please arrive 45 minutes prior to event start with valid college ID cards for physical check-in. Note: RSVP records confirm intention to attend; physical event-day attendance is verified separately at the registration desk.
+    </div>
+
+    <div style="text-align:center; margin-top:14px;">
+      <a href="${escapeHtml(dashboardUrl)}" target="_blank" style="display:inline-block; padding:10px 22px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:5px; font-weight:800; font-size:12px; text-transform:uppercase;">
+        View RSVP on Student Dashboard &rarr;
+      </a>
+    </div>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: headline.toUpperCase(),
+    title: `${BRAND_NAME} — ${headline} (${team.teamId})`,
+    accentColor: '#10b981',
     bodyHtml
   });
 };
@@ -545,14 +1004,14 @@ const buildUnifiedAdminDispatchHtml = (team, { headline, message, badgeText = 'O
   });
 };
 
-const buildTeamConfirmationEmailPayload = (team, isManual = false) => {
+const buildTeamConfirmationEmailPayload = (team, isManual = false, options = {}) => {
   if (!team.leader?.email) {
     throw new Error('Team leader email is missing');
   }
 
   const leaderEmail = team.leader.email.trim();
   const uniqueMemberEmails = getUniqueMemberEmails(team);
-  const emailHtml = generateRegistrationConfirmationHtml(team);
+  const emailHtml = generateRegistrationConfirmationHtml(team, options);
   const subjectPrefix = isManual ? '[Official Update] ' : '';
   const subject = `${subjectPrefix}${BRAND_NAME} Registration Confirmed – ${team.teamName} (${team.teamId})`;
 
@@ -571,8 +1030,8 @@ const buildTeamConfirmationEmailPayload = (team, isManual = false) => {
   };
 };
 
-const sendTeamConfirmationWithMembersCc = async (team, isManual = false) => {
-  const payload = buildTeamConfirmationEmailPayload(team, isManual);
+const sendTeamConfirmationWithMembersCc = async (team, isManual = false, options = {}) => {
+  const payload = buildTeamConfirmationEmailPayload(team, isManual, options);
   const mailOptions = {
     to: payload.to[0],
     ...(payload.cc.length > 0 && { cc: payload.cc }),
@@ -589,10 +1048,208 @@ const sendTeamConfirmationWithMembersCc = async (team, isManual = false) => {
   };
 };
 
+const generateStudentPortalInviteEmailHtml = ({
+  team,
+  studentAccount = null,
+  tempPassword = '',
+  loginUrl = `${FRONTEND_URL}/student/login`
+}) => {
+  const eventName = escapeHtml(getEventDisplay(team.event));
+  const cleanLoginUrl = escapeHtml(loginUrl || `${FRONTEND_URL}/student/login`);
+  const leaderEmail = escapeHtml(team.leader?.email || '');
+  const leaderName = escapeHtml(team.leader?.name || 'Team Leader');
+  const isSolo = Number(team.teamSize || 1) <= 1 && (!Array.isArray(team.members) || team.members.length === 0);
+  const mustChangePassword = studentAccount ? Boolean(studentAccount.mustChangePassword) : Boolean(tempPassword);
+  const showTempPassword = Boolean(mustChangePassword && tempPassword);
+  const safeTempPassword = escapeHtml(tempPassword || '');
+
+  const membersList = Array.isArray(team.members) ? team.members : [];
+  const memberRowsHtml =
+    membersList.length > 0
+      ? membersList
+          .map(
+            (m, idx) => `
+          <tr>
+            <td style="padding:8px 10px; border:1px solid #d9dee9; color:#475569; font-size:12px; font-weight:700; width:38px; text-align:center;">${idx + 1}</td>
+            <td style="padding:8px 10px; border:1px solid #d9dee9; color:#0f172a; font-size:12.5px; font-weight:700;">${escapeHtml(m.name)}</td>
+            <td style="padding:8px 10px; border:1px solid #d9dee9; color:#475569; font-size:12px; word-break:break-all;">${escapeHtml(m.email)}</td>
+          </tr>`
+          )
+          .join('')
+      : `
+          <tr>
+            <td colspan="3" style="padding:10px; border:1px solid #d9dee9; text-align:center; color:#64748b; font-size:12px;">
+              Solo Participant Entry (Team Leader Only)
+            </td>
+          </tr>`;
+
+  const bodyHtml = `
+    <!-- Salutation -->
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${leaderName}</strong>${!isSolo ? ` &amp; Team <strong style="color:#c88c32;">${escapeHtml(team.teamName)}</strong>` : ''},
+    </p>
+
+    <!-- Announcement Hero Card -->
+    <div style="margin:0 0 16px; padding:16px; background-color:#f2e8d9; border:1px solid #dec8a0; border-left:4px solid #c88c32; border-radius:6px;">
+      <div style="font-size:10.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#c88c32; margin-bottom:4px;">
+        New Release &bull; Team Leader Portal
+      </div>
+      <h2 style="margin:0 0 8px; font-size:17px; line-height:1.35; color:#223668; font-weight:800;">
+        Your Dedicated Student Dashboard Is Now Live!
+      </h2>
+      <p style="margin:0; font-size:13px; line-height:1.6; color:#222222;">
+        As an already-registered participant for <strong>${eventName}</strong> (${IDENTITY.festDates}), your dedicated Student Dashboard account has been activated. Sign in anytime to review your team details, follow live fest updates, and prepare for mandatory pre-event RSVP confirmation.
+      </p>
+    </div>
+
+    <!-- Credentials & Login Methods Box -->
+    <div style="margin:0 0 16px; padding:16px; background-color:#eff6ff; border:1.5px solid #223668; border-radius:8px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        Student Dashboard Access Credentials
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff; margin-bottom:12px;">
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; width:38%; background:#f8fafc;">Portal URL</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; font-size:12px; word-break:break-all;">
+            <a href="${cleanLoginUrl}" target="_blank" style="color:#1d4ed8; font-weight:800; text-decoration:none;">${cleanLoginUrl}</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Team ID</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#223668; font-size:13px; font-weight:800; font-family:monospace;">${escapeHtml(team.teamId)}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Registered Leader Email</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#223668; font-size:12.5px; font-weight:700; font-family:monospace; word-break:break-all;">${leaderEmail}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">${showTempPassword ? 'Temporary Password' : 'Account Password'}</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; font-size:13px; font-weight:800; ${showTempPassword ? 'color:#b45309; font-family:monospace;' : 'color:#047857;'}">
+            ${
+              showTempPassword
+                ? safeTempPassword
+                : 'Personal password already set (hidden for your security)'
+            }
+          </td>
+        </tr>
+      </table>
+
+      <!-- Two Ways to Login -->
+      <div style="margin:0 0 12px; padding:12px; background-color:#ffffff; border:1px solid #cbd5e1; border-radius:6px;">
+        <div style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+          Two Secure Ways to Sign In
+        </div>
+        <div style="font-size:12.5px; line-height:1.6; color:#334155;">
+          <strong>Option 1 — Email &amp; Password:</strong> Enter your registered email and ${showTempPassword ? 'temporary password above, verify the quick Email OTP, and immediately set your personal password.' : 'your personal password.'}<br/>
+          <strong>Option 2 — Team ID &amp; Email OTP:</strong> Switch to the <em>Team ID &amp; Email</em> tab, enter <strong>${escapeHtml(team.teamId)}</strong> + your registered email, and sign in via 6-digit email OTP.
+        </div>
+      </div>
+
+      ${
+        showTempPassword
+          ? `
+      <div style="margin:0 0 14px; padding:10px 12px; background-color:#fef3c7; border:1px solid #f59e0b; border-radius:6px; font-size:12px; line-height:1.55; color:#78350f;">
+        <strong>Mandatory First-Login Security Notice:</strong> Access to dashboard tools remains locked until you complete Email OTP verification and replace your temporary password with a strong personal password (min. 8 characters with uppercase, lowercase, number &amp; special character).
+      </div>`
+          : ''
+      }
+
+      <div style="padding:9px 12px; background-color:#f8fafc; border-left:3px solid #223668; font-size:11.5px; color:#475569; margin-bottom:14px;">
+        <strong>Exclusive Team Leader Access:</strong> For account integrity, only the Registered Team Leader holds dashboard login access. Individual teammates do not receive separate login credentials.
+      </div>
+
+      <div style="text-align:center;">
+        <a href="${cleanLoginUrl}" target="_blank" style="display:inline-block; padding:12px 28px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:0.6px;">
+          Login to Student Dashboard &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Portal Features Checklist -->
+    <div style="margin:0 0 16px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        What You Can Do Inside Your Dashboard
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#f8fafc; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">1. Manage Your Squad Roster:</strong> Update team member details or remove inactive members prior to the modification &amp; RSVP lock deadline.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#ffffff; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">2. Pre-Event RSVP Confirmation:</strong> Mandatory attendance confirmation runs <strong>25 Jan – 02 Feb 2027 (IST)</strong> directly inside your portal to finalize official event-day attendance sheets.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#f8fafc; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">3. Official Announcements &amp; Rulebooks:</strong> Access verified fest notices, coordinator contacts, event timings, and official rules PDFs in one place.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#ffffff; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">4. Live Status Tracking:</strong> Monitor registration verification &amp; RSVP readiness across all events registered under your email.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Registration Snapshot -->
+    <div style="margin:0 0 14px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Registered Entry Overview
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff;">
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#475569; font-size:12px; font-weight:700; width:38%; background:#f5f6fa;">Event</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#c88c32; font-size:12.5px; font-weight:800;">${eventName}</td>
+        </tr>
+        ${
+          !isSolo
+            ? `<tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#475569; font-size:12px; font-weight:700; background:#f5f6fa;">Team Name</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#0f172a; font-size:12.5px; font-weight:700;">${escapeHtml(team.teamName)}</td>
+        </tr>`
+            : ''
+        }
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#475569; font-size:12px; font-weight:700; background:#f5f6fa;">Squad Size</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#0f172a; font-size:12.5px; font-weight:700;">${escapeHtml(team.teamSize)} Participant(s)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Current Roster Table (Leader Confidential View) -->
+    <div style="margin:0;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Current Team Members (Verify Inside Portal)
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff;">
+        <thead>
+          <tr style="background:#223668; color:#ffffff;">
+            <th style="padding:8px 10px; border:1px solid #223668; text-align:center; font-size:11px; width:38px;">#</th>
+            <th style="padding:8px 10px; border:1px solid #223668; text-align:left; font-size:11px; text-transform:uppercase;">Member Name</th>
+            <th style="padding:8px 10px; border:1px solid #223668; text-align:left; font-size:11px; text-transform:uppercase;">Email</th>
+          </tr>
+        </thead>
+        <tbody>${memberRowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: 'STUDENT DASHBOARD PORTAL LAUNCHED',
+    title: `${BRAND_NAME} — Student Dashboard Login (${team.teamId})`,
+    accentColor: '#c88c32',
+    bodyHtml
+  });
+};
+
 module.exports = {
   BRAND_NAME,
   THEME_TAGLINE,
   FRONTEND_URL,
+  resolvePublicFrontendUrl,
   EMAIL_BANNER_URL,
   WHATSAPP_GROUP_URL,
   IDENTITY,
@@ -606,6 +1263,13 @@ module.exports = {
   EVENT_SIZE_LIMITS,
   getEventDisplay,
   escapeHtml,
+  formatIstDisplay,
   buildResponsiveEmailDocument,
-  generateRegistrationConfirmationHtml
+  generateRegistrationConfirmationHtml,
+  generateStudentPortalInviteEmailHtml,
+  generateStudentOtpEmailHtml,
+  generateStudentPasswordResetEmailHtml,
+  generateStudentPasswordChangedEmailHtml,
+  generateRsvpCampaignEmailHtml,
+  generateRsvpConfirmationEmailHtml
 };

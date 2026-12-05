@@ -27,10 +27,12 @@ import {
   ShieldCheck,
   Trophy,
   User,
+  UserCheck,
   Users,
   X
 } from 'lucide-react';
 import SeoHead from '../common/SeoHead.jsx';
+import CoordinatorRsvpPanel from './CoordinatorRsvpPanel.jsx';
 
 const STATUS_BADGE = {
   pending: { label: 'Pending', classes: 'bg-amber-500/15 text-amber-300 border-amber-500/35' },
@@ -779,6 +781,18 @@ export default function CoordinatorDashboard() {
                   <Mail size={16} />
                   <span>Event Email & Logs ({emailLogStats.total})</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('rsvp')}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    activeTab === 'rsvp'
+                      ? 'bg-emerald-600 text-white shadow-lg'
+                      : 'bg-slate-900 text-gray-300 border border-slate-800 hover:bg-slate-800'
+                  }`}
+                >
+                  <UserCheck size={16} />
+                  <span>RSVP &amp; Confirmed Attendance</span>
+                </button>
               </div>
 
               {activeTab === 'registrations' && (
@@ -1027,6 +1041,16 @@ export default function CoordinatorDashboard() {
             )}
 
             {/* TAB 2: EVENT-SCOPED EMAIL & LOGS */}
+            {activeTab === 'rsvp' && (
+              <CoordinatorRsvpPanel
+                backendUrl={backendUrl}
+                getHeaders={getHeaders}
+                selectedEventId={selectedEventId}
+                eventName={activeEventMeta.name}
+                onAuthError={handleAuthError}
+              />
+            )}
+
             {activeTab === 'email' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 {/* Send Event Update Notice */}

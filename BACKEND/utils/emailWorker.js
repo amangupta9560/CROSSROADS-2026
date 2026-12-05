@@ -141,6 +141,8 @@ const enqueueEmail = async (payload, { sendImmediately = true, isManual = false 
     teamId: payload.teamId || '',
     teamRef: payload.teamRef || undefined,
     event: payload.event || '',
+    campaignId: payload.campaignId || null,
+    roundNumber: payload.roundNumber ?? null,
     hasAttachment: Boolean(payload.hasAttachment || payload.reportParams?.attachExcel),
     attachmentFilename: payload.attachmentFilename || '',
     reportParams: payload.reportParams || null,

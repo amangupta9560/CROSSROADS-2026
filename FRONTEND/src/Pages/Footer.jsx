@@ -62,6 +62,8 @@ const Footer = () => {
     { label: 'Schedule', path: '/schedule' },
     { label: 'Team', path: '/team' },
     { label: 'Register', path: '/register' },
+    { label: 'Student Portal', path: '/student/login' },
+    { label: 'Coordinator Portal', path: '/coordinator/login' },
     { label: 'Contact', path: '/contact' },
   ];
 

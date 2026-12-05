@@ -43,6 +43,29 @@ const {
   updateCoordinatorEvents,
   resetCoordinatorPassword
 } = require('../controllers/adminController');
+const {
+  getAdminRsvpDashboard,
+  getAdminRsvpRegistrations,
+  getAdminRsvpRegistrationById,
+  previewAdminRsvpCampaign,
+  sendAdminRsvpCampaign,
+  scheduleAdminRsvpCampaign,
+  getAdminRsvpCampaigns,
+  cancelAdminRsvpCampaign,
+  retryAdminRsvpCampaign,
+  getAdminRsvpEmailLogs,
+  retrySingleAdminDeliveryLog,
+  adminCorrectRsvpRegistration,
+  updateAdminRsvpSettings,
+  exportAdminRsvpExcel,
+  exportAdminAttendancePdf,
+  exportAdminAttendanceExcel,
+  generateEventAttendanceSnapshot,
+  listEventAttendanceSnapshots,
+  getAdminAnnouncements,
+  createAdminAnnouncement,
+  deleteAdminAnnouncement
+} = require('../controllers/rsvpController');
 
 const loginLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
@@ -142,5 +165,30 @@ router.post('/coordinators', protect, createCoordinator);
 router.put('/coordinators/:id', protect, updateCoordinator);
 router.patch('/coordinators/:id/events', protect, updateCoordinatorEvents);
 router.post('/coordinators/:id/reset-password', protect, resetCoordinatorPassword);
+
+// RSVP Management & Attendance Snapshot Control Room
+router.get('/rsvp/dashboard', protect, getAdminRsvpDashboard);
+router.get('/rsvp/registrations', protect, getAdminRsvpRegistrations);
+router.get('/rsvp/registrations/:id', protect, getAdminRsvpRegistrationById);
+router.patch('/rsvp/registrations/:id/correction', protect, adminCorrectRsvpRegistration);
+router.post('/rsvp/campaigns/preview', protect, previewAdminRsvpCampaign);
+router.post('/rsvp/campaigns/send', protect, sendAdminRsvpCampaign);
+router.post('/rsvp/campaigns/schedule', protect, scheduleAdminRsvpCampaign);
+router.get('/rsvp/campaigns', protect, getAdminRsvpCampaigns);
+router.patch('/rsvp/campaigns/:id/cancel', protect, cancelAdminRsvpCampaign);
+router.post('/rsvp/campaigns/:id/retry', protect, retryAdminRsvpCampaign);
+router.get('/rsvp/email-logs', protect, getAdminRsvpEmailLogs);
+router.post('/rsvp/email-logs/:id/retry', protect, retrySingleAdminDeliveryLog);
+router.put('/rsvp/settings', protect, updateAdminRsvpSettings);
+router.get('/rsvp/export', protect, exportAdminRsvpExcel);
+router.get('/rsvp/attendance-sheet', protect, exportAdminAttendancePdf);
+router.get('/rsvp/attendance-excel', protect, exportAdminAttendanceExcel);
+router.post('/rsvp/attendance-snapshot', protect, generateEventAttendanceSnapshot);
+router.get('/rsvp/attendance-snapshot', protect, listEventAttendanceSnapshots);
+
+// Student Dashboard Targeted Announcements
+router.get('/announcements', protect, getAdminAnnouncements);
+router.post('/announcements', protect, createAdminAnnouncement);
+router.delete('/announcements/:id', protect, deleteAdminAnnouncement);
 
 module.exports = router;

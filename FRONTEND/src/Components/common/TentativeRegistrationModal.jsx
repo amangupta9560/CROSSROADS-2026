@@ -5,7 +5,7 @@ import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { CalendarClock, Info, Sparkles, X } from 'lucide-react';
 import { CornerFiligree, TempleDivider } from '../home/OrnamentDivider.jsx';
 
-const HIDDEN_PATH_PREFIXES = ['/admin', '/coordinator', '/attendance', '/attendence'];
+const HIDDEN_PATH_PREFIXES = ['/admin', '/coordinator', '/student', '/attendance', '/attendence'];
 
 /**
  * Responsive site-entry announcement popup informing visitors of the tentative

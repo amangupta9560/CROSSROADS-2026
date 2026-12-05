@@ -539,6 +539,19 @@ const updateRegistrationStatus = async (req, res) => {
     );
     if (!updated) return res.status(404).json({ msg: 'Registration not found' });
 
+    if (status === 'rejected') {
+      await require('../models/EventAttendanceSnapshot').updateMany(
+        { eventId: updated.event, snapshotStatus: 'active' },
+        {
+          $set: {
+            snapshotStatus: 'superseded',
+            supersededAt: new Date(),
+            supersededReason: `Registration ${updated.teamId} marked rejected`
+          }
+        }
+      ).catch(() => {});
+    }
+
     res.json({
       success: true,
       msg: `Team ${updated.teamId} status updated to "${status}"`,
@@ -556,6 +569,25 @@ const deleteTeam = async (req, res) => {
     if (!ensureValidObjectId(req.params.id, res)) return;
     const deleted = await EventTeam.findByIdAndDelete(req.params.id);
     if (!deleted) return res.status(404).json({ msg: 'Team not found' });
+
+    await Promise.all([
+      require('../models/RSVPRecord').deleteOne({ registrationId: deleted._id }),
+      require('../models/StudentAccount').updateMany(
+        { authorizedRegistrationIds: deleted._id },
+        { $pull: { authorizedRegistrationIds: deleted._id } }
+      ),
+      require('../models/EventAttendanceSnapshot').updateMany(
+        { eventId: deleted.event, snapshotStatus: 'active' },
+        {
+          $set: {
+            snapshotStatus: 'superseded',
+            supersededAt: new Date(),
+            supersededReason: `Registration ${deleted.teamId} deleted by Admin`
+          }
+        }
+      )
+    ]).catch(() => {});
+
     res.json({ msg: 'Team deleted successfully' });
   } catch (err) {
     console.error('deleteTeam error:', err);
