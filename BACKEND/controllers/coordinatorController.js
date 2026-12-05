@@ -629,6 +629,7 @@ const previewCoordinatorEventEmail = (req, res) => dispatchCoordinatorEventEmail
 const sendCoordinatorEventEmail = (req, res) => dispatchCoordinatorEventEmail(req, res, false);
 
 module.exports = {
+  buildCoordinatorScopedQuery,
   coordinatorLogin,
   getCoordinatorProfile,
   changeCoordinatorPassword,

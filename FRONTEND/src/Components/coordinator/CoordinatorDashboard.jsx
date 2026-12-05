@@ -21,10 +21,12 @@ import {
   MessageCircle,
   Phone,
   RefreshCw,
+  RotateCcw,
   Search,
   SendHorizontal,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Trophy,
   User,
   UserCheck,
@@ -33,6 +35,7 @@ import {
 } from 'lucide-react';
 import SeoHead from '../common/SeoHead.jsx';
 import CoordinatorRsvpPanel from './CoordinatorRsvpPanel.jsx';
+import { COORDINATOR_EMAIL_TEMPLATES } from './coordinatorEmailTemplates.js';
 
 const STATUS_BADGE = {
   pending: { label: 'Pending', classes: 'bg-amber-500/15 text-amber-300 border-amber-500/35' },
@@ -86,6 +89,8 @@ export default function CoordinatorDashboard() {
   // Event-Scoped Email Center
   const [emailLogs, setEmailLogs] = useState([]);
   const [emailLogStats, setEmailLogStats] = useState({ total: 0, sent: 0, queued: 0, failed: 0 });
+  const [selectedTemplateId, setSelectedTemplateId] = useState('');
+  const [showMessagePreview, setShowMessagePreview] = useState(false);
   const [emailForm, setEmailForm] = useState({
     subject: '',
     headline: '',
@@ -302,6 +307,7 @@ export default function CoordinatorDashboard() {
     setDateTo('');
     setSearchTerm('');
     setEmailPreview(null);
+    setSelectedTemplateId('');
     await loadEventContext(nextEvId);
   };
 
@@ -432,6 +438,8 @@ export default function CoordinatorDashboard() {
         regStatus: 'all',
         collegeType: 'all'
       });
+      setSelectedTemplateId('');
+      setShowMessagePreview(false);
       setEmailPreview(null);
       loadEmailLogs(selectedEventId);
     } catch (err) {
@@ -439,6 +447,42 @@ export default function CoordinatorDashboard() {
     } finally {
       setEmailSending(false);
     }
+  };
+
+  const applyEmailTemplate = (templateId) => {
+    if (!templateId) {
+      setSelectedTemplateId('');
+      return;
+    }
+    const tpl = COORDINATOR_EMAIL_TEMPLATES.find((t) => t.id === templateId);
+    if (!tpl) return;
+    const built = tpl.build({
+      eventName: activeEventMeta?.name || selectedEventId,
+      timing: activeEventMeta?.timing,
+      venue: activeEventMeta?.venue,
+      coordinatorName: coordinator?.name
+    });
+    setSelectedTemplateId(tpl.id);
+    setEmailForm((prev) => ({
+      ...prev,
+      subject: built.subject,
+      headline: built.headline,
+      message: built.message,
+      urgency: tpl.urgency || 'normal',
+      regStatus: tpl.suggestedRegStatus || prev.regStatus || 'all'
+    }));
+    toast.success(`Loaded "${tpl.label}" template — customize freely or send directly.`);
+  };
+
+  const handleClearEmailComposer = () => {
+    setSelectedTemplateId('');
+    setEmailForm((prev) => ({
+      ...prev,
+      subject: '',
+      headline: '',
+      message: '',
+      urgency: 'normal'
+    }));
   };
 
   const handlePasswordUpdateSubmit = async (e) => {
@@ -1056,17 +1100,77 @@ export default function CoordinatorDashboard() {
                 {/* Send Event Update Notice */}
                 <form
                   onSubmit={handleSendEventEmail}
-                  className="lg:col-span-6 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl"
+                  className="lg:col-span-6 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl"
                 >
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                  <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
                     <div>
                       <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                        <SendHorizontal size={18} className="text-amber-400" />
+                        <SendHorizontal size={18} className="text-amber-400 shrink-0" />
                         <span>Send Notice to {activeEventMeta.name}</span>
                       </h3>
                       <p className="text-xs text-gray-400 mt-0.5">
                         Recipients are strictly resolved server-side to participants registered in this event only (Leader TO, Members CC).
                       </p>
+                    </div>
+                    {(emailForm.subject || emailForm.headline || emailForm.message) && (
+                      <button
+                        type="button"
+                        onClick={handleClearEmailComposer}
+                        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-gray-300 cursor-pointer"
+                        title="Clear composer fields"
+                      >
+                        <RotateCcw size={12} />
+                        <span>Clear</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Predefined Editable Email Templates Selector */}
+                  <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                        <Sparkles size={13} className="text-amber-400" />
+                        <span>Predefined Editable Email Templates</span>
+                      </label>
+                      {selectedTemplateId && (
+                        <span className="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                          Editable below &bull; Ready to customize or send
+                        </span>
+                      )}
+                    </div>
+
+                    <select
+                      aria-label="Choose Predefined Email Template"
+                      value={selectedTemplateId}
+                      onChange={(e) => applyEmailTemplate(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-semibold text-white cursor-pointer"
+                    >
+                      <option value="">-- Select a Predefined Template to Load Editable Content --</option>
+                      {COORDINATOR_EMAIL_TEMPLATES.map((tpl) => (
+                        <option key={tpl.id} value={tpl.id}>
+                          {tpl.label} ({tpl.badge})
+                        </option>
+                      ))}
+                    </select>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {COORDINATOR_EMAIL_TEMPLATES.map((tpl) => {
+                        const isPicked = selectedTemplateId === tpl.id;
+                        return (
+                          <button
+                            key={tpl.id}
+                            type="button"
+                            onClick={() => applyEmailTemplate(tpl.id)}
+                            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
+                              isPicked
+                                ? 'bg-emerald-600/25 border-emerald-400 text-emerald-200 shadow-sm'
+                                : 'bg-slate-800/80 border-slate-700 text-gray-300 hover:bg-slate-700/80 hover:text-white'
+                            }`}
+                          >
+                            {tpl.label}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -1110,31 +1214,83 @@ export default function CoordinatorDashboard() {
                     </div>
                   </div>
 
-                  <input
-                    type="text"
-                    required
-                    value={emailForm.subject}
-                    onChange={(e) => setEmailForm({ ...emailForm, subject: e.target.value })}
-                    placeholder={`Subject (e.g. [${activeEventMeta.name}] Reporting Venue & Rules Update)`}
-                    className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white"
-                  />
+                  <div>
+                    <label className="block text-[11px] font-semibold text-gray-400 uppercase mb-1">
+                      Email Subject (Editable) *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      maxLength={200}
+                      value={emailForm.subject}
+                      onChange={(e) => setEmailForm({ ...emailForm, subject: e.target.value })}
+                      placeholder={`Subject (e.g. [${activeEventMeta.name}] Reporting Venue & Rules Update)`}
+                      className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
 
-                  <input
-                    type="text"
-                    value={emailForm.headline}
-                    onChange={(e) => setEmailForm({ ...emailForm, headline: e.target.value })}
-                    placeholder="Optional headline banner inside email"
-                    className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white"
-                  />
+                  <div>
+                    <label className="block text-[11px] font-semibold text-gray-400 uppercase mb-1">
+                      Email Headline Banner (Optional &bull; Editable)
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={160}
+                      value={emailForm.headline}
+                      onChange={(e) => setEmailForm({ ...emailForm, headline: e.target.value })}
+                      placeholder="Headline banner displayed inside email body"
+                      className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
 
-                  <textarea
-                    required
-                    rows={5}
-                    value={emailForm.message}
-                    onChange={(e) => setEmailForm({ ...emailForm, message: e.target.value })}
-                    placeholder="Write event-specific instructions, reporting time, or venue guidance..."
-                    className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white resize-none"
-                  />
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="text-[11px] font-semibold text-gray-400 uppercase">
+                        Email Body Content (Editable) *
+                      </label>
+                      <span className="text-[10px] font-mono text-gray-400">
+                        {emailForm.message.length}/4000
+                      </span>
+                    </div>
+                    <textarea
+                      required
+                      rows={8}
+                      maxLength={4000}
+                      value={emailForm.message}
+                      onChange={(e) => setEmailForm({ ...emailForm, message: e.target.value })}
+                      placeholder="Select a template above or write custom event instructions, reporting time, or venue guidance..."
+                      className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 leading-relaxed"
+                    />
+                  </div>
+
+                  {emailForm.message.trim() && (
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowMessagePreview((p) => !p)}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300 hover:text-amber-200 cursor-pointer"
+                      >
+                        <Eye size={13} />
+                        <span>{showMessagePreview ? 'Hide Email Card Preview' : 'Preview Email Content Card'}</span>
+                      </button>
+
+                      {showMessagePreview && (
+                        <div className="p-4 rounded-xl bg-white text-slate-900 border border-amber-400/50 space-y-2 text-xs shadow-inner">
+                          <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#223668] border-b border-slate-200 pb-1.5">
+                            CROSSROADS 2k27 &bull; {activeEventMeta.name} Notice Preview
+                          </div>
+                          {emailForm.headline && (
+                            <div className="font-extrabold text-sm text-[#223668]">
+                              {emailForm.headline}
+                            </div>
+                          )}
+                          <div className="whitespace-pre-wrap leading-relaxed text-slate-700">
+                            {emailForm.message}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {emailPreview && (
                     <div className="p-3.5 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs text-emerald-200 space-y-1">

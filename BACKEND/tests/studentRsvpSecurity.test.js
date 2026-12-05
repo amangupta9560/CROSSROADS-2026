@@ -516,3 +516,11 @@ test('Legacy EventTeam member subdocuments preserve persistent deterministic mem
   assert.equal(legacyHydrated.members[0].memberId, 'MBR-4B7996028E4C');
 });
 
+test('Coordinator controller exports buildCoordinatorScopedQuery and locks queries strictly to authorized eventId', () => {
+  const { buildCoordinatorScopedQuery } = require('../controllers/coordinatorController');
+  assert.equal(typeof buildCoordinatorScopedQuery, 'function');
+  const query = buildCoordinatorScopedQuery({ event: 'hack-attempt', search: 'ALPHA' }, 'code-puzzle');
+  assert.ok(Array.isArray(query.$and));
+  assert.equal(query.$and[0].event, 'code-puzzle');
+});
+
