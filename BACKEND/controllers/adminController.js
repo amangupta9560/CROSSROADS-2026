@@ -1911,9 +1911,10 @@ const getCoordinators = async (_req, res) => {
 
 const createCoordinator = async (req, res) => {
   try {
-    const { name, email, password, eventIds = [] } = req.body || {};
+    const { name, email, mobile = '', password, eventIds = [] } = req.body || {};
     const cleanName = typeof name === 'string' ? name.trim().slice(0, 120) : '';
     const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const cleanMobile = typeof mobile === 'string' ? mobile.trim().slice(0, 30) : '';
 
     if (!cleanName) {
       return res.status(400).json({ msg: 'Coordinator name is required' });
@@ -1938,11 +1939,12 @@ const createCoordinator = async (req, res) => {
     const created = await Coordinator.create({
       name: cleanName,
       email: cleanEmail,
+      mobile: cleanMobile,
       passwordHash: Coordinator.hashPassword(password),
       role: 'coordinator',
       eventIds: evCheck.eventIds,
       isActive: true,
-      mustChangePassword: true
+      mustChangePassword: false
     });
 
     res.status(201).json({
@@ -1962,13 +1964,17 @@ const createCoordinator = async (req, res) => {
 const updateCoordinator = async (req, res) => {
   try {
     if (!ensureValidObjectId(req.params.id, res)) return;
-    const { name, eventIds, isActive } = req.body || {};
+    const { name, mobile, eventIds, isActive } = req.body || {};
     const updates = {};
 
     if (name !== undefined) {
       const cleanName = typeof name === 'string' ? name.trim().slice(0, 120) : '';
       if (!cleanName) return res.status(400).json({ msg: 'Coordinator name cannot be empty' });
       updates.name = cleanName;
+    }
+
+    if (mobile !== undefined) {
+      updates.mobile = typeof mobile === 'string' ? mobile.trim().slice(0, 30) : '';
     }
 
     if (eventIds !== undefined) {
@@ -2052,7 +2058,7 @@ const resetCoordinatorPassword = async (req, res) => {
       {
         $set: {
           passwordHash: Coordinator.hashPassword(newPassword),
-          mustChangePassword: true,
+          mustChangePassword: false,
           passwordChangedAt: new Date(),
           failedLoginAttempts: 0,
           lockUntil: null
@@ -2067,7 +2073,7 @@ const resetCoordinatorPassword = async (req, res) => {
 
     res.json({
       success: true,
-      msg: `Password reset for ${updated.name}. Coordinator must set a new password on next login.`,
+      msg: `Password updated for ${updated.name}. Coordinator can sign in directly with the Admin-set password.`,
       coordinator: updated
     });
   } catch (err) {

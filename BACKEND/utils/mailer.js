@@ -1245,6 +1245,193 @@ const generateStudentPortalInviteEmailHtml = ({
   });
 };
 
+const generateCoordinatorPortalInviteEmailHtml = ({
+  coordinator = {},
+  initialPassword = '',
+  assignedEvents = [],
+  loginUrl = `${FRONTEND_URL}/coordinator/login`
+}) => {
+  const cleanLoginUrl = escapeHtml(loginUrl || `${FRONTEND_URL}/coordinator/login`);
+  const coordName = escapeHtml(coordinator?.name || 'Event Coordinator');
+  const coordEmail = escapeHtml(coordinator?.email || '');
+  const coordMobile = escapeHtml(coordinator?.mobile || '');
+  const safeAssignedPassword = escapeHtml(initialPassword || '');
+
+  const normalizedEvents = Array.isArray(assignedEvents) && assignedEvents.length > 0
+    ? assignedEvents
+    : (Array.isArray(coordinator?.eventIds) ? coordinator.eventIds : []).map((id) => ({
+        id,
+        name: getEventDisplay(id),
+        category: 'Fest Event',
+        teamSizeRule: 'As per Rules',
+        timing: IDENTITY.festDates,
+        venue: 'HIET Ghaziabad Campus'
+      }));
+
+  const eventSummaryLabel =
+    normalizedEvents.length > 0
+      ? normalizedEvents.map((ev) => ev.name || getEventDisplay(ev.id)).join(' & ')
+      : `${BRAND_NAME} Event`;
+
+  const eventRowsHtml =
+    normalizedEvents.length > 0
+      ? normalizedEvents
+          .map(
+            (ev, idx) => `
+          <tr>
+            <td style="padding:9px 10px; border:1px solid #d9dee9; color:#475569; font-size:12px; font-weight:700; width:34px; text-align:center;">${idx + 1}</td>
+            <td style="padding:9px 10px; border:1px solid #d9dee9; color:#223668; font-size:12.5px; font-weight:800;">
+              ${escapeHtml(ev.name || getEventDisplay(ev.id))}
+              <div style="font-size:11px; font-weight:600; color:#c88c32; margin-top:2px;">
+                ${escapeHtml(ev.category || 'Fest Event')}${ev.teamSizeRule ? ` &bull; ${escapeHtml(ev.teamSizeRule)}` : ''}
+              </div>
+            </td>
+            <td style="padding:9px 10px; border:1px solid #d9dee9; color:#334155; font-size:12px; line-height:1.45;">
+              <div><strong>Schedule:</strong> ${escapeHtml(ev.timing || IDENTITY.festDates)}</div>
+              <div style="color:#475569; margin-top:2px;"><strong>Venue:</strong> ${escapeHtml(ev.venue || 'HIET Ghaziabad Campus')}</div>
+            </td>
+          </tr>`
+          )
+          .join('')
+      : `
+          <tr>
+            <td colspan="3" style="padding:10px; border:1px solid #d9dee9; text-align:center; color:#64748b; font-size:12px;">
+              Event assignment pending from Admin.
+            </td>
+          </tr>`;
+
+  const bodyHtml = `
+    <!-- Salutation -->
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${coordName}</strong>,
+    </p>
+
+    <!-- Announcement Hero Card -->
+    <div style="margin:0 0 16px; padding:16px; background-color:#f2e8d9; border:1px solid #dec8a0; border-left:4px solid #c88c32; border-radius:6px;">
+      <div style="font-size:10.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#c88c32; margin-bottom:4px;">
+        Event Coordinator Portal &bull; Official Access
+      </div>
+      <h2 style="margin:0 0 8px; font-size:17px; line-height:1.35; color:#223668; font-weight:800;">
+        Your ${BRAND_NAME} Coordinator Dashboard Is Now Active!
+      </h2>
+      <p style="margin:0; font-size:13px; line-height:1.6; color:#222222;">
+        You have been designated as an official Event Coordinator for <strong>${escapeHtml(eventSummaryLabel)}</strong> at <strong>${BRAND_NAME}</strong>, HIET Ghaziabad (${IDENTITY.festDates}). Use the portal credentials below to sign in directly, monitor live team registrations, download attendance sheets, and dispatch event-scoped notices to participants.
+      </p>
+    </div>
+
+    <!-- Credentials Box -->
+    <div style="margin:0 0 16px; padding:16px; background-color:#eff6ff; border:1.5px solid #223668; border-radius:8px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        Coordinator Dashboard Login Credentials
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff; margin-bottom:14px;">
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; width:38%; background:#f8fafc;">Portal URL</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; font-size:12px; word-break:break-all;">
+            <a href="${cleanLoginUrl}" target="_blank" style="color:#1d4ed8; font-weight:800; text-decoration:none;">${cleanLoginUrl}</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Coordinator Name</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#0f172a; font-size:12.5px; font-weight:700;">${coordName}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Login Email</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#223668; font-size:12.5px; font-weight:700; font-family:monospace; word-break:break-all;">${coordEmail}</td>
+        </tr>
+        ${
+          safeAssignedPassword
+            ? `<tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Dashboard Password</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; font-size:13px; font-weight:800; color:#b45309; font-family:monospace;">${safeAssignedPassword}</td>
+        </tr>`
+            : ''
+        }
+        ${
+          coordMobile
+            ? `<tr>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Registered Mobile</td>
+          <td style="padding:8px 10px; border:1px solid #cbd5e1; color:#0f172a; font-size:12.5px; font-weight:700; font-family:monospace;">${coordMobile}</td>
+        </tr>`
+            : ''
+        }
+      </table>
+
+      <div style="margin:0 0 14px; padding:10px 12px; background-color:#ffffff; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; line-height:1.55; color:#334155;">
+        <strong>Direct Login Access:</strong> Sign in directly using your assigned email and password above. Keep these credentials confidential—your dashboard password is managed centrally by the Fest Admin.
+      </div>
+
+      <div style="text-align:center;">
+        <a href="${cleanLoginUrl}" target="_blank" style="display:inline-block; padding:12px 28px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:0.6px;">
+          Open Coordinator Portal &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Assigned Event(s) Details -->
+    <div style="margin:0 0 16px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Assigned Event${normalizedEvents.length > 1 ? 's' : ''} &amp; Fest Schedule
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff;">
+        <thead>
+          <tr style="background:#223668; color:#ffffff;">
+            <th style="padding:8px 10px; border:1px solid #223668; text-align:center; font-size:11px; width:34px;">#</th>
+            <th style="padding:8px 10px; border:1px solid #223668; text-align:left; font-size:11px; text-transform:uppercase;">Event &amp; Team Size</th>
+            <th style="padding:8px 10px; border:1px solid #223668; text-align:left; font-size:11px; text-transform:uppercase;">Schedule &amp; Venue</th>
+          </tr>
+        </thead>
+        <tbody>${eventRowsHtml}</tbody>
+      </table>
+    </div>
+
+    <!-- Portal Features Guide -->
+    <div style="margin:0 0 16px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        What You Can Do Inside Your Coordinator Dashboard
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#f8fafc; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">1. Live Event-Scoped Registrations:</strong> View real-time registered teams, leader &amp; squad member contacts, college/branch/year breakdown, and filter by status (Pending, Verified, Checked In).
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#ffffff; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">2. Filtered Excel &amp; Portrait Attendance PDFs:</strong> Export formatted <code>.xlsx</code> sheets and print-ready A4 Portrait Attendance &amp; Verification PDF sheets for event-day desk check-in.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#f8fafc; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">3. Event-Scoped Email Notices &amp; Logs:</strong> Dispatch announcements, reporting updates, or rules reminders using predefined editable templates (Leader TO, Members CC) and track delivery status.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#ffffff; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">4. Pre-Event RSVP &amp; Confirmed Attendance:</strong> Monitor participant-wise confirmations (25 Jan – 02 Feb 2027 IST) and download RSVP-confirmed or complete attendance sheets.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:9px 12px; border:1px solid #d9dee9; background:#f8fafc; font-size:12.5px; color:#1e293b; line-height:1.5;">
+            <strong style="color:#223668;">5. Strict Read-Only Event Isolation:</strong> Your access is strictly isolated to your assigned event(s). For team edits, status overrides, or credential assistance, contact the Admin team.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div style="padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #223668; font-size:12px; line-height:1.55; color:#334155;">
+      <strong>Need Assistance?</strong> For schedule updates, extra event assignments, or registration corrections, write to <a href="mailto:${IDENTITY.email}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.email}</a> or contact our organizing desk on <a href="${IDENTITY.whatsappUrl}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.whatsappDisplay}</a>.
+    </div>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: 'COORDINATOR PORTAL ACCESS',
+    title: `${BRAND_NAME} — Event Coordinator Portal Access (${eventSummaryLabel})`,
+    accentColor: '#c88c32',
+    bodyHtml
+  });
+};
+
 module.exports = {
   BRAND_NAME,
   THEME_TAGLINE,
@@ -1267,6 +1454,7 @@ module.exports = {
   buildResponsiveEmailDocument,
   generateRegistrationConfirmationHtml,
   generateStudentPortalInviteEmailHtml,
+  generateCoordinatorPortalInviteEmailHtml,
   generateStudentOtpEmailHtml,
   generateStudentPasswordResetEmailHtml,
   generateStudentPasswordChangedEmailHtml,

@@ -12,7 +12,6 @@ import {
   FileText,
   Filter,
   Home,
-  KeyRound,
   Loader2,
   Lock,
   LogOut,
@@ -101,11 +100,6 @@ export default function CoordinatorDashboard() {
   });
   const [emailPreview, setEmailPreview] = useState(null);
   const [emailSending, setEmailSending] = useState(false);
-
-  // Voluntary or First-Login Password Update
-  const [passwordModalOpen, setPasswordModalOpen] = useState(false);
-  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
-  const [pwSaving, setPwSaving] = useState(false);
 
   const getHeaders = useCallback(() => {
     const token = sessionStorage.getItem('coordinatorToken');
@@ -485,43 +479,6 @@ export default function CoordinatorDashboard() {
     }));
   };
 
-  const handlePasswordUpdateSubmit = async (e) => {
-    e.preventDefault();
-    if (pwForm.newPassword.length < 8) {
-      toast.error('New password must be at least 8 characters');
-      return;
-    }
-    if (pwForm.newPassword !== pwForm.confirmPassword) {
-      toast.error('Passwords do not match');
-      return;
-    }
-    const cfg = getHeaders();
-    if (!cfg) return;
-    try {
-      setPwSaving(true);
-      const res = await axios.post(
-        `${backendUrl}/api/coordinator/change-password`,
-        {
-          currentPassword: pwForm.currentPassword,
-          newPassword: pwForm.newPassword
-        },
-        cfg
-      );
-      if (res.data?.token) {
-        sessionStorage.setItem('coordinatorToken', res.data.token);
-      }
-      toast.success('Password updated successfully!');
-      setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
-      setPasswordModalOpen(false);
-      setMustChangePasswordGate(false);
-      loadEventContext(selectedEventId);
-    } catch (err) {
-      toast.error(err.response?.data?.msg || 'Failed to change password');
-    } finally {
-      setPwSaving(false);
-    }
-  };
-
   const handleLogout = () => {
     sessionStorage.removeItem('coordinatorToken');
     navigate('/coordinator/login');
@@ -599,14 +556,6 @@ export default function CoordinatorDashboard() {
               <Home size={14} />
               <span>Home</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => setPasswordModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-gray-200 transition cursor-pointer"
-            >
-              <KeyRound size={14} className="text-amber-400" />
-              <span>Password</span>
-            </button>
             {!noEventAssigned && !mustChangePasswordGate && (
               <button
                 type="button"
@@ -630,49 +579,14 @@ export default function CoordinatorDashboard() {
 
         {/* Mandatory Password Gate */}
         {mustChangePasswordGate && (
-          <div className="max-w-lg mx-auto bg-slate-900/80 border border-amber-500/40 rounded-2xl p-6 sm:p-8 space-y-4">
-            <div className="flex items-center gap-2 text-amber-300 font-bold text-lg">
+          <div className="max-w-lg mx-auto bg-slate-900/80 border border-amber-500/40 rounded-2xl p-6 sm:p-8 space-y-3 text-center">
+            <div className="flex items-center justify-center gap-2 text-amber-300 font-bold text-lg">
               <Lock size={20} />
-              <span>Initial Password Change Required</span>
+              <span>Account Password Managed by Admin</span>
             </div>
             <p className="text-xs sm:text-sm text-gray-300">
-              Your account uses an initial/reset password. Please set a new private password before accessing event registrations.
+              Your coordinator portal access is managed by the Fest Admin. Please contact the organizing team if your access needs to be updated.
             </p>
-            <form onSubmit={handlePasswordUpdateSubmit} className="space-y-3">
-              <input
-                type="password"
-                required
-                placeholder="Current password"
-                value={pwForm.currentPassword}
-                onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white"
-              />
-              <input
-                type="password"
-                required
-                minLength={8}
-                placeholder="New password (min 8 characters)"
-                value={pwForm.newPassword}
-                onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white"
-              />
-              <input
-                type="password"
-                required
-                minLength={8}
-                placeholder="Confirm new password"
-                value={pwForm.confirmPassword}
-                onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white"
-              />
-              <button
-                type="submit"
-                disabled={pwSaving}
-                className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm cursor-pointer disabled:opacity-50"
-              >
-                {pwSaving ? 'Saving...' : 'Update Password & Unlock Dashboard'}
-              </button>
-            </form>
           </div>
         )}
 
@@ -1491,72 +1405,6 @@ export default function CoordinatorDashboard() {
             </div>
           )}
         </AnimatePresence>
-
-        {/* Change Password Modal */}
-        {passwordModalOpen && !mustChangePasswordGate && (
-          <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-            <form
-              onSubmit={handlePasswordUpdateSubmit}
-              className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl"
-            >
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <KeyRound size={18} className="text-amber-400" />
-                  <span>Change Coordinator Password</span>
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setPasswordModalOpen(false)}
-                  className="p-1 text-gray-400 hover:text-white cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-              <input
-                type="password"
-                required
-                placeholder="Current password"
-                value={pwForm.currentPassword}
-                onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white"
-              />
-              <input
-                type="password"
-                required
-                minLength={8}
-                placeholder="New password (min 8 characters)"
-                value={pwForm.newPassword}
-                onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white"
-              />
-              <input
-                type="password"
-                required
-                minLength={8}
-                placeholder="Confirm new password"
-                value={pwForm.confirmPassword}
-                onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white"
-              />
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPasswordModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-xs font-semibold text-gray-300 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={pwSaving}
-                  className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 cursor-pointer disabled:opacity-50"
-                >
-                  {pwSaving ? 'Saving...' : 'Update Password'}
-                </button>
-              </div>
-            </form>
-          </div>
-        )}
       </div>
     </main>
   );

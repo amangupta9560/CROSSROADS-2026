@@ -56,15 +56,17 @@ const loadCoordinatorConfigs = (customFilePath = null) => {
  * Seed coordinator accounts cleanly using bcrypt hashes.
  * Rejects duplicate emails in config and validates assigned eventIds against canonical fest events.
  * Preserves live admin assignments & updated user passwords unless forceReset is true.
+ * When prune is true, deletes stale/dummy coordinator accounts whose email is not in entries.
  */
-const seedCoordinators = async (entries, { forceReset = false } = {}) => {
+const seedCoordinators = async (entries, { forceReset = false, prune = false } = {}) => {
   const validEvents = new Set(Coordinator.VALID_EVENT_IDS);
   const seenEmails = new Set();
-  const summary = { created: 0, updated: 0, skipped: 0, accounts: [] };
+  const summary = { created: 0, updated: 0, skipped: 0, pruned: 0, accounts: [] };
 
   for (const item of entries) {
     const name = String(item?.name || '').trim();
     const email = String(item?.email || '').trim().toLowerCase();
+    const mobile = String(item?.mobile || '').trim().slice(0, 30);
     const role = item?.role === 'coordinator' || !item?.role ? 'coordinator' : null;
     const rawPassword = String(item?.password || process.env.COORDINATOR_DEFAULT_PASSWORD || '');
 
@@ -98,13 +100,15 @@ const seedCoordinators = async (entries, { forceReset = false } = {}) => {
     }
 
     const passwordHash = Coordinator.hashPassword(rawPassword);
+    const mustChangePassword = Boolean(item?.mustChangePassword);
 
     if (existing && forceReset) {
       existing.name = name;
+      existing.mobile = mobile;
       existing.passwordHash = passwordHash;
       existing.eventIds = cleanEventIds;
       existing.isActive = true;
-      existing.mustChangePassword = true;
+      existing.mustChangePassword = mustChangePassword;
       existing.failedLoginAttempts = 0;
       existing.lockUntil = null;
       existing.passwordChangedAt = new Date();
@@ -115,15 +119,21 @@ const seedCoordinators = async (entries, { forceReset = false } = {}) => {
       const created = await Coordinator.create({
         name,
         email,
+        mobile,
         passwordHash,
         role: 'coordinator',
         eventIds: cleanEventIds,
         isActive: true,
-        mustChangePassword: true
+        mustChangePassword
       });
       summary.created += 1;
       summary.accounts.push({ email: created.email, status: 'created', eventIds: created.eventIds });
     }
+  }
+
+  if (prune && seenEmails.size > 0) {
+    const pruneRes = await Coordinator.deleteMany({ email: { $nin: Array.from(seenEmails) } });
+    summary.pruned = pruneRes?.deletedCount || 0;
   }
 
   return summary;
@@ -140,14 +150,15 @@ if (require.main === module) {
       const fileIdx = process.argv.indexOf('--file');
       const customFile = fileIdx !== -1 ? process.argv[fileIdx + 1] : null;
       const forceReset = process.argv.includes('--force');
+      const prune = process.argv.includes('--prune');
 
       const configs = loadCoordinatorConfigs(customFile);
       await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000, family: 4 });
       await Coordinator.createIndexes();
 
-      const res = await seedCoordinators(configs, { forceReset });
+      const res = await seedCoordinators(configs, { forceReset, prune });
       console.log(
-        `Coordinator seed complete — Created: ${res.created}, Reset: ${res.updated}, Preserved existing: ${res.skipped}`
+        `Coordinator seed complete — Created: ${res.created}, Reset: ${res.updated}, Preserved existing: ${res.skipped}, Pruned stale: ${res.pruned}`
       );
       await mongoose.disconnect();
       process.exit(0);

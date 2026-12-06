@@ -22,6 +22,7 @@ const { resolveAuthorizedEvent } = require('../middleware/coordinatorAuth');
 const {
   generateRegistrationConfirmationHtml,
   generateStudentPortalInviteEmailHtml,
+  generateCoordinatorPortalInviteEmailHtml,
   generateRsvpCampaignEmailHtml,
   generateRsvpConfirmationEmailHtml,
   generateStudentPasswordChangedEmailHtml
@@ -522,5 +523,30 @@ test('Coordinator controller exports buildCoordinatorScopedQuery and locks queri
   const query = buildCoordinatorScopedQuery({ event: 'hack-attempt', search: 'ALPHA' }, 'code-puzzle');
   assert.ok(Array.isArray(query.$and));
   assert.equal(query.$and[0].event, 'code-puzzle');
+});
+
+test('Coordinator portal invite email builder renders direct credentials and events without password-reset prompts', () => {
+  const html = generateCoordinatorPortalInviteEmailHtml({
+    coordinator: {
+      name: 'Sample Coordinator',
+      email: 'coord@example.com',
+      mobile: '9876543210',
+      mustChangePassword: false,
+      eventIds: ['dance-competition', 'cultural-events']
+    },
+    initialPassword: 'Sample@9876',
+    assignedEvents: [
+      { id: 'dance-competition', name: 'Dance Competition (Solo)', category: 'Cultural', teamSizeRule: 'Solo (1 Member)' },
+      { id: 'cultural-events', name: 'Cultural Event (Group Dance)', category: 'Cultural', teamSizeRule: '1 – 4 Members' }
+    ]
+  });
+  assert.ok(html.includes('/coordinator/login'));
+  assert.ok(html.includes('coord@example.com'));
+  assert.ok(html.includes('Sample@9876'));
+  assert.ok(html.includes('Dashboard Password'));
+  assert.ok(html.includes('Dance Competition (Solo)'));
+  assert.ok(html.includes('Cultural Event (Group Dance)'));
+  assert.equal(html.includes('Mandatory First-Login Security Step'), false);
+  assert.equal(html.includes('Initial Password'), false);
 });
 

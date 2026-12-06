@@ -306,7 +306,7 @@ export default function CoordinatorsAdminPanel({
 
           <div>
             <label className="block text-xs font-semibold text-gray-300 uppercase mb-1.5">
-              Initial Password (Must change on 1st login) *
+              Dashboard Password (Fixed by Admin) *
             </label>
             <input
               type="password"
@@ -582,7 +582,7 @@ export default function CoordinatorsAdminPanel({
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Lock size={18} className="text-amber-400" />
-                <span>Reset Temporary Password</span>
+                <span>Update Coordinator Password</span>
               </h3>
               <button
                 type="button"
@@ -593,7 +593,7 @@ export default function CoordinatorsAdminPanel({
               </button>
             </div>
             <p className="text-xs text-gray-400">
-              Set a new temporary password for <strong className="text-white">{resetModalCoord.name}</strong> ({resetModalCoord.email}). They will be forced to change it on next login.
+              Set a new dashboard password for <strong className="text-white">{resetModalCoord.name}</strong> ({resetModalCoord.email}). They will sign in directly using this Admin-set password.
             </p>
             <input
               type="password"
@@ -601,7 +601,7 @@ export default function CoordinatorsAdminPanel({
               minLength={6}
               value={resetPasswordInput}
               onChange={(e) => setResetPasswordInput(e.target.value)}
-              placeholder="Enter new temporary password (min 6 chars)"
+              placeholder="Enter new dashboard password (min 6 chars)"
               className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500"
             />
             <div className="flex justify-end gap-2.5">
@@ -617,7 +617,7 @@ export default function CoordinatorsAdminPanel({
                 disabled={saving}
                 className="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
               >
-                {saving ? 'Resetting...' : 'Reset Password'}
+                {saving ? 'Updating...' : 'Update Password'}
               </button>
             </div>
           </form>

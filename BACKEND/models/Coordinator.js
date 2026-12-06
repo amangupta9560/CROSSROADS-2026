@@ -38,6 +38,12 @@ const coordinatorSchema = new mongoose.Schema(
       lowercase: true,
       trim: true
     },
+    mobile: {
+      type: String,
+      trim: true,
+      default: '',
+      maxlength: 30
+    },
     passwordHash: {
       type: String,
       required: true,
@@ -65,7 +71,7 @@ const coordinatorSchema = new mongoose.Schema(
     },
     mustChangePassword: {
       type: Boolean,
-      default: true
+      default: false
     },
     failedLoginAttempts: {
       type: Number,

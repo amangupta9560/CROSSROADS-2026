@@ -9,6 +9,7 @@
     "dev": "nodemon index.js",
     "seed:admin": "node utils/seedAdmin.js",
     "seed:coordinators": "node utils/seedCoordinators.js",
+    "send:coordinator-onboarding": "node utils/sendCoordinatorOnboardingEmails.js",
     "migrate:students": "node utils/migrateStudentAccounts.js",
     "send:onboarding": "node utils/sendStudentOnboardingEmails.js"
   },

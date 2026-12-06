@@ -11,6 +11,7 @@ const emailLogSchema = new mongoose.Schema({
       'registration_report',
       'daily_scheduled_report',
       'manual_resend',
+      'coordinator_portal_onboarding',
       'student_portal_onboarding',
       'student_otp',
       'student_password_changed',

@@ -7,6 +7,7 @@ module.exports = [
   {
     name: 'Code Puzzle Coordinator',
     email: 'coord.codepuzzle@example.com',
+    mobile: '9876543210',
     password: 'CHANGE_ME_INITIAL_PASSWORD',
     eventIds: ['code-puzzle'],
     role: 'coordinator'
@@ -14,6 +15,7 @@ module.exports = [
   {
     name: 'Technical Lead Coordinator',
     email: 'coord.tech@example.com',
+    mobile: '9876543211',
     password: 'CHANGE_ME_INITIAL_PASSWORD',
     eventIds: ['project-exhibition', 'robo-race'],
     role: 'coordinator'

@@ -44,6 +44,7 @@ const sanitizeSafeCoordinator = (coord) => ({
   id: coord._id?.toString?.() || coord.id,
   name: coord.name,
   email: coord.email,
+  mobile: coord.mobile || '',
   role: 'coordinator',
   eventIds: Array.isArray(coord.eventIds) ? coord.eventIds : [],
   mustChangePassword: Boolean(coord.mustChangePassword)
@@ -160,46 +161,11 @@ const getCoordinatorProfile = async (req, res) => {
 };
 
 // POST /api/coordinator/change-password
-const changeCoordinatorPassword = async (req, res) => {
-  try {
-    const { currentPassword, newPassword } = req.body || {};
-
-    if (typeof currentPassword !== 'string' || typeof newPassword !== 'string') {
-      return res.status(400).json({ msg: 'Current and new passwords are required' });
-    }
-    if (newPassword.length < 8 || newPassword.length > 128) {
-      return res.status(400).json({ msg: 'New password must be between 8 and 128 characters' });
-    }
-    if (currentPassword === newPassword) {
-      return res.status(400).json({ msg: 'New password must be different from your current password' });
-    }
-
-    const coord = await Coordinator.findOne({ _id: req.coordinator.id, isActive: true }).select('+passwordHash');
-    if (!coord) {
-      return res.status(404).json({ msg: 'Coordinator account not found' });
-    }
-    if (!coord.verifyPassword(currentPassword)) {
-      return res.status(401).json({ msg: 'Current password is incorrect' });
-    }
-
-    coord.passwordHash = Coordinator.hashPassword(newPassword);
-    coord.mustChangePassword = false;
-    coord.passwordChangedAt = new Date();
-    coord.failedLoginAttempts = 0;
-    coord.lockUntil = null;
-    await coord.save();
-
-    const freshToken = signCoordinatorToken(coord);
-    return res.json({
-      msg: 'Password updated successfully',
-      token: freshToken,
-      coordinator: sanitizeSafeCoordinator(coord),
-      assignedEvents: formatAssignedEventsMeta(coord.eventIds)
-    });
-  } catch (err) {
-    console.error('Coordinator change password error:', err);
-    return res.status(500).json({ msg: 'Failed to update password' });
-  }
+const changeCoordinatorPassword = async (_req, res) => {
+  return res.status(403).json({
+    code: 'PASSWORD_CHANGE_DISABLED',
+    msg: 'Coordinator passwords are managed exclusively by the Fest Admin and cannot be changed from this portal.'
+  });
 };
 
 // GET /api/coordinator/dashboard

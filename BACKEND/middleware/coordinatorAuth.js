@@ -27,7 +27,7 @@ const protectCoordinator = async (req, res, next) => {
     }
 
     const coordinator = await Coordinator.findOne({ _id: decoded.id, isActive: true })
-      .select('_id name email role eventIds mustChangePassword passwordChangedAt')
+      .select('_id name email mobile role eventIds mustChangePassword passwordChangedAt')
       .lean();
 
     if (!coordinator || coordinator.role !== 'coordinator') {
@@ -46,6 +46,7 @@ const protectCoordinator = async (req, res, next) => {
       id: coordinator._id.toString(),
       name: coordinator.name,
       email: coordinator.email,
+      mobile: coordinator.mobile || '',
       role: coordinator.role,
       eventIds: Array.isArray(coordinator.eventIds) ? coordinator.eventIds : [],
       mustChangePassword: Boolean(coordinator.mustChangePassword)
