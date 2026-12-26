@@ -3,9 +3,12 @@ const {
   registerEventTeam,
   checkRegistrationAvailability,
   reportClientRegistrationIssue,
-  getPublicSettings
+  getPublicSettings,
+  uploadProfilePhoto,
+  deleteProfilePhoto
 } = require('../controllers/eventRegisterController');
 const { createRateLimiter } = require('../middleware/rateLimit');
+const { createProfilePhotoUploadMiddleware } = require('../utils/cloudinaryUpload');
 
 const router = express.Router();
 
@@ -15,8 +18,12 @@ const registerLimiter = createRateLimiter({
   message: 'High registration traffic from your network. Please wait a few seconds and retry.'
 });
 
+const handlePhotoUpload = createProfilePhotoUploadMiddleware({ errorKey: 'message' });
+
 router.get('/settings', getPublicSettings);
 router.post('/check-availability', registerLimiter, checkRegistrationAvailability);
+router.post('/upload-photo', registerLimiter, handlePhotoUpload, uploadProfilePhoto);
+router.post('/delete-photo', registerLimiter, deleteProfilePhoto);
 router.post('/event-register', registerLimiter, registerEventTeam);
 router.post('/log-registration-issue', registerLimiter, reportClientRegistrationIssue);
 

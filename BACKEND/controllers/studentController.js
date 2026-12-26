@@ -33,6 +33,11 @@ const {
   computeStudentDisplayRsvpStatus,
   validateParticipantFields
 } = require('../utils/rsvpDomain');
+const {
+  uploadProfilePhotoToCloudinary,
+  deleteCloudinaryAsset,
+  validateImageMagicBytes
+} = require('../utils/cloudinaryUpload');
 
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_DURATION_MS = 15 * 60 * 1000;
@@ -42,6 +47,20 @@ const OTP_COOLDOWN_MS = 45 * 1000;
 const MAX_OTP_ATTEMPTS = 5;
 
 const escapeRegex = (str) => String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const findMemberIndexById = (members = [], targetId = '') => {
+  const cleanId = String(targetId || '').trim();
+  if (!cleanId) return -1;
+  return members.findIndex((m) => {
+    if (!m) return false;
+    if (m.memberId && String(m.memberId).trim() === cleanId) return true;
+    if (m._id && m._id.toString() === cleanId) return true;
+    if (m._id && `MBR-${m._id.toString().slice(-12).toUpperCase()}` === cleanId.toUpperCase()) {
+      return true;
+    }
+    return false;
+  });
+};
 
 const dispatchMailWithUrgentTimeout = async (payload) => {
   const queued = await enqueueEmail(payload, { sendImmediately: false, isManual: true });
@@ -841,7 +860,8 @@ const getStudentRegistrationDetails = async (req, res) => {
           mobile: m.mobile,
           college: m.college || team.college || '',
           course: m.course || team.course || '',
-          year: m.year || team.year || ''
+          year: m.year || team.year || '',
+          photo: m.photo || ''
         })),
         canModifyMembers,
         lockReason,
@@ -913,7 +933,8 @@ const getStudentTeamMembers = async (req, res) => {
         mobile: m.mobile,
         college: m.college || team.college || '',
         course: m.course || team.course || '',
-        year: m.year || team.year || ''
+        year: m.year || team.year || '',
+        photo: m.photo || ''
       }))
     });
   } catch (err) {
@@ -952,15 +973,7 @@ const updateStudentTeamMember = async (req, res) => {
       return res.status(403).json({ msg: 'Team leader profile cannot be modified from team member management.' });
     }
 
-    const memberIndex = team.members.findIndex((m) => {
-      if (!m) return false;
-      if (m.memberId && String(m.memberId).trim() === targetId) return true;
-      if (m._id && m._id.toString() === targetId) return true;
-      if (m._id && `MBR-${m._id.toString().slice(-12).toUpperCase()}` === targetId.toUpperCase()) {
-        return true;
-      }
-      return false;
-    });
+    const memberIndex = findMemberIndexById(team.members, targetId);
     if (memberIndex === -1) {
       return res.status(404).json({ msg: 'Team member record not found' });
     }
@@ -1087,15 +1100,7 @@ const removeStudentTeamMember = async (req, res) => {
       return res.status(403).json({ msg: 'Team leader cannot be removed.' });
     }
 
-    const memberIndex = team.members.findIndex((m) => {
-      if (!m) return false;
-      if (m.memberId && String(m.memberId).trim() === targetId) return true;
-      if (m._id && m._id.toString() === targetId) return true;
-      if (m._id && `MBR-${m._id.toString().slice(-12).toUpperCase()}` === targetId.toUpperCase()) {
-        return true;
-      }
-      return false;
-    });
+    const memberIndex = findMemberIndexById(team.members, targetId);
     if (memberIndex === -1) {
       return res.status(404).json({ msg: 'Team member not found' });
     }
@@ -1148,6 +1153,172 @@ const removeStudentTeamMember = async (req, res) => {
   } catch (err) {
     console.error('[Student Remove Member Error]', err);
     return res.status(500).json({ msg: 'Failed to remove team member' });
+  }
+};
+
+// POST /api/student/leader/photo
+const updateStudentLeaderPhoto = async (req, res) => {
+  try {
+    if (!req.file || !req.file.buffer?.length) {
+      return res.status(400).json({ msg: 'Please choose an image file to upload' });
+    }
+
+    const magic = validateImageMagicBytes(req.file.buffer);
+    if (!magic.valid) {
+      return res.status(400).json({
+        msg: 'Invalid image file signature. Please upload a valid JPG, PNG, or WEBP photo.'
+      });
+    }
+
+    const account = await StudentAccount.findById(req.student.id).lean();
+    if (!account) {
+      return res.status(404).json({ msg: 'Student account not found' });
+    }
+
+    const activeTeams = await EventTeam.find({
+      _id: { $in: account.authorizedRegistrationIds || [] },
+      'leader.email': account.email,
+      status: { $ne: 'rejected' }
+    })
+      .select('_id leader.photo leader.photoPublicId')
+      .lean();
+
+    if (activeTeams.length === 0) {
+      return res.status(403).json({
+        msg: 'No active non-rejected registration found to update your profile photo.'
+      });
+    }
+
+    const uploaded = await uploadProfilePhotoToCloudinary(req.file.buffer, { role: 'leader' });
+    const oldPublicIds = [
+      ...new Set(
+        activeTeams
+          .map((t) => String(t.leader?.photoPublicId || '').trim())
+          .filter((pid) => pid && pid !== uploaded.publicId)
+      )
+    ];
+
+    const teamIds = activeTeams.map((t) => t._id);
+    await EventTeam.updateMany(
+      { _id: { $in: teamIds } },
+      {
+        $set: {
+          'leader.photo': uploaded.url,
+          'leader.photoPublicId': uploaded.publicId
+        }
+      }
+    );
+
+    if (oldPublicIds.length > 0) {
+      Promise.all(
+        oldPublicIds.map(async (pid) => {
+          const stillUsed = await EventTeam.exists({
+            $or: [{ 'leader.photoPublicId': pid }, { 'members.photoPublicId': pid }]
+          });
+          if (!stillUsed) {
+            await deleteCloudinaryAsset(pid).catch(() => {});
+          }
+        })
+      ).catch(() => {});
+    }
+
+    return res.json({
+      success: true,
+      photo: uploaded.url,
+      photoPublicId: uploaded.publicId,
+      msg: 'Your profile photo has been updated.'
+    });
+  } catch (err) {
+    console.error('[Student Leader Photo Update Error]', err);
+    return res.status(500).json({ msg: 'Failed to update profile photo. Please try again.' });
+  }
+};
+
+// POST /api/student/registrations/:id/members/:memberId/photo
+const updateStudentMemberPhoto = async (req, res) => {
+  try {
+    if (!req.file || !req.file.buffer?.length) {
+      return res.status(400).json({ msg: 'Please choose an image file to upload' });
+    }
+
+    const magic = validateImageMagicBytes(req.file.buffer);
+    if (!magic.valid) {
+      return res.status(400).json({
+        msg: 'Invalid image file signature. Please upload a valid JPG, PNG, or WEBP photo.'
+      });
+    }
+
+    const team = await authorizeStudentRegistration(req, res, req.params.id);
+    if (!team) return;
+
+    if (team.status === 'rejected') {
+      return res.status(403).json({ msg: 'Rejected registrations cannot be modified.' });
+    }
+    if (isSoloEvent(team.event)) {
+      return res.status(400).json({ msg: 'Solo event registrations do not have team members.' });
+    }
+
+    await ensureTeamMembersHaveStableIds(team);
+
+    const targetId = String(req.params.memberId || '').trim();
+    if (!targetId || targetId.toUpperCase() === 'LEADER') {
+      return res.status(403).json({
+        msg: 'Use the Team Leader photo updater to change your own profile photo.'
+      });
+    }
+
+    const memberIndex = findMemberIndexById(team.members, targetId);
+    if (memberIndex === -1) {
+      return res.status(404).json({ msg: 'Team member record not found' });
+    }
+
+    const uploaded = await uploadProfilePhotoToCloudinary(req.file.buffer, { role: 'member' });
+    const targetMember = team.members[memberIndex];
+    const oldPublicId = String(targetMember.photoPublicId || '').trim();
+    const oldPhotoUrl = String(targetMember.photo || '').trim();
+
+    targetMember.photo = uploaded.url;
+    targetMember.photoPublicId = uploaded.publicId;
+    await team.save();
+
+    if (oldPublicId && oldPublicId !== uploaded.publicId) {
+      deleteCloudinaryAsset(oldPublicId).catch(() => {});
+    }
+
+    await TeamModificationLog.create({
+      registrationId: team._id,
+      teamId: team.teamId,
+      eventId: team.event,
+      participantId: targetMember.memberId,
+      modificationType: 'member_edited',
+      previousData: { photo: oldPhotoUrl },
+      updatedData: { photo: uploaded.url },
+      modifiedBy: req.student.email,
+      modifiedByRole: 'student_leader',
+      modificationReason: `Updated profile photo for ${targetMember.name} via Student Dashboard`,
+      modifiedAt: new Date()
+    }).catch(() => {});
+
+    return res.json({
+      success: true,
+      photo: uploaded.url,
+      photoPublicId: uploaded.publicId,
+      member: {
+        _id: targetMember._id?.toString?.() || '',
+        memberId: targetMember.memberId,
+        name: targetMember.name,
+        email: targetMember.email,
+        mobile: targetMember.mobile,
+        college: targetMember.college || team.college || '',
+        course: targetMember.course || team.course || '',
+        year: targetMember.year || team.year || '',
+        photo: targetMember.photo
+      },
+      msg: `Profile photo updated for ${targetMember.name}.`
+    });
+  } catch (err) {
+    console.error('[Student Member Photo Update Error]', err);
+    return res.status(500).json({ msg: 'Failed to update member profile photo. Please try again.' });
   }
 };
 
@@ -1292,6 +1463,8 @@ module.exports = {
   getStudentTeamMembers,
   updateStudentTeamMember,
   removeStudentTeamMember,
+  updateStudentLeaderPhoto,
+  updateStudentMemberPhoto,
   getStudentAnnouncements,
   getStudentEventSchedule
 };

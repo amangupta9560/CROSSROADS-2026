@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import {
   AlertTriangle,
   Building,
+  Camera,
   Edit3,
   GraduationCap,
   History,
@@ -19,6 +20,7 @@ import {
 } from 'lucide-react';
 import { COLLEGES, COURSES, YEARS } from '../registration/registrationData.js';
 import { resolveCollegeFormState, studentApi } from '../../utils/studentApi.js';
+import { prepareImageForUpload } from '../../utils/imageUpload.js';
 
 export default function StudentTeamManagement({
   registration,
@@ -39,6 +41,10 @@ export default function StudentTeamManagement({
 
   const [removingMember, setRemovingMember] = useState(null);
   const [removeLoading, setRemoveLoading] = useState(false);
+
+  const [uploadingPhotoKey, setUploadingPhotoKey] = useState('');
+  const [photoTargetMember, setPhotoTargetMember] = useState(null);
+  const memberPhotoInputRef = useRef(null);
 
   if (!registration) return null;
 
@@ -122,9 +128,53 @@ export default function StudentTeamManagement({
   };
 
   const wouldViolateMinSize = teamSize - 1 < minSize;
+  const isRejectedTeam = registration.status === 'rejected';
+
+  const triggerMemberPhotoPick = (member) => {
+    if (!member || isRejectedTeam || uploadingPhotoKey) return;
+    setPhotoTargetMember(member);
+    memberPhotoInputRef.current?.click();
+  };
+
+  const handleMemberPhotoFileChange = async (e) => {
+    const rawFile = e.target.files?.[0];
+    e.target.value = '';
+    const target = photoTargetMember;
+    if (!rawFile || !target) return;
+
+    const memberIdentifier = target.memberId || target._id;
+    setUploadingPhotoKey(memberIdentifier);
+    try {
+      const prepared = await prepareImageForUpload(rawFile);
+      const body = new FormData();
+      body.append('photo', prepared);
+      const res = await studentApi.post(
+        `/api/student/registrations/${registrationId}/members/${memberIdentifier}/photo`,
+        body,
+        { timeout: 30000 }
+      );
+      const nextPhoto = res.data?.photo || '';
+      if (editingMember && (editingMember.memberId || editingMember._id) === memberIdentifier) {
+        setEditingMember((prev) => (prev ? { ...prev, photo: nextPhoto } : prev));
+      }
+      toast.success(res.data?.msg || `Profile photo updated for ${target.name}.`);
+      onUpdated?.();
+    } catch (err) {
+      toast.error(err.response?.data?.msg || err.message || 'Unable to update member photo.');
+    } finally {
+      setUploadingPhotoKey('');
+    }
+  };
 
   return (
     <div className="space-y-5">
+      <input
+        ref={memberPhotoInputRef}
+        type="file"
+        accept="image/jpeg,image/jpg,image/png,image/webp"
+        onChange={handleMemberPhotoFileChange}
+        className="sr-only"
+      />
       {/* Header Card */}
       <div className="bg-white border border-[#223668]/15 rounded-2xl p-5 sm:p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -183,13 +233,29 @@ export default function StudentTeamManagement({
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#223668]/12">
-                    <span className="inline-flex items-center gap-2 font-bold text-sm text-[#223668]">
-                      <span className="w-6 h-6 rounded-md bg-[#223668] text-white text-xs font-mono flex items-center justify-center">
-                        #{idx + 2}
-                      </span>
+                    <span className="inline-flex items-center gap-2.5 font-bold text-sm text-[#223668] min-w-0">
+                      {member.photo ? (
+                        <a
+                          href={member.photo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shrink-0"
+                          title="View full member photo"
+                        >
+                          <img
+                            src={member.photo}
+                            alt={member.name}
+                            className="w-11 h-11 rounded-xl object-cover border-2 border-[#c88c32]/60 shrink-0 bg-white"
+                          />
+                        </a>
+                      ) : (
+                        <span className="w-11 h-11 rounded-xl bg-[#223668] text-white text-xs font-mono flex items-center justify-center shrink-0">
+                          #{idx + 2}
+                        </span>
+                      )}
                       <span className="truncate">{member.name}</span>
                     </span>
-                    <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-white border border-[#223668]/15 text-[#176b9b]">
+                    <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-white border border-[#223668]/15 text-[#176b9b] shrink-0">
                       Member
                     </span>
                   </div>
@@ -216,7 +282,20 @@ export default function StudentTeamManagement({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-[#223668]/10">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#223668]/10">
+                  <button
+                    type="button"
+                    disabled={isRejectedTeam || uploadingPhotoKey === (member.memberId || member._id)}
+                    onClick={() => triggerMemberPhotoPick(member)}
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white text-xs font-bold transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                  >
+                    {uploadingPhotoKey === (member.memberId || member._id) ? (
+                      <Loader2 size={13} className="animate-spin" />
+                    ) : (
+                      <Camera size={13} />
+                    )}
+                    <span>{member.photo ? 'Change Photo' : 'Upload Photo'}</span>
+                  </button>
                   <button
                     type="button"
                     disabled={!canModifyMembers}
@@ -224,7 +303,7 @@ export default function StudentTeamManagement({
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#223668] hover:bg-[#16254b] text-white text-xs font-bold transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <Edit3 size={13} />
-                    <span>Edit Member</span>
+                    <span>Edit Details</span>
                   </button>
                   <button
                     type="button"
@@ -306,6 +385,40 @@ export default function StudentTeamManagement({
                 </button>
               </div>
               <form onSubmit={handleSaveEdit} className="p-5 space-y-3.5 overflow-y-auto">
+                <div className="p-3 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {editingMember.photo ? (
+                      <img
+                        src={editingMember.photo}
+                        alt={editingMember.name}
+                        className="w-12 h-12 rounded-xl object-cover border border-[#c88c32]/60 shrink-0"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-xl bg-[#223668]/10 text-[#223668] font-bold flex items-center justify-center shrink-0">
+                        {String(editingMember.name || 'M').charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-[#223668] truncate">Member Profile Photo</div>
+                      <div className="text-[11px] text-[#64748b] truncate">
+                        {editingMember.photo ? 'Auto-cropped & compressed via Cloudinary' : 'No photo uploaded yet'}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={isRejectedTeam || uploadingPhotoKey === (editingMember.memberId || editingMember._id)}
+                    onClick={() => triggerMemberPhotoPick(editingMember)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white text-xs font-bold cursor-pointer disabled:opacity-50 shrink-0"
+                  >
+                    {uploadingPhotoKey === (editingMember.memberId || editingMember._id) ? (
+                      <Loader2 size={13} className="animate-spin" />
+                    ) : (
+                      <Camera size={13} />
+                    )}
+                    <span>{editingMember.photo ? 'Change Photo' : 'Upload Photo'}</span>
+                  </button>
+                </div>
                 <div>
                   <label className="text-[11px] font-bold uppercase text-[#223668] block mb-1">Full Name *</label>
                   <input

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -6,6 +6,7 @@ import {
   Award,
   Bell,
   Calendar,
+  Camera,
   CheckCircle2,
   ClipboardList,
   ExternalLink,
@@ -17,6 +18,7 @@ import {
   KeyRound,
   LayoutDashboard,
   Linkedin,
+  Loader2,
   Lock,
   LogOut,
   Mail,
@@ -35,6 +37,7 @@ import {
 } from 'lucide-react';
 import SeoHead from '../common/SeoHead.jsx';
 import { eventsList } from '../events/eventsData.js';
+import { prepareImageForUpload } from '../../utils/imageUpload.js';
 import {
   clearStudentSession,
   evaluatePasswordRules,
@@ -106,9 +109,11 @@ export default function StudentDashboard() {
   const [announcements, setAnnouncements] = useState([]);
   const [scheduleData, setScheduleData] = useState(null);
 
-  // Account Settings Password Change
+  // Account Settings Password Change & Profile Photo Upload
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
   const [pwSaving, setPwSaving] = useState(false);
+  const [leaderPhotoUploading, setLeaderPhotoUploading] = useState(false);
+  const leaderPhotoInputRef = useRef(null);
 
   const handleAuthRedirect = useCallback(
     (err) => {
@@ -247,6 +252,90 @@ export default function StudentDashboard() {
     }
   };
 
+  const handleLeaderPhotoChange = async (e) => {
+    const rawFile = e.target.files?.[0];
+    e.target.value = '';
+    if (!rawFile || leaderPhotoUploading) return;
+
+    setLeaderPhotoUploading(true);
+    try {
+      const prepared = await prepareImageForUpload(rawFile);
+      const body = new FormData();
+      body.append('photo', prepared);
+      const res = await studentApi.post('/api/student/leader/photo', body, {
+        timeout: 30000
+      });
+      toast.success(res.data?.msg || 'Your profile photo has been updated.');
+      await loadDashboardCore({ silent: true });
+      if (selectedRegId) {
+        await loadSelectedRegistrationDetails(selectedRegId);
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.msg || err.message || 'Unable to update profile photo.');
+    } finally {
+      setLeaderPhotoUploading(false);
+    }
+  };
+
+  const renderLeaderPhotoCard = (compact = false) => (
+    <div
+      className={`rounded-xl bg-[#f5f6fa] border border-[#223668]/15 flex flex-wrap items-center justify-between gap-3 ${
+        compact ? 'p-3.5' : 'p-4'
+      }`}
+    >
+      <div className="flex items-center gap-3 min-w-0">
+        {leaderPhotoUrl ? (
+          <a
+            href={leaderPhotoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0"
+            title="View full profile photo"
+          >
+            <img
+              src={leaderPhotoUrl}
+              alt={leaderName}
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border-2 border-[#c88c32]/70 shadow-xs bg-white"
+            />
+          </a>
+        ) : (
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#223668] text-[#dec8a0] font-extrabold text-lg flex items-center justify-center shrink-0">
+            {String(leaderName || 'L').charAt(0).toUpperCase()}
+          </div>
+        )}
+        <div className="min-w-0">
+          <div className="text-xs font-extrabold text-[#223668] truncate">
+            {leaderName}
+          </div>
+          <div className="text-[11px] text-[#64748b] truncate">
+            {leaderPhotoUrl
+              ? 'Leader profile photo uploaded (auto-cropped & compressed)'
+              : 'No profile photo uploaded yet'}
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        disabled={leaderPhotoUploading}
+        onClick={() => leaderPhotoInputRef.current?.click()}
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#223668] hover:bg-[#16254b] text-white text-xs font-bold transition cursor-pointer disabled:opacity-50 shrink-0"
+      >
+        {leaderPhotoUploading ? (
+          <>
+            <Loader2 size={14} className="animate-spin" />
+            <span>Uploading...</span>
+          </>
+        ) : (
+          <>
+            <Camera size={14} />
+            <span>{leaderPhotoUrl ? 'Change My Photo' : 'Upload My Photo'}</span>
+          </>
+        )}
+      </button>
+    </div>
+  );
+
   const registrations = useMemo(() => dashboardData?.registrations || [], [dashboardData]);
   const activeSummary = useMemo(
     () => registrations.find((r) => r._id === selectedRegId) || registrations[0] || null,
@@ -257,6 +346,7 @@ export default function StudentDashboard() {
   const activeRsvp = regDetail?.rsvp || null;
   const socialLinks = dashboardData?.socialLinks || {};
   const leaderName = activeReg?.leader?.name || dashboardData?.student?.email || 'Team Leader';
+  const leaderPhotoUrl = activeReg?.leader?.photo || activeSummary?.leader?.photo || '';
   const activeEventRulesPdf = useMemo(() => {
     if (!activeReg?.event) return null;
     const match = eventsList.find(
@@ -307,6 +397,14 @@ export default function StudentDashboard() {
         robots="noindex, nofollow"
       />
 
+      <input
+        ref={leaderPhotoInputRef}
+        type="file"
+        accept="image/jpeg,image/jpg,image/png,image/webp"
+        onChange={handleLeaderPhotoChange}
+        className="sr-only"
+      />
+
       {/* Sticky Branded Header */}
       <header className="sticky top-0 z-30 bg-[#151f38] text-white border-b-2 border-[#c88c32] shadow-md">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
@@ -319,6 +417,13 @@ export default function StudentDashboard() {
             >
               <Menu size={18} />
             </button>
+            {leaderPhotoUrl && (
+              <img
+                src={leaderPhotoUrl}
+                alt={leaderName}
+                className="w-9 h-9 rounded-lg object-cover border border-[#dec8a0]/60 shrink-0 hidden sm:block"
+              />
+            )}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <span className="lc-font-display font-black tracking-tight text-sm sm:text-lg text-white whitespace-nowrap">
@@ -569,7 +674,9 @@ export default function StudentDashboard() {
                       You have <strong>{registrations.length}</strong> authorized event registration(s). Use this portal to manage team members before lock deadlines and complete pre-event RSVP confirmation.
                     </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+                    <div className="mt-4">{renderLeaderPhotoCard(true)}</div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
                       <div className="p-4 rounded-xl bg-[#f5f6fa] border border-[#223668]/12">
                         <span className="text-[10px] font-bold uppercase text-[#64748b] block">Active Team ID</span>
                         <span className="font-mono font-extrabold text-[#223668] text-base">
@@ -723,6 +830,35 @@ export default function StudentDashboard() {
                             <h3 className="font-extrabold text-[#223668] uppercase tracking-wider text-xs pb-1 border-b border-[#223668]/12">
                               {activeReg.isSolo ? 'Participant Information' : 'Team Leader Information'}
                             </h3>
+                            <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                {leaderPhotoUrl ? (
+                                  <a href={leaderPhotoUrl} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                                    <img
+                                      src={leaderPhotoUrl}
+                                      alt={activeReg.leader?.name || 'Team Leader'}
+                                      className="w-12 h-12 rounded-xl object-cover border border-[#c88c32]/60 shadow-xs"
+                                    />
+                                  </a>
+                                ) : (
+                                  <div className="w-12 h-12 rounded-xl bg-[#223668]/10 text-[#223668] font-bold flex items-center justify-center shrink-0">
+                                    {String(leaderName || 'L').charAt(0).toUpperCase()}
+                                  </div>
+                                )}
+                                <span className="text-[11px] font-semibold text-[#223668]">
+                                  {leaderPhotoUrl ? 'Profile Photo Uploaded' : 'No Photo Uploaded'}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                disabled={leaderPhotoUploading}
+                                onClick={() => leaderPhotoInputRef.current?.click()}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#223668] hover:bg-[#16254b] text-white text-[11px] font-bold cursor-pointer disabled:opacity-50"
+                              >
+                                {leaderPhotoUploading ? <Loader2 size={12} className="animate-spin" /> : <Camera size={12} />}
+                                <span>{leaderPhotoUrl ? 'Change Photo' : 'Upload Photo'}</span>
+                              </button>
+                            </div>
                             <div className="flex justify-between gap-2">
                               <span className="text-[#64748b]">Full Name:</span>
                               <span className="font-bold text-[#223668]">{activeReg.leader?.name}</span>
@@ -751,9 +887,21 @@ export default function StudentDashboard() {
                         {/* Team Member Info (hidden for solo events) */}
                         {!activeReg.isSolo && (
                           <div className="p-4 rounded-xl bg-[#f5f6fa] border border-[#223668]/12 space-y-2.5 text-xs">
-                            <h3 className="font-extrabold text-[#223668] uppercase tracking-wider">
-                              Registered Team Members ({(activeReg.members || []).length})
-                            </h3>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <h3 className="font-extrabold text-[#223668] uppercase tracking-wider">
+                                Registered Team Members ({(activeReg.members || []).length})
+                              </h3>
+                              {(activeReg.members || []).length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => selectTab('members')}
+                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#176b9b] hover:text-[#223668] underline cursor-pointer"
+                                >
+                                  <Camera size={12} />
+                                  <span>Change Member Photos &amp; Details</span>
+                                </button>
+                              )}
+                            </div>
                             {(activeReg.members || []).length === 0 ? (
                               <p className="text-[#64748b]">No additional team members listed.</p>
                             ) : (
@@ -769,7 +917,18 @@ export default function StudentDashboard() {
                                   <tbody>
                                     {activeReg.members.map((m, idx) => (
                                       <tr key={m.memberId || idx} className="border-b border-[#223668]/10 last:border-0">
-                                        <td className="py-2 pr-3 font-bold text-[#223668]">{m.name}</td>
+                                        <td className="py-2 pr-3 font-bold text-[#223668]">
+                                          <div className="flex items-center gap-2">
+                                            {m.photo && (
+                                              <img
+                                                src={m.photo}
+                                                alt={m.name}
+                                                className="w-7 h-7 rounded-md object-cover border border-[#223668]/20 shrink-0"
+                                              />
+                                            )}
+                                            <span>{m.name}</span>
+                                          </div>
+                                        </td>
                                         <td className="py-2 pr-3 font-mono text-[#475569]">{m.email}</td>
                                         <td className="py-2 font-mono text-[#475569]">{m.mobile}</td>
                                       </tr>
@@ -1104,6 +1263,14 @@ export default function StudentDashboard() {
                           : 'Verified'}
                       </span>
                     </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <h3 className="text-sm font-extrabold text-[#223668] flex items-center gap-2">
+                      <Camera size={16} className="text-[#c88c32]" />
+                      Team Leader Profile Photo
+                    </h3>
+                    {renderLeaderPhotoCard()}
                   </div>
 
                   <form onSubmit={handleSettingsPasswordUpdate} className="space-y-4 max-w-xl">

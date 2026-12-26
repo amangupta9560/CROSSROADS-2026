@@ -60,9 +60,11 @@ import {
 } from './registration/registrationData.js';
 import {
   StoneInputField,
+  StonePhotoUploadField,
   StoneSelectField,
   TempleProgressBar,
 } from './registration/RegistrationFields.jsx';
+import { prepareImageForUpload } from '../utils/imageUpload.js';
 import {
   RegistrationSuccessModal,
   RulesModal,
@@ -81,6 +83,9 @@ const DEFAULT_FORM_STATE = {
   leaderEmail: '',
   leaderMobile: '',
   leaderWhatsapp: '',
+  leaderPhoto: '',
+  leaderPhotoPublicId: '',
+  leaderPhotoDeleteToken: '',
   college: '',
   customCollege: '',
   course: '',
@@ -137,6 +142,9 @@ function resizeMembersList(
       course: defaultCourse,
       branch: defaultBranch,
       year: defaultYear,
+      photo: '',
+      photoPublicId: '',
+      photoDeleteToken: '',
     });
   }
   return updated.slice(0, requiredAdditional);
@@ -218,6 +226,7 @@ const EventRegistration = () => {
 
   const [checkingStep, setCheckingStep] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [uploadingPhotos, setUploadingPhotos] = useState({});
   const [error, setError] = useState(null);
   const [touched, setTouched] = useState({});
   const [fieldErrors, setFieldErrors] = useState({});
@@ -298,7 +307,42 @@ const EventRegistration = () => {
     return () => window.removeEventListener('beforeunload', onUnload);
   }, [formData, step, sameAsCalling, registeredDetails, persistDraftNow]);
 
+  const deleteDraftPhotoQuietly = useCallback((publicId, deleteToken) => {
+    if (!publicId || !deleteToken) return;
+    const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+    axios
+      .post(
+        `${backendUrl}/api/delete-photo`,
+        { publicId, deleteToken },
+        { timeout: 6000 }
+      )
+      .catch(() => {});
+  }, []);
+
+  const uploadPhotoToBackend = useCallback(async (rawFile, role) => {
+    const preparedFile = await prepareImageForUpload(rawFile);
+    const body = new FormData();
+    body.append('photo', preparedFile);
+    body.append('role', role);
+
+    const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+    const res = await axios.post(`${backendUrl}/api/upload-photo`, body, {
+      timeout: 30000,
+    });
+    if (!res.data?.url) {
+      throw new Error('Upload succeeded without a photo URL');
+    }
+    return res.data;
+  }, []);
+
   const handleResetDraft = () => {
+    deleteDraftPhotoQuietly(
+      formData.leaderPhotoPublicId,
+      formData.leaderPhotoDeleteToken
+    );
+    (formData.members || []).forEach((m) => {
+      deleteDraftPhotoQuietly(m?.photoPublicId, m?.photoDeleteToken);
+    });
     try {
       localStorage.removeItem(LS_KEY);
     } catch {
@@ -309,6 +353,7 @@ const EventRegistration = () => {
     setSameAsCalling(false);
     setTouched({});
     setFieldErrors({});
+    setUploadingPhotos({});
     setError(null);
     setLastSavedAt(null);
   };
@@ -437,6 +482,8 @@ const EventRegistration = () => {
         return value ? '' : 'Please select branch';
       case 'year':
         return value ? '' : 'Please select year';
+      case 'leaderPhoto':
+        return value ? '' : 'Leader profile photo is required';
       default:
         return '';
     }
@@ -488,6 +535,121 @@ const EventRegistration = () => {
     });
   };
 
+  const handleLeaderPhotoSelect = async (file) => {
+    const prevPublicId = formData.leaderPhotoPublicId;
+    const prevDeleteToken = formData.leaderPhotoDeleteToken;
+    setUploadingPhotos((prev) => ({ ...prev, leader: true }));
+    setError(null);
+    try {
+      const uploaded = await uploadPhotoToBackend(file, 'leader');
+      setFormData((prev) => ({
+        ...prev,
+        leaderPhoto: uploaded.url,
+        leaderPhotoPublicId: uploaded.publicId || '',
+        leaderPhotoDeleteToken: uploaded.deleteToken || '',
+      }));
+      setTouched((prev) => ({ ...prev, leaderPhoto: true }));
+      setFieldErrors((prev) => ({ ...prev, leaderPhoto: '' }));
+      if (prevPublicId && prevPublicId !== uploaded.publicId) {
+        deleteDraftPhotoQuietly(prevPublicId, prevDeleteToken);
+      }
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        err.message ||
+        'Failed to upload Team Leader photo.';
+      setTouched((prev) => ({ ...prev, leaderPhoto: true }));
+      setFieldErrors((prev) => ({ ...prev, leaderPhoto: msg }));
+      setError(msg);
+    } finally {
+      setUploadingPhotos((prev) => ({ ...prev, leader: false }));
+    }
+  };
+
+  const handleLeaderPhotoRemove = () => {
+    deleteDraftPhotoQuietly(
+      formData.leaderPhotoPublicId,
+      formData.leaderPhotoDeleteToken
+    );
+    setFormData((prev) => ({
+      ...prev,
+      leaderPhoto: '',
+      leaderPhotoPublicId: '',
+      leaderPhotoDeleteToken: '',
+    }));
+    setTouched((prev) => ({ ...prev, leaderPhoto: true }));
+    setFieldErrors((prev) => ({
+      ...prev,
+      leaderPhoto: 'Leader profile photo is required',
+    }));
+  };
+
+  const handleMemberPhotoSelect = async (index, file) => {
+    const uploadKey = `member-${index}`;
+    const errKey = `members.${index}.photo`;
+    const prevMember = formData.members[index] || {};
+    const prevPublicId = prevMember.photoPublicId;
+    const prevDeleteToken = prevMember.photoDeleteToken;
+
+    setUploadingPhotos((prev) => ({ ...prev, [uploadKey]: true }));
+    setError(null);
+    try {
+      const uploaded = await uploadPhotoToBackend(file, 'member');
+      setFormData((prev) => {
+        const updated = [...prev.members];
+        if (!updated[index]) return prev;
+        updated[index] = {
+          ...updated[index],
+          photo: uploaded.url,
+          photoPublicId: uploaded.publicId || '',
+          photoDeleteToken: uploaded.deleteToken || '',
+        };
+        return { ...prev, members: updated };
+      });
+      setTouched((prev) => ({ ...prev, [errKey]: true }));
+      setFieldErrors((prev) => {
+        const copy = { ...prev };
+        delete copy[errKey];
+        return copy;
+      });
+      if (prevPublicId && prevPublicId !== uploaded.publicId) {
+        deleteDraftPhotoQuietly(prevPublicId, prevDeleteToken);
+      }
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        err.message ||
+        `Failed to upload photo for Teammate #${index + 2}.`;
+      setTouched((prev) => ({ ...prev, [errKey]: true }));
+      setFieldErrors((prev) => ({ ...prev, [errKey]: msg }));
+      setError(msg);
+    } finally {
+      setUploadingPhotos((prev) => ({ ...prev, [uploadKey]: false }));
+    }
+  };
+
+  const handleMemberPhotoRemove = (index) => {
+    const errKey = `members.${index}.photo`;
+    const targetMember = formData.members[index] || {};
+    deleteDraftPhotoQuietly(
+      targetMember.photoPublicId,
+      targetMember.photoDeleteToken
+    );
+    setFormData((prev) => {
+      const updated = [...prev.members];
+      if (!updated[index]) return prev;
+      updated[index] = {
+        ...updated[index],
+        photo: '',
+        photoPublicId: '',
+        photoDeleteToken: '',
+      };
+      return { ...prev, members: updated };
+    });
+    setTouched((prev) => ({ ...prev, [errKey]: true }));
+    setFieldErrors((prev) => ({ ...prev, [errKey]: 'Profile photo required' }));
+  };
+
   const handleCopy = (text, field) => {
     navigator.clipboard.writeText(text);
     setCopiedField(field);
@@ -520,6 +682,7 @@ const EventRegistration = () => {
       'leaderEmail',
       'leaderMobile',
       'leaderWhatsapp',
+      'leaderPhoto',
       'college',
       'course',
       'branch',
@@ -552,6 +715,10 @@ const EventRegistration = () => {
         return setError('Registrations for this selected event are closed.');
       }
 
+      if (uploadingPhotos.leader) {
+        return setError('Please wait for the Team Leader profile photo upload to finish.');
+      }
+
       const step0Fields = [
         'event',
         'teamName',
@@ -559,6 +726,7 @@ const EventRegistration = () => {
         'leaderEmail',
         'leaderMobile',
         'leaderWhatsapp',
+        'leaderPhoto',
         'college',
         'course',
         'branch',
@@ -619,6 +787,13 @@ const EventRegistration = () => {
     if (step === 1) {
       const teamSizeNum = parseInt(formData.teamSize, 10);
       if (teamSizeNum > 1) {
+        const uploadingAnyMember = formData.members.some(
+          (_, idx) => uploadingPhotos[`member-${idx}`]
+        );
+        if (uploadingAnyMember) {
+          return setError('Please wait for all team member profile photo uploads to finish.');
+        }
+
         const memberErrors = {};
         const memberTouched = {};
 
@@ -636,12 +811,16 @@ const EventRegistration = () => {
             memberErrors[`members.${i}.mobile`] = 'Valid 10-digit mobile required';
             memberTouched[`members.${i}.mobile`] = true;
           }
+          if (!m.photo) {
+            memberErrors[`members.${i}.photo`] = 'Profile photo required';
+            memberTouched[`members.${i}.photo`] = true;
+          }
         }
 
         if (Object.keys(memberErrors).length > 0) {
           setFieldErrors((prev) => ({ ...prev, ...memberErrors }));
           setTouched((prev) => ({ ...prev, ...memberTouched }));
-          return setError('Please enter valid Name, Email & Mobile for all team members.');
+          return setError('Please enter valid Name, Email, Mobile & Profile Photo for all team members.');
         }
 
         const leaderEmail = formData.leaderEmail.trim().toLowerCase();
@@ -743,6 +922,8 @@ const EventRegistration = () => {
         leaderEmail: formData.leaderEmail.trim().toLowerCase(),
         leaderMobile: formData.leaderMobile.trim(),
         leaderWhatsapp: formData.leaderWhatsapp.trim(),
+        leaderPhoto: formData.leaderPhoto,
+        leaderPhotoPublicId: formData.leaderPhotoPublicId || '',
         college: finalCollege,
         course: formData.course,
         branch: formData.branch,
@@ -760,7 +941,9 @@ const EventRegistration = () => {
             mobile: String(m.mobile || '').trim(),
             college: memberCollege,
             course: m.course || formData.course,
-            year: m.year || formData.year
+            year: m.year || formData.year,
+            photo: m.photo || '',
+            photoPublicId: m.photoPublicId || ''
           };
         }),
       };
@@ -1284,6 +1467,19 @@ const EventRegistration = () => {
                           className="sm:col-span-2 lg:col-span-4"
                         />
                       )}
+
+                      <StonePhotoUploadField
+                        label="Team Leader Profile Photo *"
+                        name="leaderPhoto"
+                        value={formData.leaderPhoto}
+                        uploading={Boolean(uploadingPhotos.leader)}
+                        error={fieldErrors.leaderPhoto}
+                        touched={touched.leaderPhoto}
+                        onFileSelect={handleLeaderPhotoSelect}
+                        onRemove={handleLeaderPhotoRemove}
+                        hint="Clear solo portrait • JPG, PNG, WEBP (Auto-cropped & compressed)"
+                        className="sm:col-span-2 lg:col-span-4"
+                      />
                     </div>
 
                     {activeEventObj && (
@@ -1478,6 +1674,18 @@ const EventRegistration = () => {
                                 ))}
                               </StoneSelectField>
                             </div>
+
+                            <StonePhotoUploadField
+                              label={`Teammate ${idx + 2} Profile Photo *`}
+                              name={`members.${idx}.photo`}
+                              value={member.photo || ''}
+                              uploading={Boolean(uploadingPhotos[`member-${idx}`])}
+                              error={fieldErrors[`members.${idx}.photo`]}
+                              touched={touched[`members.${idx}.photo`]}
+                              onFileSelect={(file) => handleMemberPhotoSelect(idx, file)}
+                              onRemove={() => handleMemberPhotoRemove(idx)}
+                              hint="Clear solo portrait • JPG, PNG, WEBP (Auto-cropped & compressed)"
+                            />
                           </Motion.div>
                         ))}
                       </div>
@@ -1525,9 +1733,18 @@ const EventRegistration = () => {
                             {formData.teamSize} Member(s)
                           </span>
                         </div>
-                        <div className="flex justify-between py-1 border-b border-[#223668]/10">
-                          <span className="text-[#64748b]">Leader:</span>
-                          <span className="text-[#223668] font-semibold">
+                        <div className="flex justify-between items-center gap-3 py-1.5 border-b border-[#223668]/10">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {formData.leaderPhoto && (
+                              <img
+                                src={formData.leaderPhoto}
+                                alt={formData.leaderName || 'Leader'}
+                                className="w-10 h-10 rounded-lg object-cover border border-[#c88c32]/60 shrink-0"
+                              />
+                            )}
+                            <span className="text-[#64748b]">Leader:</span>
+                          </div>
+                          <span className="text-[#223668] font-semibold text-right truncate">
                             {formData.leaderName} ({formData.leaderEmail})
                           </span>
                         </div>
@@ -1567,11 +1784,20 @@ const EventRegistration = () => {
                               {formData.members.map((m, i) => (
                                 <div
                                   key={i}
-                                  className="p-2 rounded bg-white border border-[#223668]/12 flex justify-between gap-2 text-xs"
+                                  className="p-2 rounded bg-white border border-[#223668]/12 flex items-center justify-between gap-2 text-xs"
                                 >
-                                  <span className="font-bold text-[#223668] truncate">
-                                    {m.name}
-                                  </span>
+                                  <div className="flex items-center gap-2 min-w-0">
+                                    {m.photo && (
+                                      <img
+                                        src={m.photo}
+                                        alt={m.name}
+                                        className="w-7 h-7 rounded-md object-cover border border-[#223668]/20 shrink-0"
+                                      />
+                                    )}
+                                    <span className="font-bold text-[#223668] truncate">
+                                      {m.name}
+                                    </span>
+                                  </div>
                                   <span className="text-[#176b9b] font-mono truncate">
                                     {m.email} • {m.mobile}
                                   </span>

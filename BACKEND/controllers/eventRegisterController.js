@@ -18,6 +18,13 @@ const {
   processSingleEmailLog,
   triggerBackgroundQueueDrain
 } = require('../utils/emailWorker');
+const {
+  uploadProfilePhotoToCloudinary,
+  deleteCloudinaryAsset,
+  validateImageMagicBytes,
+  verifyPhotoDeleteToken,
+  isTrustedCloudinaryUrl
+} = require('../utils/cloudinaryUpload');
 
 const FEST_EDITION_YEAR = '2027';
 const MAX_EVENTS_PER_PERSON = 2;
@@ -449,6 +456,51 @@ const reportClientRegistrationIssue = async (req, res) => {
   }
 };
 
+const uploadProfilePhoto = async (req, res) => {
+  try {
+    if (!req.file || !req.file.buffer?.length) {
+      return res.status(400).json({ message: 'Please choose an image file to upload' });
+    }
+
+    const magic = validateImageMagicBytes(req.file.buffer);
+    if (!magic.valid) {
+      return res.status(400).json({
+        message: 'Invalid image file signature. Please upload a valid JPG, PNG, or WEBP photo.'
+      });
+    }
+
+    const rawRole = typeof req.body?.role === 'string' ? req.body.role.trim().toLowerCase() : 'member';
+    const role = rawRole === 'leader' ? 'leader' : 'member';
+
+    const uploaded = await uploadProfilePhotoToCloudinary(req.file.buffer, { role });
+    return res.status(200).json(uploaded);
+  } catch (err) {
+    console.error('[Profile Photo Upload Error]', err);
+    return res.status(500).json({
+      message: err?.message || 'Failed to upload profile photo. Please try again.'
+    });
+  }
+};
+
+const deleteProfilePhoto = async (req, res) => {
+  try {
+    const { publicId, deleteToken } = req.body || {};
+    if (
+      typeof publicId !== 'string' ||
+      typeof deleteToken !== 'string' ||
+      !verifyPhotoDeleteToken(publicId.trim(), deleteToken.trim())
+    ) {
+      return res.status(403).json({ message: 'Invalid photo deletion authorization token' });
+    }
+
+    await deleteCloudinaryAsset(publicId.trim());
+    return res.status(200).json({ deleted: true });
+  } catch (err) {
+    console.warn('[Profile Photo Delete Error]', err?.message);
+    return res.status(500).json({ message: 'Unable to remove photo right now' });
+  }
+};
+
 /**
  * Scaled MERN registration handler enforcing strict uniqueness, max 2 events per participant,
  * HIET/CR/2027/XXX team IDs, automatic issue logging on any failure, and single email delivery.
@@ -477,6 +529,8 @@ const registerEventTeam = async (req, res) => {
       leaderEmail,
       leaderMobile,
       leaderWhatsapp,
+      leaderPhoto,
+      leaderPhotoPublicId,
       college,
       course,
       branch,
@@ -570,6 +624,17 @@ const registerEventTeam = async (req, res) => {
       });
     }
 
+    const cleanLeaderPhoto = typeof leaderPhoto === 'string' ? leaderPhoto.trim() : '';
+    const cleanLeaderPhotoPublicId =
+      typeof leaderPhotoPublicId === 'string' ? leaderPhotoPublicId.trim().slice(0, 240) : '';
+    if (!cleanLeaderPhoto || !isTrustedCloudinaryUrl(cleanLeaderPhoto)) {
+      return failAndLog(400, {
+        field: 'leaderPhoto',
+        step: 0,
+        message: 'Valid Team Leader profile photo is required'
+      });
+    }
+
     if (!event || !Object.prototype.hasOwnProperty.call(EVENT_DISPLAY_NAMES, event)) {
       return failAndLog(400, {
         field: 'event',
@@ -625,6 +690,16 @@ const registerEventTeam = async (req, res) => {
             message: `Valid 10-digit mobile number is required for Teammate #${i + 2}`
           });
         }
+        const mPhoto = typeof m?.photo === 'string' ? m.photo.trim() : '';
+        const mPhotoPublicId =
+          typeof m?.photoPublicId === 'string' ? m.photoPublicId.trim().slice(0, 240) : '';
+        if (!mPhoto || !isTrustedCloudinaryUrl(mPhoto)) {
+          return failAndLog(400, {
+            field: `members.${i}.photo`,
+            step: 1,
+            message: `Valid profile photo is required for Teammate #${i + 2}`
+          });
+        }
         sanitizedMembers.push({
           memberId: EventTeam.generateMemberId(),
           name: mName,
@@ -632,7 +707,9 @@ const registerEventTeam = async (req, res) => {
           mobile: mMobile,
           college: String(m?.college || college || '').trim().slice(0, 180),
           course: String(m?.course || course || '').trim().slice(0, 80),
-          year: String(m?.year || year || '').trim().slice(0, 40)
+          year: String(m?.year || year || '').trim().slice(0, 40),
+          photo: mPhoto,
+          photoPublicId: mPhotoPublicId
         });
       }
     }
@@ -695,7 +772,9 @@ const registerEventTeam = async (req, res) => {
             name: leaderName.trim(),
             email: normalizedLeaderEmail,
             mobile: cleanLeaderMobile,
-            whatsapp: cleanLeaderWhatsapp
+            whatsapp: cleanLeaderWhatsapp,
+            photo: cleanLeaderPhoto,
+            photoPublicId: cleanLeaderPhotoPublicId
           },
           college: college.trim(),
           course: typeof course === 'string' ? course.trim().slice(0, 80) : '',
@@ -792,6 +871,8 @@ module.exports = {
   checkRegistrationAvailability,
   reportClientRegistrationIssue,
   getPublicSettings,
+  uploadProfilePhoto,
+  deleteProfilePhoto,
   validateSquadUniquenessAndCaps,
   recordFailedRegistration
 };

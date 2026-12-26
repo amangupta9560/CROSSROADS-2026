@@ -61,6 +61,7 @@ const {
   processPendingEmailQueue,
   resendEmailLogById
 } = require('../utils/emailWorker');
+const { deleteCloudinaryAsset } = require('../utils/cloudinaryUpload');
 
 /**
  * Compute single-round-trip MongoDB $facet analytics pipeline
@@ -486,19 +487,40 @@ const updateTeam = async (req, res) => {
       updates.adminNotes = body.adminNotes.trim().slice(0, 1000);
     }
     if (body.leader && typeof body.leader === 'object' && !Array.isArray(body.leader)) {
-      updates.leader = {
-        name: asString(body.leader.name).slice(0, 120),
-        email: asString(body.leader.email).toLowerCase().slice(0, 180),
-        mobile: asString(body.leader.mobile).slice(0, 20),
-        whatsapp: asString(body.leader.whatsapp).slice(0, 20)
-      };
+      updates['leader.name'] = asString(body.leader.name).slice(0, 120);
+      updates['leader.email'] = asString(body.leader.email).toLowerCase().slice(0, 180);
+      updates['leader.mobile'] = asString(body.leader.mobile).slice(0, 20);
+      updates['leader.whatsapp'] = asString(body.leader.whatsapp).slice(0, 20);
+      if (typeof body.leader.photo === 'string') {
+        updates['leader.photo'] = body.leader.photo.trim().slice(0, 500);
+      }
+      if (typeof body.leader.photoPublicId === 'string') {
+        updates['leader.photoPublicId'] = body.leader.photoPublicId.trim().slice(0, 240);
+      }
     }
     if (Array.isArray(body.members)) {
-      updates.members = body.members.slice(0, 7).map((m) => ({
-        name: asString(m?.name).slice(0, 120),
-        email: asString(m?.email).toLowerCase().slice(0, 180),
-        mobile: asString(m?.mobile).slice(0, 20)
-      }));
+      const existingTeam = await EventTeam.findById(req.params.id).select('members').lean();
+      const existingById = new Map(
+        (existingTeam?.members || []).map((em) => [em.memberId || String(em._id || ''), em])
+      );
+      updates.members = body.members.slice(0, 7).map((m, idx) => {
+        const key = m?.memberId || String(m?._id || '');
+        const prev = (key && existingById.get(key)) || existingTeam?.members?.[idx] || {};
+        return {
+          memberId: asString(m?.memberId) || prev.memberId || '',
+          name: asString(m?.name).slice(0, 120),
+          email: asString(m?.email).toLowerCase().slice(0, 180),
+          mobile: asString(m?.mobile).slice(0, 20),
+          college: asString(m?.college || prev.college).slice(0, 180),
+          course: asString(m?.course || prev.course).slice(0, 80),
+          year: asString(m?.year || prev.year).slice(0, 40),
+          photo: typeof m?.photo === 'string' ? m.photo.trim().slice(0, 500) : (prev.photo || ''),
+          photoPublicId:
+            typeof m?.photoPublicId === 'string'
+              ? m.photoPublicId.trim().slice(0, 240)
+              : (prev.photoPublicId || '')
+        };
+      });
     }
     if (typeof body.status === 'string' && REGISTRATION_STATUSES.includes(body.status)) {
       updates.status = body.status;
@@ -570,8 +592,25 @@ const deleteTeam = async (req, res) => {
     const deleted = await EventTeam.findByIdAndDelete(req.params.id);
     if (!deleted) return res.status(404).json({ msg: 'Team not found' });
 
+    const photoIds = [
+      deleted.leader?.photoPublicId,
+      ...(Array.isArray(deleted.members) ? deleted.members.map((m) => m?.photoPublicId) : [])
+    ].filter(Boolean);
+
     await Promise.all([
       require('../models/RSVPRecord').deleteOne({ registrationId: deleted._id }),
+      require('../models/TeamModificationLog').deleteMany({ registrationId: deleted._id }),
+      require('../models/RSVPDeliveryLog').deleteMany({ registrationId: deleted._id }),
+      require('../models/RSVPVerificationLog').deleteMany({ registrationId: deleted._id }),
+      require('../models/EmailLog').deleteMany({ $or: [{ teamRef: deleted._id }, { teamId: deleted.teamId }] }),
+      require('../models/RSVPCampaign').updateMany(
+        { selectedRegistrationIds: deleted._id },
+        { $pull: { selectedRegistrationIds: deleted._id } }
+      ),
+      require('../models/Announcement').updateMany(
+        { registrationIds: deleted._id },
+        { $pull: { registrationIds: deleted._id } }
+      ),
       require('../models/StudentAccount').updateMany(
         { authorizedRegistrationIds: deleted._id },
         { $pull: { authorizedRegistrationIds: deleted._id } }
@@ -585,7 +624,8 @@ const deleteTeam = async (req, res) => {
             supersededReason: `Registration ${deleted.teamId} deleted by Admin`
           }
         }
-      )
+      ),
+      ...photoIds.map((pid) => deleteCloudinaryAsset(pid).catch(() => {}))
     ]).catch(() => {});
 
     res.json({ msg: 'Team deleted successfully' });

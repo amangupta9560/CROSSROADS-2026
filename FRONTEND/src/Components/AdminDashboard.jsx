@@ -2173,16 +2173,48 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                             <div className="text-xs text-amber-400/90 mt-0.5">{getEventDisplay(team.event)}</div>
                           </td>
                           <td className="px-5 py-4">
-                            <div className="text-gray-200 font-medium">{team.leader?.name}</div>
-                            <div className="text-xs text-emerald-400 truncate max-w-[190px]">{team.leader?.email}</div>
-                            <div className="text-xs text-gray-500">{team.leader?.mobile}</div>
+                            <div className="flex items-center gap-2.5">
+                              {team.leader?.photo ? (
+                                <img
+                                  src={team.leader.photo}
+                                  alt={team.leader?.name || 'Leader'}
+                                  className="w-9 h-9 rounded-lg object-cover border border-orange-400/50 shrink-0"
+                                />
+                              ) : (
+                                <div className="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 text-gray-400 text-xs font-bold flex items-center justify-center shrink-0">
+                                  {String(team.leader?.name || 'L').charAt(0).toUpperCase()}
+                                </div>
+                              )}
+                              <div className="min-w-0">
+                                <div className="text-gray-200 font-medium truncate max-w-[160px]">{team.leader?.name}</div>
+                                <div className="text-xs text-emerald-400 truncate max-w-[160px]">{team.leader?.email}</div>
+                                <div className="text-xs text-gray-500">{team.leader?.mobile}</div>
+                              </div>
+                            </div>
                           </td>
                           <td className="px-5 py-4">
                             {team.members && team.members.length > 0 ? (
                               <div>
-                                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                                  {team.members.length} member(s) in CC
-                                </span>
+                                <div className="flex items-center gap-2">
+                                  {team.members.some((m) => m.photo) && (
+                                    <div className="flex -space-x-1.5 shrink-0">
+                                      {team.members.slice(0, 4).map((m, mIdx) =>
+                                        m.photo ? (
+                                          <img
+                                            key={m.memberId || mIdx}
+                                            src={m.photo}
+                                            alt={m.name}
+                                            title={m.name}
+                                            className="w-6 h-6 rounded-full object-cover border border-slate-900 ring-1 ring-sky-400/50"
+                                          />
+                                        ) : null
+                                      )}
+                                    </div>
+                                  )}
+                                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                                    {team.members.length} member(s) in CC
+                                  </span>
+                                </div>
                                 <div className="text-xs text-gray-400 truncate max-w-[190px] mt-1">
                                   {team.members.map(m => m.name).join(', ')}
                                 </div>
@@ -4006,6 +4038,23 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                   <h4 className="text-xs font-bold text-orange-400 uppercase tracking-wider flex items-center gap-1.5">
                     <User size={15} /> Team Leader Details
                   </h4>
+                  {selectedTeam.leader?.photo && (
+                    <div className="flex items-center gap-3 pb-2 border-b border-slate-700/60">
+                      <a href={selectedTeam.leader.photo} target="_blank" rel="noopener noreferrer" title="View full leader photo">
+                        <img
+                          src={selectedTeam.leader.photo}
+                          alt={selectedTeam.leader?.name || 'Team Leader'}
+                          className="w-14 h-14 rounded-xl object-cover border-2 border-orange-400/60 shadow-md"
+                        />
+                      </a>
+                      <div className="text-xs text-gray-400">
+                        <span className="text-orange-300 font-semibold block">Verified Leader Photo</span>
+                        <a href={selectedTeam.leader.photo} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline">
+                          Open full size &rarr;
+                        </a>
+                      </div>
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-gray-400 text-xs block">Full Name</span>
@@ -4113,16 +4162,88 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                 {/* Additional Members List (Will be kept in CC) */}
                 <div className="bg-slate-800/50 rounded-2xl p-5 border border-slate-800 space-y-3">
                   <h4 className="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Users size={15} /> Team Members ({selectedTeam.members?.length || 0}) — Kept in CC on Confirmations
+                    <Users size={15} /> Team Members ({selectedTeam.members?.length || 0}) — Profile Photos &amp; Details
                   </h4>
                   {selectedTeam.members && selectedTeam.members.length > 0 ? (
-                    <div className="divide-y divide-slate-800">
+                    <div className="space-y-3">
                       {selectedTeam.members.map((m, idx) => (
-                        <div key={idx} className="py-2.5 flex items-center justify-between text-sm">
-                          <span className="font-medium text-gray-200">
-                            {idx + 2}. {m.name}
-                          </span>
-                          <span className="text-xs text-purple-300 font-mono bg-purple-950/40 px-2 py-0.5 rounded border border-purple-800/40">{m.email}</span>
+                        <div
+                          key={m.memberId || idx}
+                          className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        >
+                          <div className="flex items-start gap-3 min-w-0">
+                            {m.photo ? (
+                              <a
+                                href={m.photo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="shrink-0 group relative"
+                                title="Open full profile photo"
+                              >
+                                <img
+                                  src={m.photo}
+                                  alt={m.name}
+                                  className="w-14 h-14 rounded-xl object-cover border-2 border-sky-400/50 shadow-md group-hover:border-sky-300 transition"
+                                />
+                              </a>
+                            ) : (
+                              <div className="w-14 h-14 rounded-xl bg-slate-800 border border-slate-700 text-gray-400 font-bold text-base flex items-center justify-center shrink-0">
+                                {String(m.name || 'M').charAt(0).toUpperCase()}
+                              </div>
+                            )}
+
+                            <div className="min-w-0 space-y-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-bold text-white text-sm">
+                                  {idx + 2}. {m.name}
+                                </span>
+                                {m.memberId && (
+                                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700">
+                                    {m.memberId}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-xs text-purple-300 font-mono break-all">
+                                {m.email}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-300">
+                                <span>
+                                  <strong className="text-gray-400">Mobile:</strong> {m.mobile || '—'}
+                                </span>
+                                <span>
+                                  <strong className="text-gray-400">College:</strong> {m.college || selectedTeam.college || '—'}
+                                </span>
+                                {(m.course || selectedTeam.course) && (
+                                  <span>
+                                    <strong className="text-gray-400">Course:</strong> {m.course || selectedTeam.course}
+                                  </span>
+                                )}
+                                {(m.year || selectedTeam.year) && (
+                                  <span>
+                                    <strong className="text-gray-400">Year:</strong> {m.year || selectedTeam.year}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
+                            {m.photo ? (
+                              <a
+                                href={m.photo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[11px] font-semibold transition"
+                              >
+                                <ExternalLink size={11} />
+                                <span>View Photo</span>
+                              </a>
+                            ) : (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-gray-500 border border-slate-700">
+                                No Photo
+                              </span>
+                            )}
+                          </div>
                         </div>
                       ))}
                     </div>

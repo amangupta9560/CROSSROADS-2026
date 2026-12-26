@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { createRateLimiter } = require('../middleware/rateLimit');
 const { protectStudent, requireStudentPasswordChanged } = require('../middleware/studentAuth');
+const { createProfilePhotoUploadMiddleware } = require('../utils/cloudinaryUpload');
 const {
   studentLogin,
   initiateTeamIdOtpLogin,
@@ -17,6 +18,8 @@ const {
   getStudentTeamMembers,
   updateStudentTeamMember,
   removeStudentTeamMember,
+  updateStudentLeaderPhoto,
+  updateStudentMemberPhoto,
   getStudentAnnouncements,
   getStudentEventSchedule
 } = require('../controllers/studentController');
@@ -39,6 +42,8 @@ const studentOtpLimiter = createRateLimiter({
   message: 'Too many OTP or password reset requests. Please wait 15 minutes and retry.'
 });
 
+const handleStudentPhotoUpload = createProfilePhotoUploadMiddleware({ errorKey: 'msg' });
+
 // Authentication & Password Lifecycle
 router.post('/login', studentAuthLimiter, studentLogin);
 router.post('/login/team-id', studentOtpLimiter, initiateTeamIdOtpLogin);
@@ -55,7 +60,9 @@ router.get('/registrations', protectStudent, requireStudentPasswordChanged, getS
 router.get('/registrations/:id', protectStudent, requireStudentPasswordChanged, getStudentRegistrationDetails);
 router.get('/registrations/:id/members', protectStudent, requireStudentPasswordChanged, getStudentTeamMembers);
 router.patch('/registrations/:id/members/:memberId', protectStudent, requireStudentPasswordChanged, updateStudentTeamMember);
+router.post('/registrations/:id/members/:memberId/photo', protectStudent, requireStudentPasswordChanged, handleStudentPhotoUpload, updateStudentMemberPhoto);
 router.delete('/registrations/:id/members/:memberId', protectStudent, requireStudentPasswordChanged, removeStudentTeamMember);
+router.post('/leader/photo', protectStudent, requireStudentPasswordChanged, handleStudentPhotoUpload, updateStudentLeaderPhoto);
 router.get('/announcements', protectStudent, requireStudentPasswordChanged, getStudentAnnouncements);
 router.get('/event-schedule', protectStudent, requireStudentPasswordChanged, getStudentEventSchedule);
 

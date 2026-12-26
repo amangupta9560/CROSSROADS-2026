@@ -1537,19 +1537,54 @@ export default function AdminRsvpPanel({ backendUrl, getAuthHeaders, eventNamesM
 
               {!correctionOpen ? (
                 <div className="space-y-2">
-                  {(detailModalData.rsvp?.participantResponses || []).map((p) => (
-                    <div key={p.participantId} className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex justify-between items-center gap-2">
-                      <div>
-                        <div className="font-bold text-white">{p.currentMemberSnapshot?.name}</div>
-                        <div className="text-gray-400 font-mono">
-                          {p.currentMemberSnapshot?.email} &bull; {p.participantRole}
+                  {(detailModalData.rsvp?.participantResponses || []).map((p) => {
+                    const matchedPhoto =
+                      p.participantRole === 'leader' || p.participantRole === 'solo'
+                        ? detailModalData.registration?.leader?.photo
+                        : detailModalData.registration?.members?.find(
+                            (m) =>
+                              (m.memberId && m.memberId === p.participantId) ||
+                              (m._id && m._id === p.participantId) ||
+                              (m.email &&
+                                m.email.toLowerCase() ===
+                                  String(p.currentMemberSnapshot?.email || '').toLowerCase())
+                          )?.photo;
+
+                    return (
+                      <div key={p.participantId} className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex justify-between items-center gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          {matchedPhoto ? (
+                            <a href={matchedPhoto} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                              <img
+                                src={matchedPhoto}
+                                alt={p.currentMemberSnapshot?.name || 'Participant'}
+                                className="w-11 h-11 rounded-lg object-cover border border-indigo-400/50"
+                              />
+                            </a>
+                          ) : (
+                            <div className="w-11 h-11 rounded-lg bg-slate-800 border border-slate-700 text-gray-400 font-bold flex items-center justify-center shrink-0">
+                              {String(p.currentMemberSnapshot?.name || 'P').charAt(0).toUpperCase()}
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <div className="font-bold text-white truncate">{p.currentMemberSnapshot?.name}</div>
+                            <div className="text-gray-400 font-mono truncate">
+                              {p.currentMemberSnapshot?.email} &bull; {p.participantRole}
+                            </div>
+                            <div className="text-[11px] text-gray-400 truncate">
+                              {p.currentMemberSnapshot?.mobile || '—'}
+                              {p.currentMemberSnapshot?.college ? ` · ${p.currentMemberSnapshot.college}` : ''}
+                              {p.currentMemberSnapshot?.course ? ` · ${p.currentMemberSnapshot.course}` : ''}
+                              {p.currentMemberSnapshot?.year ? ` (${p.currentMemberSnapshot.year})` : ''}
+                            </div>
+                          </div>
                         </div>
+                        <span className="font-bold uppercase text-indigo-300 shrink-0">
+                          {p.attendanceStatus} {p.replacementStatus === 'replaced' ? '(Replaced)' : ''}
+                        </span>
                       </div>
-                      <span className="font-bold uppercase text-indigo-300">
-                        {p.attendanceStatus} {p.replacementStatus === 'replaced' ? '(Replaced)' : ''}
-                      </span>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <form onSubmit={handleSaveAdminCorrection} className="space-y-3">

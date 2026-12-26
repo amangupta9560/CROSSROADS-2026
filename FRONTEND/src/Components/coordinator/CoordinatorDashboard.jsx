@@ -1341,8 +1341,21 @@ export default function CoordinatorDashboard() {
                     <User size={14} />
                     <span>Team Leader</span>
                   </div>
-                  <div className="font-semibold text-white">{selectedTeam.leader?.name}</div>
-                  <div className="text-xs text-gray-300">{selectedTeam.leader?.email}</div>
+                  <div className="flex items-center gap-3">
+                    {selectedTeam.leader?.photo && (
+                      <a href={selectedTeam.leader.photo} target="_blank" rel="noopener noreferrer" className="shrink-0" title="View leader photo">
+                        <img
+                          src={selectedTeam.leader.photo}
+                          alt={selectedTeam.leader?.name || 'Leader'}
+                          className="w-12 h-12 rounded-xl object-cover border border-amber-400/50"
+                        />
+                      </a>
+                    )}
+                    <div className="min-w-0">
+                      <div className="font-semibold text-white">{selectedTeam.leader?.name}</div>
+                      <div className="text-xs text-gray-300 truncate">{selectedTeam.leader?.email}</div>
+                    </div>
+                  </div>
                   <div className="flex flex-wrap items-center gap-3 text-xs pt-1">
                     <span className="inline-flex items-center gap-1 text-emerald-300 font-mono">
                       <Phone size={12} /> {selectedTeam.leader?.mobile}
@@ -1379,8 +1392,19 @@ export default function CoordinatorDashboard() {
                   {selectedTeam.members?.length > 0 ? (
                     <div className="divide-y divide-slate-800">
                       {selectedTeam.members.map((m, idx) => (
-                        <div key={idx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-                          <span className="font-semibold text-gray-200">{idx + 2}. {m.name}</span>
+                        <div key={idx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {m.photo && (
+                              <a href={m.photo} target="_blank" rel="noopener noreferrer" className="shrink-0" title="View member photo">
+                                <img
+                                  src={m.photo}
+                                  alt={m.name}
+                                  className="w-8 h-8 rounded-lg object-cover border border-cyan-400/40"
+                                />
+                              </a>
+                            )}
+                            <span className="font-semibold text-gray-200 truncate">{idx + 2}. {m.name}</span>
+                          </div>
                           <span className="text-gray-400 font-mono">
                             {m.email}{m.mobile ? ` · ${m.mobile}` : ''}
                           </span>

@@ -18,7 +18,9 @@ const eventTeamSchema = new mongoose.Schema({
     name: { type: String, required: true },
     email: { type: String, required: true },
     mobile: { type: String, required: true },
-    whatsapp: { type: String, required: true }
+    whatsapp: { type: String, required: true },
+    photo: { type: String, default: '', trim: true },
+    photoPublicId: { type: String, default: '', trim: true }
   },
   college: { type: String, required: true },
   course: { type: String, default: '', trim: true },
@@ -33,7 +35,9 @@ const eventTeamSchema = new mongoose.Schema({
     mobile: { type: String, default: '' },
     college: { type: String, default: '' },
     course: { type: String, default: '' },
-    year: { type: String, default: '' }
+    year: { type: String, default: '' },
+    photo: { type: String, default: '', trim: true },
+    photoPublicId: { type: String, default: '', trim: true }
   }],
   studentAccountId: {
     type: mongoose.Schema.Types.ObjectId,
