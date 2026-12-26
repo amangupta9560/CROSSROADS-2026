@@ -16,9 +16,16 @@ import {
   RefreshCw, Eye, Trash2, Copy, ExternalLink, Shield, Sliders,
   FileSpreadsheet, SendHorizontal, Building, Briefcase, Sparkles,
   CheckCircle2, MessageCircle, ArrowUpRight, FileText, CheckCircle,
-  MailCheck, Repeat, GraduationCap, BarChart3, Monitor, Smartphone, Plus,
+  MailCheck, Camera, Repeat, GraduationCap, BarChart3, Monitor, Smartphone, Plus,
   Activity, Clock, RotateCcw, TrendingUp, ShieldCheck, AlertCircle
 } from 'lucide-react';
+
+const hasTeamMissingPhotos = (team) => {
+  const missingLeader = !team?.leader?.photoUrl || !String(team.leader.photoUrl).trim();
+  const members = Array.isArray(team?.members) ? team.members : [];
+  const missingMember = members.some((m) => !m?.photoUrl || !String(m.photoUrl).trim());
+  return missingLeader || missingMember;
+};
 
 const STATUS_BADGE_MAP = {
   pending: { label: 'Pending', classes: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
@@ -117,6 +124,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
   const [filterTeamType, setFilterTeamType] = useState('all');
   const [filterRegStatus, setFilterRegStatus] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
+  const [filterPhotoStatus, setFilterPhotoStatus] = useState('all');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
   const [showFilterAnalytics, setShowFilterAnalytics] = useState(true);
@@ -152,14 +160,17 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
     showOnWebsite: true
   });
 
-  // Conditional Email State
+  // Conditional Email & 1-Click Templates State
   const [conditionalFilter, setConditionalFilter] = useState({
     event: 'all',
     track: 'all',
     collegeType: 'all',
+    specificCollege: 'all',
     branch: 'all',
     year: 'all',
     teamType: 'all',
+    regStatus: 'all',
+    photoStatus: 'all',
     status: 'all'
   });
   const [emailForm, setEmailForm] = useState({
@@ -171,6 +182,11 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
     urgency: 'normal'
   });
   const [previewMatchedCount, setPreviewMatchedCount] = useState(null);
+  const [photoReminderOptions, setPhotoReminderOptions] = useState({
+    onlyMissingPhotos: true,
+    force: false
+  });
+  const [photoPreviewResult, setPhotoPreviewResult] = useState(null);
 
   // Dynamic Registration Report Sharing Studio State
   const [reportForm, setReportForm] = useState({
@@ -447,6 +463,12 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
       }
     }
 
+    if (filterPhotoStatus === 'missing') {
+      result = result.filter(reg => hasTeamMissingPhotos(reg));
+    } else if (filterPhotoStatus === 'complete') {
+      result = result.filter(reg => !hasTeamMissingPhotos(reg));
+    }
+
     if (dateFrom) {
       const fromD = new Date(dateFrom);
       result = result.filter(reg => new Date(reg.appliedAt) >= fromD);
@@ -471,9 +493,15 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
     filterTeamType,
     filterRegStatus,
     filterStatus,
+    filterPhotoStatus,
     dateFrom,
     dateTo
   ]);
+
+  const filteredTeamsMissingPhotosCount = useMemo(
+    () => filteredTeams.filter((t) => hasTeamMissingPhotos(t)).length,
+    [filteredTeams]
+  );
 
   // Update Registration Verification / Check-in Status
   const handleUpdateTeamStatus = async (teamId, nextStatus, e) => {
@@ -795,8 +823,117 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
       const teamIds = filteredTeams.map(t => t._id);
       const res = await axios.post(`${backendUrl}/api/admin/teams/bulk-confirmations`, { teamIds }, getAuthHeaders());
       toast.success(res.data.msg);
+      fetchEmailLogs();
     } catch (err) {
       toast.error(err.response?.data?.msg || 'Failed to send bulk confirmations');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // Update Conditional Filters cleanly and reset stale recipient previews
+  const updateConditionalFilter = (patch) => {
+    setConditionalFilter(prev => ({ ...prev, ...patch }));
+    setPreviewMatchedCount(null);
+    setPhotoPreviewResult(null);
+  };
+
+  const resetConditionalFilters = () => {
+    setConditionalFilter({
+      event: 'all',
+      track: 'all',
+      collegeType: 'all',
+      specificCollege: 'all',
+      branch: 'all',
+      year: 'all',
+      teamType: 'all',
+      regStatus: 'all',
+      photoStatus: 'all',
+      status: 'all'
+    });
+    setPreviewMatchedCount(null);
+    setPhotoPreviewResult(null);
+  };
+
+  // Carry active Teams & Data filters straight into Email Templates & Dispatch tab
+  const handleOpenTeamsInEmailTemplates = () => {
+    updateConditionalFilter({
+      event: filterEvent,
+      track: filterTrack,
+      collegeType: filterCollege,
+      specificCollege: filterSpecificCollege,
+      branch: filterBranch,
+      year: filterYear,
+      teamType: filterTeamType,
+      regStatus: filterRegStatus,
+      photoStatus: filterPhotoStatus,
+      status: filterStatus
+    });
+    setActiveTab('conditionalEmail');
+    toast.success('Synced active table filters to Email Templates!');
+  };
+
+  // 1-Click Send Profile Photo Upload Reminder (on Teams & Data selection OR Conditional Filters)
+  const handleDispatchPhotoReminders = async ({
+    teamIds = [],
+    filter = null,
+    onlyMissingPhotos = true,
+    force = false,
+    dryRun = false
+  }) => {
+    if (!dryRun) {
+      const targetDesc = teamIds.length > 0
+        ? `${filteredTeamsMissingPhotosCount} team(s) missing photos (out of ${teamIds.length} filtered)`
+        : 'all matching filtered teams';
+      if (!window.confirm(`Send Profile Photo Upload Reminder emails to Team Leaders for ${targetDesc}?\n\n• TO: Registered Team Leader Only (Student Dashboard upload link + status table)\n• Pool: Round Robin SMTP`)) {
+        return;
+      }
+    }
+
+    try {
+      setActionLoading(true);
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+      const payload = {
+        ...(teamIds.length > 0 ? { teamIds } : { filter: filter || conditionalFilter }),
+        onlyMissingPhotos,
+        force,
+        dryRun
+      };
+      const res = await axios.post(`${backendUrl}/api/admin/teams/send-photo-reminders`, payload, getAuthHeaders());
+
+      if (dryRun) {
+        setPhotoPreviewResult(res.data);
+        toast.success(`Dry Run: ${res.data.eligibleCount} eligible / ${res.data.totalMatched} matching teams`);
+      } else {
+        setPhotoPreviewResult(null);
+        toast.success(res.data.msg);
+        fetchEmailLogs();
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.msg || 'Failed to dispatch photo upload reminders');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // 1-Click Send Registration Confirmations directly from Conditional Filter Panel
+  const handleSendConfirmationsByFilter = async () => {
+    if (!window.confirm('Send official Registration Confirmation emails (Leader TO + Members CC) to all teams matching the selected Target Conditions?')) {
+      return;
+    }
+
+    try {
+      setActionLoading(true);
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+      const res = await axios.post(
+        `${backendUrl}/api/admin/teams/bulk-confirmations`,
+        { filter: conditionalFilter },
+        getAuthHeaders()
+      );
+      toast.success(res.data.msg);
+      fetchEmailLogs();
+    } catch (err) {
+      toast.error(err.response?.data?.msg || 'Failed to send filtered confirmation emails');
     } finally {
       setActionLoading(false);
     }
@@ -1023,6 +1160,16 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
   // Apply Pre-written Email Template
   const applyEmailTemplate = (templateType) => {
     switch (templateType) {
+      case 'photoReminder':
+        setEmailForm({
+          subject: 'CROSSROADS 2k27 – Action Required: Upload Team Leader & Member Photos',
+          headline: 'Upload Team Leader & Member Profile Photos',
+          message: `Dear Team Leader & Members,\n\nPlease log in to your CROSSROADS 2k27 Student Dashboard and upload clear profile photographs for both the Team Leader and every Team Member before arriving for physical verification.\n\n• Sign in with your registered Leader Email (password or Team ID + Email OTP)\n• Open Team Roster & Profile Photos and upload JPG/PNG/WEBP portraits\n• Verify every member card shows Uploaded before event day (05–06 Feb 2027)\n\nFor help, reach out at crossroads2k27@hietgroup.org or +91 8377916454.`,
+          ctaText: 'Open Student Dashboard & Upload Photos',
+          ctaLink: `${SITE_URL}/student/login`,
+          urgency: 'important'
+        });
+        break;
       case 'schedule':
         setEmailForm({
           subject: 'CROSSROADS 2k27 – Reporting Schedule & Slot Timings',
@@ -1306,7 +1453,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
       badge: emailLogStats.failed > 0 ? `${emailLogStats.failed} err` : emailLogStats.queued > 0 ? emailLogStats.queued : emailLogStats.total
     },
     { id: 'broadcast', label: 'Broadcast', icon: <Bell size={18} /> },
-    { id: 'conditionalEmail', label: 'Conditional Email', icon: <Mail size={18} /> },
+    { id: 'conditionalEmail', label: 'Email Templates', icon: <Mail size={18} /> },
     { id: 'authority', label: 'Stakeholder Dossier', icon: <SendHorizontal size={18} /> },
     { id: 'coordinators', label: 'Coordinators', icon: <Shield size={18} /> },
     { id: 'settings', label: 'Site Controls', icon: <Sliders size={18} /> },
@@ -1909,7 +2056,19 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                       className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-white"
                     />
                   </div>
-                  {(searchTerm || filterEvent !== 'all' || filterTrack !== 'all' || filterCollege !== 'all' || filterSpecificCollege !== 'all' || filterBranch !== 'all' || filterYear !== 'all' || filterTeamType !== 'all' || filterRegStatus !== 'all' || filterStatus !== 'all' || dateFrom || dateTo) && (
+                  <div className="flex items-center gap-1.5 text-gray-400">
+                    <span>Photos:</span>
+                    <select
+                      value={filterPhotoStatus}
+                      onChange={(e) => setFilterPhotoStatus(e.target.value)}
+                      className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-white cursor-pointer"
+                    >
+                      <option value="all">All</option>
+                      <option value="missing">Missing Photos</option>
+                      <option value="complete">All Photos Uploaded</option>
+                    </select>
+                  </div>
+                  {(searchTerm || filterEvent !== 'all' || filterTrack !== 'all' || filterCollege !== 'all' || filterSpecificCollege !== 'all' || filterBranch !== 'all' || filterYear !== 'all' || filterTeamType !== 'all' || filterRegStatus !== 'all' || filterStatus !== 'all' || filterPhotoStatus !== 'all' || dateFrom || dateTo) && (
                     <button
                       onClick={() => {
                         setSearchTerm('');
@@ -1922,6 +2081,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                         setFilterTeamType('all');
                         setFilterRegStatus('all');
                         setFilterStatus('all');
+                        setFilterPhotoStatus('all');
                         setDateFrom('');
                         setDateTo('');
                       }}
@@ -2107,7 +2267,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   onClick={handleSendBulkConfirmations}
                   disabled={actionLoading || filteredTeams.length === 0}
@@ -2115,6 +2275,31 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                 >
                   <SendHorizontal size={14} />
                   <span>Send Confirmation ({filteredTeams.length})</span>
+                </button>
+
+                <button
+                  onClick={() => handleDispatchPhotoReminders({
+                    teamIds: filteredTeams.map(t => t._id),
+                    onlyMissingPhotos: true,
+                    force: false,
+                    dryRun: false
+                  })}
+                  disabled={actionLoading || filteredTeamsMissingPhotosCount === 0}
+                  className="px-4 py-2.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold rounded-xl text-xs shadow-lg transition flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+                  title="Send Profile Photo Upload Reminder emails only to Team Leaders missing Leader or Member photos"
+                >
+                  <Camera size={14} />
+                  <span>Photo Reminder ({filteredTeamsMissingPhotosCount})</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleOpenTeamsInEmailTemplates}
+                  className="px-3.5 py-2.5 bg-indigo-950/80 hover:bg-indigo-900/70 text-indigo-300 border border-indigo-500/40 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer"
+                  title="Carry current table filters into Email Templates & 1-Click Dispatch"
+                >
+                  <Mail size={14} />
+                  <span>All Templates</span>
                 </button>
 
                 <button
@@ -2916,27 +3101,36 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
           </div>
         )}
 
-        {/* TAB 5: CONDITIONAL EMAIL SENDER */}
+        {/* TAB 5: EMAIL TEMPLATES & TARGETED DISPATCH */}
         {activeTab === 'conditionalEmail' && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
             {/* Condition Filters */}
-            <div className="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
-              <div className="flex items-center gap-3 pb-4 border-b border-slate-800">
-                <div className="p-2.5 bg-blue-500/10 rounded-xl text-blue-400">
-                  <Filter size={20} />
+            <div className="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-blue-500/10 rounded-xl text-blue-400">
+                    <Filter size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">Target Conditions</h3>
+                    <p className="text-xs text-gray-400">Filter recipient segment</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white">Target Conditions</h3>
-                  <p className="text-xs text-gray-400">Filter recipient segment</p>
-                </div>
+                <button
+                  type="button"
+                  onClick={resetConditionalFilters}
+                  className="text-xs text-indigo-400 hover:text-indigo-300 underline cursor-pointer"
+                >
+                  Reset
+                </button>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Event Condition</label>
+                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Event Condition</label>
                   <select
                     value={conditionalFilter.event}
-                    onChange={(e) => setConditionalFilter({ ...conditionalFilter, event: e.target.value })}
+                    onChange={(e) => updateConditionalFilter({ event: e.target.value })}
                     className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
                   >
                     <option value="all">All Events</option>
@@ -2947,10 +3141,10 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Track / Domain</label>
+                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Track / Domain</label>
                   <select
                     value={conditionalFilter.track}
-                    onChange={(e) => setConditionalFilter({ ...conditionalFilter, track: e.target.value })}
+                    onChange={(e) => updateConditionalFilter({ track: e.target.value })}
                     className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
                   >
                     <option value="all">All Tracks</option>
@@ -2960,10 +3154,10 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1.5">College Condition</label>
+                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">College Condition</label>
                   <select
                     value={conditionalFilter.collegeType}
-                    onChange={(e) => setConditionalFilter({ ...conditionalFilter, collegeType: e.target.value })}
+                    onChange={(e) => updateConditionalFilter({ collegeType: e.target.value })}
                     className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
                   >
                     <option value="all">All Colleges</option>
@@ -2973,29 +3167,102 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Team Type Condition</label>
+                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Specific College</label>
                   <select
-                    value={conditionalFilter.teamType}
-                    onChange={(e) => setConditionalFilter({ ...conditionalFilter, teamType: e.target.value })}
+                    value={conditionalFilter.specificCollege}
+                    onChange={(e) => updateConditionalFilter({ specificCollege: e.target.value })}
                     className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
                   >
-                    <option value="all">All Types</option>
-                    <option value="solo">Solo Participants Only (Team Size: 1)</option>
-                    <option value="group">Group Teams Only (Team Size &gt; 1)</option>
+                    <option value="all">All Institutions ({uniqueFilterOptions.colleges.length})</option>
+                    {uniqueFilterOptions.colleges.map((colName) => (
+                      <option key={colName} value={colName}>{colName}</option>
+                    ))}
                   </select>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Export Status Condition</label>
-                  <select
-                    value={conditionalFilter.status}
-                    onChange={(e) => setConditionalFilter({ ...conditionalFilter, status: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
-                  >
-                    <option value="all">All</option>
-                    <option value="unexported">Unexported Only</option>
-                    <option value="exported">Exported Only</option>
-                  </select>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Branch</label>
+                    <select
+                      value={conditionalFilter.branch}
+                      onChange={(e) => updateConditionalFilter({ branch: e.target.value })}
+                      className="w-full px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    >
+                      <option value="all">All Branches</option>
+                      {uniqueFilterOptions.branches.map((br) => (
+                        <option key={br} value={br}>{br}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Year</label>
+                    <select
+                      value={conditionalFilter.year}
+                      onChange={(e) => updateConditionalFilter({ year: e.target.value })}
+                      className="w-full px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    >
+                      <option value="all">All Years</option>
+                      {uniqueFilterOptions.years.map((yr) => (
+                        <option key={yr} value={yr}>{yr}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Team Type</label>
+                    <select
+                      value={conditionalFilter.teamType}
+                      onChange={(e) => updateConditionalFilter({ teamType: e.target.value })}
+                      className="w-full px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    >
+                      <option value="all">All Types</option>
+                      <option value="solo">Solo Only</option>
+                      <option value="group">Squads (2+)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Desk Status</label>
+                    <select
+                      value={conditionalFilter.regStatus}
+                      onChange={(e) => updateConditionalFilter({ regStatus: e.target.value })}
+                      className="w-full px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    >
+                      <option value="all">All Statuses</option>
+                      <option value="pending">Pending Desk</option>
+                      <option value="verified">Verified</option>
+                      <option value="checked-in">Checked In</option>
+                      <option value="rejected">Rejected</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Photo Status</label>
+                    <select
+                      value={conditionalFilter.photoStatus}
+                      onChange={(e) => updateConditionalFilter({ photoStatus: e.target.value })}
+                      className="w-full px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    >
+                      <option value="all">All Photos</option>
+                      <option value="missing">Missing Photos</option>
+                      <option value="complete">All Uploaded</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Export Status</label>
+                    <select
+                      value={conditionalFilter.status}
+                      onChange={(e) => updateConditionalFilter({ status: e.target.value })}
+                      className="w-full px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    >
+                      <option value="all">All</option>
+                      <option value="unexported">Unexported</option>
+                      <option value="exported">Exported</option>
+                    </select>
+                  </div>
                 </div>
 
                 <button
@@ -3017,8 +3284,147 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
               </div>
             </div>
 
-            {/* Email Composer */}
-            <div className="lg:col-span-2 bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+            {/* Right Column: 1-Click Official Email Templates + Custom Composer */}
+            <div className="lg:col-span-2 space-y-6">
+              {/* 1-Click Branded System Email Templates on Active Filters */}
+              <div className="bg-slate-900/80 backdrop-blur-md border border-indigo-500/30 rounded-2xl p-6 shadow-xl space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 bg-amber-500/10 rounded-xl text-amber-400">
+                      <Sparkles size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white">1-Click Official Email Templates</h3>
+                      <p className="text-xs text-gray-400">
+                        Send built-in branded CROSSROADS 2k27 email templates directly to teams matching your Target Conditions
+                      </p>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-semibold text-indigo-300">
+                    Round Robin ({smtpPool.length || 'Active'} SMTP)
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Card 1: Profile Photo Upload Reminder */}
+                  <div className="p-4 rounded-xl bg-gradient-to-br from-amber-950/35 to-slate-900 border border-amber-500/30 flex flex-col justify-between gap-3">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-300">
+                          <Camera size={16} />
+                          <span>Profile Photo Upload Reminder</span>
+                        </span>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                          Leader TO
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-300 leading-relaxed">
+                        Emails team leaders their live <strong>Leader &amp; Member photo checklist</strong>, Student Dashboard upload link (<code className="text-amber-200">/student/login</code>), and first-time login details.
+                      </p>
+
+                      <div className="pt-1 space-y-1.5 text-xs text-gray-300">
+                        <label className="flex items-center gap-2 cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            checked={photoReminderOptions.onlyMissingPhotos}
+                            onChange={(e) => {
+                              setPhotoReminderOptions(prev => ({ ...prev, onlyMissingPhotos: e.target.checked }));
+                              setPhotoPreviewResult(null);
+                            }}
+                            className="rounded border-slate-600 bg-slate-800 text-amber-500 cursor-pointer"
+                          />
+                          <span>Only teams missing Leader or Member photos</span>
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            checked={photoReminderOptions.force}
+                            onChange={(e) => {
+                              setPhotoReminderOptions(prev => ({ ...prev, force: e.target.checked }));
+                              setPhotoPreviewResult(null);
+                            }}
+                            className="rounded border-slate-600 bg-slate-800 text-amber-500 cursor-pointer"
+                          />
+                          <span>Force resend (include previously reminded teams)</span>
+                        </label>
+                      </div>
+
+                      {photoPreviewResult && (
+                        <div className="p-2.5 rounded-lg bg-slate-950/70 border border-amber-500/30 text-[11px] text-amber-200">
+                          Dry Run Ready: <strong>{photoPreviewResult.eligibleCount}</strong> eligible out of{' '}
+                          <strong>{photoPreviewResult.totalMatched}</strong> matched team(s)
+                          {photoPreviewResult.skippedCount > 0 ? ` (${photoPreviewResult.skippedCount} skipped)` : ''}.
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        disabled={actionLoading}
+                        onClick={() => handleDispatchPhotoReminders({
+                          filter: conditionalFilter,
+                          onlyMissingPhotos: photoReminderOptions.onlyMissingPhotos,
+                          force: photoReminderOptions.force,
+                          dryRun: true
+                        })}
+                        className="flex-1 py-2 px-3 bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-500/30 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      >
+                        <Eye size={13} />
+                        <span>Dry Run Preview</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={actionLoading}
+                        onClick={() => handleDispatchPhotoReminders({
+                          filter: conditionalFilter,
+                          onlyMissingPhotos: photoReminderOptions.onlyMissingPhotos,
+                          force: photoReminderOptions.force,
+                          dryRun: false
+                        })}
+                        className="flex-1 py-2 px-3 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white rounded-lg text-xs font-bold shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      >
+                        <SendHorizontal size={13} />
+                        <span>Send Reminder</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Card 2: Registration Confirmation Template */}
+                  <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-950/35 to-slate-900 border border-emerald-500/30 flex flex-col justify-between gap-3">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-300">
+                          <MailCheck size={16} />
+                          <span>Registration Confirmation</span>
+                        </span>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                          Leader TO + CC
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-300 leading-relaxed">
+                        Dispatches the official fest registration pass with <strong>Team ID</strong>, complete Squad Roster table, Student Portal credentials/link, and WhatsApp group button to matching teams.
+                      </p>
+                      <p className="text-[11px] text-gray-400">
+                        Need Pre-Event RSVP templates? Open the <button type="button" onClick={() => setActiveTab('rsvp')} className="text-cyan-400 underline cursor-pointer">RSVP Management</button> tab.
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={actionLoading}
+                      onClick={handleSendConfirmationsByFilter}
+                      className="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-lg text-xs font-bold shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    >
+                      <SendHorizontal size={13} />
+                      <span>1-Click Send Filtered Confirmations</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Email Composer */}
+              <div className="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-slate-800 flex-wrap gap-3">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 bg-blue-500/10 rounded-xl text-blue-400">
@@ -3030,8 +3436,15 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-400">Templates:</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs text-gray-400">Composer Presets:</span>
+                  <button
+                    type="button"
+                    onClick={() => applyEmailTemplate('photoReminder')}
+                    className="px-2.5 py-1 bg-amber-950/60 hover:bg-amber-900/60 border border-amber-500/35 text-xs font-semibold rounded-lg text-amber-300 transition cursor-pointer"
+                  >
+                    Photo Upload Notice
+                  </button>
                   <button
                     type="button"
                     onClick={() => applyEmailTemplate('schedule')}
@@ -3140,6 +3553,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                   <span>{actionLoading ? 'Dispatching Emails...' : 'Send Conditional Emails (Round Robin)'}</span>
                 </button>
               </form>
+              </div>
             </div>
           </div>
         )}

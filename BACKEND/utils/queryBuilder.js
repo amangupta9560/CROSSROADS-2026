@@ -42,6 +42,7 @@ const buildRegistrationFilterQuery = (filters = {}, options = { includeSearchReg
   const regStatus = asString(safe.regStatus);
   const dateFrom = asString(safe.dateFrom);
   const dateTo = asString(safe.dateTo);
+  const photoStatus = asString(safe.photoStatus);
   const search = asString(safe.search);
 
   const query = {};
@@ -117,6 +118,22 @@ const buildRegistrationFilterQuery = (filters = {}, options = { includeSearchReg
     if (Object.keys(dateRange).length > 0) {
       query.appliedAt = dateRange;
     }
+  }
+
+  if (photoStatus === 'missing') {
+    query.$and = query.$and || [];
+    query.$and.push({
+      $or: [
+        { 'leader.photoUrl': { $in: [null, ''] } },
+        { members: { $elemMatch: { photoUrl: { $in: [null, ''] } } } }
+      ]
+    });
+  } else if (photoStatus === 'complete') {
+    query.$and = query.$and || [];
+    query.$and.push({
+      'leader.photoUrl': { $exists: true, $nin: [null, ''] },
+      members: { $not: { $elemMatch: { photoUrl: { $in: [null, ''] } } } }
+    });
   }
 
   if (options.includeSearchRegex && search) {

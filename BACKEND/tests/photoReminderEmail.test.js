@@ -15,6 +15,7 @@ const {
 } = require('../utils/sendPhotoUploadReminderEmails');
 const EmailLog = require('../models/EmailLog');
 const SiteSetting = require('../models/SiteSetting');
+const { buildRegistrationFilterQuery } = require('../utils/queryBuilder');
 
 test('Mailer IDENTITY reflects updated LinkedIn, Instagram, Email, and Fest Dates', () => {
   assert.equal(
@@ -142,4 +143,18 @@ test('EmailLog enum, photo reminder helper, CLI parser, and admin route are wire
       methods: Object.keys(l.route.methods).map((m) => m.toUpperCase())
     }));
   assert.ok(routes.some((r) => r.path === '/teams/send-photo-reminders' && r.methods.includes('POST')));
+});
+
+test('buildRegistrationFilterQuery supports photoStatus missing and complete without clobbering search $or', () => {
+  const missingQuery = buildRegistrationFilterQuery({ photoStatus: 'missing', search: 'Aman' });
+  assert.ok(Array.isArray(missingQuery.$and));
+  assert.equal(missingQuery.$and.length, 1);
+  assert.ok(Array.isArray(missingQuery.$or));
+
+  const completeQuery = buildRegistrationFilterQuery({ photoStatus: 'complete' });
+  assert.ok(Array.isArray(completeQuery.$and));
+  assert.equal(completeQuery.$and.length, 1);
+
+  const allQuery = buildRegistrationFilterQuery({ photoStatus: 'all' });
+  assert.equal(allQuery.$and, undefined);
 });
