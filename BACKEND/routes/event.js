@@ -5,7 +5,9 @@ const {
   reportClientRegistrationIssue,
   getPublicSettings,
   uploadProfilePhoto,
-  deleteProfilePhoto
+  deleteProfilePhoto,
+  sendLeaderVerificationOtp,
+  verifyLeaderVerificationOtp
 } = require('../controllers/eventRegisterController');
 const { createRateLimiter } = require('../middleware/rateLimit');
 const { createProfilePhotoUploadMiddleware } = require('../utils/cloudinaryUpload');
@@ -18,10 +20,18 @@ const registerLimiter = createRateLimiter({
   message: 'High registration traffic from your network. Please wait a few seconds and retry.'
 });
 
+const otpLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  message: 'Too many OTP verification requests from your network. Please wait a few minutes and retry.'
+});
+
 const handlePhotoUpload = createProfilePhotoUploadMiddleware({ errorKey: 'message' });
 
 router.get('/settings', getPublicSettings);
 router.post('/check-availability', registerLimiter, checkRegistrationAvailability);
+router.post('/send-leader-otp', otpLimiter, sendLeaderVerificationOtp);
+router.post('/verify-leader-otp', otpLimiter, verifyLeaderVerificationOtp);
 router.post('/upload-photo', registerLimiter, handlePhotoUpload, uploadProfilePhoto);
 router.post('/delete-photo', registerLimiter, deleteProfilePhoto);
 router.post('/event-register', registerLimiter, registerEventTeam);

@@ -584,38 +584,131 @@ const generateRegistrationConfirmationHtml = (team, options = {}) => {
   });
 };
 
-const generateStudentOtpEmailHtml = ({ leaderName = 'Participant', teamId = '', email = '', otp = '', purposeLabel = 'Student Dashboard Verification', expiresMinutes = 10 }) => {
+const generateStudentOtpEmailHtml = ({
+  leaderName = 'Participant',
+  teamId = '',
+  email = '',
+  otp = '',
+  purposeLabel = 'Student Dashboard Verification',
+  expiresMinutes = 10,
+  badgeText = 'SECURITY VERIFICATION OTP',
+  headline = 'Verify Your Email Address!',
+  introHtml = '',
+  stageLabel = ''
+}) => {
+  const safeName = escapeHtml(leaderName || 'Participant');
+  const safeEmail = escapeHtml(email || '');
+  const safeOtp = escapeHtml(otp || '');
+  const safeTeamId = escapeHtml(teamId || '');
+  const resolvedStage = stageLabel || purposeLabel || 'Email OTP Verification';
+  const defaultIntro = `A verification request was initiated for <strong>${escapeHtml(purposeLabel)}</strong> on the ${BRAND_NAME} Student Dashboard${teamId ? ` for Team ID <strong>${safeTeamId}</strong>` : ''}.<br/>Enter the verification code below to confirm your email ownership.`;
+
   const bodyHtml = `
-    <p style="margin:0 0 12px; font-size:15px; line-height:1.5; color:#222222;">
-      Dear <strong style="color:#223668;">${escapeHtml(leaderName)}</strong>,
+    <!-- 2. Salutation -->
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${safeName}</strong>,
     </p>
-    <p style="margin:0 0 14px; font-size:13.5px; line-height:1.6; color:#334155;">
-      A verification request was initiated for <strong>${escapeHtml(purposeLabel)}</strong> on the ${BRAND_NAME} Student Dashboard${teamId ? ` for Team ID <strong>${escapeHtml(teamId)}</strong>` : ''}.
-    </p>
-    <div style="margin:18px 0; padding:18px; background-color:#f5f6fa; border:1.5px solid #223668; border-radius:8px; text-align:center;">
-      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#64748b; margin-bottom:8px;">
-        One-Time Verification Code
+
+    <!-- 3. Event Tagline -->
+    <div style="margin:0 0 14px; padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #c88c32;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#223668; text-transform:uppercase;">
+        ${BRAND_NAME} &bull; HIET GHAZIABAD ANNUAL FEST
       </div>
-      <div style="font-size:30px; font-weight:900; letter-spacing:8px; color:#223668; font-family:monospace;">
-        ${escapeHtml(otp)}
-      </div>
-      <div style="font-size:12px; color:#b45309; font-weight:700; margin-top:8px;">
-        Valid for ${expiresMinutes} minutes only &bull; Single-use
+      <div style="font-size:12.5px; font-weight:600; color:#444444; margin-top:2px;">
+        ${THEME_TAGLINE}
       </div>
     </div>
-    <p style="margin:0 0 10px; font-size:12.5px; line-height:1.6; color:#475569;">
-      Account Email: <strong>${escapeHtml(email)}</strong><br/>
-      If you did not initiate this request, you can safely ignore this email. Never share this OTP with anyone.
-    </p>
+
+    <!-- 4. Highlight Banner -->
+    <div style="margin:0 0 16px; padding:14px; background-color:#f2e8d9; border:1px solid #dec8a0; border-radius:6px;">
+      <h2 style="margin:0 0 6px; font-size:16px; color:#223668; font-weight:800;">
+        ${escapeHtml(headline)}
+      </h2>
+      <p style="margin:0; font-size:13px; line-height:1.6; color:#222222;">
+        ${introHtml || defaultIntro}
+      </p>
+    </div>
+
+    <!-- Verification Summary Table -->
+    <div style="margin:0 0 16px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Verification Summary
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#ffffff;">
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; width:42%; background-color:#f5f6fa;">Applicant Name</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12.5px; font-weight:700;">${safeName}</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Email Address</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#223668; font-size:12px; word-break:break-all;">${safeEmail}</td>
+        </tr>
+        ${
+          teamId
+            ? `<tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Team ID</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#223668; font-size:13px; font-weight:800; font-family:monospace;">${safeTeamId}</td>
+        </tr>`
+            : ''
+        }
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Verification Stage</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#c88c32; font-size:12.5px; font-weight:800;">${escapeHtml(resolvedStage)}</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Code Validity</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12.5px; font-weight:700;">${expiresMinutes} Minutes (Single Use)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Alphanumeric OTP Box -->
+    <div style="margin:16px 0; padding:16px; background-color:#eff6ff; border:1.5px solid #223668; border-radius:8px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        One-Time Verification Code
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff; margin-bottom:12px;">
+        <tr>
+          <td style="padding:14px 12px; border:1px solid #cbd5e1; text-align:center;">
+            <div style="font-size:10.5px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#64748b; margin-bottom:6px;">
+              Enter This Code To Verify
+            </div>
+            <div style="font-size:30px; font-weight:900; letter-spacing:8px; color:#223668; font-family:monospace;">
+              ${safeOtp}
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div style="padding:10px 12px; background-color:#fef3c7; border:1px solid #f59e0b; border-radius:6px; font-size:12px; line-height:1.5; color:#78350f;">
+        <strong>Security Notice:</strong> This verification code expires in ${expiresMinutes} minutes and can only be used once. Never share this OTP with anyone. If you did not initiate this request, you may safely ignore this email.
+      </div>
+    </div>
   `;
 
   return buildResponsiveEmailDocument({
-    badgeText: 'SECURITY VERIFICATION OTP',
+    badgeText,
     title: `${BRAND_NAME} — Verification Code`,
-    accentColor: '#223668',
+    accentColor: '#c88c32',
     bodyHtml
   });
 };
+
+const generateRegistrationLeaderOtpEmailHtml = ({
+  leaderName = 'Team Leader',
+  email = '',
+  otp = '',
+  expiresMinutes = 10
+}) =>
+  generateStudentOtpEmailHtml({
+    leaderName,
+    email,
+    otp,
+    expiresMinutes,
+    badgeText: 'REGISTRATION EMAIL VERIFICATION',
+    headline: 'Verify Your Team Leader Email!',
+    stageLabel: 'Step 1 — Registration Email OTP',
+    introHtml: `Welcome to <strong>${BRAND_NAME}</strong> at HIET Ghaziabad (${IDENTITY.festDates}).<br/>Enter the 6-character alphanumeric OTP below in <strong>Step 1</strong> of the registration form to confirm your email and unlock Step 2.`
+  });
 
 const generateStudentPasswordResetEmailHtml = ({ email = '', resetUrl = '', otp = '', expiresMinutes = 15 }) => {
   const bodyHtml = `
@@ -1456,6 +1549,7 @@ module.exports = {
   generateStudentPortalInviteEmailHtml,
   generateCoordinatorPortalInviteEmailHtml,
   generateStudentOtpEmailHtml,
+  generateRegistrationLeaderOtpEmailHtml,
   generateStudentPasswordResetEmailHtml,
   generateStudentPasswordChangedEmailHtml,
   generateRsvpCampaignEmailHtml,

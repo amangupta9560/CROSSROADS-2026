@@ -3,6 +3,7 @@ const Counter = require('../models/Counter');
 const SiteSetting = require('../models/SiteSetting');
 const FailedRegistration = require('../models/FailedRegistration');
 const StudentAccount = require('../models/StudentAccount');
+const RegistrationOtp = require('../models/RegistrationOtp');
 const {
   ensureStudentAccountForTeam,
   ensureRsvpRecordForTeam
@@ -11,7 +12,8 @@ const {
   EVENT_DISPLAY_NAMES,
   EVENT_SIZE_LIMITS,
   getEventDisplay,
-  buildTeamConfirmationEmailPayload
+  buildTeamConfirmationEmailPayload,
+  generateRegistrationLeaderOtpEmailHtml
 } = require('../utils/mailer');
 const {
   enqueueEmail,
@@ -30,6 +32,10 @@ const FEST_EDITION_YEAR = '2027';
 const MAX_EVENTS_PER_PERSON = 2;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[6-9]\d{9}$/;
+const LEADER_OTP_EXPIRY_MINUTES = 10;
+const LEADER_OTP_COOLDOWN_MS = 45 * 1000;
+const LEADER_OTP_MAX_ATTEMPTS = 5;
+const ALPHANUMERIC_OTP_REGEX = /^[A-Z0-9]{6}$/;
 
 // Atomic lock keys prevent duplicate races across teamName, emails, and mobile numbers during bursts
 const inFlightLocks = new Set();
@@ -359,6 +365,7 @@ const checkRegistrationAvailability = async (req, res) => {
     const {
       teamName,
       leaderEmail,
+      leaderEmailVerificationToken,
       leaderMobile,
       leaderWhatsapp,
       event,
@@ -379,6 +386,7 @@ const checkRegistrationAvailability = async (req, res) => {
     const result = await validateSquadUniquenessAndCaps({
       teamName,
       leaderEmail,
+      leaderEmailVerificationToken,
       leaderMobile,
       leaderWhatsapp,
       event,
@@ -502,6 +510,190 @@ const deleteProfilePhoto = async (req, res) => {
 };
 
 /**
+ * Send a 6-character alphanumeric OTP to verify Team Leader email ownership in Step 1.
+ */
+const sendLeaderVerificationOtp = async (req, res) => {
+  try {
+    const settings = await SiteSetting.getSettings();
+    if (!settings.registrationOpen) {
+      return res.status(403).json({
+        message:
+          settings.closedMessage ||
+          'Online registrations for CROSSROADS 2k27 are currently closed.'
+      });
+    }
+
+    const { leaderEmail, leaderName = '' } = req.body || {};
+    const normalizedEmail = typeof leaderEmail === 'string' ? leaderEmail.trim().toLowerCase() : '';
+    if (!normalizedEmail || !EMAIL_REGEX.test(normalizedEmail)) {
+      return res.status(400).json({
+        field: 'leaderEmail',
+        message: 'Please enter a valid Team Leader email address first.'
+      });
+    }
+
+    const existing = await RegistrationOtp.findOne({ email: normalizedEmail });
+    const now = new Date();
+    if (
+      existing?.lastSentAt &&
+      now.getTime() - new Date(existing.lastSentAt).getTime() < LEADER_OTP_COOLDOWN_MS
+    ) {
+      const waitSec = Math.ceil(
+        (LEADER_OTP_COOLDOWN_MS - (now.getTime() - new Date(existing.lastSentAt).getTime())) / 1000
+      );
+      return res.status(429).json({
+        retryAfterSeconds: waitSec,
+        message: `OTP already sent. Please check your inbox or wait ${waitSec}s to resend.`
+      });
+    }
+
+    const otp = RegistrationOtp.generateAlphanumericOtp(6);
+    const otpHash = RegistrationOtp.hashOtp(otp);
+    const expiresAt = new Date(now.getTime() + LEADER_OTP_EXPIRY_MINUTES * 60 * 1000);
+
+    await RegistrationOtp.findOneAndUpdate(
+      { email: normalizedEmail },
+      {
+        $set: {
+          email: normalizedEmail,
+          otpHash,
+          expiresAt,
+          attempts: 0,
+          lastSentAt: now,
+          verifiedAt: null
+        }
+      },
+      { upsert: true, new: true }
+    );
+
+    const safeLeaderName =
+      typeof leaderName === 'string' && leaderName.trim()
+        ? leaderName.trim().slice(0, 120)
+        : 'Team Leader';
+
+    const mailResult = await enqueueEmail(
+      {
+        category: 'registration_leader_otp',
+        to: [normalizedEmail],
+        subject: `CROSSROADS 2k27 — Email Verification OTP (${otp})`,
+        html: generateRegistrationLeaderOtpEmailHtml({
+          leaderName: safeLeaderName,
+          email: normalizedEmail,
+          otp,
+          expiresMinutes: LEADER_OTP_EXPIRY_MINUTES
+        })
+      },
+      { sendImmediately: true, isManual: true }
+    );
+
+    if (!mailResult?.success && !mailResult?.queued) {
+      await RegistrationOtp.updateOne(
+        { email: normalizedEmail },
+        { $set: { lastSentAt: null } }
+      ).catch(() => {});
+      return res.status(502).json({
+        message: 'Unable to deliver verification OTP email right now. Please verify your email address and retry.'
+      });
+    }
+
+    return res.status(200).json({
+      sent: true,
+      email: normalizedEmail,
+      expiresInMinutes: LEADER_OTP_EXPIRY_MINUTES,
+      cooldownSeconds: Math.ceil(LEADER_OTP_COOLDOWN_MS / 1000),
+      message: `Alphanumeric OTP sent to ${normalizedEmail}.`
+    });
+  } catch (err) {
+    console.error('[Send Leader Registration OTP Error]', err);
+    return res.status(500).json({
+      message: 'Failed to send verification OTP right now. Please retry.'
+    });
+  }
+};
+
+/**
+ * Verify the 6-character alphanumeric OTP and issue a signed verification proof token.
+ */
+const verifyLeaderVerificationOtp = async (req, res) => {
+  try {
+    const { leaderEmail, otp } = req.body || {};
+    const normalizedEmail = typeof leaderEmail === 'string' ? leaderEmail.trim().toLowerCase() : '';
+    const cleanOtp = typeof otp === 'string' ? otp.trim().toUpperCase() : '';
+
+    if (!normalizedEmail || !EMAIL_REGEX.test(normalizedEmail)) {
+      return res.status(400).json({
+        field: 'leaderEmail',
+        message: 'Valid Team Leader email address is required.'
+      });
+    }
+
+    if (!ALPHANUMERIC_OTP_REGEX.test(cleanOtp)) {
+      return res.status(400).json({
+        field: 'leaderOtp',
+        message: 'Enter the 6-character alphanumeric OTP sent to your email.'
+      });
+    }
+
+    const record = await RegistrationOtp.findOne({ email: normalizedEmail }).select('+otpHash');
+    if (!record || !record.otpHash || !record.expiresAt || record.expiresAt < new Date()) {
+      if (record) {
+        record.otpHash = '';
+        record.expiresAt = null;
+        await record.save();
+      }
+      return res.status(401).json({
+        field: 'leaderOtp',
+        message: 'OTP has expired or was not requested. Please request a new alphanumeric OTP.'
+      });
+    }
+
+    if ((record.attempts || 0) >= LEADER_OTP_MAX_ATTEMPTS) {
+      record.otpHash = '';
+      record.expiresAt = null;
+      await record.save();
+      return res.status(429).json({
+        field: 'leaderOtp',
+        message: 'Too many invalid OTP attempts. Please request a new alphanumeric OTP.'
+      });
+    }
+
+    const isValid = RegistrationOtp.verifyOtpHash(cleanOtp, record.otpHash);
+    if (!isValid) {
+      record.attempts = (record.attempts || 0) + 1;
+      if (record.attempts >= LEADER_OTP_MAX_ATTEMPTS) {
+        record.otpHash = '';
+        record.expiresAt = null;
+      }
+      await record.save();
+      return res.status(401).json({
+        field: 'leaderOtp',
+        remainingAttempts: Math.max(0, LEADER_OTP_MAX_ATTEMPTS - record.attempts),
+        message: 'Incorrect alphanumeric OTP. Please check your email and try again.'
+      });
+    }
+
+    record.otpHash = '';
+    record.expiresAt = null;
+    record.attempts = 0;
+    record.verifiedAt = new Date();
+    await record.save();
+
+    const verificationToken = RegistrationOtp.signVerificationToken(normalizedEmail);
+    return res.status(200).json({
+      verified: true,
+      email: normalizedEmail,
+      verificationToken,
+      message: 'Leader email verified successfully!'
+    });
+  } catch (err) {
+    console.error('[Verify Leader Registration OTP Error]', err);
+    return res.status(500).json({
+      message: 'Failed to verify OTP right now. Please try again.'
+    });
+  }
+};
+
+/**
  * Scaled MERN registration handler enforcing strict uniqueness, max 2 events per participant,
  * HIET/CR/2027/XXX team IDs, automatic issue logging on any failure, and single email delivery.
  */
@@ -527,6 +719,7 @@ const registerEventTeam = async (req, res) => {
       teamName,
       leaderName,
       leaderEmail,
+      leaderEmailVerificationToken,
       leaderMobile,
       leaderWhatsapp,
       leaderPhoto,
@@ -604,6 +797,19 @@ const registerEventTeam = async (req, res) => {
         field: 'leaderEmail',
         step: 0,
         message: 'Valid leader email address is required'
+      });
+    }
+
+    if (
+      !RegistrationOtp.verifyVerificationToken(
+        leaderEmailVerificationToken,
+        normalizedLeaderEmail
+      )
+    ) {
+      return failAndLog(400, {
+        field: 'leaderEmail',
+        step: 0,
+        message: 'Team Leader email must be verified with the alphanumeric OTP before registering.'
       });
     }
 
@@ -873,6 +1079,8 @@ module.exports = {
   getPublicSettings,
   uploadProfilePhoto,
   deleteProfilePhoto,
+  sendLeaderVerificationOtp,
+  verifyLeaderVerificationOtp,
   validateSquadUniquenessAndCaps,
   recordFailedRegistration
 };

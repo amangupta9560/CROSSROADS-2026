@@ -64,6 +64,7 @@ async function connectToDatabase() {
         require('./models/RSVPDeliveryLog').createIndexes().catch(() => {}),
         require('./models/EventAttendanceSnapshot').createIndexes().catch(() => {}),
         require('./models/Announcement').createIndexes().catch(() => {}),
+        require('./models/RegistrationOtp').createIndexes().catch(() => {}),
         EmailLog.createIndexes().catch(() => {}),
         require('./utils/seedAdmin').ensureInitialAdminExists().catch(() => {})
       ]).catch(() => {});

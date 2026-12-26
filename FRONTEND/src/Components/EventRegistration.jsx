@@ -21,11 +21,13 @@ import {
   ExternalLink,
   Globe,
   GraduationCap,
+  KeyRound,
   Loader2,
   Mail,
   Phone,
   RotateCcw,
   Save,
+  Send,
   ShieldCheck,
   Target,
   Trophy,
@@ -81,6 +83,8 @@ const DEFAULT_FORM_STATE = {
   teamName: '',
   leaderName: '',
   leaderEmail: '',
+  leaderEmailVerificationToken: '',
+  leaderVerifiedEmail: '',
   leaderMobile: '',
   leaderWhatsapp: '',
   leaderPhoto: '',
@@ -176,9 +180,22 @@ function loadSavedDraft(urlEvent) {
           savedForm.year || ''
         ),
       };
+      const emailVerifiedInDraft = Boolean(
+        restoredForm.leaderEmailVerificationToken &&
+          restoredForm.leaderVerifiedEmail &&
+          restoredForm.leaderVerifiedEmail ===
+            (restoredForm.leaderEmail || '').trim().toLowerCase()
+      );
+      const safeStep =
+        emailVerifiedInDraft &&
+        typeof parsed.step === 'number' &&
+        parsed.step >= 0 &&
+        parsed.step <= 2
+          ? parsed.step
+          : 0;
       return {
         formData: restoredForm,
-        step: typeof parsed.step === 'number' && parsed.step >= 0 && parsed.step <= 2 ? parsed.step : 0,
+        step: safeStep,
         sameAsCalling: Boolean(parsed.sameAsCalling),
         savedAt: parsed.savedAt || null,
       };
@@ -227,6 +244,11 @@ const EventRegistration = () => {
   const [checkingStep, setCheckingStep] = useState(false);
   const [loading, setLoading] = useState(false);
   const [uploadingPhotos, setUploadingPhotos] = useState({});
+  const [otpCode, setOtpCode] = useState('');
+  const [otpSentToEmail, setOtpSentToEmail] = useState('');
+  const [otpSending, setOtpSending] = useState(false);
+  const [otpVerifying, setOtpVerifying] = useState(false);
+  const [otpCooldown, setOtpCooldown] = useState(0);
   const [error, setError] = useState(null);
   const [touched, setTouched] = useState({});
   const [fieldErrors, setFieldErrors] = useState({});
@@ -262,6 +284,12 @@ const EventRegistration = () => {
     const t = setTimeout(() => setError(null), 5500);
     return () => clearTimeout(t);
   }, [error]);
+
+  useEffect(() => {
+    if (otpCooldown <= 0) return undefined;
+    const t = setTimeout(() => setOtpCooldown((prev) => Math.max(0, prev - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [otpCooldown]);
 
   // Continuous visible autosave (fast 250ms debounce + beforeunload safety flush)
   const persistDraftNow = useCallback(
@@ -354,6 +382,9 @@ const EventRegistration = () => {
     setTouched({});
     setFieldErrors({});
     setUploadingPhotos({});
+    setOtpCode('');
+    setOtpSentToEmail('');
+    setOtpCooldown(0);
     setError(null);
     setLastSavedAt(null);
   };
@@ -491,15 +522,116 @@ const EventRegistration = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    const cleanEmailLower = name === 'leaderEmail' ? value.trim().toLowerCase() : '';
     setFormData((prev) => {
       const next = { ...prev, [name]: value };
       if (name === 'leaderMobile' && sameAsCalling) {
         next.leaderWhatsapp = value;
       }
+      if (name === 'leaderEmail' && prev.leaderVerifiedEmail !== cleanEmailLower) {
+        next.leaderEmailVerificationToken = '';
+        next.leaderVerifiedEmail = '';
+      }
       return next;
     });
+    if (name === 'leaderEmail' && otpSentToEmail && otpSentToEmail !== cleanEmailLower) {
+      setOtpCode('');
+    }
     setTouched((prev) => ({ ...prev, [name]: true }));
     setFieldErrors((prev) => ({ ...prev, [name]: validate(name, value) }));
+  };
+
+  const normalizedLeaderEmail = (formData.leaderEmail || '').trim().toLowerCase();
+  const isLeaderEmailVerified = Boolean(
+    formData.leaderEmailVerificationToken &&
+      normalizedLeaderEmail &&
+      formData.leaderVerifiedEmail === normalizedLeaderEmail
+  );
+
+  const handleSendLeaderOtp = async () => {
+    const emailErr = validate('leaderEmail', formData.leaderEmail);
+    if (emailErr) {
+      setTouched((prev) => ({ ...prev, leaderEmail: true }));
+      setFieldErrors((prev) => ({ ...prev, leaderEmail: emailErr }));
+      return setError('Enter a valid Team Leader email address to receive the OTP.');
+    }
+
+    setOtpSending(true);
+    setError(null);
+    try {
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+      const res = await axios.post(
+        `${backendUrl}/api/send-leader-otp`,
+        {
+          leaderEmail: normalizedLeaderEmail,
+          leaderName: formData.leaderName?.trim() || '',
+        },
+        { timeout: 20000 }
+      );
+      setOtpSentToEmail(normalizedLeaderEmail);
+      setOtpCode('');
+      setOtpCooldown(res.data?.cooldownSeconds || 45);
+      setFieldErrors((prev) => ({ ...prev, leaderOtp: '' }));
+    } catch (err) {
+      const data = err.response?.data || {};
+      if (data.retryAfterSeconds) {
+        setOtpCooldown(Number(data.retryAfterSeconds) || 45);
+        setOtpSentToEmail(normalizedLeaderEmail);
+      }
+      const msg = data.message || 'Unable to send alphanumeric OTP email. Please retry.';
+      setFieldErrors((prev) => ({ ...prev, leaderOtp: msg }));
+      setTouched((prev) => ({ ...prev, leaderOtp: true }));
+      setError(msg);
+    } finally {
+      setOtpSending(false);
+    }
+  };
+
+  const handleVerifyLeaderOtp = async () => {
+    const cleanOtp = String(otpCode || '').trim().toUpperCase();
+    if (!/^[A-Z0-9]{6}$/.test(cleanOtp)) {
+      setTouched((prev) => ({ ...prev, leaderOtp: true }));
+      setFieldErrors((prev) => ({
+        ...prev,
+        leaderOtp: 'Enter the 6-character alphanumeric OTP sent to your email.',
+      }));
+      return setError('Enter the 6-character alphanumeric OTP sent to your email.');
+    }
+
+    setOtpVerifying(true);
+    setError(null);
+    try {
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+      const res = await axios.post(
+        `${backendUrl}/api/verify-leader-otp`,
+        {
+          leaderEmail: normalizedLeaderEmail,
+          otp: cleanOtp,
+        },
+        { timeout: 15000 }
+      );
+      if (res.data?.verified && res.data?.verificationToken) {
+        setFormData((prev) => ({
+          ...prev,
+          leaderEmailVerificationToken: res.data.verificationToken,
+          leaderVerifiedEmail: normalizedLeaderEmail,
+        }));
+        setOtpCode('');
+        setFieldErrors((prev) => ({
+          ...prev,
+          leaderEmail: '',
+          leaderOtp: '',
+        }));
+      }
+    } catch (err) {
+      const msg =
+        err.response?.data?.message || 'OTP verification failed. Please check the code and retry.';
+      setTouched((prev) => ({ ...prev, leaderOtp: true }));
+      setFieldErrors((prev) => ({ ...prev, leaderOtp: msg }));
+      setError(msg);
+    } finally {
+      setOtpVerifying(false);
+    }
   };
 
   const handleBlur = (e) => {
@@ -688,14 +820,14 @@ const EventRegistration = () => {
       'branch',
       'year',
     ];
-    const filled = reqFields.filter(
-      (f) => formData[f] && !validate(f, formData[f])
-    ).length;
-    let basePct = (filled / reqFields.length) * 60;
+    const filled =
+      reqFields.filter((f) => formData[f] && !validate(f, formData[f])).length +
+      (isLeaderEmailVerified ? 1 : 0);
+    let basePct = (filled / (reqFields.length + 1)) * 60;
     if (step >= 1) basePct += 20;
     if (step >= 2) basePct += 20;
     return Math.min(100, Math.floor(basePct));
-  }, [formData, step, validate]);
+  }, [formData, step, validate, isLeaderEmailVerified]);
 
   const nextStep = async () => {
     setError(null);
@@ -752,6 +884,24 @@ const EventRegistration = () => {
 
       if (Object.values(newErrors).some(Boolean)) {
         return setError('Please review and complete all required fields.');
+      }
+
+      if (!isLeaderEmailVerified) {
+        setTouched((prev) => ({ ...prev, leaderEmail: true, leaderOtp: true }));
+        setFieldErrors((prev) => ({
+          ...prev,
+          leaderOtp:
+            'Please verify your Team Leader email using the alphanumeric OTP before proceeding.',
+        }));
+        setTimeout(() => {
+          const otpEl = document.querySelector('[name="leaderOtp"]');
+          if (otpEl && typeof otpEl.focus === 'function') {
+            otpEl.focus({ preventScroll: false });
+          }
+        }, 80);
+        return setError(
+          'Team Leader email verification via alphanumeric OTP is required to complete Step 1.'
+        );
       }
 
       // Live DB availability check for Team Name + Leader Email + Leader Mobile + 2-Event Cap
@@ -920,6 +1070,7 @@ const EventRegistration = () => {
         teamName: formData.teamName.trim(),
         leaderName: formData.leaderName.trim(),
         leaderEmail: formData.leaderEmail.trim().toLowerCase(),
+        leaderEmailVerificationToken: formData.leaderEmailVerificationToken,
         leaderMobile: formData.leaderMobile.trim(),
         leaderWhatsapp: formData.leaderWhatsapp.trim(),
         leaderPhoto: formData.leaderPhoto,
@@ -1340,6 +1491,18 @@ const EventRegistration = () => {
                         error={fieldErrors.leaderEmail}
                         touched={touched.leaderEmail}
                         icon={Mail}
+                        labelRight={
+                          isLeaderEmailVerified ? (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#006064] bg-[#a6e3d8]/45 border border-[#006064]/25 px-2 py-0.5 rounded shrink-0">
+                              <CheckCircle2 size={10} />
+                              <span>Verified</span>
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-mono font-bold text-[#b45309] bg-amber-50 border border-amber-300/60 px-2 py-0.5 rounded shrink-0">
+                              OTP Required
+                            </span>
+                          )
+                        }
                       />
 
                       <StoneInputField
@@ -1380,6 +1543,129 @@ const EventRegistration = () => {
                           </label>
                         }
                       />
+
+                      {/* Step 1 Mandatory Leader Email Alphanumeric OTP Verification */}
+                      <div
+                        className={`sm:col-span-2 lg:col-span-4 rounded-xl border p-3.5 transition-colors ${
+                          isLeaderEmailVerified
+                            ? 'bg-[#f0fdf9] border-[#006064]/35'
+                            : touched.leaderOtp && fieldErrors.leaderOtp
+                            ? 'bg-red-50/60 border-red-400'
+                            : 'bg-[#f5f6fa] border-[#223668]/20'
+                        }`}
+                      >
+                        {isLeaderEmailVerified ? (
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div className="flex items-center gap-2.5 text-[#006064] font-bold">
+                              <CheckCircle2 size={18} className="shrink-0" />
+                              <span>
+                                Leader Email Verified:{' '}
+                                <span className="font-mono text-[#223668]">
+                                  {formData.leaderVerifiedEmail}
+                                </span>
+                              </span>
+                            </div>
+                            <span className="text-[11px] font-mono font-semibold text-[#006064]">
+                              Alphanumeric OTP Confirmed
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div className="text-left space-y-0.5">
+                              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#223668]">
+                                <KeyRound size={13} className="text-[#c88c32] shrink-0" />
+                                <span>Leader Email Verification Required (Alphanumeric OTP) *</span>
+                              </div>
+                              <p className="text-[11px] text-[#4a5568]">
+                                {otpSentToEmail === normalizedLeaderEmail && normalizedLeaderEmail
+                                  ? `Enter the 6-character alphanumeric OTP sent to ${normalizedLeaderEmail}.`
+                                  : 'Send a 6-character alphanumeric OTP to your Leader Email to unlock Step 2.'}
+                              </p>
+                              {touched.leaderOtp && fieldErrors.leaderOtp && (
+                                <p className="text-[10px] text-red-600 font-bold uppercase tracking-wider pt-0.5">
+                                  {fieldErrors.leaderOtp}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                              <button
+                                type="button"
+                                disabled={
+                                  otpSending ||
+                                  otpCooldown > 0 ||
+                                  !siteSettings.registrationOpen
+                                }
+                                onClick={handleSendLeaderOtp}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#223668] hover:bg-[#16203a] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                              >
+                                {otpSending ? (
+                                  <>
+                                    <Loader2 size={13} className="animate-spin" />
+                                    <span>Sending...</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Send size={13} />
+                                    <span>
+                                      {otpCooldown > 0
+                                        ? `Resend (${otpCooldown}s)`
+                                        : otpSentToEmail === normalizedLeaderEmail &&
+                                          normalizedLeaderEmail
+                                        ? 'Resend OTP'
+                                        : 'Send OTP'}
+                                    </span>
+                                  </>
+                                )}
+                              </button>
+
+                              <div className="flex items-center gap-1.5">
+                                <input
+                                  type="text"
+                                  name="leaderOtp"
+                                  maxLength={6}
+                                  autoComplete="one-time-code"
+                                  placeholder="OTP (e.g. A7K9P2)"
+                                  value={otpCode}
+                                  onChange={(e) => {
+                                    const cleaned = e.target.value
+                                      .replace(/[^a-zA-Z0-9]/g, '')
+                                      .toUpperCase()
+                                      .slice(0, 6);
+                                    setOtpCode(cleaned);
+                                    setFieldErrors((prev) => ({ ...prev, leaderOtp: '' }));
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault();
+                                      handleVerifyLeaderOtp();
+                                    }
+                                  }}
+                                  className="w-36 px-3 py-2 rounded-lg border border-[#9e9e9e] bg-white font-mono text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#223668] placeholder:tracking-normal placeholder:font-sans placeholder:font-normal placeholder:normal-case focus:border-[#223668] focus:ring-2 focus:ring-[#223668]/20 outline-none"
+                                />
+                                <button
+                                  type="button"
+                                  disabled={otpVerifying || otpCode.length !== 6}
+                                  onClick={handleVerifyLeaderOtp}
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#c88c32] hover:bg-[#b57b28] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                  {otpVerifying ? (
+                                    <>
+                                      <Loader2 size={13} className="animate-spin" />
+                                      <span>Checking...</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Check size={13} />
+                                      <span>Verify OTP</span>
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
 
                       <StoneSelectField
                         label="College / University *"
