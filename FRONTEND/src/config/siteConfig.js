@@ -23,8 +23,8 @@ export const INSTITUTE_INFO = {
     'https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad',
   sameAs: [
     'https://hiet.org/',
-    'https://linkedin.com/company/hiet-techfusion',
-    'https://www.instagram.com/hiet.techfusion',
+    'https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/',
+    'https://www.instagram.com/hitech_college_',
     'https://www.youtube.com/@hietgroup',
   ],
 };

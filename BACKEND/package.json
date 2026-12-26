@@ -11,7 +11,8 @@
     "seed:coordinators": "node utils/seedCoordinators.js",
     "send:coordinator-onboarding": "node utils/sendCoordinatorOnboardingEmails.js",
     "migrate:students": "node utils/migrateStudentAccounts.js",
-    "send:onboarding": "node utils/sendStudentOnboardingEmails.js"
+    "send:onboarding": "node utils/sendStudentOnboardingEmails.js",
+    "send:photo-reminders": "node utils/sendPhotoUploadReminderEmails.js"
   },
   "keywords": [],
   "author": "",

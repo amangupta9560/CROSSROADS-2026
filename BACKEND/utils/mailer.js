@@ -23,13 +23,13 @@ const IDENTITY = {
   whatsappDisplay: '+91 8377916454',
   whatsappUrl: 'https://wa.me/918377916454',
   whatsappGroupUrl: WHATSAPP_GROUP_URL,
-  instagramHandle: '@hiet.techfusion',
-  instagramUrl: 'https://www.instagram.com/hiet.techfusion',
-  linkedinLabel: 'linkedin.com/company/hiet-techfusion',
-  linkedinUrl: 'https://linkedin.com/company/hiet-techfusion',
+  instagramHandle: '@hitech_college_',
+  instagramUrl: 'https://www.instagram.com/hitech_college_',
+  linkedinLabel: 'linkedin.com/company/hi-tech-institute-of-engineering-and-technology',
+  linkedinUrl: 'https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/',
   websiteUrl: FRONTEND_URL,
-  festDates: '05 Feb & 06 Feb 2027',
-  registrationWindow: 'December 15, 2026 – January 20, 2027'
+  festDates: '05-06 Feb 2027',
+  registrationWindow: 'Starts: 15 Dec 2026 | Last Date: 20 Jan 2027'
 };
 
 // Discover all configured SMTP credentials from environment variables ONLY (never hardcode secrets)
@@ -335,6 +335,9 @@ const buildResponsiveEmailDocument = ({
               </div>
               <div style="font-size:11.5px; color:#cbd2e1; margin-top:4px;">
                 ${IDENTITY.institute}
+              </div>
+              <div style="font-size:11px; color:#dec8a0; font-weight:700; margin-top:5px;">
+                Reg: ${IDENTITY.registrationWindow} &nbsp;&bull;&nbsp; Event: ${IDENTITY.festDates}
               </div>
 
               <div style="margin:14px 0 12px;">
@@ -1525,6 +1528,154 @@ const generateCoordinatorPortalInviteEmailHtml = ({
   });
 };
 
+const generateProfilePhotoReminderEmailHtml = ({
+  team,
+  studentAccount = null,
+  tempPassword = '',
+  loginUrl = `${FRONTEND_URL}/student/login`
+}) => {
+  const safeTeam = team || {};
+  const leaderName = escapeHtml(safeTeam.leader?.name || 'Team Leader');
+  const leaderEmail = escapeHtml(safeTeam.leader?.email || '');
+  const teamId = escapeHtml(safeTeam.teamId || '');
+  const teamName = escapeHtml(safeTeam.teamName || '');
+  const eventName = escapeHtml(getEventDisplay(safeTeam.event));
+  const members = Array.isArray(safeTeam.members) ? safeTeam.members : [];
+
+  const hasLeaderPhoto = Boolean(safeTeam.leader?.photoUrl && String(safeTeam.leader.photoUrl).trim());
+  const uploadedMemberCount = members.filter(
+    (m) => m?.photoUrl && String(m.photoUrl).trim()
+  ).length;
+  const totalParticipants = 1 + members.length;
+  const uploadedTotal = (hasLeaderPhoto ? 1 : 0) + uploadedMemberCount;
+
+  const showTempCredentials = Boolean(tempPassword && studentAccount?.mustChangePassword !== false);
+  const safeLoginUrl = escapeHtml(loginUrl);
+
+  const memberPhotoRows = [
+    `
+      <tr>
+        <td style="padding:9px 10px; border:1px solid #d9dee9; color:#223668; font-size:12.5px; font-weight:700;">
+          ${leaderName} <span style="font-size:11px; color:#64748b; font-weight:600;">(Team Leader)</span>
+        </td>
+        <td style="padding:9px 10px; border:1px solid #d9dee9; font-size:12px; font-weight:700; color:${hasLeaderPhoto ? '#166534' : '#b45309'}; background-color:${hasLeaderPhoto ? '#f0fdf4' : '#fffbeb'};">
+          ${hasLeaderPhoto ? 'Uploaded' : 'Photo Pending'}
+        </td>
+      </tr>
+    `,
+    ...members.map((m, idx) => {
+      const hasPhoto = Boolean(m?.photoUrl && String(m.photoUrl).trim());
+      return `
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12.5px; font-weight:600;">
+            ${escapeHtml(m?.name || `Member ${idx + 1}`)} <span style="font-size:11px; color:#64748b; font-weight:500;">(Member)</span>
+          </td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; font-size:12px; font-weight:700; color:${hasPhoto ? '#166534' : '#b45309'}; background-color:${hasPhoto ? '#f0fdf4' : '#fffbeb'};">
+            ${hasPhoto ? 'Uploaded' : 'Photo Pending'}
+          </td>
+        </tr>
+      `;
+    })
+  ].join('');
+
+  const loginAccessBoxHtml = showTempCredentials
+    ? `
+      <div style="margin:16px 0; padding:14px 16px; background-color:#fefce8; border:1.5px solid #c88c32; border-radius:8px;">
+        <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#92400e; margin-bottom:8px;">
+          Student Dashboard Login Details
+        </div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff;">
+          <tr>
+            <td style="padding:8px 10px; border:1px solid #e2e8f0; color:#475569; font-size:12px; font-weight:700; width:40%; background:#f8fafc;">Registered Leader Email</td>
+            <td style="padding:8px 10px; border:1px solid #e2e8f0; color:#223668; font-size:12px; font-weight:700; font-family:monospace; word-break:break-all;">${leaderEmail}</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px; border:1px solid #e2e8f0; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Temporary Password</td>
+            <td style="padding:8px 10px; border:1px solid #e2e8f0; color:#b45309; font-size:13px; font-weight:800; font-family:monospace;">${escapeHtml(tempPassword)}</td>
+          </tr>
+        </table>
+      </div>
+    `
+    : `
+      <div style="margin:16px 0; padding:12px 14px; background-color:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:12.5px; line-height:1.55; color:#334155;">
+        Sign in to the Student Dashboard using your registered email (<strong style="color:#223668;">${leaderEmail}</strong>) with your password or <strong>Team ID + Email OTP</strong>.
+      </div>
+    `;
+
+  const bodyHtml = `
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${leaderName}</strong> &amp; Team <strong style="color:#c88c32;">${teamName}</strong>,
+    </p>
+
+    <div style="margin:0 0 14px; padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #c88c32;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#223668; text-transform:uppercase;">
+        ${BRAND_NAME} &bull; PROFILE PHOTO UPLOAD NOTICE
+      </div>
+      <div style="font-size:12.5px; font-weight:600; color:#444444; margin-top:2px;">
+        Event Dates: ${IDENTITY.festDates} &bull; Registration Last Date: 20 Jan 2027
+      </div>
+    </div>
+
+    <div style="margin:0 0 16px; padding:14px; background-color:#f2e8d9; border:1px solid #dec8a0; border-radius:6px;">
+      <h2 style="margin:0 0 6px; font-size:16px; color:#223668; font-weight:800;">
+        Upload Profile Photos in Your Student Dashboard
+      </h2>
+      <p style="margin:0; font-size:13px; line-height:1.6; color:#222222;">
+        Profile photos are now required on your <strong>${eventName}</strong> squad pass and physical verification roster for <strong>${BRAND_NAME}</strong> (Team ID: <strong style="font-family:monospace;">${teamId}</strong>). Please log in to your Student Dashboard and upload clear profile photographs for both yourself (<strong>Team Leader</strong>) and all <strong>Team Members</strong>.
+      </p>
+    </div>
+
+    <!-- Photo Checklist Table -->
+    <div style="margin:0 0 16px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Team Photo Upload Status (${uploadedTotal} / ${totalParticipants} Uploaded)
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#ffffff;">
+        <thead>
+          <tr style="background-color:#223668;">
+            <th style="padding:9px 10px; border:1px solid #223668; text-align:left; color:#ffffff; font-size:11.5px; text-transform:uppercase;">Participant</th>
+            <th style="padding:9px 10px; border:1px solid #223668; text-align:left; color:#ffffff; font-size:11.5px; text-transform:uppercase; width:34%;">Photo Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${memberPhotoRows}
+        </tbody>
+      </table>
+    </div>
+
+    ${loginAccessBoxHtml}
+
+    <!-- Step-by-Step Upload Instructions -->
+    <div style="margin:16px 0; padding:16px; background-color:#eff6ff; border:1.5px solid #223668; border-radius:8px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        How to Upload Leader &amp; Member Photos
+      </div>
+      <ol style="margin:0 0 14px; padding-left:18px; font-size:12.5px; line-height:1.65; color:#1e293b;">
+        <li>Visit <a href="${safeLoginUrl}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${safeLoginUrl}</a> and sign in as the Team Leader.</li>
+        <li>Open the <strong>Team Roster &amp; Profile Photos</strong> panel inside your Student Dashboard.</li>
+        <li>Upload or update the clear passport/profile photo for the <strong>Team Leader</strong> and each <strong>Team Member</strong> (JPG, PNG, or WEBP).</li>
+        <li>Confirm that every participant card shows an uploaded photo before arriving for event-day check-in.</li>
+      </ol>
+      <div style="text-align:center;">
+        <a href="${safeLoginUrl}" target="_blank" style="display:inline-block; padding:12px 26px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:5px; font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:0.6px;">
+          Go to Student Dashboard &amp; Upload Photos &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div style="padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #223668; font-size:12px; line-height:1.55; color:#334155;">
+      <strong>Need Help?</strong> Reply to <a href="mailto:${IDENTITY.email}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.email}</a> or reach our fest desk on WhatsApp at <a href="${IDENTITY.whatsappUrl}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.whatsappDisplay}</a>.
+    </div>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: 'ACTION REQUIRED • UPLOAD TEAM PHOTOS',
+    title: `${BRAND_NAME} — Action Required: Upload Team Leader & Member Photos (${safeTeam.teamId || ''})`,
+    accentColor: '#c88c32',
+    bodyHtml
+  });
+};
+
 module.exports = {
   BRAND_NAME,
   THEME_TAGLINE,
@@ -1553,5 +1704,6 @@ module.exports = {
   generateStudentPasswordResetEmailHtml,
   generateStudentPasswordChangedEmailHtml,
   generateRsvpCampaignEmailHtml,
-  generateRsvpConfirmationEmailHtml
+  generateRsvpConfirmationEmailHtml,
+  generateProfilePhotoReminderEmailHtml
 };

@@ -23,6 +23,7 @@ const {
   buildTeamConfirmationEmailPayload,
   buildUnifiedAdminDispatchHtml
 } = require('../utils/mailer');
+const { sendPhotoUploadReminderEmails } = require('../utils/sendPhotoUploadReminderEmails');
 const { buildFormattedRegistrationWorkbook } = require('../utils/excelReport');
 const {
   computeDetailedMeetingStats,
@@ -704,6 +705,45 @@ const sendBulkConfirmations = async (req, res) => {
   } catch (err) {
     console.error('Bulk confirmation error:', err);
     res.status(500).json({ msg: 'Failed to dispatch bulk confirmation emails' });
+  }
+};
+
+// Send profile photo upload reminder emails to existing Team Leaders (TO: Leader)
+const sendPhotoUploadReminders = async (req, res) => {
+  try {
+    const {
+      teamIds = [],
+      teamId = '',
+      filter = {},
+      onlyMissingPhotos = true,
+      force = false,
+      dryRun = false
+    } = req.body || {};
+
+    const summary = await sendPhotoUploadReminderEmails({
+      teamIds,
+      teamId,
+      filter,
+      onlyMissingPhotos: Boolean(onlyMissingPhotos),
+      force: Boolean(force),
+      dryRun: Boolean(dryRun),
+      useQueue: !dryRun
+    });
+
+    if (summary.totalMatched === 0) {
+      return res.status(404).json({ msg: 'No teams match the criteria for sending photo reminders' });
+    }
+
+    res.json({
+      success: true,
+      msg: dryRun
+        ? `Dry run complete! Eligible teams: ${summary.eligibleCount} / ${summary.totalMatched} (Skipped: ${summary.skippedCount}).`
+        : `Photo upload reminders processed! Sent immediately: ${summary.sentCount}, Queued for worker: ${summary.remainingQueued}, Skipped: ${summary.skippedCount}, Failed: ${summary.failedCount}.`,
+      ...summary
+    });
+  } catch (err) {
+    console.error('Photo reminder dispatch error:', err);
+    res.status(500).json({ msg: 'Failed to dispatch profile photo reminder emails' });
   }
 };
 
@@ -2136,6 +2176,7 @@ module.exports = {
   deleteTeam,
   resendConfirmationEmail,
   sendBulkConfirmations,
+  sendPhotoUploadReminders,
   exportExcel,
   uploadExcel,
   sendConditionalEmail,

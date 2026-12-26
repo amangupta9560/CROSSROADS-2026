@@ -1066,7 +1066,7 @@ export default function StudentDashboard() {
                         className="p-3 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 hover:border-[#223668] flex items-center gap-2.5 font-bold text-[#223668]"
                       >
                         <Instagram size={16} className="text-[#c88c32]" />
-                        <span>Instagram (@hiet.techfusion)</span>
+                        <span>Instagram (@hitech_college_)</span>
                       </a>
                       <a
                         href={socialLinks.linkedinUrl}

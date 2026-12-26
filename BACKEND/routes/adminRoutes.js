@@ -18,6 +18,7 @@ const {
   deleteTeam,
   resendConfirmationEmail,
   sendBulkConfirmations,
+  sendPhotoUploadReminders,
   exportExcel,
   uploadExcel,
   sendConditionalEmail,
@@ -126,6 +127,7 @@ router.delete('/teams/:id', protect, deleteTeam);
 // Candidate Registration Confirmation Emails (TO: Leader, CC: Members) via EmailLog + Round Robin
 router.post('/teams/:id/resend-confirmation', protect, resendConfirmationEmail);
 router.post('/teams/bulk-confirmations', protect, sendBulkConfirmations);
+router.post('/teams/send-photo-reminders', protect, sendPhotoUploadReminders);
 
 // Email Queue & Resilient Delivery Logs
 router.get('/email-logs', protect, getEmailLogs);

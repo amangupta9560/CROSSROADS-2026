@@ -439,7 +439,7 @@ export const institutionalPartners = [
     title: 'Sunstone',
   },
   {
-    href: 'https://linkedin.com/company/hiet-techfusion',
+    href: 'https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/',
     logo: '/techfusion.png',
     alt: 'Team Tech Fusion',
     eyebrow: 'Tech Club',

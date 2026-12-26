@@ -234,7 +234,7 @@ const Team = () => {
             <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
               <Magnet strength={0.18}>
                 <a
-                  href="https://linkedin.com/company/hiet-techfusion"
+                  href="https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rb-specular-btn px-4 py-2.5 rounded-lg bg-[#223668] hover:bg-[#16254b] text-white lc-font-heading text-xs font-bold uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors shadow-sm"
@@ -245,7 +245,7 @@ const Team = () => {
               </Magnet>
               <Magnet strength={0.18}>
                 <a
-                  href="https://www.instagram.com/hiet.techfusion"
+                  href="https://www.instagram.com/hitech_college_"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2.5 rounded-lg bg-[#f5f6fa] hover:bg-[#eef1f8] text-[#223668] border border-[#223668]/20 lc-font-heading text-xs font-bold uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors"

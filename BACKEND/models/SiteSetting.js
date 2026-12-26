@@ -83,8 +83,8 @@ const siteSettingSchema = new mongoose.Schema({
   },
   socialLinks: {
     websiteUrl: { type: String, default: 'https://crossroads-hiet.netlify.app', trim: true },
-    instagramUrl: { type: String, default: 'https://www.instagram.com/hiet.techfusion', trim: true },
-    linkedinUrl: { type: String, default: 'https://linkedin.com/company/hiet-techfusion', trim: true },
+    instagramUrl: { type: String, default: 'https://www.instagram.com/hitech_college_', trim: true },
+    linkedinUrl: { type: String, default: 'https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/', trim: true },
     whatsappGroupUrl: { type: String, default: 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu', trim: true },
     officialEmail: { type: String, default: 'crossroads2k27@hietgroup.org', trim: true },
     helplinePhone: { type: String, default: '+91 8377916454', trim: true }
@@ -225,11 +225,22 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
         };
         dirty = true;
       }
-      if (!rawDocObj.socialLinks || !rawDocObj.socialLinks.officialEmail) {
+      const oldInsta = rawDocObj.socialLinks?.instagramUrl || '';
+      const oldLinkedin = rawDocObj.socialLinks?.linkedinUrl || '';
+      if (
+        !rawDocObj.socialLinks ||
+        !rawDocObj.socialLinks.officialEmail ||
+        oldInsta.includes('hiet.techfusion') ||
+        oldLinkedin.includes('hiet-techfusion')
+      ) {
         settings.socialLinks = {
           websiteUrl: rawDocObj.socialLinks?.websiteUrl || 'https://crossroads-hiet.netlify.app',
-          instagramUrl: rawDocObj.socialLinks?.instagramUrl || 'https://www.instagram.com/hiet.techfusion',
-          linkedinUrl: rawDocObj.socialLinks?.linkedinUrl || 'https://linkedin.com/company/hiet-techfusion',
+          instagramUrl: (!oldInsta || oldInsta.includes('hiet.techfusion'))
+            ? 'https://www.instagram.com/hitech_college_'
+            : oldInsta,
+          linkedinUrl: (!oldLinkedin || oldLinkedin.includes('hiet-techfusion'))
+            ? 'https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/'
+            : oldLinkedin,
           whatsappGroupUrl: rawDocObj.socialLinks?.whatsappGroupUrl || 'https://chat.whatsapp.com/DaK4uonBMwd4k7s8Pv7RNu',
           officialEmail: rawDocObj.socialLinks?.officialEmail || 'crossroads2k27@hietgroup.org',
           helplinePhone: rawDocObj.socialLinks?.helplinePhone || '+91 8377916454'

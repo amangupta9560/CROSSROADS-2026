@@ -71,7 +71,7 @@ const Footer = () => {
     {
       name: 'LinkedIn',
       icon: Linkedin,
-      url: 'https://linkedin.com/company/hiet-techfusion',
+      url: 'https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/',
     },
     {
       name: 'YouTube',
@@ -81,7 +81,7 @@ const Footer = () => {
     {
       name: 'Instagram',
       icon: Instagram,
-      url: 'https://www.instagram.com/hiet.techfusion',
+      url: 'https://www.instagram.com/hitech_college_',
     },
     {
       name: 'Email',
@@ -325,7 +325,7 @@ const Footer = () => {
                         </p>
                       </div>
                       <p className="text-xs font-bold text-[#223668]">
-                        05 Feb &amp; 06 Feb 2027
+                        05–06 Feb 2027
                       </p>
                     </div>
 
@@ -333,11 +333,14 @@ const Footer = () => {
                       <div className="flex items-center gap-1.5 mb-0.5">
                         <Clock className="text-[#c88c32] w-3.5 h-3.5 shrink-0" />
                         <p className="text-[10px] tracking-[0.14em] text-[#223668] font-bold uppercase">
-                          REGISTRATION
+                          REGISTRATION WINDOW
                         </p>
                       </div>
-                      <p className="text-xs font-bold text-[#223668]">
-                        15 Dec 2026 – 20 Jan 2027
+                      <p className="text-xs font-bold text-[#223668] leading-snug">
+                        Starts: 15 Dec 2026
+                      </p>
+                      <p className="text-xs font-bold text-[#223668] leading-snug">
+                        Last Date: 20 Jan 2027
                       </p>
                     </div>
                   </div>

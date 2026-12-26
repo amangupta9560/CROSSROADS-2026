@@ -1037,7 +1037,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
         setEmailForm({
           subject: 'CROSSROADS 2k27 – Important Rules & Guidelines Update',
           headline: 'Competition Guidelines & Judging Criteria',
-          message: `Dear Team Leader & Members,\n\nPlease ensure your entire team reviews the official rulebook and guidelines before the competition.\n\n1. All team members must report together for physical verification.\n2. Disqualification criteria: Any plagiarism or violation of event time limits.\n3. The decisions of the judging panel will be final and binding.\n\nFollow @hiet.techfusion on Instagram and check the portal for real-time announcements.`,
+          message: `Dear Team Leader & Members,\n\nPlease ensure your entire team reviews the official rulebook and guidelines before the competition.\n\n1. All team members must report together for physical verification.\n2. Disqualification criteria: Any plagiarism or violation of event time limits.\n3. The decisions of the judging panel will be final and binding.\n\nFollow @hitech_college_ on Instagram and check the portal for real-time announcements.`,
           ctaText: 'View Event Rules',
           ctaLink: `${SITE_URL}/events`,
           urgency: 'important'
@@ -3688,7 +3688,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                 <div className="p-3 bg-indigo-950/40 border border-indigo-700/40 rounded-lg text-indigo-200 text-[11px] leading-relaxed space-y-1">
                   <div className="font-bold text-indigo-300">Edge-to-Edge Responsive Identity</div>
                   <p>• Zero outer margin/padding (`margin:0; padding:0`) for desktop &amp; mobile clients.</p>
-                  <p>• Includes Event-Wise &amp; College tables, portal URL (`crossroads-hiet.netlify.app`), Instagram (`@hiet.techfusion`), LinkedIn, &amp; Team Tech Fusion email.</p>
+                  <p>• Includes Event-Wise &amp; College tables, portal URL (`crossroads-hiet.netlify.app`), Instagram (`@hitech_college_`), LinkedIn, &amp; Team Tech Fusion email.</p>
                 </div>
               </div>
             </div>
