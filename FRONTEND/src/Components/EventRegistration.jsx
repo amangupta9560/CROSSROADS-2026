@@ -1195,7 +1195,7 @@ const EventRegistration = () => {
     !activeEventObj || activeEventObj.allowedSizes.length <= 1;
 
   return (
-    <main className="lc-root min-h-[100dvh] pt-[84px] sm:pt-[92px] pb-8 px-3 sm:px-6 lg:px-8 relative overflow-hidden bg-[#f5f6fa] flex flex-col justify-center selection:bg-[#223668] selection:text-white">
+    <main className="lc-root min-h-[100dvh] pt-28 sm:pt-32 pb-12 sm:pb-16 px-3 sm:px-6 lg:px-8 relative overflow-x-clip bg-[#f5f6fa] selection:bg-[#223668] selection:text-white">
       <SeoHead
         title="Register Your Squad (Free Entry) | CROSSROADS 2k27 — HIET Ghaziabad"
         description="Complete free online registration for CROSSROADS 2k27 Annual Fest at HIET Ghaziabad (Dec 15, 2026 – Jan 20, 2027). Autosave enabled, duplicate protection, and instant team email pass."
@@ -1237,7 +1237,7 @@ const EventRegistration = () => {
         <FloatingParticles density="sparse" />
       </div>
 
-      {/* Compact Viewport-First Container */}
+      {/* Full-Height Page-Flow Registration Container (No Inner Form Scroll) */}
       <div className="relative z-10 w-full max-w-6xl mx-auto">
         <div className="mb-2.5 flex justify-center md:justify-start">
           <Breadcrumbs
@@ -1315,8 +1315,8 @@ const EventRegistration = () => {
           <CornerFiligree className="top-2 left-2 opacity-25" />
           <CornerFiligree className="top-2 right-2 rotate-90 opacity-25" />
 
-          {/* Ultra-Compact Gliding Stepper Strip */}
-          <div className="px-3 sm:px-6 py-2.5 sm:py-3 border-b border-[#223668]/12 bg-[#f5f6fa] flex items-center justify-center gap-2 overflow-x-auto lc-no-scrollbar">
+          {/* Gliding Stepper Strip */}
+          <div className="px-3 sm:px-6 py-2.5 sm:py-3 border-b border-[#223668]/12 bg-[#f5f6fa] flex flex-wrap items-center justify-center gap-2">
             <div className="flex items-center justify-center gap-2 sm:gap-4 w-full sm:w-auto">
               {STEPS.map((label, i) => {
                 const isActive = step === i;
@@ -1848,7 +1848,7 @@ const EventRegistration = () => {
                         </p>
                       </div>
                     ) : (
-                      <div className="space-y-3 max-h-[46dvh] overflow-y-auto pr-1">
+                      <div className="space-y-3">
                         {formData.members.map((member, idx) => (
                           <Motion.div
                             key={idx}
@@ -2066,7 +2066,7 @@ const EventRegistration = () => {
                               Solo Entry — Confirmation sent to Team Leader.
                             </p>
                           ) : (
-                            <div className="space-y-1.5 max-h-32 overflow-y-auto pr-1">
+                            <div className="space-y-1.5">
                               {formData.members.map((m, i) => (
                                 <div
                                   key={i}
