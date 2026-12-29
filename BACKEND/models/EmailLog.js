@@ -18,6 +18,7 @@ const emailLogSchema = new mongoose.Schema({
       'student_password_reset',
       'registration_leader_otp',
       'profile_photo_reminder',
+      'schedule_extension_notice',
       'rsvp_campaign_round_1',
       'rsvp_campaign_round_2',
       'rsvp_campaign_round_3',

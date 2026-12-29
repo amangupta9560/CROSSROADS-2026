@@ -12,7 +12,8 @@
     "send:coordinator-onboarding": "node utils/sendCoordinatorOnboardingEmails.js",
     "migrate:students": "node utils/migrateStudentAccounts.js",
     "send:onboarding": "node utils/sendStudentOnboardingEmails.js",
-    "send:photo-reminders": "node utils/sendPhotoUploadReminderEmails.js"
+    "send:photo-reminders": "node utils/sendPhotoUploadReminderEmails.js",
+    "send:schedule-extension": "node utils/sendScheduleExtensionEmails.js"
   },
   "keywords": [],
   "author": "",

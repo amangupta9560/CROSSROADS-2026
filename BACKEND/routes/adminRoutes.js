@@ -19,6 +19,7 @@ const {
   resendConfirmationEmail,
   sendBulkConfirmations,
   sendPhotoUploadReminders,
+  sendScheduleExtensionNotices,
   exportExcel,
   uploadExcel,
   sendConditionalEmail,
@@ -128,6 +129,7 @@ router.delete('/teams/:id', protect, deleteTeam);
 router.post('/teams/:id/resend-confirmation', protect, resendConfirmationEmail);
 router.post('/teams/bulk-confirmations', protect, sendBulkConfirmations);
 router.post('/teams/send-photo-reminders', protect, sendPhotoUploadReminders);
+router.post('/teams/send-schedule-extension', protect, sendScheduleExtensionNotices);
 
 // Email Queue & Resilient Delivery Logs
 router.get('/email-logs', protect, getEmailLogs);

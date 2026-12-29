@@ -1676,6 +1676,110 @@ const generateProfilePhotoReminderEmailHtml = ({
   });
 };
 
+const generateScheduleExtensionEmailHtml = (
+  team,
+  {
+    loginUrl = `${FRONTEND_URL}/student/login`,
+    scheduleUrl = `${FRONTEND_URL}/schedule`,
+    registrationLastDate = '10 February 2027',
+    eventDatesDisplay = '26–27 February 2027 (Fri & Sat)'
+  } = {}
+) => {
+  const safeTeam = team || {};
+  const leaderName = escapeHtml(safeTeam.leader?.name || 'Team Leader');
+  const teamId = escapeHtml(safeTeam.teamId || '');
+  const teamName = escapeHtml(safeTeam.teamName || '');
+  const eventName = escapeHtml(getEventDisplay(safeTeam.event));
+  const safeLoginUrl = escapeHtml(loginUrl);
+  const safeScheduleUrl = escapeHtml(scheduleUrl);
+
+  const bodyHtml = `
+    <!-- 2. Salutation -->
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${leaderName}</strong> &amp; Team <strong style="color:#c88c32;">${teamName}</strong>,
+    </p>
+
+    <!-- 3. Event Tagline -->
+    <div style="margin:0 0 14px; padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #c88c32;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#223668; text-transform:uppercase;">
+        ${BRAND_NAME} &bull; OFFICIAL SCHEDULE &amp; REGISTRATION UPDATE
+      </div>
+      <div style="font-size:12.5px; font-weight:600; color:#444444; margin-top:2px;">
+        ${THEME_TAGLINE}
+      </div>
+    </div>
+
+    <!-- 4. Important Announcement Banner -->
+    <div style="margin:0 0 16px; padding:14px; background-color:#f2e8d9; border:1px solid #dec8a0; border-radius:6px;">
+      <h2 style="margin:0 0 6px; font-size:16px; color:#223668; font-weight:800;">
+        Fest Dates Rescheduled &amp; Registration Deadline Extended!
+      </h2>
+      <p style="margin:0; font-size:13px; line-height:1.65; color:#222222;">
+        Please note the revised official dates for <strong>${BRAND_NAME}</strong> at HIET Ghaziabad: the annual fest will now take place on <strong>${escapeHtml(eventDatesDisplay)}</strong>, and the last date for online registration has been extended till <strong>${escapeHtml(registrationLastDate)}</strong>.<br/>
+        <strong>Good news:</strong> Your existing registration for <strong>${eventName}</strong> (Team ID: <strong style="font-family:monospace;">${teamId}</strong>) remains <strong>100% confirmed &amp; valid</strong> — no re-registration is needed.
+      </p>
+    </div>
+
+    <!-- 5. Revised Dates Summary Table -->
+    <div style="margin:0 0 16px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Revised Fest Schedule &amp; Deadlines
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#ffffff;">
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; width:44%; background-color:#f5f6fa;">Extended Registration Last Date</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#c88c32; font-size:13px; font-weight:800;">${escapeHtml(registrationLastDate)} (11:59 PM IST)</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">New Main Fest Event Dates</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#223668; font-size:13px; font-weight:800;">${escapeHtml(eventDatesDisplay)}</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Fest Venue</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12.5px; font-weight:600;">${IDENTITY.institute}</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Your Registration Status</td>
+          <td style="padding:9px 10px; border:1px solid #d9dee9; color:#166534; font-size:12.5px; font-weight:800; background-color:#f0fdf4;">Confirmed &amp; Active (Valid for New Dates)</td>
+        </tr>
+      </table>
+    </div>
+
+    ${buildUnifiedTeamTablesHtml(safeTeam)}
+
+    <!-- 6. Action / Dashboard Notice Box -->
+    <div style="margin:16px 0; padding:16px; background-color:#eff6ff; border:1.5px solid #223668; border-radius:8px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        What You Should Do Next
+      </div>
+      <ul style="margin:0 0 14px; padding-left:18px; font-size:12.5px; line-height:1.65; color:#1e293b;">
+        <li>Keep your Team ID (<strong style="font-family:monospace;">${teamId}</strong>) saved — no action is needed to keep your seat.</li>
+        <li>Log in to the <strong>Student Dashboard</strong> to verify your squad roster and ensure Leader &amp; Member profile photos are uploaded.</li>
+        <li>Share the extended <strong>10 Feb 2027</strong> free-entry registration deadline with friends or teams who haven&rsquo;t registered yet.</li>
+      </ul>
+      <div style="text-align:center;">
+        <a href="${safeLoginUrl}" target="_blank" style="display:inline-block; margin:4px 6px; padding:11px 22px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:5px; font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:0.6px;">
+          Open Student Dashboard &rarr;
+        </a>
+        <a href="${safeScheduleUrl}" target="_blank" style="display:inline-block; margin:4px 6px; padding:11px 20px; background-color:#c88c32; color:#ffffff; text-decoration:none; border-radius:5px; font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:0.6px;">
+          View Updated Schedule &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div style="padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #223668; font-size:12px; line-height:1.55; color:#334155;">
+      <strong>Need Assistance?</strong> Write to <a href="mailto:${IDENTITY.email}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.email}</a> or contact our organizing helpdesk on WhatsApp at <a href="${IDENTITY.whatsappUrl}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.whatsappDisplay}</a>.
+    </div>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: 'IMPORTANT SCHEDULE UPDATE',
+    title: `${BRAND_NAME} — Important Update: Event Dates (26–27 Feb 2027) & Registration Extended Till 10 Feb 2027`,
+    accentColor: '#c88c32',
+    bodyHtml
+  });
+};
+
 module.exports = {
   BRAND_NAME,
   THEME_TAGLINE,
@@ -1705,5 +1809,6 @@ module.exports = {
   generateStudentPasswordChangedEmailHtml,
   generateRsvpCampaignEmailHtml,
   generateRsvpConfirmationEmailHtml,
-  generateProfilePhotoReminderEmailHtml
+  generateProfilePhotoReminderEmailHtml,
+  generateScheduleExtensionEmailHtml
 };

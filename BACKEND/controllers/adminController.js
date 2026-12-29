@@ -24,6 +24,7 @@ const {
   buildUnifiedAdminDispatchHtml
 } = require('../utils/mailer');
 const { sendPhotoUploadReminderEmails } = require('../utils/sendPhotoUploadReminderEmails');
+const { sendScheduleExtensionEmails } = require('../utils/sendScheduleExtensionEmails');
 const { buildFormattedRegistrationWorkbook } = require('../utils/excelReport');
 const {
   computeDetailedMeetingStats,
@@ -744,6 +745,43 @@ const sendPhotoUploadReminders = async (req, res) => {
   } catch (err) {
     console.error('Photo reminder dispatch error:', err);
     res.status(500).json({ msg: 'Failed to dispatch profile photo reminder emails' });
+  }
+};
+
+// Send registration extension (10 Feb 2027) & event reschedule (26-27 Feb 2027) notice (TO: Leader, CC: Members)
+const sendScheduleExtensionNotices = async (req, res) => {
+  try {
+    const {
+      teamIds = [],
+      teamId = '',
+      filter = {},
+      force = false,
+      dryRun = false
+    } = req.body || {};
+
+    const summary = await sendScheduleExtensionEmails({
+      teamIds,
+      teamId,
+      filter,
+      force: Boolean(force),
+      dryRun: Boolean(dryRun),
+      useQueue: !dryRun
+    });
+
+    if (summary.totalMatched === 0) {
+      return res.status(404).json({ msg: 'No teams match the criteria for sending schedule extension notices' });
+    }
+
+    res.json({
+      success: true,
+      msg: dryRun
+        ? `Dry run complete! Eligible teams: ${summary.eligibleCount} / ${summary.totalMatched} (Skipped: ${summary.skippedCount}).`
+        : `Schedule extension notices processed! Sent immediately: ${summary.sentCount}, Queued for worker: ${summary.remainingQueued}, Skipped: ${summary.skippedCount}, Failed: ${summary.failedCount}.`,
+      ...summary
+    });
+  } catch (err) {
+    console.error('Schedule extension dispatch error:', err);
+    res.status(500).json({ msg: 'Failed to dispatch schedule extension notices' });
   }
 };
 
@@ -2177,6 +2215,7 @@ module.exports = {
   resendConfirmationEmail,
   sendBulkConfirmations,
   sendPhotoUploadReminders,
+  sendScheduleExtensionNotices,
   exportExcel,
   uploadExcel,
   sendConditionalEmail,
