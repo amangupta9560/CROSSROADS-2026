@@ -4156,7 +4156,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                     value={siteSettings.closedMessage || ''}
                     onChange={(e) => setSiteSettings({ ...siteSettings, closedMessage: e.target.value })}
                     className="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
-                    placeholder="Online registrations run Dec 15, 2026 – Jan 20, 2027. Main fest: Feb 26–27, 2027."
+                    placeholder="Online registrations run Dec 15, 2026 – Feb 10, 2027. Main fest: Feb 26–27, 2027."
                   />
                 </div>
 

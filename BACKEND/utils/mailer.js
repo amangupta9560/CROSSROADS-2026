@@ -29,7 +29,7 @@ const IDENTITY = {
   linkedinUrl: 'https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/',
   websiteUrl: FRONTEND_URL,
   festDates: '26-27 Feb 2027',
-  registrationWindow: 'Starts: 15 Dec 2026 | Last Date: 20 Jan 2027'
+  registrationWindow: 'Starts: 15 Dec 2026 | Last Date: 10 Feb 2027'
 };
 
 // Discover all configured SMTP credentials from environment variables ONLY (never hardcode secrets)
@@ -1612,7 +1612,7 @@ const generateProfilePhotoReminderEmailHtml = ({
         ${BRAND_NAME} &bull; PROFILE PHOTO UPLOAD NOTICE
       </div>
       <div style="font-size:12.5px; font-weight:600; color:#444444; margin-top:2px;">
-        Event Dates: ${IDENTITY.festDates} &bull; Registration Last Date: 20 Jan 2027
+        Event Dates: ${IDENTITY.festDates} &bull; Registration Last Date: 10 Feb 2027
       </div>
     </div>
 

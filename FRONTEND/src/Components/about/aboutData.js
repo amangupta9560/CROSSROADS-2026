@@ -228,7 +228,7 @@ export const timelineMilestones = [
   {
     step: '02',
     label: 'Last Date to Register',
-    date: 'January 20, 2027',
+    date: 'February 10, 2027',
     detail: 'Portal locks at 11:59 PM IST across solo and team tracks',
   },
   {

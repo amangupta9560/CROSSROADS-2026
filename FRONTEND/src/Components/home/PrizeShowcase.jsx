@@ -72,7 +72,7 @@ const VAULT_PHASES = [
       eyebrow: 'FREE ENTRY',
       value: '100% FREE',
       title: 'Reserve Your Slot',
-      detail: 'Zero registration fee for inter-college students. Register before January 20, 2027.',
+      detail: 'Zero registration fee for inter-college students. Register before February 10, 2027.',
     },
   },
 ];

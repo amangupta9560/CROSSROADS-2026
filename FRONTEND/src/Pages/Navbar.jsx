@@ -555,7 +555,7 @@ export default function Navbar() {
                   <p className="text-[#223668] font-bold">
                     Event: 26 &amp; 27 Feb 2027
                   </p>
-                  <p>Reg: Dec 15, 2026 – Jan 20, 2027</p>
+                  <p>Reg: Dec 15, 2026 – Feb 10, 2027</p>
                 </div>
               </div>
             </Motion.aside>

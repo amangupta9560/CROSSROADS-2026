@@ -12,7 +12,7 @@ const QUICK_DESTINATIONS = [
   { label: 'Fest Home', to: ROUTE_PATHS.home, icon: HomeIcon, desc: 'Annual Fest overview & countdown' },
   { label: '17 Annual Events', to: ROUTE_PATHS.events, icon: Layers, desc: 'Innovation, coding, E-Sports, culture, music & dance tracks' },
   { label: 'Event Schedule', to: ROUTE_PATHS.schedule, icon: Calendar, desc: 'Day 1 & Day 2 timetable' },
-  { label: 'Squad Registration', to: ROUTE_PATHS.register, icon: Compass, desc: 'Register free before Jan 20, 2027' },
+  { label: 'Squad Registration', to: ROUTE_PATHS.register, icon: Compass, desc: 'Register free before Feb 10, 2027' },
   { label: 'Leadership & Team', to: ROUTE_PATHS.team, icon: Users, desc: 'HIET leadership & Heads of Department' },
   { label: 'Contact Support', to: ROUTE_PATHS.contact, icon: Mail, desc: 'Team Tech Fusion helpdesk' },
 ];

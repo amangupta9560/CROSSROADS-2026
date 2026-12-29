@@ -214,7 +214,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           </span>
           <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-[#a6e3d8]/18 border border-[#a6e3d8]/35 text-[#a6e3d8] text-xs font-semibold">
             <Clock size={13} className="text-[#a6e3d8]" />
-            <span>Last Date: 20 Jan 2027</span>
+            <span>Last Date: 10 Feb 2027</span>
           </span>
         </div>
 

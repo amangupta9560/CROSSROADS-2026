@@ -173,7 +173,7 @@ export default function AboutFinalGateway() {
 
         <p className="text-xs sm:text-sm text-white/75 max-w-2xl mx-auto leading-relaxed mb-9">
           Registrations open on <strong className="text-white">December 15, 2026</strong> and
-          close on <strong className="text-[#dec8a0]">January 20, 2027</strong>. Reserve your pass
+          close on <strong className="text-[#dec8a0]">February 10, 2027</strong>. Reserve your pass
           before <strong className="text-[#dec8a0]">26 &amp; 27 February 2027</strong>.
         </p>
 
@@ -203,7 +203,7 @@ export default function AboutFinalGateway() {
             CROSSROADS 2k27 | 26 Feb &amp; 27 Feb 2027
           </p>
           <p className="text-white/75 text-sm sm:text-base font-medium">
-            Registration Window: December 15, 2026 – January 20, 2027 •{' '}
+            Registration Window: December 15, 2026 – February 10, 2027 •{' '}
             <a
               href="https://www.google.com/maps/search/?api=1&query=Hi-Tech+Institute+of+Engineering+%26+Technology+Ghaziabad"
               target="_blank"

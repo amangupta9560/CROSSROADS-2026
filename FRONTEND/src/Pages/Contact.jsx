@@ -230,7 +230,7 @@ export default function Contact() {
 
           <p className="text-xs sm:text-base text-white/85 max-w-xl mx-auto mb-6">
             Got your question answered? Explore all 17 Annual Fest events or register your squad
-            before entries close on January 20, 2027.
+            before entries close on February 10, 2027.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md mx-auto">

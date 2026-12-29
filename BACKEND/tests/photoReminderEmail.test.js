@@ -27,7 +27,7 @@ test('Mailer IDENTITY reflects updated LinkedIn, Instagram, Email, and Fest Date
   assert.equal(IDENTITY.email, 'crossroads2k27@hietgroup.org');
   assert.equal(IDENTITY.festDates, '26-27 Feb 2027');
   assert.ok(IDENTITY.registrationWindow.includes('15 Dec 2026'));
-  assert.ok(IDENTITY.registrationWindow.includes('20 Jan 2027'));
+  assert.ok(IDENTITY.registrationWindow.includes('10 Feb 2027'));
 });
 
 test('SiteSetting schema defaults use updated official LinkedIn and Instagram URLs', () => {
@@ -57,7 +57,7 @@ test('buildResponsiveEmailDocument renders updated social links and registration
   assert.ok(html.includes('crossroads2k27@hietgroup.org'));
   assert.ok(html.includes('26-27 Feb 2027'));
   assert.ok(html.includes('15 Dec 2026'));
-  assert.ok(html.includes('20 Jan 2027'));
+  assert.ok(html.includes('10 Feb 2027'));
 });
 
 test('inspectTeamPhotoStatus detects missing leader/member photos accurately', () => {
