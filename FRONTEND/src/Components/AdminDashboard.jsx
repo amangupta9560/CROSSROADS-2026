@@ -1164,7 +1164,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
         setEmailForm({
           subject: 'CROSSROADS 2k27 – Action Required: Upload Team Leader & Member Photos',
           headline: 'Upload Team Leader & Member Profile Photos',
-          message: `Dear Team Leader & Members,\n\nPlease log in to your CROSSROADS 2k27 Student Dashboard and upload clear profile photographs for both the Team Leader and every Team Member before arriving for physical verification.\n\n• Sign in with your registered Leader Email (password or Team ID + Email OTP)\n• Open Team Roster & Profile Photos and upload JPG/PNG/WEBP portraits\n• Verify every member card shows Uploaded before event day (05–06 Feb 2027)\n\nFor help, reach out at crossroads2k27@hietgroup.org or +91 8377916454.`,
+          message: `Dear Team Leader & Members,\n\nPlease log in to your CROSSROADS 2k27 Student Dashboard and upload clear profile photographs for both the Team Leader and every Team Member before arriving for physical verification.\n\n• Sign in with your registered Leader Email (password or Team ID + Email OTP)\n• Open Team Roster & Profile Photos and upload JPG/PNG/WEBP portraits\n• Verify every member card shows Uploaded before event day (26–27 Feb 2027)\n\nFor help, reach out at crossroads2k27@hietgroup.org or +91 8377916454.`,
           ctaText: 'Open Student Dashboard & Upload Photos',
           ctaLink: `${SITE_URL}/student/login`,
           urgency: 'important'
@@ -1174,7 +1174,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
         setEmailForm({
           subject: 'CROSSROADS 2k27 – Reporting Schedule & Slot Timings',
           headline: 'Official Event Schedule & Arrival Guidelines',
-          message: `Dear Participants,\n\nPlease note the reporting time and schedule for your registered event at CROSSROADS 2k27 (05 Feb & 06 Feb 2027).\n\n• Reporting Time: 09:00 AM sharp at the central registration desk\n• Document Required: College ID Card / Aadhaar Card & Team ID\n• In case of queries, reach out to crossroads2k27@hietgroup.org or +91 8377916454.\n\nBest regards,\nTeam Tech Fusion • CROSSROADS 2k27`,
+          message: `Dear Participants,\n\nPlease note the reporting time and schedule for your registered event at CROSSROADS 2k27 (26 Feb & 27 Feb 2027).\n\n• Reporting Time: 09:00 AM sharp at the central registration desk\n• Document Required: College ID Card / Aadhaar Card & Team ID\n• In case of queries, reach out to crossroads2k27@hietgroup.org or +91 8377916454.\n\nBest regards,\nTeam Tech Fusion • CROSSROADS 2k27`,
           ctaText: 'View Schedule',
           ctaLink: `${SITE_URL}/schedule`,
           urgency: 'normal'
@@ -4156,7 +4156,7 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                     value={siteSettings.closedMessage || ''}
                     onChange={(e) => setSiteSettings({ ...siteSettings, closedMessage: e.target.value })}
                     className="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
-                    placeholder="Online registrations run Dec 15, 2026 – Jan 20, 2027. Main fest: Feb 05–06, 2027."
+                    placeholder="Online registrations run Dec 15, 2026 – Jan 20, 2027. Main fest: Feb 26–27, 2027."
                   />
                 </div>
 

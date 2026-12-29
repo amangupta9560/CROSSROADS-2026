@@ -50,7 +50,7 @@ const resolveAssignedEventsMeta = (eventIds = []) =>
         name: getEventDisplay(id),
         category: 'Fest Event',
         teamSizeRule: 'As per Rules',
-        timing: '05 Feb & 06 Feb 2027',
+        timing: '26 Feb & 27 Feb 2027',
         venue: 'HIET Ghaziabad Campus'
       }
   );

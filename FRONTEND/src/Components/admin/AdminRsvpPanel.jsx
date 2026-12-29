@@ -111,7 +111,7 @@ export default function AdminRsvpPanel({ backendUrl, getAuthHeaders, eventNamesM
     campaignEndIst: '2027-02-02T23:59:59+05:30',
     submissionDeadlineIst: '2027-02-02T23:59:59+05:30',
     teamModificationDeadlineIst: '2027-01-24T23:59:59+05:30',
-    coordinatorAccessCutoffIst: '2027-02-06T23:59:59+05:30',
+    coordinatorAccessCutoffIst: '2027-02-27T23:59:59+05:30',
     round1DateIst: '2027-01-25',
     round2DateIst: '2027-01-29',
     round3DateIst: '2027-02-02'

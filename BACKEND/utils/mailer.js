@@ -28,7 +28,7 @@ const IDENTITY = {
   linkedinLabel: 'linkedin.com/company/hi-tech-institute-of-engineering-and-technology',
   linkedinUrl: 'https://www.linkedin.com/company/hi-tech-institute-of-engineering-and-technology/',
   websiteUrl: FRONTEND_URL,
-  festDates: '05-06 Feb 2027',
+  festDates: '26-27 Feb 2027',
   registrationWindow: 'Starts: 15 Dec 2026 | Last Date: 20 Jan 2027'
 };
 

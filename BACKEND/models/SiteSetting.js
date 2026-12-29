@@ -31,7 +31,7 @@ const siteSettingSchema = new mongoose.Schema({
   },
   closedMessage: {
     type: String,
-    default: 'Online registrations for CROSSROADS 2k27 run from December 15, 2026 to January 20, 2027. The main fest takes place on February 5–6, 2027. Please contact the event helpdesk at crossroads2k27@hietgroup.org for queries.'
+    default: 'Online registrations for CROSSROADS 2k27 run from December 15, 2026 to January 20, 2027. The main fest takes place on February 26–27, 2027. Please contact the event helpdesk at crossroads2k27@hietgroup.org for queries.'
   },
   eventStatus: {
     type: Map,
@@ -94,7 +94,7 @@ const siteSettingSchema = new mongoose.Schema({
     campaignEndIst: { type: String, default: '2027-02-02T23:59:59+05:30', trim: true },
     submissionDeadlineIst: { type: String, default: '2027-02-02T23:59:59+05:30', trim: true },
     teamModificationDeadlineIst: { type: String, default: '2027-01-24T23:59:59+05:30', trim: true },
-    coordinatorAccessCutoffIst: { type: String, default: '2027-02-06T23:59:59+05:30', trim: true },
+    coordinatorAccessCutoffIst: { type: String, default: '2027-02-27T23:59:59+05:30', trim: true },
     round1DateIst: { type: String, default: '2027-01-25', trim: true },
     round2DateIst: { type: String, default: '2027-01-29', trim: true },
     round3DateIst: { type: String, default: '2027-02-02', trim: true },
@@ -173,10 +173,12 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
         (
           settings.closedMessage.includes('November 20, 2026') ||
           settings.closedMessage.includes('January 10, 2027') ||
-          settings.closedMessage.includes('CROSSROADS 2026')
+          settings.closedMessage.includes('CROSSROADS 2026') ||
+          settings.closedMessage.includes('February 5–6, 2027') ||
+          settings.closedMessage.includes('February 05–06, 2027')
         )
       ) {
-        settings.closedMessage = 'Online registrations for CROSSROADS 2k27 run from December 15, 2026 to January 20, 2027. The main fest takes place on February 5–6, 2027. Please contact the event helpdesk at crossroads2k27@hietgroup.org for queries.';
+        settings.closedMessage = 'Online registrations for CROSSROADS 2k27 run from December 15, 2026 to January 20, 2027. The main fest takes place on February 26–27, 2027. Please contact the event helpdesk at crossroads2k27@hietgroup.org for queries.';
         dirty = true;
       }
       if (settings.closedMessage && /techfusion@hietgroup\.org/i.test(settings.closedMessage)) {
@@ -247,13 +249,16 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
         };
         dirty = true;
       }
-      if (!rawDocObj.rsvpConfig || !rawDocObj.rsvpConfig.campaignStartIst) {
+      const oldCutoff = rawDocObj.rsvpConfig?.coordinatorAccessCutoffIst || '';
+      if (!rawDocObj.rsvpConfig || !rawDocObj.rsvpConfig.campaignStartIst || oldCutoff === '2027-02-06T23:59:59+05:30') {
         settings.rsvpConfig = {
           campaignStartIst: rawDocObj.rsvpConfig?.campaignStartIst || '2027-01-25T00:00:00+05:30',
           campaignEndIst: rawDocObj.rsvpConfig?.campaignEndIst || '2027-02-02T23:59:59+05:30',
           submissionDeadlineIst: rawDocObj.rsvpConfig?.submissionDeadlineIst || '2027-02-02T23:59:59+05:30',
           teamModificationDeadlineIst: rawDocObj.rsvpConfig?.teamModificationDeadlineIst || '2027-01-24T23:59:59+05:30',
-          coordinatorAccessCutoffIst: rawDocObj.rsvpConfig?.coordinatorAccessCutoffIst || '2027-02-06T23:59:59+05:30',
+          coordinatorAccessCutoffIst: (!oldCutoff || oldCutoff === '2027-02-06T23:59:59+05:30')
+            ? '2027-02-27T23:59:59+05:30'
+            : oldCutoff,
           round1DateIst: rawDocObj.rsvpConfig?.round1DateIst || '2027-01-25',
           round2DateIst: rawDocObj.rsvpConfig?.round2DateIst || '2027-01-29',
           round3DateIst: rawDocObj.rsvpConfig?.round3DateIst || '2027-02-02',

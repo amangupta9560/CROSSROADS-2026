@@ -21,9 +21,9 @@ export default function ScheduleHero({
   const totalCount = day1Count + day2Count;
 
   const dayTabs = [
-    { key: 'All', label: 'All Days', sub: 'Feb 05 & 06', count: totalCount },
-    { key: 'Day 1', label: 'Day 1 • Feb 05', sub: 'Friday', count: day1Count },
-    { key: 'Day 2', label: 'Day 2 • Feb 06', sub: 'Saturday', count: day2Count },
+    { key: 'All', label: 'All Days', sub: 'Feb 26 & 27', count: totalCount },
+    { key: 'Day 1', label: 'Day 1 • Feb 26', sub: 'Friday', count: day1Count },
+    { key: 'Day 2', label: 'Day 2 • Feb 27', sub: 'Saturday', count: day2Count },
   ];
 
   return (
@@ -61,7 +61,7 @@ export default function ScheduleHero({
 
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-4 shadow-sm">
           <Calendar className="w-3.5 h-3.5 text-[#c88c32]" />
-          <span>05 Feb &amp; 06 Feb 2027 • Two-Day Annual Fest Schedule</span>
+          <span>26 Feb &amp; 27 Feb 2027 • Two-Day Annual Fest Schedule</span>
           <Sparkles className="w-3.5 h-3.5 text-[#dec8a0]" />
         </div>
 

@@ -166,7 +166,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] mb-5 shadow-sm"
         >
           <Compass size={13} className="text-[#c88c32]" />
-          <span>17 ANNUAL FEST COMPETITIONS • 05–06 FEB 2027</span>
+          <span>17 ANNUAL FEST COMPETITIONS • 26–27 FEB 2027</span>
         </Motion.div>
 
         <h1 className="lc-font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(10,16,32,0.55)]">
@@ -206,7 +206,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-6">
           <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-white/10 border border-white/18 text-white text-xs font-semibold">
             <Calendar size={13} className="text-[#dec8a0]" />
-            <span>Event: 05 Feb &amp; 06 Feb 2027</span>
+            <span>Event: 26 Feb &amp; 27 Feb 2027</span>
           </span>
           <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-white/10 border border-white/18 text-white text-xs font-semibold">
             <Sparkles size={13} className="text-[#c88c32]" />
@@ -240,7 +240,7 @@ export default function EventsHero({ timeLeft, selectedEvent = null }) {
                 <div className="flex items-center justify-center sm:justify-start gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#c88c32] animate-pulse" />
                   <span className="lc-font-heading text-xs uppercase tracking-[0.18em] text-[#223668] font-bold">
-                    {timeLeft.expired ? 'CROSSROADS 2k27 Has Begun!' : 'Countdown to Feb 05, 2027'}
+                    {timeLeft.expired ? 'CROSSROADS 2k27 Has Begun!' : 'Countdown to Feb 26, 2027'}
                   </span>
                 </div>
                 <span className="text-[11px] uppercase tracking-[0.14em] text-[#6e6e6e] font-semibold">

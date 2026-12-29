@@ -553,7 +553,7 @@ export default function Navbar() {
                 </NavLink>
                 <div className="text-center font-mono text-[11px] text-[#6e6e6e] space-y-0.5">
                   <p className="text-[#223668] font-bold">
-                    Event: 05 &amp; 06 Feb 2027
+                    Event: 26 &amp; 27 Feb 2027
                   </p>
                   <p>Reg: Dec 15, 2026 – Jan 20, 2027</p>
                 </div>

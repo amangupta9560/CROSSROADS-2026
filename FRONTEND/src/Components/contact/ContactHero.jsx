@@ -303,7 +303,7 @@ export default function ContactHero() {
           className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#dec8a0] text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase mb-3 shadow-sm"
         >
           <Sparkles className="w-3 h-3 text-[#c88c32]" />
-          <span>CROSSROADS 2k27 • 05 FEB &amp; 06 FEB 2027</span>
+          <span>CROSSROADS 2k27 • 26 FEB &amp; 27 FEB 2027</span>
         </Motion.div>
 
         <h1 className="lc-font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white mb-2 leading-[1.08]">

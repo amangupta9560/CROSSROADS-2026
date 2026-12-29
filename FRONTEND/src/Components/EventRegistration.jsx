@@ -1257,7 +1257,7 @@ const EventRegistration = () => {
             </h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#a6e3d8]/45 border border-[#006064]/25 text-[#006064] font-mono text-[10px] font-bold whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-[#006064] animate-ping" />
-              Dec 15 – Jan 20 • Feb 05–06 • Max 2 Events / Person
+              Dec 15 – Jan 20 • Feb 26–27 • Max 2 Events / Person
             </span>
           </div>
 

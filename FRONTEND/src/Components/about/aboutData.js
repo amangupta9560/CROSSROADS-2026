@@ -26,7 +26,7 @@ export const aboutStats = [
     prefix: '',
     suffix: '',
     formatComma: false,
-    tag: '05–06 FEB 2027',
+    tag: '26–27 FEB 2027',
   },
   {
     icon: Award,
@@ -234,7 +234,7 @@ export const timelineMilestones = [
   {
     step: '03',
     label: 'CROSSROADS 2k27 Dates',
-    date: '05 Feb & 06 Feb 2027',
+    date: '26 Feb & 27 Feb 2027',
     detail: 'Hi-Tech Institute of Engineering & Technology Ghaziabad',
   },
 ];

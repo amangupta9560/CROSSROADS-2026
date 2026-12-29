@@ -25,7 +25,7 @@ test('Mailer IDENTITY reflects updated LinkedIn, Instagram, Email, and Fest Date
   assert.equal(IDENTITY.instagramUrl, 'https://www.instagram.com/hitech_college_');
   assert.equal(IDENTITY.instagramHandle, '@hitech_college_');
   assert.equal(IDENTITY.email, 'crossroads2k27@hietgroup.org');
-  assert.equal(IDENTITY.festDates, '05-06 Feb 2027');
+  assert.equal(IDENTITY.festDates, '26-27 Feb 2027');
   assert.ok(IDENTITY.registrationWindow.includes('15 Dec 2026'));
   assert.ok(IDENTITY.registrationWindow.includes('20 Jan 2027'));
 });
@@ -55,7 +55,7 @@ test('buildResponsiveEmailDocument renders updated social links and registration
   assert.ok(html.includes('https://www.instagram.com/hitech_college_'));
   assert.ok(html.includes('@hitech_college_'));
   assert.ok(html.includes('crossroads2k27@hietgroup.org'));
-  assert.ok(html.includes('05-06 Feb 2027'));
+  assert.ok(html.includes('26-27 Feb 2027'));
   assert.ok(html.includes('15 Dec 2026'));
   assert.ok(html.includes('20 Jan 2027'));
 });

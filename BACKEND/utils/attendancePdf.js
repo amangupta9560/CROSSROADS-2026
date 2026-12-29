@@ -461,7 +461,7 @@ const buildAttendanceSheetPdf = ({
       const eventMeta = EVENT_CATALOG[eventId] || {};
       const isSoloEvent = isSoloParticipantEvent(eventId);
       const isRsvpConfirmed = datasetMode === 'rsvp_confirmed';
-      const scheduleTiming = cleanText(eventMeta.timing, IDENTITY.festDates || '05-06 Feb 2027');
+      const scheduleTiming = cleanText(eventMeta.timing, IDENTITY.festDates || '26-27 Feb 2027');
       const venueText = cleanText(eventMeta.venue, 'HIET Ghaziabad Campus');
       const teamSizeRule = cleanText(eventMeta.teamSizeRule, isSoloEvent ? 'Individual (1 Member)' : 'As per Rules');
       const safeCoordName = cleanText(coordinatorName, 'Event Coordinator');
@@ -510,7 +510,7 @@ const buildAttendanceSheetPdf = ({
           .font('Helvetica')
           .fontSize(8)
           .text(
-            `${cleanText(IDENTITY.institute)}  |  ${cleanText(IDENTITY.festDates, '05-06 Feb 2027')}`,
+            `${cleanText(IDENTITY.institute)}  |  ${cleanText(IDENTITY.festDates, '26-27 Feb 2027')}`,
             MARGIN_X,
             y,
             { width: CONTENT_WIDTH, align: 'center', lineBreak: false }

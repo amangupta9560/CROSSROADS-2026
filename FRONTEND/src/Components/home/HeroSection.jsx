@@ -306,7 +306,7 @@ export default function HeroSection({ timeLeft, registrationOpen }) {
         >
           <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-white/14 border border-white/25 text-white text-xs sm:text-sm md:text-base font-bold tracking-[0.1em] uppercase shadow-md backdrop-blur-md">
             <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#dec8a0] shrink-0" />
-            <DecryptedText text="05–06 FEBRUARY 2027" speedMs={24} />
+            <DecryptedText text="26–27 FEBRUARY 2027" speedMs={24} />
           </div>
 
           <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#a6e3d8]/20 border border-[#a6e3d8]/45 text-[#a6e3d8] text-xs sm:text-sm md:text-base font-bold tracking-[0.08em] uppercase shadow-md backdrop-blur-md">

@@ -25,7 +25,7 @@ import {
 } from '../Components/home/ReactBitsMotion.jsx';
 
 const FOOTER_LOOP_ITEMS = [
-  'CROSSROADS 2K27 • FEB 05–06',
+  'CROSSROADS 2K27 • FEB 26–27',
   '17 ANNUAL FEST COMPETITIONS',
   'UP TO ₹3 LAKH IN CASH PRIZES',
   '100+ PARTICIPATING CAMPUSES',
@@ -325,7 +325,7 @@ const Footer = () => {
                         </p>
                       </div>
                       <p className="text-xs font-bold text-[#223668]">
-                        05–06 Feb 2027
+                        26–27 Feb 2027
                       </p>
                     </div>
 

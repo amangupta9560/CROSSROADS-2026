@@ -174,7 +174,7 @@ export default function AboutFinalGateway() {
         <p className="text-xs sm:text-sm text-white/75 max-w-2xl mx-auto leading-relaxed mb-9">
           Registrations open on <strong className="text-white">December 15, 2026</strong> and
           close on <strong className="text-[#dec8a0]">January 20, 2027</strong>. Reserve your pass
-          before <strong className="text-[#dec8a0]">05 &amp; 06 February 2027</strong>.
+          before <strong className="text-[#dec8a0]">26 &amp; 27 February 2027</strong>.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 max-w-xl mx-auto mb-14">
@@ -200,7 +200,7 @@ export default function AboutFinalGateway() {
 
         <div className="pt-7 border-t border-white/15 text-xs sm:text-sm text-white/75 space-y-1.5">
           <p className="lc-font-heading text-[#dec8a0] font-bold tracking-wider">
-            CROSSROADS 2k27 | 05 Feb &amp; 06 Feb 2027
+            CROSSROADS 2k27 | 26 Feb &amp; 27 Feb 2027
           </p>
           <p className="text-white/75 text-sm sm:text-base font-medium">
             Registration Window: December 15, 2026 – January 20, 2027 •{' '}

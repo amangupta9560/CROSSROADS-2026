@@ -1401,10 +1401,10 @@ const getStudentEventSchedule = async (req, res) => {
         name: base.name,
         category: base.category,
         teamSizeRule: base.teamSizeRule,
-        eventDate: base.timing?.includes('Feb 05')
-          ? '05 February 2027 (Day 1)'
-          : base.timing?.includes('Feb 06')
-            ? '06 February 2027 (Day 2)'
+        eventDate: base.timing?.includes('Feb 26')
+          ? '26 February 2027 (Day 1)'
+          : base.timing?.includes('Feb 27')
+            ? '27 February 2027 (Day 2)'
             : IDENTITY.festDates,
         reportingTime: override?.reportingTime || '45 mins prior to start',
         startTime: override?.startTime || base.timing || IDENTITY.festDates,

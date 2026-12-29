@@ -60,7 +60,7 @@ export default function PreloaderCurtain() {
               CROSSROADS <span className="text-[#dec8a0]">2k27</span>
             </h2>
             <p className="lc-font-heading text-xs sm:text-sm uppercase tracking-[0.2em] text-white/80 mb-8">
-              THE ANNUAL FEST • 05–06 FEB 2027
+              THE ANNUAL FEST • 26–27 FEB 2027
             </p>
 
             <div className="max-w-sm mx-auto">

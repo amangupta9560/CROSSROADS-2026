@@ -61,7 +61,7 @@ export default function StatsReveal() {
             >
               Hi-Tech Institute of Engineering &amp; Technology Ghaziabad
             </a>{' '}
-            on 05 &amp; 06 Feb 2027.
+            on 26 &amp; 27 Feb 2027.
           </p>
         </Motion.div>
 

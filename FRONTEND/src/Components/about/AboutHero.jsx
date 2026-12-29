@@ -270,7 +270,7 @@ export default function AboutHero() {
               text="CELEBRATE "
               completions={[
                 'INNOVATION, CULTURE & ARTISTRY.',
-                '17 ANNUAL EVENTS (05–06 FEB 2027).',
+                '17 ANNUAL EVENTS (26–27 FEB 2027).',
                 'WHERE TALENT TAKES STAGE.',
                 '100+ CAMPUSES UNITED.',
               ]}
@@ -287,7 +287,7 @@ export default function AboutHero() {
             className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full max-w-4xl mx-auto mb-8 text-xs"
           >
             {[
-              { icon: Calendar, text: '05 & 06 Feb 2027' },
+              { icon: Calendar, text: '26 & 27 Feb 2027' },
               {
                 icon: MapPin,
                 text: 'Hi-Tech Institute of Engineering & Technology Ghaziabad ↗',

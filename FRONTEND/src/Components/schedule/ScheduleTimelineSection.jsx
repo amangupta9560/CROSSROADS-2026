@@ -20,13 +20,13 @@ import SchedulePosterActions from '../common/SchedulePosterActions.jsx';
 
 const DAY_META = {
   'Day 1': {
-    heading: 'DAY 1 • 05 FEBRUARY 2027 (FRIDAY)',
+    heading: 'DAY 1 • 26 FEBRUARY 2027 (FRIDAY)',
     subtitle:
       'Inauguration followed by Project Exhibition, Reel Making, Rangoli, Day 1 Dance Showcase, Academic Excellence Awards & Live Rock Band',
     span: '10:00 AM – 7:30 PM',
   },
   'Day 2': {
-    heading: 'DAY 2 • 06 FEBRUARY 2027 (SATURDAY)',
+    heading: 'DAY 2 • 27 FEBRUARY 2027 (SATURDAY)',
     subtitle:
       'Coding, Robotics, Poster Making, E-Sports & 11 Morning Competitions (10 AM – 1 PM), Day 2 Dance Showcase, Awards & Celebrity Night',
     span: '10:00 AM – 8:00 PM+',
@@ -278,8 +278,8 @@ export default function ScheduleTimelineSection({
                   key: 'All',
                   label: `All Days (${(scheduleData['Day 1']?.length || 0) + (scheduleData['Day 2']?.length || 0)})`,
                 },
-                { key: 'Day 1', label: `Day 1 • Feb 05 (${scheduleData['Day 1']?.length || 0})` },
-                { key: 'Day 2', label: `Day 2 • Feb 06 (${scheduleData['Day 2']?.length || 0})` },
+                { key: 'Day 1', label: `Day 1 • Feb 26 (${scheduleData['Day 1']?.length || 0})` },
+                { key: 'Day 2', label: `Day 2 • Feb 27 (${scheduleData['Day 2']?.length || 0})` },
               ].map((btn) => {
                 const isActive = activeDay === btn.key;
                 return (

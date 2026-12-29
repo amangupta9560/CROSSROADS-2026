@@ -111,7 +111,7 @@ const About = () => {
             </h2>
             <p className="text-sm sm:text-lg text-white/90 max-w-xl mx-auto leading-relaxed">
               Hi-Tech Institute of Engineering &amp; Technology turns into a multi-arena festival hub
-              hosting 100+ college delegations across Feb 05–06, 2027.
+              hosting 100+ college delegations across Feb 26–27, 2027.
             </p>
           </div>
         </ScrollExpand>

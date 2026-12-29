@@ -168,7 +168,7 @@ export default function FinalGateway({ registrationOpen }) {
         className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.14]"
       >
         <CircularTextRing
-          text="JOIN CROSSROADS 2K27 • REGISTER FREE • FEB 05–06 • "
+          text="JOIN CROSSROADS 2K27 • REGISTER FREE • FEB 26–27 • "
           sizeClass="w-[340px] h-[340px] sm:w-[500px] sm:h-[500px]"
           textColor="#dec8a0"
           ringColor="#c88c32"

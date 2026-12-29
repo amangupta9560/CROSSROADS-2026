@@ -33,9 +33,9 @@ export default function Schedule() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  // Countdown to Feb 05, 2027 10:00 AM IST
+  // Countdown to Feb 26, 2027 10:00 AM IST
   useEffect(() => {
-    const eventDate = new Date('2027-02-05T10:00:00+05:30').getTime();
+    const eventDate = new Date('2027-02-26T10:00:00+05:30').getTime();
     const update = () => {
       const distance = eventDate - Date.now();
       if (distance < 0) {
@@ -94,8 +94,8 @@ export default function Schedule() {
   return (
     <main className="lc-root min-h-[100dvh] overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
-        title="Event Schedule (Feb 05–06, 2027) | CROSSROADS 2k27 — HIET Ghaziabad"
-        description="View the complete Day 1 (Feb 05, opening with Inauguration, Project Exhibition, Reel Making & Rangoli) and Day 2 (Feb 06, Coding, Robotics, E-Sports & Celebrity Night) schedule for CROSSROADS 2k27 at Hi-Tech Institute of Engineering & Technology Ghaziabad."
+        title="Event Schedule (Feb 26–27, 2027) | CROSSROADS 2k27 — HIET Ghaziabad"
+        description="View the complete Day 1 (Feb 26, opening with Inauguration, Project Exhibition, Reel Making & Rangoli) and Day 2 (Feb 27, Coding, Robotics, E-Sports & Celebrity Night) schedule for CROSSROADS 2k27 at Hi-Tech Institute of Engineering & Technology Ghaziabad."
         path={ROUTE_PATHS.schedule}
         jsonLd={jsonLd}
       />

@@ -67,7 +67,7 @@ const Events = () => {
   }, []);
 
   useEffect(() => {
-    const targetDate = new Date('2027-02-05T09:00:00+05:30').getTime();
+    const targetDate = new Date('2027-02-26T09:00:00+05:30').getTime();
     const updateTimer = () => {
       const now = Date.now();
       const difference = targetDate - now;
@@ -120,8 +120,8 @@ const Events = () => {
           '@type': 'Event',
           name: `${selectedEvent.name} — CROSSROADS 2k27`,
           description: selectedEvent.details.description,
-          startDate: selectedEvent.startDateIso || '2027-02-05T10:00:00+05:30',
-          endDate: selectedEvent.endDateIso || '2027-02-05T14:00:00+05:30',
+          startDate: selectedEvent.startDateIso || '2027-02-26T10:00:00+05:30',
+          endDate: selectedEvent.endDateIso || '2027-02-26T14:00:00+05:30',
           eventStatus: 'https://schema.org/EventScheduled',
           eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
           isAccessibleForFree: true,
@@ -200,7 +200,7 @@ const Events = () => {
         description={
           selectedEvent
             ? `${selectedEvent.details.description} Free registration for students at Hi-Tech Institute of Engineering & Technology Ghaziabad.`
-            : 'Explore all 17 Annual Fest events — coding, robotics, E-Sports, dance, rock band, rangoli, reels, nukkad-natak, fashion show, youth parliament, treasure hunt, and Celebrity Night at CROSSROADS 2k27 (Feb 05–06, 2027) at HIET Ghaziabad.'
+            : 'Explore all 17 Annual Fest events — coding, robotics, E-Sports, dance, rock band, rangoli, reels, nukkad-natak, fashion show, youth parliament, treasure hunt, and Celebrity Night at CROSSROADS 2k27 (Feb 26–27, 2027) at HIET Ghaziabad.'
         }
         path={selectedEvent ? `/events/${selectedEvent.urlSlug}` : ROUTE_PATHS.events}
         jsonLd={jsonLd}

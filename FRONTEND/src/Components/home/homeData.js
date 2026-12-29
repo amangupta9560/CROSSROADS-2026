@@ -56,7 +56,7 @@ import imgCelebrity from '../../assets/ai-events/celebrity-night.jpg';
 export const featuredEvents = [
   {
     title: 'Project Exhibition',
-    category: 'Innovation · Day 1 (Feb 05, 11 AM–2 PM)',
+    category: 'Innovation · Day 1 (Feb 26, 11 AM–2 PM)',
     chamber: 'Event 01 · Innovation & Hardware',
     icon: Cpu,
     desc: 'Showcase working hardware, IoT, and AI prototypes to expert judges and industry guests.',
@@ -68,7 +68,7 @@ export const featuredEvents = [
   },
   {
     title: 'Coding Competition',
-    category: 'Innovation · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Innovation · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 02 · Algorithmic Sprint',
     icon: Code2,
     desc: 'Solo coding and problem-solving challenge across C, C++, Java, and Python.',
@@ -80,7 +80,7 @@ export const featuredEvents = [
   },
   {
     title: 'Robot Competition',
-    category: 'Innovation · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Innovation · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 03 · Robotics Arena',
     icon: Flame,
     desc: 'Race custom wired or wireless bots (max 3 kg, 12V) through ramps, pits, and obstacle courses.',
@@ -92,7 +92,7 @@ export const featuredEvents = [
   },
   {
     title: 'Poster Making',
-    category: 'Innovation · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Innovation · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 04 · Design & Concepts',
     icon: Layers,
     desc: 'Craft original chart posters highlighting emerging technology, sustainability, and innovation.',
@@ -104,7 +104,7 @@ export const featuredEvents = [
   },
   {
     title: 'Online Game Competition (E-Sports)',
-    category: 'E-Sports · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'E-Sports · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 05 · Competitive E-Sports',
     icon: Gamepad2,
     desc: 'High-energy inter-college multiplayer E-Sports showdown with coordinated tactical squads.',
@@ -128,7 +128,7 @@ export const featuredEvents = [
   },
   {
     title: 'Rangoli Competition',
-    category: 'Fine Arts · Day 1 (Feb 05, 11 AM–2 PM)',
+    category: 'Fine Arts · Day 1 (Feb 26, 11 AM–2 PM)',
     chamber: 'Event 07 · Traditional & Modern Art',
     icon: Palette,
     desc: 'Held right after Inauguration — design breathtaking 5x5 ft themed floor art in vibrant colors.',
@@ -176,7 +176,7 @@ export const featuredEvents = [
   },
   {
     title: 'Food Without Fire',
-    category: 'Culinary · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Culinary · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 11 · Flameless Kitchen',
     icon: Utensils,
     desc: 'Create gourmet platters, healthy fusion bites, and mocktails without flame or electric heating.',
@@ -188,7 +188,7 @@ export const featuredEvents = [
   },
   {
     title: 'Youth Parliament',
-    category: 'Oratory · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Oratory · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 12 · Policy & Debate',
     icon: Landmark,
     desc: 'Structured individual parliamentary debate testing diplomacy, policy insight, and rebuttal clarity.',
@@ -200,7 +200,7 @@ export const featuredEvents = [
   },
   {
     title: 'Ad-Mad Show',
-    category: 'Stage Craft · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Stage Craft · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 13 · Brand & Comedy Pitch',
     icon: Megaphone,
     desc: 'Witty and theatrical live advertisement pitches packed with punchy jingles and comic storytelling.',
@@ -212,7 +212,7 @@ export const featuredEvents = [
   },
   {
     title: 'Nukkad-Natak',
-    category: 'Theatre · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Theatre · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 14 · Street Drama',
     icon: Users,
     desc: 'High-impact street theatre and social-awareness drama performed by spirited ensembles.',
@@ -224,7 +224,7 @@ export const featuredEvents = [
   },
   {
     title: 'Fashion Show',
-    category: 'Couture · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Couture · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 15 · Thematic Runway',
     icon: Crown,
     desc: 'Styled couture ramp walk celebrating poise, theme originality, costume craft, and choreography.',
@@ -236,7 +236,7 @@ export const featuredEvents = [
   },
   {
     title: 'Treasure Hunt',
-    category: 'Adventure · Day 2 (Feb 06, 10 AM–1 PM)',
+    category: 'Adventure · Day 2 (Feb 27, 10 AM–1 PM)',
     chamber: 'Event 16 · Cryptic Expedition',
     icon: Compass,
     desc: 'Decode clues and race through timed campus checkpoints with speed, strategy, and teamwork.',
@@ -483,7 +483,7 @@ export const faqs = [
   {
     question: 'When and where will CROSSROADS 2k27 take place?',
     answer:
-      'CROSSROADS 2k27 will be held on 05 Feb & 06 Feb 2027 (February 5–6, 2027) at Hi-Tech Institute of Engineering & Technology Ghaziabad (NH-9). Day 1 begins at 10:00 AM with Inauguration followed by Project Exhibition, Reel Making, Rangoli, Dance Showcase, Academic Excellence Awards & Live Rock Band; Day 2 opens with Coding, Robotics, Poster Making, E-Sports & cultural showcases before Awards & Grand Celebrity Night.',
+      'CROSSROADS 2k27 will be held on 26 Feb & 27 Feb 2027 (February 26–27, 2027) at Hi-Tech Institute of Engineering & Technology Ghaziabad (NH-9). Day 1 begins at 10:00 AM with Inauguration followed by Project Exhibition, Reel Making, Rangoli, Dance Showcase, Academic Excellence Awards & Live Rock Band; Day 2 opens with Coding, Robotics, Poster Making, E-Sports & cultural showcases before Awards & Grand Celebrity Night.',
   },
   {
     question: 'When do registrations start and what is the last date?',

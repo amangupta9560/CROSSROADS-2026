@@ -46,7 +46,7 @@ export default function CountdownPanel({ timeLeft }) {
               </span>
             </div>
             <span className="text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#6e6e6e] font-semibold text-center sm:text-right">
-              HIET CAMPUS • FEB 05–06, 2027
+              HIET CAMPUS • FEB 26–27, 2027
             </span>
           </div>
 

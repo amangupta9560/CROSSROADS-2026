@@ -262,7 +262,7 @@ const Team = () => {
         <div className="mt-10 text-center bg-white border border-[#223668]/15 shadow-[4px_4px_16px_rgba(34,54,104,0.08)] rounded-xl p-7 sm:p-9 max-w-4xl mx-auto">
           <p className="text-[#222222]/85 text-sm sm:text-base mb-5 font-medium">
             Explore all 17 Annual Fest events or register your squad free of cost for February
-            05–06, 2027.
+            26–27, 2027.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3.5">
             <Link

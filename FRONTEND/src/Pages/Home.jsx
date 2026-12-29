@@ -59,12 +59,12 @@ const Home = () => {
     []
   );
 
-  // Live countdown to February 5, 2027, 09:00 AM IST & backend registration status fetch
+  // Live countdown to February 26, 2027, 09:00 AM IST & backend registration status fetch
   useEffect(() => {
     const controller = new AbortController();
 
     const calculateTimeLeft = () => {
-      const eventDate = new Date('2027-02-05T09:00:00+05:30').getTime();
+      const eventDate = new Date('2027-02-26T09:00:00+05:30').getTime();
       const now = Date.now();
       const difference = eventDate - now;
 
@@ -130,7 +130,7 @@ const Home = () => {
     <main className="lc-root min-h-screen overflow-x-clip relative selection:bg-[#223668] selection:text-white">
       <SeoHead
         title="CROSSROADS 2k27 — Annual Fest | Hi-Tech Institute of Engineering & Technology Ghaziabad"
-        description="Join CROSSROADS 2k27, the Annual Fest at Hi-Tech Institute of Engineering & Technology Ghaziabad on February 5–6, 2027. Innovation, coding, robotics, E-Sports, culture, music, dance, fine arts & Celebrity Night. Up to ₹3 Lakh+ in cash prizes. Free registrations open Dec 15, 2026 – Jan 20, 2027."
+        description="Join CROSSROADS 2k27, the Annual Fest at Hi-Tech Institute of Engineering & Technology Ghaziabad on February 26–27, 2027. Innovation, coding, robotics, E-Sports, culture, music, dance, fine arts & Celebrity Night. Up to ₹3 Lakh+ in cash prizes. Free registrations open Dec 15, 2026 – Jan 20, 2027."
         path={ROUTE_PATHS.home}
         jsonLd={jsonLd}
       />
@@ -178,7 +178,7 @@ const Home = () => {
         >
           <div className="max-w-3xl mx-auto text-white space-y-4">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#c88c32] text-white lc-font-heading text-[11px] font-bold uppercase tracking-[0.2em] shadow-md">
-              Feb 05–06, 2027 • HIET Ghaziabad
+              Feb 26–27, 2027 • HIET Ghaziabad
             </span>
             <h2 className="lc-font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight drop-shadow-lg">
               ONE CAMPUS. <span className="text-[#dec8a0]">17 COMPETITIONS.</span>
