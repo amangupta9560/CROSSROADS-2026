@@ -1813,6 +1813,7 @@ const generateScheduleExtensionEmailHtml = (
       </div>
     </div>
 
+    <!-- Need Assistance -->
     <div style="padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #223668; font-size:12px; line-height:1.55; color:#334155;">
       <strong>Need Assistance?</strong> Write to <a href="mailto:${IDENTITY.email}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.email}</a> or contact our organizing helpdesk on WhatsApp at <a href="${IDENTITY.whatsappUrl}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.whatsappDisplay}</a>.
     </div>
@@ -1821,6 +1822,135 @@ const generateScheduleExtensionEmailHtml = (
   return buildResponsiveEmailDocument({
     badgeText: 'IMPORTANT SCHEDULE UPDATE',
     title: `${BRAND_NAME} — Important Update: Event Dates (26–27 Feb 2027) & Registration Extended Till 10 Feb 2027`,
+    accentColor: '#c88c32',
+    bodyHtml
+  });
+};
+
+const generateProjectDetailsReminderEmailHtml = ({
+  team,
+  studentAccount = null,
+  tempPassword = '',
+  loginUrl = `${FRONTEND_URL}/student/login`,
+  deadlineDisplay = 'Before 20 February 2027 (up to 19 Feb 2027, 11:59 PM IST)'
+}) => {
+  const safeTeam = team || {};
+  const leaderName = escapeHtml(safeTeam.leader?.name || 'Team Leader');
+  const leaderEmail = escapeHtml(safeTeam.leader?.email || '');
+  const teamId = escapeHtml(safeTeam.teamId || '');
+  const teamName = escapeHtml(safeTeam.teamName || '');
+  const eventName = escapeHtml(getEventDisplay(safeTeam.event || 'project-exhibition'));
+  const showTempCredentials = Boolean(tempPassword && studentAccount?.mustChangePassword !== false);
+  const safeLoginUrl = escapeHtml(loginUrl);
+
+  const loginAccessBoxHtml = showTempCredentials
+    ? `
+      <div style="margin:16px 0; padding:14px 16px; background-color:#fefce8; border:1.5px solid #c88c32; border-radius:8px;">
+        <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#92400e; margin-bottom:8px;">
+          Student Dashboard Login Credentials (Team Leader Only)
+        </div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background:#ffffff;">
+          <tr>
+            <td style="padding:8px 10px; border:1px solid #e2e8f0; color:#475569; font-size:12px; font-weight:700; width:40%; background:#f8fafc;">Registered Leader Email</td>
+            <td style="padding:8px 10px; border:1px solid #e2e8f0; color:#223668; font-size:12px; font-weight:700; font-family:monospace; word-break:break-all;">${leaderEmail}</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px; border:1px solid #e2e8f0; color:#475569; font-size:12px; font-weight:700; background:#f8fafc;">Temporary Password</td>
+            <td style="padding:8px 10px; border:1px solid #e2e8f0; color:#b45309; font-size:13px; font-weight:800; font-family:monospace;">${escapeHtml(tempPassword)}</td>
+          </tr>
+        </table>
+      </div>
+    `
+    : `
+      <div style="margin:16px 0; padding:12px 14px; background-color:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:12.5px; line-height:1.55; color:#334155;">
+        Sign in to the Student Dashboard using your registered email (<strong style="color:#223668;">${leaderEmail}</strong>) with your password or <strong>Team ID + Email OTP</strong>.
+      </div>
+    `;
+
+  const bodyHtml = `
+    <p style="margin:0 0 10px; font-size:15px; line-height:1.5; color:#222222;">
+      Dear <strong style="color:#223668;">${leaderName}</strong> &amp; Team <strong style="color:#c88c32;">${teamName}</strong>,
+    </p>
+
+    <div style="margin:0 0 14px; padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #c88c32;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.4px; color:#223668; text-transform:uppercase;">
+        ${BRAND_NAME} &bull; PROJECT EXHIBITION SUBMISSION NOTICE
+      </div>
+      <div style="font-size:12.5px; font-weight:600; color:#444444; margin-top:2px;">
+        Event Dates: ${IDENTITY.festDates} &bull; Submission Deadline: Before 20 Feb 2027
+      </div>
+    </div>
+
+    <div style="margin:0 0 16px; padding:14px; background-color:#f2e8d9; border:1px solid #dec8a0; border-radius:6px;">
+      <h2 style="margin:0 0 6px; font-size:16px; color:#223668; font-weight:800;">
+        Submit Your Project Details in Your Student Dashboard
+      </h2>
+      <p style="margin:0; font-size:13px; line-height:1.6; color:#222222;">
+        Your squad is registered for <strong>${eventName}</strong> (Team ID: <strong style="font-family:monospace;">${teamId}</strong>). Every Project Exhibition team must submit their project details directly from the <strong>Student Dashboard</strong> <strong>${escapeHtml(deadlineDisplay)}</strong>. You can also edit or update your submitted details anytime before <strong>20 Feb 2027</strong>.
+      </p>
+    </div>
+
+    <!-- Required & Optional Project Fields -->
+    <div style="margin:0 0 16px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Details Required for Project Exhibition
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#ffffff;">
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#223668; font-size:12px; font-weight:700; width:36%; background-color:#f5f6fa;">1. Title of Project</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12px;"><strong style="color:#b45309;">Mandatory</strong> &mdash; Concise title of your project (3&ndash;150 chars)</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#223668; font-size:12px; font-weight:700; background-color:#f5f6fa;">2. Project Description</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12px;"><strong style="color:#b45309;">Mandatory</strong> &mdash; Problem solved, tech stack &amp; key features</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#223668; font-size:12px; font-weight:700; background-color:#f5f6fa;">3. Project Domain</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12px;"><strong style="color:#b45309;">Mandatory</strong> &mdash; AI &amp; ML, Full Stack, Frontend Development, Python Programming, App Development, Automations, or Other</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#223668; font-size:12px; font-weight:700; background-color:#f5f6fa;">4. GitHub Repository URL</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#0d0d0d; font-size:12px;"><strong style="color:#b45309;">Mandatory</strong> &mdash; Valid GitHub repository link (<span style="font-family:monospace;">https://github.com/...</span>)</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#223668; font-size:12px; font-weight:700; background-color:#f5f6fa;">5. Live Project URL</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#475569; font-size:12px;"><strong>Optional</strong> &mdash; Deployed demo or hosted web app link</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#223668; font-size:12px; font-weight:700; background-color:#f5f6fa;">6. PPT or Demo Video URL</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#475569; font-size:12px;"><strong>Optional</strong> &mdash; Google Drive / YouTube / Slides presentation link</td>
+        </tr>
+      </table>
+    </div>
+
+    ${buildUnifiedTeamTablesHtml(safeTeam)}
+    ${loginAccessBoxHtml}
+
+    <div style="margin:16px 0; padding:16px; background-color:#eff6ff; border:1.5px solid #223668; border-radius:8px;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:8px;">
+        How to Submit Your Project Details
+      </div>
+      <ol style="margin:0 0 14px; padding-left:18px; font-size:12.5px; line-height:1.65; color:#1e293b;">
+        <li>Visit <a href="${safeLoginUrl}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${safeLoginUrl}</a> and sign in as the Team Leader.</li>
+        <li>Click <strong>&ldquo;Add Project Details&rdquo;</strong> on your dashboard Overview (or open the <strong>Registration Details</strong> tab).</li>
+        <li>Fill in your Project Title, Description, Domain, mandatory GitHub link, and optional Live URL / PPT Demo link, then click <strong>Save Project Details</strong>.</li>
+        <li>You may edit or refine your project details anytime before <strong>20 Feb 2027</strong>.</li>
+      </ol>
+      <div style="text-align:center;">
+        <a href="${safeLoginUrl}" target="_blank" style="display:inline-block; padding:12px 26px; background-color:#223668; color:#ffffff; text-decoration:none; border-radius:5px; font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:0.6px;">
+          Open Student Dashboard &amp; Submit Project &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div style="padding:10px 12px; background-color:#f5f6fa; border-left:3px solid #223668; font-size:12px; line-height:1.55; color:#334155;">
+      <strong>Need Assistance?</strong> Write to <a href="mailto:${IDENTITY.email}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.email}</a> or contact our organizing helpdesk on WhatsApp at <a href="${IDENTITY.whatsappUrl}" style="color:#223668; font-weight:700; text-decoration:none;">${IDENTITY.whatsappDisplay}</a>.
+    </div>
+  `;
+
+  return buildResponsiveEmailDocument({
+    badgeText: 'ACTION REQUIRED • SUBMIT PROJECT DETAILS',
+    title: `${BRAND_NAME} — Action Required: Submit Project Exhibition Details (${safeTeam.teamId || ''})`,
     accentColor: '#c88c32',
     bodyHtml
   });
@@ -1856,5 +1986,6 @@ module.exports = {
   generateRsvpCampaignEmailHtml,
   generateRsvpConfirmationEmailHtml,
   generateProfilePhotoReminderEmailHtml,
-  generateScheduleExtensionEmailHtml
+  generateScheduleExtensionEmailHtml,
+  generateProjectDetailsReminderEmailHtml
 };

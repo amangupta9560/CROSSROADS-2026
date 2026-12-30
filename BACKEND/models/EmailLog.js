@@ -19,6 +19,7 @@ const emailLogSchema = new mongoose.Schema({
       'registration_leader_otp',
       'profile_photo_reminder',
       'schedule_extension_notice',
+      'project_details_reminder',
       'rsvp_campaign_round_1',
       'rsvp_campaign_round_2',
       'rsvp_campaign_round_3',

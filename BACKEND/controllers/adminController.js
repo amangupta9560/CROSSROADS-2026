@@ -25,6 +25,7 @@ const {
 } = require('../utils/mailer');
 const { sendPhotoUploadReminderEmails } = require('../utils/sendPhotoUploadReminderEmails');
 const { sendScheduleExtensionEmails } = require('../utils/sendScheduleExtensionEmails');
+const { sendProjectDetailsReminderEmails } = require('../utils/sendProjectDetailsReminderEmails');
 const { buildFormattedRegistrationWorkbook } = require('../utils/excelReport');
 const {
   computeDetailedMeetingStats,
@@ -793,6 +794,45 @@ const sendScheduleExtensionNotices = async (req, res) => {
   } catch (err) {
     console.error('Schedule extension dispatch error:', err);
     res.status(500).json({ msg: 'Failed to dispatch schedule extension notices' });
+  }
+};
+
+// Send Project Exhibition submission reminder emails (TO: Leader, CC: Members)
+const sendProjectDetailsReminders = async (req, res) => {
+  try {
+    const {
+      teamIds = [],
+      teamId = '',
+      filter = {},
+      onlyPendingProjects = true,
+      force = false,
+      dryRun = false
+    } = req.body || {};
+
+    const summary = await sendProjectDetailsReminderEmails({
+      teamIds,
+      teamId,
+      filter,
+      onlyPendingProjects: Boolean(onlyPendingProjects),
+      force: Boolean(force),
+      dryRun: Boolean(dryRun),
+      useQueue: !dryRun
+    });
+
+    if (summary.totalMatched === 0) {
+      return res.status(404).json({ msg: 'No Project Exhibition teams match the criteria' });
+    }
+
+    res.json({
+      success: true,
+      msg: dryRun
+        ? `Dry run complete! Eligible Project Exhibition teams: ${summary.eligibleCount} / ${summary.totalMatched} (Skipped: ${summary.skippedCount}).`
+        : `Project Exhibition reminders processed! Sent immediately: ${summary.sentCount}, Queued for worker: ${summary.remainingQueued}, Skipped: ${summary.skippedCount}, Failed: ${summary.failedCount}.`,
+      ...summary
+    });
+  } catch (err) {
+    console.error('Project details reminder dispatch error:', err);
+    res.status(500).json({ msg: 'Failed to dispatch Project Exhibition reminder emails' });
   }
 };
 
@@ -2227,6 +2267,7 @@ module.exports = {
   sendBulkConfirmations,
   sendPhotoUploadReminders,
   sendScheduleExtensionNotices,
+  sendProjectDetailsReminders,
   exportExcel,
   uploadExcel,
   sendConditionalEmail,

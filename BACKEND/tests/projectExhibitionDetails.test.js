@@ -6,7 +6,9 @@ process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-only-super-secret-key-c
 const EventTeam = require('../models/EventTeam');
 const SiteSetting = require('../models/SiteSetting');
 const TeamModificationLog = require('../models/TeamModificationLog');
+const EmailLog = require('../models/EmailLog');
 const studentRoutes = require('../routes/studentRoutes');
+const adminRoutes = require('../routes/adminRoutes');
 const {
   PROJECT_EXHIBITION_EVENT,
   PROJECT_DOMAINS,
@@ -18,7 +20,14 @@ const {
   validateProjectDetailsPayload
 } = require('../utils/projectDetails');
 const { buildRegistrationFilterQuery } = require('../utils/queryBuilder');
-const { generateRegistrationConfirmationHtml } = require('../utils/mailer');
+const {
+  generateRegistrationConfirmationHtml,
+  generateProjectDetailsReminderEmailHtml
+} = require('../utils/mailer');
+const {
+  hasSubmittedProjectDetails,
+  parseCliArgs: parseProjectReminderArgs
+} = require('../utils/sendProjectDetailsReminderEmails');
 const { buildFormattedRegistrationWorkbook } = require('../utils/excelReport');
 
 test('validateProjectDetailsPayload accepts all 6 preset domains and Other custom domain', () => {
@@ -215,4 +224,60 @@ test('queryBuilder, mailer HTML, and Excel report expose Project Exhibition deta
     }
   });
   assert.equal(foundProjectRow, true);
+});
+
+test('Project Exhibition reminder email template, EmailLog enum, CLI parser, and admin route work cleanly', () => {
+  assert.ok(EmailLog.schema.path('category').enumValues.includes('project_details_reminder'));
+
+  const pendingTeam = {
+    teamId: 'HIET/CR/2027/012',
+    teamName: 'Smart sphere',
+    event: PROJECT_EXHIBITION_EVENT,
+    leader: { name: 'MAHI SAGAR', email: 'mahi@example.com' },
+    members: [],
+    projectDetails: {}
+  };
+  assert.equal(hasSubmittedProjectDetails(pendingTeam), false);
+  assert.equal(
+    hasSubmittedProjectDetails({
+      ...pendingTeam,
+      projectDetails: { title: 'Smart App', githubUrl: 'https://github.com/org/app' }
+    }),
+    true
+  );
+
+  const emailWithTempPass = generateProjectDetailsReminderEmailHtml({
+    team: pendingTeam,
+    studentAccount: { mustChangePassword: true },
+    tempPassword: 'TempPassword@2027'
+  });
+  assert.match(emailWithTempPass, /ACTION REQUIRED/);
+  assert.match(emailWithTempPass, /Before 20 February 2027/);
+  assert.match(emailWithTempPass, /TempPassword@2027/);
+  assert.match(emailWithTempPass, /GitHub Repository URL/);
+  assert.match(emailWithTempPass, /\/student\/login/);
+
+  const emailChangedPass = generateProjectDetailsReminderEmailHtml({
+    team: pendingTeam,
+    studentAccount: { mustChangePassword: false },
+    tempPassword: ''
+  });
+  assert.doesNotMatch(emailChangedPass, /Temporary Password/);
+  assert.match(emailChangedPass, /Team ID \+ Email OTP/);
+
+  assert.deepEqual(parseProjectReminderArgs(['--all', '--dry-run']), {
+    teamId: '',
+    teamName: '',
+    previewTo: '',
+    all: true,
+    force: false,
+    dryRun: true,
+    includeSubmitted: false
+  });
+
+  const adminProjectRoutes = adminRoutes.stack.filter(
+    (l) => l.route && l.route.path === '/teams/send-project-details-reminders'
+  );
+  assert.equal(adminProjectRoutes.length, 1);
+  assert.ok(Object.keys(adminProjectRoutes[0].route.methods).includes('post'));
 });
