@@ -17,7 +17,8 @@ import {
   FileSpreadsheet, SendHorizontal, Building, Briefcase, Sparkles,
   CheckCircle2, MessageCircle, ArrowUpRight, FileText, CheckCircle,
   MailCheck, Camera, Repeat, GraduationCap, BarChart3, Monitor, Smartphone, Plus,
-  Activity, Clock, RotateCcw, TrendingUp, ShieldCheck, AlertCircle
+  Activity, Clock, RotateCcw, TrendingUp, ShieldCheck, AlertCircle,
+  Code2, Cpu, Globe, Link2, Video
 } from 'lucide-react';
 
 const hasTeamMissingPhotos = (team) => {
@@ -406,7 +407,9 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
         reg.leader?.email?.toLowerCase().includes(term) ||
         reg.leader?.mobile?.includes(term) ||
         reg.college?.toLowerCase().includes(term) ||
-        reg.event?.toLowerCase().includes(term)
+        reg.event?.toLowerCase().includes(term) ||
+        reg.projectDetails?.title?.toLowerCase().includes(term) ||
+        reg.projectDetails?.domain?.toLowerCase().includes(term)
       ));
     }
 
@@ -2356,6 +2359,20 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                           <td className="px-5 py-4">
                             <div className="font-bold text-white group-hover:text-indigo-300 transition">{team.teamName}</div>
                             <div className="text-xs text-amber-400/90 mt-0.5">{getEventDisplay(team.event)}</div>
+                            {team.event === 'project-exhibition' && (
+                              team.projectDetails?.title ? (
+                                <div
+                                  className="text-[11px] text-cyan-300/90 mt-1 truncate max-w-[230px]"
+                                  title={`${team.projectDetails.title} (${team.projectDetails.domain || 'Domain'})`}
+                                >
+                                  Project: {team.projectDetails.title}
+                                </div>
+                              ) : (
+                                <div className="text-[11px] text-amber-300/80 mt-1">
+                                  Project details pending
+                                </div>
+                              )
+                            )}
                           </td>
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-2.5">
@@ -4538,6 +4555,99 @@ const AdminDashboard = ({ initialTab = 'overview' }) => {
                     </div>
                   </div>
                 </div>
+
+                {/* Project Exhibition Submission Details */}
+                {selectedTeam.event === 'project-exhibition' && (
+                  <div className="bg-slate-800/50 rounded-2xl p-5 border border-cyan-500/25 space-y-3">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <h4 className="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <Code2 size={15} /> Project Exhibition Details
+                      </h4>
+                      {selectedTeam.projectDetails?.domain && (
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 inline-flex items-center gap-1">
+                          <Cpu size={11} /> {selectedTeam.projectDetails.domain}
+                        </span>
+                      )}
+                    </div>
+
+                    {selectedTeam.projectDetails?.title ? (
+                      <div className="space-y-3 text-sm">
+                        <div>
+                          <span className="text-gray-400 text-xs block">Project Title</span>
+                          <span className="font-bold text-white text-base">{selectedTeam.projectDetails.title}</span>
+                        </div>
+
+                        <div>
+                          <span className="text-gray-400 text-xs block mb-1">Description</span>
+                          <p className="text-xs text-gray-200 leading-relaxed whitespace-pre-line bg-slate-900/60 border border-slate-800 rounded-xl p-3">
+                            {selectedTeam.projectDetails.description}
+                          </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                          <a
+                            href={selectedTeam.projectDetails.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700 text-cyan-300 flex items-center justify-between gap-2 font-semibold transition"
+                          >
+                            <span className="inline-flex items-center gap-1.5 truncate">
+                              <Link2 size={13} className="shrink-0" /> GitHub Repo
+                            </span>
+                            <ExternalLink size={12} className="shrink-0" />
+                          </a>
+
+                          {selectedTeam.projectDetails.liveUrl ? (
+                            <a
+                              href={selectedTeam.projectDetails.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700 text-emerald-300 flex items-center justify-between gap-2 font-semibold transition"
+                            >
+                              <span className="inline-flex items-center gap-1.5 truncate">
+                                <Globe size={13} className="shrink-0" /> Live URL
+                              </span>
+                              <ExternalLink size={12} className="shrink-0" />
+                            </a>
+                          ) : (
+                            <div className="p-2.5 rounded-xl bg-slate-900/40 border border-slate-800 text-gray-500 flex items-center gap-1.5">
+                              <Globe size={13} /> Live URL: N/A
+                            </div>
+                          )}
+
+                          {selectedTeam.projectDetails.pptOrDemoUrl ? (
+                            <a
+                              href={selectedTeam.projectDetails.pptOrDemoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700 text-amber-300 flex items-center justify-between gap-2 font-semibold transition"
+                            >
+                              <span className="inline-flex items-center gap-1.5 truncate">
+                                <Video size={13} className="shrink-0" /> PPT / Demo Video
+                              </span>
+                              <ExternalLink size={12} className="shrink-0" />
+                            </a>
+                          ) : (
+                            <div className="p-2.5 rounded-xl bg-slate-900/40 border border-slate-800 text-gray-500 flex items-center gap-1.5">
+                              <Video size={13} /> PPT / Demo: N/A
+                            </div>
+                          )}
+                        </div>
+
+                        {selectedTeam.projectDetails.updatedAt && (
+                          <p className="text-[11px] text-gray-400">
+                            Last updated: {new Date(selectedTeam.projectDetails.updatedAt).toLocaleString('en-IN')}
+                          </p>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 flex items-center gap-2">
+                        <AlertTriangle size={14} className="shrink-0 text-amber-400" />
+                        <span>Project details have not been submitted yet by the team leader (editable from Student Dashboard before 20 Feb 2027).</span>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Desk Verification Status Controls */}
                 <div className="bg-slate-800/50 rounded-2xl p-5 border border-slate-800 space-y-3">

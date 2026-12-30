@@ -29,6 +29,7 @@ const teamModificationLogSchema = new mongoose.Schema(
         'member_removed',
         'rsvp_replacement',
         'rsvp_submitted',
+        'project_details_updated',
         'admin_correction',
         'admin_eligibility_review'
       ],

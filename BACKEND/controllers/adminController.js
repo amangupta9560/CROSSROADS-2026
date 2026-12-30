@@ -524,6 +524,17 @@ const updateTeam = async (req, res) => {
         };
       });
     }
+    if (body.projectDetails && typeof body.projectDetails === 'object' && !Array.isArray(body.projectDetails)) {
+      const p = body.projectDetails;
+      const now = new Date();
+      if (typeof p.title === 'string') updates['projectDetails.title'] = p.title.trim().slice(0, 150);
+      if (typeof p.description === 'string') updates['projectDetails.description'] = p.description.trim().slice(0, 2000);
+      if (typeof p.domain === 'string') updates['projectDetails.domain'] = p.domain.trim().slice(0, 100);
+      if (typeof p.githubUrl === 'string') updates['projectDetails.githubUrl'] = p.githubUrl.trim().slice(0, 500);
+      if (typeof p.liveUrl === 'string') updates['projectDetails.liveUrl'] = p.liveUrl.trim().slice(0, 500);
+      if (typeof p.pptOrDemoUrl === 'string') updates['projectDetails.pptOrDemoUrl'] = p.pptOrDemoUrl.trim().slice(0, 500);
+      updates['projectDetails.updatedAt'] = now;
+    }
     if (typeof body.status === 'string' && REGISTRATION_STATUSES.includes(body.status)) {
       updates.status = body.status;
       updates.statusUpdatedAt = new Date();

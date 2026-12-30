@@ -9,6 +9,7 @@ import {
   Camera,
   CheckCircle2,
   ClipboardList,
+  Code2,
   ExternalLink,
   FileText,
   Globe,
@@ -48,6 +49,7 @@ import {
 } from '../../utils/studentApi.js';
 import StudentTeamManagement from './StudentTeamManagement.jsx';
 import StudentRsvpPanel from './StudentRsvpPanel.jsx';
+import StudentProjectDetailsCard from './StudentProjectDetailsCard.jsx';
 import PasswordRulesChecklist, { PasswordInputWithToggle } from './PasswordRulesChecklist.jsx';
 
 const REG_STATUS_PILL = {
@@ -693,6 +695,48 @@ export default function StudentDashboard() {
                       </div>
                     </div>
 
+                    {activeSummary?.event === 'project-exhibition' && (
+                      <div
+                        className={`mt-4 p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs ${
+                          activeSummary?.projectDetails?.title
+                            ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+                            : 'bg-amber-50 border-amber-300 text-amber-900'
+                        }`}
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <Code2 size={16} className="shrink-0 mt-0.5 text-[#c88c32]" />
+                          <div>
+                            {activeSummary?.projectDetails?.title ? (
+                              <>
+                                <div className="font-bold text-[#223668]">
+                                  Project Exhibition: {activeSummary.projectDetails.title}
+                                </div>
+                                <div className="text-[11px] text-emerald-800 mt-0.5">
+                                  Domain: <strong>{activeSummary.projectDetails.domain}</strong> · Editable before 20 Feb 2027
+                                </div>
+                              </>
+                            ) : (
+                              <>
+                                <div className="font-bold text-amber-950">
+                                  Project Exhibition Details Pending
+                                </div>
+                                <div className="text-[11px] text-amber-800 mt-0.5">
+                                  Submit your Project Title, Description, Domain &amp; GitHub repository link before 20 Feb 2027.
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => selectTab('details')}
+                          className="px-3.5 py-2 rounded-lg bg-[#223668] hover:bg-[#16254b] text-white text-[11px] font-bold uppercase tracking-wider shrink-0 cursor-pointer"
+                        >
+                          {activeSummary?.projectDetails?.title ? 'View / Edit Project' : 'Add Project Details →'}
+                        </button>
+                      </div>
+                    )}
+
                     <div className="flex flex-wrap gap-2.5 mt-5">
                       <button
                         type="button"
@@ -701,6 +745,15 @@ export default function StudentDashboard() {
                       >
                         Go to RSVP Confirmation &rarr;
                       </button>
+                      {activeSummary?.event === 'project-exhibition' && (
+                        <button
+                          type="button"
+                          onClick={() => selectTab('details')}
+                          className="px-4 py-2.5 rounded-xl bg-[#006064] hover:bg-[#004d50] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                        >
+                          Project Exhibition Details
+                        </button>
+                      )}
                       {!activeSummary?.isSolo && (
                         <button
                           type="button"
@@ -938,6 +991,16 @@ export default function StudentDashboard() {
                               </div>
                             )}
                           </div>
+                        )}
+
+                        {activeReg.event === 'project-exhibition' && (
+                          <StudentProjectDetailsCard
+                            registration={activeReg}
+                            onUpdated={() => {
+                              loadDashboardCore({ silent: true });
+                              loadSelectedRegistrationDetails(activeReg._id);
+                            }}
+                          />
                         )}
 
                         <p className="text-[11px] text-[#64748b]">

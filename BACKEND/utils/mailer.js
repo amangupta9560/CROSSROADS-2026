@@ -469,6 +469,52 @@ const buildUnifiedTeamTablesHtml = (team) => {
         </tbody>
       </table>
     </div>
+    ${
+      team?.event === 'project-exhibition' && team?.projectDetails?.title
+        ? `
+    <!-- Project Exhibition Submission Details -->
+    <div style="margin:16px 0 0;">
+      <div style="font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#223668; margin-bottom:6px;">
+        Project Exhibition Details
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; background-color:#ffffff;">
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; width:38%; background-color:#f5f6fa;">Project Title</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#223668; font-size:12.5px; font-weight:800;">${escapeHtml(team.projectDetails.title)}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Domain</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#c88c32; font-size:12px; font-weight:800;">${escapeHtml(team.projectDetails.domain)}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Description</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#222222; font-size:12px; line-height:1.5;">${escapeHtml(team.projectDetails.description)}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">GitHub Repository</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12px; word-break:break-all;"><a href="${escapeHtml(team.projectDetails.githubUrl)}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${escapeHtml(team.projectDetails.githubUrl)}</a></td>
+        </tr>
+        ${
+          team.projectDetails.liveUrl
+            ? `<tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">Live URL</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12px; word-break:break-all;"><a href="${escapeHtml(team.projectDetails.liveUrl)}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${escapeHtml(team.projectDetails.liveUrl)}</a></td>
+        </tr>`
+            : ''
+        }
+        ${
+          team.projectDetails.pptOrDemoUrl
+            ? `<tr>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; color:#6e6e6e; font-size:12px; font-weight:700; background-color:#f5f6fa;">PPT / Demo Video</td>
+          <td style="padding:8px 10px; border:1px solid #d9dee9; font-size:12px; word-break:break-all;"><a href="${escapeHtml(team.projectDetails.pptOrDemoUrl)}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${escapeHtml(team.projectDetails.pptOrDemoUrl)}</a></td>
+        </tr>`
+            : ''
+        }
+      </table>
+    </div>`
+        : ''
+    }
+    </div>
   `;
 };
 

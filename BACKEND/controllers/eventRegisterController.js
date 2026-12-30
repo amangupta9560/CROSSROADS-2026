@@ -27,6 +27,10 @@ const {
   verifyPhotoDeleteToken,
   isTrustedCloudinaryUrl
 } = require('../utils/cloudinaryUpload');
+const {
+  PROJECT_EXHIBITION_EVENT,
+  validateProjectDetailsPayload
+} = require('../utils/projectDetails');
 
 const FEST_EDITION_YEAR = '2027';
 const MAX_EVENTS_PER_PERSON = 2;
@@ -862,6 +866,24 @@ const registerEventTeam = async (req, res) => {
       });
     }
 
+    let validatedProjectDetails = null;
+    if (event === PROJECT_EXHIBITION_EVENT) {
+      const projectValidation = validateProjectDetailsPayload(req.body || {});
+      if (!projectValidation.ok) {
+        return failAndLog(400, {
+          field: projectValidation.field,
+          step: 0,
+          message: projectValidation.message
+        });
+      }
+      const nowProj = new Date();
+      validatedProjectDetails = {
+        ...projectValidation.cleaned,
+        submittedAt: nowProj,
+        updatedAt: nowProj
+      };
+    }
+
     const sanitizedMembers = [];
     if (teamSizeNum > 1) {
       if (!Array.isArray(members) || members.length !== teamSizeNum - 1) {
@@ -987,6 +1009,7 @@ const registerEventTeam = async (req, res) => {
           branch: branch.trim(),
           year: year.trim(),
           event,
+          ...(validatedProjectDetails ? { projectDetails: validatedProjectDetails } : {}),
           teamSize: teamSizeNum,
           members: sanitizedMembers,
           status: 'pending',

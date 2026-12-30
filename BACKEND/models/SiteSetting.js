@@ -94,6 +94,7 @@ const siteSettingSchema = new mongoose.Schema({
     campaignEndIst: { type: String, default: '2027-02-02T23:59:59+05:30', trim: true },
     submissionDeadlineIst: { type: String, default: '2027-02-02T23:59:59+05:30', trim: true },
     teamModificationDeadlineIst: { type: String, default: '2027-01-24T23:59:59+05:30', trim: true },
+    projectDetailsDeadlineIst: { type: String, default: '2027-02-19T23:59:59+05:30', trim: true },
     coordinatorAccessCutoffIst: { type: String, default: '2027-02-27T23:59:59+05:30', trim: true },
     round1DateIst: { type: String, default: '2027-01-25', trim: true },
     round2DateIst: { type: String, default: '2027-01-29', trim: true },
@@ -251,12 +252,13 @@ siteSettingSchema.statics.getSettings = async function({ bypassCache = false } =
         dirty = true;
       }
       const oldCutoff = rawDocObj.rsvpConfig?.coordinatorAccessCutoffIst || '';
-      if (!rawDocObj.rsvpConfig || !rawDocObj.rsvpConfig.campaignStartIst || oldCutoff === '2027-02-06T23:59:59+05:30') {
+      if (!rawDocObj.rsvpConfig || !rawDocObj.rsvpConfig.campaignStartIst || !rawDocObj.rsvpConfig.projectDetailsDeadlineIst || oldCutoff === '2027-02-06T23:59:59+05:30') {
         settings.rsvpConfig = {
           campaignStartIst: rawDocObj.rsvpConfig?.campaignStartIst || '2027-01-25T00:00:00+05:30',
           campaignEndIst: rawDocObj.rsvpConfig?.campaignEndIst || '2027-02-02T23:59:59+05:30',
           submissionDeadlineIst: rawDocObj.rsvpConfig?.submissionDeadlineIst || '2027-02-02T23:59:59+05:30',
           teamModificationDeadlineIst: rawDocObj.rsvpConfig?.teamModificationDeadlineIst || '2027-01-24T23:59:59+05:30',
+          projectDetailsDeadlineIst: rawDocObj.rsvpConfig?.projectDetailsDeadlineIst || '2027-02-19T23:59:59+05:30',
           coordinatorAccessCutoffIst: (!oldCutoff || oldCutoff === '2027-02-06T23:59:59+05:30')
             ? '2027-02-27T23:59:59+05:30'
             : oldCutoff,

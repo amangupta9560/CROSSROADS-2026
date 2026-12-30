@@ -38,6 +38,12 @@ const {
   deleteCloudinaryAsset,
   validateImageMagicBytes
 } = require('../utils/cloudinaryUpload');
+const {
+  PROJECT_EXHIBITION_EVENT,
+  resolveProjectDetailsDeadline,
+  canEditProjectDetails,
+  validateProjectDetailsPayload
+} = require('../utils/projectDetails');
 
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_DURATION_MS = 15 * 60 * 1000;
@@ -118,6 +124,9 @@ const fetchAuthorizedRegistrationsSummary = async (account, settings) => {
     const solo = isSoloEvent(t.event);
     const hasSubmittedInitial = Boolean(rsvp?.initialSubmittedAt);
     const canModifyMembers = !solo && !hasSubmittedInitial && !deadlines.isTeamModDeadlinePassed;
+    const isProjectExhibition = t.event === PROJECT_EXHIBITION_EVENT;
+    const projectEditAllowed = isProjectExhibition && canEditProjectDetails(settings);
+    const projectDetailsDeadline = resolveProjectDetailsDeadline(settings);
 
     return {
       _id: t._id.toString(),
@@ -126,6 +135,10 @@ const fetchAuthorizedRegistrationsSummary = async (account, settings) => {
       event: t.event,
       eventName: getEventDisplay(t.event),
       isSolo: solo,
+      isProjectExhibition,
+      projectDetails: t.projectDetails || null,
+      canEditProjectDetails: projectEditAllowed && (t.status || 'pending') !== 'rejected',
+      projectDetailsDeadline,
       teamSize: t.teamSize,
       leader: t.leader,
       college: t.college,
@@ -729,6 +742,8 @@ const getStudentDashboard = async (req, res) => {
     const settings = await SiteSetting.getSettings();
     const deadlines = resolveRsvpDeadlines(settings);
     const registrations = await fetchAuthorizedRegistrationsSummary(account, settings);
+    const projectDetailsDeadline = resolveProjectDetailsDeadline(settings);
+    const isProjectDetailsDeadlinePassed = !canEditProjectDetails(settings);
     const regIds = registrations.map((r) => r._id);
     const eventSlugs = [...new Set(registrations.map((r) => r.event).filter(Boolean))];
 
@@ -758,9 +773,11 @@ const getStudentDashboard = async (req, res) => {
         campaignEnd: deadlines.campaignEnd,
         submissionDeadline: deadlines.submissionDeadline,
         teamModificationDeadline: deadlines.teamModificationDeadline,
+        projectDetailsDeadline,
         isCampaignWindowActive: deadlines.isCampaignWindowActive,
         isSubmissionWindowActive: deadlines.isSubmissionWindowActive,
-        isTeamModDeadlinePassed: deadlines.isTeamModDeadlinePassed
+        isTeamModDeadlinePassed: deadlines.isTeamModDeadlinePassed,
+        isProjectDetailsDeadlinePassed
       },
       announcementsCount,
       socialLinks,
@@ -801,6 +818,11 @@ const getStudentRegistrationDetails = async (req, res) => {
 
     const [minSize, maxSize] = EVENT_SIZE_LIMITS[team.event] || [1, 4];
     const solo = isSoloEvent(team.event);
+    const isProjectExhibition = team.event === PROJECT_EXHIBITION_EVENT;
+    const projectDetailsDeadline = resolveProjectDetailsDeadline(settings);
+    const projectEditWindowOpen = canEditProjectDetails(settings);
+    const canModifyProjectDetails =
+      isProjectExhibition && projectEditWindowOpen && (team.status || 'pending') !== 'rejected';
     const hasSubmittedInitial = Boolean(rsvpRecord?.initialSubmittedAt);
     const canModifyMembers = !solo && !hasSubmittedInitial && !deadlines.isTeamModDeadlinePassed;
 
@@ -841,6 +863,11 @@ const getStudentRegistrationDetails = async (req, res) => {
         event: team.event,
         eventName: getEventDisplay(team.event),
         isSolo: solo,
+        isProjectExhibition,
+        projectDetails: team.projectDetails || null,
+        canEditProjectDetails: canModifyProjectDetails,
+        projectDetailsDeadline,
+        isProjectDetailsDeadlinePassed: !projectEditWindowOpen,
         participationFormat: solo ? 'Solo / Individual' : `Team (${team.teamSize} Members)`,
         teamSize: team.teamSize,
         minSize,
@@ -911,6 +938,11 @@ const getStudentTeamMembers = async (req, res) => {
     const deadlines = resolveRsvpDeadlines(settings);
     const [minSize, maxSize] = EVENT_SIZE_LIMITS[team.event] || [1, 4];
     const solo = isSoloEvent(team.event);
+    const isProjectExhibition = team.event === PROJECT_EXHIBITION_EVENT;
+    const projectDetailsDeadline = resolveProjectDetailsDeadline(settings);
+    const projectEditWindowOpen = canEditProjectDetails(settings);
+    const canModifyProjectDetails =
+      isProjectExhibition && projectEditWindowOpen && (team.status || 'pending') !== 'rejected';
     const hasSubmittedInitial = Boolean(rsvpRecord?.initialSubmittedAt);
     const canModifyMembers = !solo && !hasSubmittedInitial && !deadlines.isTeamModDeadlinePassed;
 
@@ -1448,6 +1480,83 @@ const getStudentEventSchedule = async (req, res) => {
   }
 };
 
+// PATCH / PUT /api/student/registrations/:id/project
+const updateStudentProjectDetails = async (req, res) => {
+  try {
+    const team = await authorizeStudentRegistration(req, res, req.params.id);
+    if (!team) return;
+
+    if (team.event !== PROJECT_EXHIBITION_EVENT) {
+      return res.status(400).json({
+        msg: 'Project details are only applicable for Project Exhibition registrations.'
+      });
+    }
+
+    if ((team.status || 'pending') === 'rejected') {
+      return res.status(403).json({
+        msg: 'Project details cannot be updated for a rejected registration.'
+      });
+    }
+
+    const settings = await SiteSetting.getSettings();
+    if (!canEditProjectDetails(settings)) {
+      return res.status(403).json({
+        code: 'PROJECT_EDIT_DEADLINE_PASSED',
+        msg: 'The project details submission/edit window closed before 20 Feb 2027. Contact Admin for corrections.'
+      });
+    }
+
+    const validation = validateProjectDetailsPayload(req.body || {});
+    if (!validation.ok) {
+      return res.status(400).json({ field: validation.field, msg: validation.message });
+    }
+
+    const previousSnapshot = team.projectDetails
+      ? {
+          title: team.projectDetails.title || '',
+          description: team.projectDetails.description || '',
+          domain: team.projectDetails.domain || '',
+          githubUrl: team.projectDetails.githubUrl || '',
+          liveUrl: team.projectDetails.liveUrl || '',
+          pptOrDemoUrl: team.projectDetails.pptOrDemoUrl || ''
+        }
+      : null;
+
+    const now = new Date();
+    team.projectDetails = {
+      ...validation.cleaned,
+      submittedAt: team.projectDetails?.submittedAt || now,
+      updatedAt: now
+    };
+    await team.save();
+
+    await TeamModificationLog.create({
+      registrationId: team._id,
+      teamId: team.teamId,
+      eventId: team.event,
+      participantId: 'LEADER',
+      modificationType: 'project_details_updated',
+      previousData: previousSnapshot,
+      updatedData: validation.cleaned,
+      modifiedBy: req.student.email,
+      modifiedByRole: 'student_leader',
+      modificationReason: previousSnapshot?.title
+        ? 'Updated Project Exhibition details via Student Dashboard'
+        : 'Submitted Project Exhibition details via Student Dashboard',
+      modifiedAt: now
+    }).catch(() => {});
+
+    return res.json({
+      success: true,
+      msg: 'Project Exhibition details updated successfully!',
+      projectDetails: team.projectDetails
+    });
+  } catch (err) {
+    console.error('[Student Update Project Details Error]', err);
+    return res.status(500).json({ msg: 'Failed to update project details. Please try again.' });
+  }
+};
+
 module.exports = {
   studentLogin,
   initiateTeamIdOtpLogin,
@@ -1465,6 +1574,7 @@ module.exports = {
   removeStudentTeamMember,
   updateStudentLeaderPhoto,
   updateStudentMemberPhoto,
+  updateStudentProjectDetails,
   getStudentAnnouncements,
   getStudentEventSchedule
 };

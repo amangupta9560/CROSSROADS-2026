@@ -18,10 +18,14 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Code2,
+  Cpu,
   ExternalLink,
+  FileText,
   Globe,
   GraduationCap,
   KeyRound,
+  Link2,
   Loader2,
   Mail,
   Phone,
@@ -33,6 +37,7 @@ import {
   Trophy,
   User,
   Users,
+  Video,
   X,
 } from 'lucide-react';
 import './home/lostCivilization.css';
@@ -64,8 +69,16 @@ import {
   StoneInputField,
   StonePhotoUploadField,
   StoneSelectField,
+  StoneTextareaField,
   TempleProgressBar,
 } from './registration/RegistrationFields.jsx';
+import {
+  PROJECT_DOMAINS,
+  PROJECT_EXHIBITION_EVENT,
+  PROJECT_FORM_FIELDS,
+  buildProjectDetailsPayload,
+  validateProjectField,
+} from './registration/projectDetailsHelper.js';
 import { prepareImageForUpload } from '../utils/imageUpload.js';
 import {
   RegistrationSuccessModal,
@@ -98,6 +111,13 @@ const DEFAULT_FORM_STATE = {
   event: '',
   teamSize: '1',
   members: [],
+  projectTitle: '',
+  projectDescription: '',
+  projectDomain: '',
+  customProjectDomain: '',
+  projectGithubUrl: '',
+  projectLiveUrl: '',
+  projectPptOrDemoUrl: '',
 };
 
 class WebGLErrorBoundary extends Component {
@@ -467,7 +487,17 @@ const EventRegistration = () => {
         prev.year
       ),
     }));
-    setFieldErrors((prev) => ({ ...prev, event: '' }));
+    setFieldErrors((prev) => ({
+      ...prev,
+      event: '',
+      projectTitle: '',
+      projectDescription: '',
+      projectDomain: '',
+      customProjectDomain: '',
+      projectGithubUrl: '',
+      projectLiveUrl: '',
+      projectPptOrDemoUrl: '',
+    }));
     setError(null);
   };
 
@@ -485,7 +515,7 @@ const EventRegistration = () => {
     }));
   };
 
-  const validate = useCallback((name, value) => {
+  const validate = useCallback((name, value, context = {}) => {
     switch (name) {
       case 'event':
         return value ? '' : 'Please select a fest event';
@@ -515,6 +545,14 @@ const EventRegistration = () => {
         return value ? '' : 'Please select year';
       case 'leaderPhoto':
         return value ? '' : 'Leader profile photo is required';
+      case 'projectTitle':
+      case 'projectDescription':
+      case 'projectDomain':
+      case 'customProjectDomain':
+      case 'projectGithubUrl':
+      case 'projectLiveUrl':
+      case 'projectPptOrDemoUrl':
+        return validateProjectField(name, value, context);
       default:
         return '';
     }
@@ -523,6 +561,11 @@ const EventRegistration = () => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     const cleanEmailLower = name === 'leaderEmail' ? value.trim().toLowerCase() : '';
+    const nextContext = {
+      ...formData,
+      [name]: value,
+      ...(name === 'projectDomain' && value !== 'Other' ? { customProjectDomain: '' } : {}),
+    };
     setFormData((prev) => {
       const next = { ...prev, [name]: value };
       if (name === 'leaderMobile' && sameAsCalling) {
@@ -532,13 +575,20 @@ const EventRegistration = () => {
         next.leaderEmailVerificationToken = '';
         next.leaderVerifiedEmail = '';
       }
+      if (name === 'projectDomain' && value !== 'Other') {
+        next.customProjectDomain = '';
+      }
       return next;
     });
     if (name === 'leaderEmail' && otpSentToEmail && otpSentToEmail !== cleanEmailLower) {
       setOtpCode('');
     }
     setTouched((prev) => ({ ...prev, [name]: true }));
-    setFieldErrors((prev) => ({ ...prev, [name]: validate(name, value) }));
+    setFieldErrors((prev) => ({
+      ...prev,
+      [name]: validate(name, value, nextContext),
+      ...(name === 'projectDomain' && value !== 'Other' ? { customProjectDomain: '' } : {}),
+    }));
   };
 
   const normalizedLeaderEmail = (formData.leaderEmail || '').trim().toLowerCase();
@@ -820,8 +870,14 @@ const EventRegistration = () => {
       'branch',
       'year',
     ];
+    if (formData.event === PROJECT_EXHIBITION_EVENT) {
+      reqFields.push('projectTitle', 'projectDescription', 'projectDomain', 'projectGithubUrl');
+      if (formData.projectDomain === 'Other') {
+        reqFields.push('customProjectDomain');
+      }
+    }
     const filled =
-      reqFields.filter((f) => formData[f] && !validate(f, formData[f])).length +
+      reqFields.filter((f) => formData[f] && !validate(f, formData[f], formData)).length +
       (isLeaderEmailVerified ? 1 : 0);
     let basePct = (filled / (reqFields.length + 1)) * 60;
     if (step >= 1) basePct += 20;
@@ -864,9 +920,14 @@ const EventRegistration = () => {
         'branch',
         'year',
       ];
+      if (formData.event === PROJECT_EXHIBITION_EVENT) {
+        PROJECT_FORM_FIELDS.forEach((pf) => {
+          step0Fields.push(pf);
+        });
+      }
       const newErrors = {};
       step0Fields.forEach((f) => {
-        newErrors[f] = validate(f, formData[f]);
+        newErrors[f] = validate(f, formData[f], formData);
       });
 
       if (formData.college === 'OTHER' && !formData.customCollege?.trim()) {
@@ -1081,6 +1142,9 @@ const EventRegistration = () => {
         year: formData.year,
         event: formData.event,
         teamSize: teamSizeNum,
+        ...(formData.event === PROJECT_EXHIBITION_EVENT
+          ? { projectDetails: buildProjectDetailsPayload(formData) }
+          : {}),
         members: formData.members.map((m) => {
           const memberCollege =
             m.college === 'OTHER'
@@ -1768,6 +1832,133 @@ const EventRegistration = () => {
                       />
                     </div>
 
+                    {formData.event === PROJECT_EXHIBITION_EVENT && (
+                      <div className="p-4 sm:p-5 rounded-xl bg-[#f5f6fa] border border-[#223668]/20 space-y-3.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#223668]/12">
+                          <div>
+                            <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#c88c32]">
+                              <Code2 size={13} />
+                              <span>Project Exhibition Submission</span>
+                            </div>
+                            <h3 className="text-sm sm:text-base font-extrabold text-[#223668]">
+                              Tell Us About Your Project
+                            </h3>
+                          </div>
+                          <span className="text-[11px] font-mono font-semibold text-[#006064] bg-[#a6e3d8]/35 border border-[#006064]/20 px-2.5 py-1 rounded-full">
+                            Editable in Student Dashboard before 20 Feb 2027
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <StoneInputField
+                            label="Title of Project *"
+                            icon={Code2}
+                            name="projectTitle"
+                            type="text"
+                            maxLength={150}
+                            placeholder="e.g., Smart Campus Energy Optimizer"
+                            value={formData.projectTitle}
+                            onChange={handleInputChange}
+                            touched={touched.projectTitle}
+                            error={fieldErrors.projectTitle}
+                          />
+
+                          <StoneSelectField
+                            label="Project Domain *"
+                            icon={Cpu}
+                            name="projectDomain"
+                            value={formData.projectDomain}
+                            onChange={handleInputChange}
+                            touched={touched.projectDomain}
+                            error={fieldErrors.projectDomain}
+                          >
+                            <option value="">-- Select Project Domain --</option>
+                            {PROJECT_DOMAINS.map((domainName) => (
+                              <option key={domainName} value={domainName}>
+                                {domainName}
+                              </option>
+                            ))}
+                            <option value="Other">Other (Type Manually)</option>
+                          </StoneSelectField>
+
+                          {formData.projectDomain === 'Other' && (
+                            <StoneInputField
+                              label="Specify Custom Domain *"
+                              icon={Cpu}
+                              name="customProjectDomain"
+                              type="text"
+                              maxLength={100}
+                              placeholder="Enter your project domain manually (e.g., Blockchain, IoT)"
+                              value={formData.customProjectDomain}
+                              onChange={handleInputChange}
+                              touched={touched.customProjectDomain}
+                              error={fieldErrors.customProjectDomain}
+                              className="sm:col-span-2"
+                            />
+                          )}
+
+                          <StoneTextareaField
+                            label="Description of Project *"
+                            icon={FileText}
+                            name="projectDescription"
+                            rows={3}
+                            maxLength={2000}
+                            placeholder="Briefly describe the problem solved, architecture, tech stack, and impact (15 - 2000 characters)..."
+                            value={formData.projectDescription}
+                            onChange={handleInputChange}
+                            touched={touched.projectDescription}
+                            error={fieldErrors.projectDescription}
+                            labelRight={
+                              <span className="text-[10px] font-mono text-[#64748b]">
+                                {(formData.projectDescription || '').trim().length}/2000
+                              </span>
+                            }
+                            className="sm:col-span-2"
+                          />
+
+                          <StoneInputField
+                            label="GitHub Repository URL *"
+                            icon={Link2}
+                            name="projectGithubUrl"
+                            type="url"
+                            maxLength={500}
+                            placeholder="https://github.com/username/project-repo"
+                            value={formData.projectGithubUrl}
+                            onChange={handleInputChange}
+                            touched={touched.projectGithubUrl}
+                            error={fieldErrors.projectGithubUrl}
+                            className="sm:col-span-2"
+                          />
+
+                          <StoneInputField
+                            label="Live URL (Optional)"
+                            icon={Globe}
+                            name="projectLiveUrl"
+                            type="url"
+                            maxLength={500}
+                            placeholder="https://your-live-project-demo.vercel.app"
+                            value={formData.projectLiveUrl}
+                            onChange={handleInputChange}
+                            touched={touched.projectLiveUrl}
+                            error={fieldErrors.projectLiveUrl}
+                          />
+
+                          <StoneInputField
+                            label="Project PPT or Demo Video URL (Optional)"
+                            icon={Video}
+                            name="projectPptOrDemoUrl"
+                            type="url"
+                            maxLength={500}
+                            placeholder="https://drive.google.com/... or https://youtu.be/..."
+                            value={formData.projectPptOrDemoUrl}
+                            onChange={handleInputChange}
+                            touched={touched.projectPptOrDemoUrl}
+                            error={fieldErrors.projectPptOrDemoUrl}
+                          />
+                        </div>
+                      </div>
+                    )}
+
                     {activeEventObj && (
                       <div className="px-3.5 py-2.5 rounded-xl bg-[#f5f6fa] border border-[#223668]/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4a5568]">
                         <span>
@@ -2045,6 +2236,71 @@ const EventRegistration = () => {
                       </div>
 
                       <div className="space-y-3">
+                        {formData.event === PROJECT_EXHIBITION_EVENT && (
+                          <div className="bg-[#f5f6fa] border border-[#223668]/15 rounded-xl p-4 space-y-2 text-xs">
+                            <div className="flex items-center justify-between text-xs font-bold text-[#223668] uppercase tracking-wider">
+                              <span className="inline-flex items-center gap-2">
+                                <Code2 size={15} className="text-[#c88c32]" />
+                                <span>Project Exhibition Details</span>
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setStep(0)}
+                                className="text-[11px] font-mono text-[#176b9b] underline hover:text-[#223668] cursor-pointer normal-case tracking-normal"
+                              >
+                                Edit Project
+                              </button>
+                            </div>
+                            <div className="space-y-1.5 text-[#223668]">
+                              <div className="flex justify-between gap-2">
+                                <span className="text-[#64748b]">Title:</span>
+                                <span className="font-bold text-right truncate">{formData.projectTitle}</span>
+                              </div>
+                              <div className="flex justify-between gap-2">
+                                <span className="text-[#64748b]">Domain:</span>
+                                <span className="font-semibold text-right">
+                                  {formData.projectDomain === 'Other'
+                                    ? formData.customProjectDomain
+                                    : formData.projectDomain}
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-[#475569] bg-white border border-[#223668]/10 rounded p-2 line-clamp-3">
+                                {formData.projectDescription}
+                              </div>
+                              <div className="flex flex-wrap gap-2 pt-0.5 text-[11px]">
+                                <a
+                                  href={formData.projectGithubUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-[#176b9b] font-semibold underline truncate max-w-full"
+                                >
+                                  <Link2 size={12} /> GitHub Repo
+                                </a>
+                                {formData.projectLiveUrl?.trim() && (
+                                  <a
+                                    href={formData.projectLiveUrl.trim()}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-[#006064] font-semibold underline"
+                                  >
+                                    <Globe size={12} /> Live URL
+                                  </a>
+                                )}
+                                {formData.projectPptOrDemoUrl?.trim() && (
+                                  <a
+                                    href={formData.projectPptOrDemoUrl.trim()}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-[#223668] font-semibold underline"
+                                  >
+                                    <Video size={12} /> PPT / Demo
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
                         <div className="bg-[#f5f6fa] border border-[#223668]/15 rounded-xl p-4 space-y-2">
                           <div className="flex items-center justify-between text-xs font-bold text-[#223668] uppercase tracking-wider">
                             <span className="inline-flex items-center gap-2">

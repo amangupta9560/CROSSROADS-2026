@@ -5,13 +5,19 @@ import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Activity,
+  AlertTriangle,
   Building,
   Calendar,
+  Code2,
+  Cpu,
   Download,
+  ExternalLink,
   Eye,
   FileText,
   Filter,
+  Globe,
   Home,
+  Link2,
   Loader2,
   Lock,
   LogOut,
@@ -30,6 +36,7 @@ import {
   User,
   UserCheck,
   Users,
+  Video,
   X
 } from 'lucide-react';
 import SeoHead from '../common/SeoHead.jsx';
@@ -928,6 +935,20 @@ export default function CoordinatorDashboard() {
                                   <td className="py-3.5 px-4">
                                     <div className="font-bold text-white">{team.teamName}</div>
                                     <div className="text-xs text-gray-400">{team.teamSize} member(s)</div>
+                                    {team.event === 'project-exhibition' && (
+                                      team.projectDetails?.title ? (
+                                        <div
+                                          className="text-[11px] text-cyan-300/90 mt-0.5 truncate max-w-[210px]"
+                                          title={`${team.projectDetails.title} (${team.projectDetails.domain || 'Domain'})`}
+                                        >
+                                          Project: {team.projectDetails.title}
+                                        </div>
+                                      ) : (
+                                        <div className="text-[11px] text-amber-300/80 mt-0.5">
+                                          Project details pending
+                                        </div>
+                                      )
+                                    )}
                                   </td>
                                   <td className="py-3.5 px-4">
                                     <div className="font-medium text-gray-200">{team.leader?.name}</div>
@@ -979,6 +1000,13 @@ export default function CoordinatorDashboard() {
                                 <div>Leader: <strong>{team.leader?.name}</strong> ({team.teamSize} members)</div>
                                 <div className="text-gray-400 break-all">{team.leader?.email} · {team.leader?.mobile}</div>
                                 <div className="text-gray-400">{team.college}</div>
+                                {team.event === 'project-exhibition' && (
+                                  <div className={team.projectDetails?.title ? 'text-cyan-300' : 'text-amber-300'}>
+                                    {team.projectDetails?.title
+                                      ? `Project: ${team.projectDetails.title} (${team.projectDetails.domain || 'Domain'})`
+                                      : 'Project details pending'}
+                                  </div>
+                                )}
                               </div>
                               <button
                                 type="button"
@@ -1383,6 +1411,89 @@ export default function CoordinatorDashboard() {
                     {selectedTeam.branch} · {selectedTeam.year} · Registered {new Date(selectedTeam.appliedAt).toLocaleString('en-IN')}
                   </div>
                 </div>
+
+                {selectedTeam.event === 'project-exhibition' && (
+                  <div className="bg-slate-800/50 rounded-2xl p-4 border border-cyan-500/25 space-y-2.5 text-sm">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <div className="text-xs font-bold uppercase text-cyan-400 flex items-center gap-1.5">
+                        <Code2 size={14} />
+                        <span>Project Exhibition Details</span>
+                      </div>
+                      {selectedTeam.projectDetails?.domain && (
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 inline-flex items-center gap-1">
+                          <Cpu size={11} /> {selectedTeam.projectDetails.domain}
+                        </span>
+                      )}
+                    </div>
+
+                    {selectedTeam.projectDetails?.title ? (
+                      <div className="space-y-2.5">
+                        <div>
+                          <span className="text-[11px] text-gray-400 block">Project Title</span>
+                          <span className="font-bold text-white">{selectedTeam.projectDetails.title}</span>
+                        </div>
+                        <div>
+                          <span className="text-[11px] text-gray-400 block mb-1">Description</span>
+                          <p className="text-xs text-gray-200 leading-relaxed whitespace-pre-line bg-slate-900/60 border border-slate-800 rounded-xl p-2.5">
+                            {selectedTeam.projectDetails.description}
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                          <a
+                            href={selectedTeam.projectDetails.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700 text-cyan-300 flex items-center justify-between gap-1.5 font-semibold"
+                          >
+                            <span className="inline-flex items-center gap-1 truncate">
+                              <Link2 size={12} className="shrink-0" /> GitHub Repo
+                            </span>
+                            <ExternalLink size={12} className="shrink-0" />
+                          </a>
+                          {selectedTeam.projectDetails.liveUrl ? (
+                            <a
+                              href={selectedTeam.projectDetails.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700 text-emerald-300 flex items-center justify-between gap-1.5 font-semibold"
+                            >
+                              <span className="inline-flex items-center gap-1 truncate">
+                                <Globe size={12} className="shrink-0" /> Live URL
+                              </span>
+                              <ExternalLink size={12} className="shrink-0" />
+                            </a>
+                          ) : (
+                            <div className="p-2 rounded-xl bg-slate-900/40 border border-slate-800 text-gray-500 flex items-center gap-1">
+                              <Globe size={12} /> Live URL: N/A
+                            </div>
+                          )}
+                          {selectedTeam.projectDetails.pptOrDemoUrl ? (
+                            <a
+                              href={selectedTeam.projectDetails.pptOrDemoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700 text-amber-300 flex items-center justify-between gap-1.5 font-semibold"
+                            >
+                              <span className="inline-flex items-center gap-1 truncate">
+                                <Video size={12} className="shrink-0" /> PPT / Demo
+                              </span>
+                              <ExternalLink size={12} className="shrink-0" />
+                            </a>
+                          ) : (
+                            <div className="p-2 rounded-xl bg-slate-900/40 border border-slate-800 text-gray-500 flex items-center gap-1">
+                              <Video size={12} /> PPT / Demo: N/A
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 flex items-center gap-2">
+                        <AlertTriangle size={14} className="shrink-0 text-amber-400" />
+                        <span>Project details pending (leader can submit/edit from Student Dashboard before 20 Feb 2027).</span>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <div className="bg-slate-800/50 rounded-2xl p-4 space-y-2">
                   <div className="text-xs font-bold uppercase text-cyan-400 flex items-center gap-1.5">

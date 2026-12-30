@@ -20,6 +20,7 @@ const {
   removeStudentTeamMember,
   updateStudentLeaderPhoto,
   updateStudentMemberPhoto,
+  updateStudentProjectDetails,
   getStudentAnnouncements,
   getStudentEventSchedule
 } = require('../controllers/studentController');
@@ -62,6 +63,8 @@ router.get('/registrations/:id/members', protectStudent, requireStudentPasswordC
 router.patch('/registrations/:id/members/:memberId', protectStudent, requireStudentPasswordChanged, updateStudentTeamMember);
 router.post('/registrations/:id/members/:memberId/photo', protectStudent, requireStudentPasswordChanged, handleStudentPhotoUpload, updateStudentMemberPhoto);
 router.delete('/registrations/:id/members/:memberId', protectStudent, requireStudentPasswordChanged, removeStudentTeamMember);
+router.patch('/registrations/:id/project', protectStudent, requireStudentPasswordChanged, updateStudentProjectDetails);
+router.put('/registrations/:id/project', protectStudent, requireStudentPasswordChanged, updateStudentProjectDetails);
 router.post('/leader/photo', protectStudent, requireStudentPasswordChanged, handleStudentPhotoUpload, updateStudentLeaderPhoto);
 router.get('/announcements', protectStudent, requireStudentPasswordChanged, getStudentAnnouncements);
 router.get('/event-schedule', protectStudent, requireStudentPasswordChanged, getStudentEventSchedule);

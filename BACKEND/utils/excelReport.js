@@ -710,6 +710,86 @@ const populateEventCollegeMatrixSheet = (sheet, stats, scopeLabel) => {
 };
 
 /**
+ * Populate dedicated worksheet listing Project Exhibition submissions (Title, Domain, Description, GitHub, Live, PPT/Demo).
+ */
+const populateProjectExhibitionSheet = (sheet, projectTeams = []) => {
+  sheet.addRow([`${BRAND_NAME} — PROJECT EXHIBITION SUBMISSIONS`]);
+  sheet.mergeCells('A1:K1');
+  const tCell = sheet.getCell('A1');
+  tCell.font = { bold: true, size: 14, color: { argb: 'FFFACC15' } };
+  tCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
+  tCell.alignment = { horizontal: 'center', vertical: 'middle' };
+  sheet.getRow(1).height = 30;
+
+  sheet.addRow([
+    `Total Project Teams: ${projectTeams.length}  |  Submitted: ${projectTeams.filter((t) => t.projectDetails?.title).length}  |  Pending: ${projectTeams.filter((t) => !t.projectDetails?.title).length}`
+  ]);
+  sheet.mergeCells('A2:K2');
+  const sCell = sheet.getCell('A2');
+  sCell.font = { bold: true, size: 10, color: { argb: 'FF0369A1' } };
+  sCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE0F2FE' } };
+  sCell.alignment = { horizontal: 'center', vertical: 'middle' };
+  sheet.getRow(2).height = 22;
+
+  const hdr = sheet.addRow([
+    'S.NO',
+    'TEAM ID',
+    'TEAM NAME',
+    'LEADER',
+    'COLLEGE',
+    'PROJECT TITLE',
+    'DOMAIN',
+    'DESCRIPTION',
+    'GITHUB LINK',
+    'LIVE URL',
+    'PPT / DEMO VIDEO'
+  ]);
+  hdr.height = 24;
+  hdr.eachCell((c) => {
+    c.font = { bold: true, size: 10, color: { argb: 'FFFACC15' } };
+    c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
+    c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    c.border = THIN_BORDER;
+  });
+
+  projectTeams.forEach((team, idx) => {
+    const p = team.projectDetails || {};
+    const row = sheet.addRow([
+      idx + 1,
+      sanitizeSpreadsheetCell(team.teamId),
+      sanitizeSpreadsheetCell(team.teamName),
+      sanitizeSpreadsheetCell(team.leader?.name || ''),
+      sanitizeSpreadsheetCell(team.college || ''),
+      sanitizeSpreadsheetCell(p.title || 'Pending Submission'),
+      sanitizeSpreadsheetCell(p.domain || '—'),
+      sanitizeSpreadsheetCell(p.description || '—'),
+      sanitizeSpreadsheetCell(p.githubUrl || '—'),
+      sanitizeSpreadsheetCell(p.liveUrl || '—'),
+      sanitizeSpreadsheetCell(p.pptOrDemoUrl || '—')
+    ]);
+    row.height = 22;
+    row.eachCell((cell, colNo) => {
+      cell.border = THIN_BORDER;
+      cell.alignment = {
+        horizontal: colNo === 1 ? 'center' : 'left',
+        vertical: 'middle',
+        wrapText: true
+      };
+      if (idx % 2 === 1) {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+      }
+      cell.font = { size: 10, color: { argb: 'FF0F172A' } };
+    });
+  });
+
+  autoFitColumns(sheet, {
+    skipRowNumbers: [1, 2],
+    minWidths: [8, 18, 20, 18, 26, 26, 20, 36, 32, 28, 28],
+    maxWidth: 52
+  });
+};
+
+/**
  * Build full multi-sheet ExcelJS workbook cleanly in memory with Executive Summary,
  * Event-Wise Detailed College Matrix, Overall All Registrations, and per-Event detailed worksheets.
  */
@@ -740,6 +820,14 @@ const buildFormattedRegistrationWorkbook = async (teams = [], scopeLabel = 'All 
       collegeSummary: eventStatsMap.get(evKey)?.collegeBreakdown || []
     });
   });
+
+  const projectExhibitionTeams = teams.filter((t) => t.event === 'project-exhibition');
+  if (projectExhibitionTeams.length > 0) {
+    const projSheet = workbook.addWorksheet(
+      getUniqueSheetTitle('Project Exhibition Projects', usedSheetNames)
+    );
+    populateProjectExhibitionSheet(projSheet, projectExhibitionTeams);
+  }
 
   return workbook;
 };

@@ -146,7 +146,9 @@ const buildRegistrationFilterQuery = (filters = {}, options = { includeSearchReg
       { 'leader.mobile': regex },
       { college: regex },
       { branch: regex },
-      { event: regex }
+      { event: regex },
+      { 'projectDetails.title': regex },
+      { 'projectDetails.domain': regex }
     ];
   }
 

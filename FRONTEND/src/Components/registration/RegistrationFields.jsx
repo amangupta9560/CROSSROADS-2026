@@ -56,6 +56,50 @@ export function StoneInputField({
   );
 }
 
+export function StoneTextareaField({
+  label,
+  icon,
+  error,
+  touched,
+  labelRight = null,
+  className = '',
+  rows = 4,
+  ...props
+}) {
+  const FieldIcon = icon;
+  return (
+    <div className={`space-y-1 text-left ${className}`}>
+      <div className="flex items-center justify-between gap-2 ml-0.5">
+        <label className="lc-font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#223668] flex items-center gap-1.5 truncate">
+          {FieldIcon && <FieldIcon size={13} className="text-[#c88c32] shrink-0" />}
+          <span className="truncate">{label}</span>
+        </label>
+        {labelRight}
+      </div>
+
+      <textarea
+        rows={rows}
+        {...props}
+        className={`w-full px-3.5 py-2.5 rounded border transition-all duration-200 outline-none font-medium text-xs sm:text-sm bg-white resize-y ${
+          touched && error
+            ? 'border-red-500 bg-red-50/40 text-red-900 focus:border-red-600 focus:ring-2 focus:ring-red-200'
+            : 'border-[#9e9e9e] text-[#0d0d0d] placeholder-[#929cb5] focus:border-[#223668] focus:ring-2 focus:ring-[#223668]/20 focus:shadow-[0_6px_16px_rgba(34,54,104,0.08)] hover:border-[#223668]/65'
+        }`}
+      />
+
+      {touched && error && (
+        <Motion.p
+          initial={{ opacity: 0, y: -3 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-[10px] text-red-600 font-bold uppercase tracking-wider ml-0.5 leading-tight"
+        >
+          {error}
+        </Motion.p>
+      )}
+    </div>
+  );
+}
+
 export function StoneSelectField({
   label,
   children,

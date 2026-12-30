@@ -27,6 +27,16 @@ const eventTeamSchema = new mongoose.Schema({
   branch: { type: String, required: true },
   year: { type: String, required: true },
   event: { type: String, required: true },
+  projectDetails: {
+    title: { type: String, default: '', trim: true },
+    description: { type: String, default: '', trim: true },
+    domain: { type: String, default: '', trim: true },
+    githubUrl: { type: String, default: '', trim: true },
+    liveUrl: { type: String, default: '', trim: true },
+    pptOrDemoUrl: { type: String, default: '', trim: true },
+    submittedAt: { type: Date, default: null },
+    updatedAt: { type: Date, default: null }
+  },
   teamSize: { type: Number, required: true, min: 1, max: 8 },
   members: [{
     memberId: { type: String, default: '' },
